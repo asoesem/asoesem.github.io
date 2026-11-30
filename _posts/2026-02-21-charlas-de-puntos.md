@@ -7,7 +7,7 @@ author: edalorzo
 image: '/images/69.png'
 tags: [matemáticas,primaria,didáctica]
 commissions: [cofoma]
-featured: true
+featured: false
 toc: true
 ---
 
@@ -85,4 +85,3 @@ Si te gusta nuestro generador de tarjetas de puntos, considera nuestro [Generado
 * Humphreys, C., & Parker, R. (2015). *Making Number Talks Matter: Developing Mathematical Practices and Deepening Understanding, Grades 4-10*. Stenhouse Publishers.
 * Parrish, S. (2010). *Number Talks: Helping Children Build Mental Math and Computation Strategies*. Math Solutions.
 * Youcubed. (2018). *Dot Card Number Talk: Setting up a productive class culture of multidimensional mathematics and equitable group work*.
-

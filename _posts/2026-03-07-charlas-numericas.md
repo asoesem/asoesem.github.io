@@ -7,7 +7,7 @@ author: edalorzo
 image: '/images/70.png'
 tags: [matemáticas,primaria,secundaria]
 commissions: [cofoma]
-featured: true
+featured: false
 toc: true
 ---
 
@@ -55,5 +55,4 @@ Les invito a utilizar nuestro **[Generador de Charlas Numéricas]({{site.baseurl
 
 * Chapin, S. H., O'Connor, C., & Anderson, N. C. (2009). *Classroom discussions: Using math talk to help students learn, grades K-6*. Math Solutions. 
 * Humphreys, C., & Parker, R. (2015). *Making Number Talks Matter: Developing Mathematical Practices and Deepening Understanding, Grades 4-10*. Stenhouse Publishers. 
-* Parrish, S. (2010). *Number Talks: Helping Children Build Mental Math and Computation Strategies*. Math Solutions. 
-
+* Parrish, S. (2010). *Number Talks: Helping Children Build Mental Math and Computation Strategies*. Math Solutions.
