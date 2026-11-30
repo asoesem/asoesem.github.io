@@ -9,7 +9,10 @@ This is a Jekyll-based academic website for ASOESEM (Asociación de Estudiantes 
 ## Development Commands
 
 ### Setup
+Local development uses Ruby 3.3 and Jekyll 4.4.1 from MacPorts (`sudo port select --set ruby ruby33`).
+`.ruby-version` (3.3.14) also sets the Ruby version used by GitHub Actions.
 ```bash
+bundle config set --local path vendor/bundle   # MacPorts' gem directory is owned by root
 bundle install
 ```
 

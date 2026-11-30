@@ -73,6 +73,8 @@ defaults:
 sass:
   sass_dir: _sass
   style: compressed
+  # Silencia la advertencia de @import (Dart Sass 3.0); migrar a @use cuando sea posible
+  silence_deprecations: [import]
 
 #-------------------------------
 # Configuración BibTex / APA
