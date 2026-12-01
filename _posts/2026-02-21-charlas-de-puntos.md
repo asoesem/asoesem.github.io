@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Charlas de puntos: desarrollando el sentido numérico en primaria"
-description: "Describe una divertida actividad para desarollar el sentido numérico de tus estudiantes de primaria: la charlas de puntos (dot talks)."
+description: "Describe una divertida actividad para desarrollar el sentido numérico de tus estudiantes de primaria: las charlas de puntos (dot talks)."
 date: 2026-02-21T10:00:00-06:00
 author: edalorzo
 image: '/images/69.png'
@@ -17,7 +17,7 @@ toc: true
 
 Prueba nuestro [Generador de Charlas de Puntos]({{site.baseurl}}/generador-charla-puntos) como recurso didáctico.
 
-### ¿Qué es una Charla de Puntos?
+### ¿Qué es una charla de puntos?
 
 En esencia, una *Charla de Puntos* es una variante de las "Charlas Numéricas" (Number Talks) diseñada para desarrollar el **Sentido Numérico Aproximado (ANS)**. A diferencia de los ejercicios tradicionales basados en procedimientos y lápiz, esta actividad se centra en una imagen con puntos organizada de forma específica que se muestra solo por un breve instante.
 
@@ -33,19 +33,19 @@ Como bien señala la investigadora Jo Boaler, las matemáticas son una asignatur
 2. **Visualización:** Permite conectar conceptos abstractos con representaciones mentales claras.
 3. **Equidad:** Al no haber una carrera por el cálculo algorítmico, se valora la diversidad de perspectivas en el aula.
 
-### Guía para llevar a cabo una Charla de Puntos
+### Guía para llevar a cabo una charla de puntos
 
 Ya sea usted un docente frente a un grupo de treinta estudiantes o un padre de familia en la mesa del comedor, el protocolo es similar y requiere apenas 10 a 15 minutos.
 
-#### 1. El Lanzamiento
+#### 1. El lanzamiento
 
 Muestre una tarjeta con puntos o proyecte una imagen durante **unos segundos**. Este tiempo es crítico: debe ser lo suficientemente corto para que no puedan contar individualmente, obligando al cerebro a buscar patrones y agrupaciones.
 
-#### 2. Tiempo de Reflexión
+#### 2. Tiempo de reflexión
 
 Pida a los niños que indiquen que tienen una respuesta de forma discreta (por ejemplo, poniendo el pulgar sobre el pecho). Si encuentran una segunda forma de "ver" los puntos, pueden levantar un segundo dedo. Esto evita que los estudiantes más rápidos inhiban el pensamiento de los demás.
 
-#### 3. Compartir y Registrar
+#### 3. Compartir y registrar
 
 Esta es la parte más importante. Invite a los niños a explicar: *"¿Cómo viste los puntos?"*.
 
@@ -54,11 +54,11 @@ Esta es la parte más importante. Invite a los niños a explicar: *"¿Cómo vist
 
 ![Subitization]({{site.baseurl}}/images/dot-talks/subitizing-patterns.png "Patrones de Subitización"){:.center-img}
 
-#### 4. Consenso y Conexión
+#### 4. Consenso y conexión
 
 Al final, la clase o la familia debe llegar a un consenso sobre el total, apreciando que un mismo número (por ejemplo, el 7) puede ser visto como $$3+3+1$$, o $$2+3+2$$, o incluso $$2+2+2+1$$, que es un pilar del sentido numérico.
 
-### Consejos para el Éxito (Docentes y Padres)
+### Consejos para el éxito (docentes y padres)
 
 * **Valore el error:** Si un estudiante da un número equivocado, no lo corrija de inmediato. Anótelo junto a los demás y permita que, al analizar visualmente el patrón, él mismo descubra dónde estuvo el ajuste necesario.
 * **Fomente el lenguaje académico:** Anime a los niños a ir más allá del "me pareció". Use preguntas como: *"¿En qué se parece tu forma de ver los puntos a la de tu compañero?"* o *"¿Qué hiciste después de ver ese primer grupo?"*.
@@ -68,7 +68,7 @@ Al final, la clase o la familia debe llegar a un consenso sobre el total, apreci
 
 Las *Charlas de Puntos* son más que un ejercicio de conteo rápido; son una invitación a entender que las matemáticas se tratan de **patrones, relaciones y comunicación**. Al implementar esta rutina diaria, estamos construyendo estudiantes más flexibles, seguros de su capacidad de razonamiento y, sobre todo, conscientes de que en las matemáticas —como en la vida— siempre hay más de una forma de ver la realidad.
 
-## Herramienta Sugerida
+## Herramienta sugerida
 
 En la ASOESEM hemos desarrollado una herramienta para que puedas generar tarjetas de puntos con diferentes tipos de patrones para que puedas implementar un Charla de Puntos con tus estudiantes:
 
@@ -76,11 +76,11 @@ En la ASOESEM hemos desarrollado una herramienta para que puedas generar tarjeta
 
 Si te gusta nuestro generador de tarjetas de puntos, considera nuestro [Generador de Charlas Numéricas]({{site.baseurl}}/generador-charla-numerica), una vez que estés listo para abandonar la etapa pictórica y moverte a la etapa abstracta del desarrollo del pensamiento numérico.
 
-## Videos Sugeridos
+## Videos sugeridos
 
 * [Joa Boaler's Dot Talk](https://vimeo.com/265491957)
 
-## Lecturas Sugeridas:
+## Lecturas sugeridas:
 
 * Humphreys, C., & Parker, R. (2015). *Making Number Talks Matter: Developing Mathematical Practices and Deepening Understanding, Grades 4-10*. Stenhouse Publishers.
 * Parrish, S. (2010). *Number Talks: Helping Children Build Mental Math and Computation Strategies*. Math Solutions.

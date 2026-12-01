@@ -181,3 +181,76 @@
     }
   }
 }
+
+// Tool pages (e.g. LaTeX commands) only use the listing header
+.listing--tool {
+  padding-bottom: 0;
+}
+
+/* Authors (/autores/) */
+.author-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--heading-font-color);
+
+  @media (max-width: $desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.author-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 20px 0;
+  border-bottom: 1px solid var(--border-color);
+
+  .author-list__image {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  .author-list__name {
+    margin: 4px 0 6px;
+    font-size: 21px;
+    font-weight: 700;
+
+    a {
+      color: var(--heading-font-color);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .author-list__bio {
+    margin-bottom: 8px;
+    font-family: $article-sans-font-family;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-alt-color);
+  }
+
+  .author-list__count {
+    font-family: $article-sans-font-family;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-color);
+  }
+}

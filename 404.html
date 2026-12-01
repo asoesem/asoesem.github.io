@@ -1,16 +1,13 @@
 ---
 layout: page
+title: Página no encontrada
+description: La página que buscas no existe o cambió de dirección. Estas son algunas formas de seguir explorando el sitio.
 permalink: /404.html
+sitemap: false
 ---
 
-<div class="container">
-  <div class="row">
-    <div class="col col-12">
-      <div class="error">
-        <h2 class="error__title">404</h2>
-        <p class="error__text">No se ha encontrado la página solicitada.</p>
-        <a class="button button--big" href="/">Regresar a la página de inicio</a>
-      </div>
-    </div>
-  </div>
-</div>
+<ul class="not-found__links">
+  <li><a href="{{ '/' | relative_url }}">Volver a la portada</a></li>
+  <li><a href="{{ '/temas/' | relative_url }}">Explorar los temas</a></li>
+  <li><a href="{{ '/blog/' | relative_url }}">Ver todos los artículos</a></li>
+</ul>

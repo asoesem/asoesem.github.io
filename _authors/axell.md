@@ -10,4 +10,4 @@ image: '/images/106.jpg'
 ---
 Presidente de la Asociación de Estudiantes de Enseñanza de la Matemática de la UNED.
 
-Estudiante de la carrera de la Enseñanza de la Matemática de la UNED. 
+Estudiante de la carrera de Enseñanza de la Matemática de la UNED. 

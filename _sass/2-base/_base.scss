@@ -282,8 +282,7 @@ table td {
 }
 
 // In the layouts the wrapper already reserves the 16:9 space.
-.post-video__wrap > .video-facade,
-.page-video__wrap > .video-facade {
+.post-video__wrap > .video-facade {
   position: absolute;
   inset: 0;
   margin: 0;

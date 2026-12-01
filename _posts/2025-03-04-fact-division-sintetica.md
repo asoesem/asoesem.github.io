@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Factorización por división sintética"
-description: Guía de como factorizar expresiones algebraicas usando división sintética.
+description: Guía de cómo factorizar expresiones algebraicas usando división sintética.
 date: 2025-03-04T10:00:00-06:00
 author: edalorzo
 image: '/images/56.png'
@@ -16,15 +16,15 @@ La [división sintética][3] (también conocida como regla de Ruffini) es un mé
 
 En este artículo, exploraremos los fundamentos de la división sintética, los teoremas en los que se basa y ejemplos detallados para su aplicación.
 
-## Fundamentos de la División Sintética
+## Fundamentos de la división sintética
 
 La división sintética es una técnica que permite dividir un polinomio $$P(x)$$ entre un binomio lineal $$x-r$$. En lugar de utilizar el procedimiento largo de división polinomial, se usa una tabla para reducir el esfuerzo de los cálculos.
 
-### Teoremas Fundamentales
+### Teoremas fundamentales
 
 Para comprender mejor la división sintética es preciso entender algunos teoremas fundamentales en los que se basa.
 
-#### Teorema del Residuo
+#### Teorema del residuo
 
 El [teorema del residuo o del resto][1] establece que si dividimos un polinomio $$P(x)$$ por $$(x-r)$$, el residuo de la división es simplemente $$P(r)$$.
 
@@ -88,7 +88,7 @@ Que es una factorización ideal para el polinomio $$P(x)$$.
 
 Obviamente, la pregunta que nos haríamos ahora es, ¿cómo podemos descubrir cuales son los ceros del polinomio? Para responder a esa pregunta estudiaremos un segundo teorema.
 
-#### Teorema de las Raíces Racionales
+#### Teorema de las raíces racionales
 
 El [teorema del factor o de las raíces racionales][2] nos ayuda a encontrar posibles valores de $$r$$ para los que $$P(r)=0$$. Indica que si el polinomio tiene coeficientes enteros, entonces cualquier raíz racional $$r=\frac{p}{q}$$ debe cumplir que:
 
@@ -120,7 +120,7 @@ Bueno, pero entonces, ¿para qué necesitamos la divisón sintética?
 
 La cosa es que saber donde el polinomio se hace cero solo nos dice uno de sus factores: el dividendo $$(x-r)$$. Pero, no nos dice cuál es el otro factor: el cociente de la división. Para eso tendríamos que realizar una división larga como las que hicimos previamente. No obstante, la división sintética es un método para realizar esa división de una forma mucho más sucinta que la división larga de los ejemplos anteriores.
 
-### División Sintética
+### División sintética
 
 Para dividir un polinomio $$P(x)$$ entre $$(x-r)$$ usando división sintética, seguimos estos pasos:
 
@@ -188,20 +188,20 @@ $$\left(x-\frac{3}{2}\right)(2x^2-2)$$
 
 Espero que esta guía les sea de gran utilidad para aplicar la división sintética en la factorización de polinomios de grado mayor o igual a 2.
 
-## Referencias Adicionales
+## Referencias adicionales
 
 * [Teorema del Resto][1]
 * [Teorema del Factor][2]
 * [Regla de Ruffini][3]
 
-## Otros Métodos de Factorización:
+## Otros métodos de factorización:
 
 * [Cambio de Variable]({% post_url 2025-03-07-fact-cambio-de-variable %}).
 * [Completar Cuadrados]({% post_url 2025-03-10-fact-completar-cuadrados %}).
 * [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
 * [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
 
-## Bibliografía Consultada
+## Bibliografía consultada
 
 {% bibliography --file factoring%}
 

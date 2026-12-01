@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Factorización por completado de cuadrados"
-description: Guía de como factorizar expresiones algebraicas usando completado de cuadrados.
+description: Guía de cómo factorizar expresiones algebraicas usando completado de cuadrados.
 date: 2025-03-10T08:00:00-06:00
 author: edalorzo
 image: '/images/58.png'
@@ -54,7 +54,7 @@ Este es el caso más común y útil para estudiantes. Se aplica a trinomios de l
 3. Agregar y restar ese "término faltante"
 4. Factorizar como $$(px + q)^2 - r$$ y continuar si es posible
 
-#### Ejemplo 1A (Simple): 
+#### Ejemplo 1A (simple): 
 
 Factorizar: $$x^2 + 6x + 5$$
 
@@ -88,7 +88,7 @@ $$\begin{aligned}
 ##### Verificación:
 $$(x + 5)(x + 1) = x^2 + x + 5x + 5 = x^2 + 6x + 5$$ ✓
 
-#### Ejemplo 1B (Más complejo): 
+#### Ejemplo 1B (más complejo): 
 
 Factorizar: $$4x^2 + 4x - 15$$
 
@@ -130,7 +130,7 @@ Este caso aparece cuando tenemos solo dos términos que son cuadrados perfectos,
 4. Reorganizar: $$(a^2 + 2ab + b^2) - 2ab = (a + b)^2 - 2ab$$
 5. Factorizar si es posible (frecuentemente como diferencia de cuadrados)
 
-#### Ejemplo 2A (Simple): 
+#### Ejemplo 2A (simple): 
 
 Factorizar: $$x^2 + 1$$
 
@@ -149,7 +149,7 @@ x^2 + 1 &= x^2 + 1 + 2x - 2x \\
 
 **Nota**: En este ejemplo, $$(x + 1)^2 - 2x$$ no se puede factorizar más sobre los reales, pero el método nos da una forma alternativa de escribir la expresión.
 
-#### Ejemplo 2B (Más complejo): 
+#### Ejemplo 2B (más complejo): 
 
 Factorizar: $$x^4 + 4$$
 
@@ -188,7 +188,7 @@ Este caso aparece cuando tenemos un trinomio donde el primer y tercer términos 
 4. Reorganizar como $$(a \pm b)^2 \pm \text{término restante}$$
 5. Factorizar la expresión resultante si es posible
 
-#### Ejemplo 3A (Simple): 
+#### Ejemplo 3A (simple): 
 
 Factorizar: $$x^2 + xy + y^2$$
 
@@ -209,7 +209,7 @@ x^2 + xy + y^2 &= x^2 + xy + y^2 + xy - xy \\
 
 **Nota**: Esta expresión generalmente no se puede factorizar más sobre los reales, pero el método nos da una forma útil de reescribirla.
 
-#### Ejemplo 3B (Más complejo): 
+#### Ejemplo 3B (más complejo): 
 
 Factorizar: $$x^4 + x^2y^2 + y^4$$
 
@@ -285,13 +285,13 @@ El completado de cuadrados es una técnica fundamental que:
 
 Con la práctica, esta técnica se vuelve invaluable no solo para factorización, sino también para resolver ecuaciones cuadráticas y problemas de cálculo.
 
-## Otros Métodos de Factorización:
+## Otros métodos de factorización:
 
 * [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
 * [Cambio de Variable]({% post_url 2025-03-07-fact-cambio-de-variable %}).
 * [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
 * [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
 
-## Bibliografía Consultada
+## Bibliografía consultada
 
 {% bibliography --file factoring%}

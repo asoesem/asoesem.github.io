@@ -8,7 +8,7 @@ url: "https://asoesem.org" # el hostname base & protocolo del sitio, p.ej. http:
 #-------------------------------
 # Configuracions para SEO
 title: ASOESEM
-description: Asociación de Estudiantes de la carrera de la Enseñanza de las Matemáticas de la UNED
+description: Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED
 logo: "/images/logo-light.png"
 locale: "es_CR"
 

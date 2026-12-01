@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Cómo escribir un documento APA en LaTeX"
-description: Guía sobre como escribir documentos en formato APA 7 usando LaTeX.
+description: Guía sobre cómo escribir documentos en formato APA 7 usando LaTeX.
 date: 2025-04-25T16:00:00-06:00
 author: edalorzo
 image: '/images/61.png'
@@ -18,7 +18,7 @@ Como parte de las herramientas para facilitar su vida académica, te traemos est
 
 LaTeX es una herramienta poderosa para la escritura académica, especialmente cuando se trata de formatear documentos complejos y manejar referencias. Afortunadamente, existe una clase específica que nos facilita aplicar el formato APA 7.
 
-## Clase de Documento APA 7
+## Clase de documento APA 7
 
 Cuando se crea un documento en LaTeX, lo primero que se especifica es la clase de documento que se desea utilizar: un artículo, un reporte, un libro, son clases comunes de los documentos LaTeX.
 
@@ -31,7 +31,7 @@ Cuando se trata de un documento en formato APA existe una clase de documento esp
 
 [Regresar al índice](#toc)
 
-## Información de Portada
+## Información de portada
 
 Claramente, no basta solo con definir la clase de documento, sino que además hace falta especificar algunos detalles de la portada, como el título del documento, su autor, la afiliación del autor (es decir, su institución educativa), el nombre del curso, el nombre del profesor encargado y la fecha de entrega. Para este propósito deberemos incluir también los siguientes comandos, respectivamente:
 
@@ -62,7 +62,7 @@ Algunos metadatos como `shorttitle` y `leftheader` solo se utilizan en algunos m
 
 [Regresar al índice](#toc)
 
-## Configuración de la Página
+## Configuración de la página
 
 Es común que se deseen configurar algunas opciones de formato adicionales para el documento que incluyen cosas como el tamaño de la fuente, el tamaño del papel, el idioma y el tipo de documento APA. Todos estos detalles usualmente se especifican como *opciones* de la clase, que son parámetros, separados por comas, que se le pasan a la clase usando corchetes cuadrados:
 
@@ -89,7 +89,7 @@ Algunas de las opciones más comunes a definir aquí son:
 
 [Regresar al índice](#toc)
 
-## Configurar Idioma Español
+## Configurar idioma español
 
 Es recomendable incluir un par de paquetes adicionales al inicio del documento LaTeX para asegurarnos un soporte total para el idioma español.
 
@@ -113,7 +113,7 @@ Tras incluir el paquete `spanish` puedes utilizar el comando comando `\spanishda
 
 [Regresar al índice](#toc)
 
-## Otros Metadatos
+## Otros metadatos
 
 Para documentos científicos más formales, el paquete también soporta opciones para definir las palabras claves, un resumen del documento y algunos otros detalles:
 
@@ -135,7 +135,7 @@ Algunos de los otros elementos adicionales que se pueden definir son:
 
 [Regresar al índice](#toc)
 
-## Mi Primer Documento LaTeX con APA 7
+## Mi primer documento LaTeX con APA 7
 
 Un documento base, con portada y listo para empezar a redactar podría lucir de la siguiente manera:
 
@@ -168,11 +168,11 @@ Aquí comienza mi redacción.
 
 [Regresar al índice](#toc)
 
-## Modos de Documento
+## Modos de documento
 
 La clase de documento `apa7` soporta varios modos de documento. 
 
-### Modo Estudiante
+### Modo estudiante
 
 Formatea el documento en estricto cumplimiento (si no en su totalidad) con los requisitos para trabajos estudiantiles (por ejemplo, página de título, doble espacio, etc.).
 
@@ -182,7 +182,7 @@ Agrega la opción `stu` como se muestra a continuación:
 \documentclass[stu, 12pt, a4paper, biblatex]{apa7}    
 ```
 
-### Modo Revista
+### Modo revista
 
 Formatea el documento con una apariencia similar a la de una revista APA impresa (por ejemplo, el *Journal of Educational Psychology*). El texto se compone en formato de dos caras y dos columnas.
 
@@ -192,7 +192,7 @@ Agrega la opción `jou` como se muestra a continuación:
 \documentclass[jou, 12pt, a4paper, biblatex]{apa7}    
 ```
 
-### Modo Documento
+### Modo documento
 
 Formatea el documento como un documento LaTeX típico (una cara, una sola columna, etc.).
 
@@ -202,7 +202,7 @@ Agrega la opción `doc` como se muestra a continuación:
 \documentclass[doc, 12pt, a4paper, biblatex]{apa7}    
 ```
 
-### Modo Manuscrito
+### Modo manuscrito
 
 Formatea el documento en estricto cumplimiento (si no en su totalidad) de los requisitos para su envío a una revista APA (por ejemplo, página de título, doble espacio, etc.).
 
@@ -212,7 +212,7 @@ Agrega la opción `man` como se muestra a continuación:
 \documentclass[man, 12pt, a4paper, biblatex]{apa7}    
 ```
 
-### Modo Máquina de Escribir
+### Modo máquina de escribir
 
 Si utilizas el modo manuscrito (`man`) o el modo estudiante (`stu`), también es posible agregar una opción adicional para formatear el documento como si hubiera sido escrito a máquina de escribir.
 
@@ -224,7 +224,7 @@ Agrega la opción `tt` como se muestra a continuación:
 
 [Regresar al índice](#toc)
 
-## Tamaño del Papel
+## Tamaño del papel
 
 La especificación actual de la clase de documento `apa7` soporta dos tamaños de papel: 
 
@@ -245,7 +245,7 @@ Simplemente, incluye la opción `a4paper` en tu declaración de la clase de docu
 \documentclass[stu, 12pt, a4paper, biblatex]{apa7}
 ```
 
-### Tamaño Carta
+### Tamaño carta
 
 Simplemente, incluye la opción `letterpaper` en tu declaración de la clase de documento.
 
@@ -270,7 +270,7 @@ Al utilizar una clase de documento `apa7`, los encabezados se formatean automát
 
 A continuación, se muestra cómo crear los diferentes niveles de encabezados que comúnmente se utilizan.
 
-### Encabezado de Nivel 1
+### Encabezado de nivel 1
 
 Este es el encabezado principal de una sección importante de tu documento. Se crea utilizando el comando `\section{Título del Encabezado}``.
 
@@ -281,7 +281,7 @@ Este es el encabezado principal de una sección importante de tu documento. Se c
 
 [Regresar al índice](#toc)
 
-### Encabezado Nivel 2
+### Encabezado nivel 2
 
 Este encabezado se utiliza para los subtemas dentro de una sección principal. Se crea con el comando `\subsection{Título del subtema}``.
 
@@ -300,7 +300,7 @@ Este encabezado se utiliza para los subtemas dentro de una sección principal. S
 
 [Regresar al índice](#toc)
 
-### Encabezado Nivel 3
+### Encabezado nivel 3
 
 Este nivel de encabezado se emplea para subsecciones dentro de un subtema. Se crea con el comando `\subsubsection{Sub-subsección Específica}``.
 
@@ -319,7 +319,7 @@ Este nivel de encabezado se emplea para subsecciones dentro de un subtema. Se cr
 
 [Regresar al índice](#toc)
 
-### Encabezado Nivel 4
+### Encabezado nivel 4
 
 Este encabezado se utiliza para dividir aún más las subsecciones. Se crea con el comando `\paragraph{Título párrafo.}`. La clase APA le agregará un punto al final al título, automáticaente, según los requerimientos de APA 7.
 
@@ -342,7 +342,7 @@ Este encabezado se utiliza para dividir aún más las subsecciones. Se crea con 
 
 [Regresar al índice](#toc)
 
-### Encabezado Nivel 5
+### Encabezado nivel 5
 
 Este es el nivel de encabezado más bajo que generalmente se utiliza en documentos APA. Se crea con el comando `\subparagraph{Título subpárrafo}`. La clase APA le agregará un punto al final al título, automáticaente, según los requerimientos de APA 7.
 
@@ -362,7 +362,7 @@ Este es el nivel de encabezado más bajo que generalmente se utiliza en document
 
 [Regresar al índice](#toc)
 
-## Enumeraciones y Viñetas
+## Enumeraciones y viñetas
 
 Los documentos de la clase `apa7` ofrecen algunos comandos especiales para crear enumeraciones y viñetas. Estos comandos están diseñados para respetar las normas APA y son preferibles a los entornos estandard como `enumerate` y `itemize`, que si se usan, podrían romper el formato APA.
 
@@ -461,7 +461,7 @@ El paquete `booktabs` ofrece las siguientes opciones:
 
 [Regresar al índice](#toc)
 
-### Soporte de Notas al Pie de Tabla
+### Soporte de notas al pie de tabla
 
 Además, el documento tipo `apa7` soporta los siguientes comandos:
 
@@ -472,7 +472,7 @@ Además, el documento tipo `apa7` soporta los siguientes comandos:
 
 [Regresar al índice](#toc)
 
-### Ejemplo de Tabla
+### Ejemplo de tabla
 
 El siguiente es un ejemplo de una tabla construida usando las opciones del documento tipo `apa7`.
 
@@ -514,7 +514,7 @@ La tabla \ref{tab:TablaPrincipal} contiene datos de ejemplo.
 
 [Regresar al índice](#toc)
 
-### Ubicación de la Tabla
+### Ubicación de la tabla
 
 En el modo estudiante (`stu`) y en el modo manuscrito (`man`) las tablas y figuras se colocan hasta después de la lista de referencias. Si se desea que las tablas y figuras se integren dentro del cuerpo del texto en vez de posponerlas hasta después de la lista de referencias, se debe agregar la opción `floatsintext` en las opciones de la clase `apa7`.
 
@@ -524,7 +524,7 @@ En el modo estudiante (`stu`) y en el modo manuscrito (`man`) las tablas y figur
 
 [Regresar al índice](#toc)
 
-### Referenciar una Tabla
+### Referenciar una tabla
 
 Al definir una tabla se le puede colocar una etiqueta que luego se puede utilizar para referenciarla. Por ejemplo, se puede etiquetar de la siguiente manera:
 
@@ -552,7 +552,7 @@ Por ejemplo:
 
 [Regresar al índice](#toc)
 
-### Errores de Traducción
+### Errores de traducción
 
 Tal parece que el paquete `apa7` tiene un error de traducción de la palabra inglesa "Note", que debería traducirse, por babel, como "Nota" al español. Su traducción fue omitida en la implementación original del paquete, y por esa razón siempre sale en inglés. Mientras los autores del paquete solucionan este problema, una solución sencilla consiste en agregar su traducción de forma manual al inicio del documento, justo antes de `begin{document}`.
 
@@ -587,7 +587,7 @@ El siguiente ejemplo muestra como agregar una figura basada en una imagen y se a
 
 [Regresar al índice](#toc)
 
-### Ubicación de las Figuras
+### Ubicación de las figuras
 
 Recuerda que, al igual que con las tablas, en el modo estudiante (`stu`) y el modo manuscrito (`man`) las figuras se colocan, de forma predeterminada, hasta después de la lista de referencias. Si deseas que las figuras aparezcan en el cuerpo del texto en donde se agregan debes incluir la opción `floatsintext` en la declaración de opciones tu clase `apa7`.
 
@@ -599,7 +599,7 @@ Por ejemplo:
 
 [Regresar al índice](#toc)
 
-### Referenciar una Figura
+### Referenciar una figura
 
 Al definir una figura se le puede colocar una etiqueta que luego se puede utilizar para referenciarla. Por ejemplo, se puede etiquetar de la siguiente manera:
 
@@ -637,15 +637,15 @@ Aseguráte de agregar soporte para expresiones matemática a tu documento antes 
 
 [Regresar al índice](#toc)
 
-### Ecuaciones en Línea
+### Ecuaciones en línea
 
 La especificación de APA 7 recomienda que las ecuaciones cortas y simples se escriban en línea, por ejemplo $$a=[(1+b)/x]^{1/2}$$. Para presentar fracciones en línea se utiliza una diagonal (/). Para que el orden de las operaciones quede claro se utilizan paréntesis: $$\{\;[\;(\;)\;]\;\}$$. El punto es que las ecuaciones en línea no deben proyectarse por encima o por debajo de la línea.
 
-### Ecuaciones Desplegables
+### Ecuaciones desplegables
 
 Las ecuaciones desplegables se deben expresar en su propia línea, y deben ser numeradas para que puedan ser referenciadas posteriormente. 
 
-#### Ecuación Sencilla
+#### Ecuación sencilla
 
 Que puede definir usando el entorno `equation`:
 
@@ -664,7 +664,7 @@ $$
 \end{equation}
 $$
 
-#### Múltiples Ecuaciones Centradas
+#### Múltiples ecuaciones centradas
 
 Que puedes definir usando el entorno `gather`
 
@@ -684,7 +684,7 @@ $$
 \end{gather}
 $$
 
-#### Ecuación Larga
+#### Ecuación larga
 
 Que puede definir usando el entorno `equation` en combinación con el entorno `split`:
 
@@ -716,7 +716,7 @@ Este documento no pretende ser una guía de como escribir ecuaciones, para más 
 
 [Regresar al índice](#toc)
 
-### Referenciar una Ecuación
+### Referenciar una ecuación
 
 Dicha ecuación se puede referenciar usando el comando `\eqref{eq:nombre-ecuación}`.
 
@@ -734,7 +734,7 @@ Al aplicar la ecuación (4) obtenemos lo siguiente:
 
 [Regresar al índice](#toc)
 
-## Saltos de Página y Columna
+## Saltos de página y columna
 
 En el punto en donde deseas crear un salto de página, simplemente incluye el comando:
 
@@ -754,7 +754,7 @@ Si estás trabajando en formato de doble columna, puedes hacer un salto de colum
 
 Se pueden configurar el tamaño y los tipos de fuentes usadas en tu documento. No todas las configuraciones son parte del paquete `apa7`, sin embargo, se cubren algunas alternativas pues este tipo de configuraciones pueden resultar fundamentales cuando se esta escribiendo un documento en formato APA.
 
-### Tamaño de Fuente
+### Tamaño de fuente
 
 Para controlar el tamaño de la fuente, lo más sencillo es especificar su tamaño en las opciones de la clase `apa7`, como se explicó previamente:
 
@@ -778,7 +778,7 @@ Es posible cambiar la fuente "Latin Modern Roman" a "Helvética" por medio de in
 
 [Regresar al índice](#toc)
 
-### Otras Fuentes Preconfiguradas
+### Otras fuentes preconfiguradas
 
 En cualquier otro caso, es posible manipular la fuente final del documento por medio de incluir algún otro paquete con la fuente deseada.
 
@@ -792,7 +792,7 @@ Puedes probar incluyendo uno de los siguientes paquetes:
 
 [Regresar al índice](#toc)
 
-### Otras Fuentes Personalizadas
+### Otras fuentes personalizadas
 
 Para utilizar otras fuentes específicas, debes cambiar tu compilador de LaTeX para usar ya sea `XeLatex` o `LuaLatex` como copiladores. En Overleaf puedes cambiar esa configuración en la opción de menú en la esquina superior izquierda de tu editor.
 
@@ -807,7 +807,7 @@ Puedes probar otras fuentes como: `Times New Roman` o `Verdana`. Si estás usand
 
 [Regresar al índice](#toc)
 
-## Configurar Espaciado
+## Configurar espaciado
 
 A continuación se discuten opciones de interlineado, espaciado entre párrafos y opciones personalizadas de espaciado vertical.
 
@@ -832,7 +832,7 @@ Utilizando el símbolo de porcentaje, puedes activar o desactivar el tipo de int
 
 [Regresar al índice](#toc)
 
-### Espaciado entre Párrafos
+### Espaciado entre párrafos
 
 De forma predeterminada, los párrafos solo se separan con un retorno de carro. Para dejar un poco más de espacio entre los párrafos, incluye el paquete `parskip`:
 
@@ -840,7 +840,7 @@ De forma predeterminada, los párrafos solo se separan con un retorno de carro. 
 \usepackage{parskip}
 ```
 
-### Espaciado Perzonalizado
+### Espaciado perzonalizado
 
 Si deseas dejar una línea adicional entre dos párrafos, puedes simplemente ejecutar el siguiente comando:
 
@@ -992,7 +992,7 @@ En este documento se introducen algunas nociones esenciales de cómo usar `bibla
 
 [Regresar al índice](#toc)
 
-### Fuentes Bibliográficas
+### Fuentes bibliográficas
 
 Al usar `biblatex`, las fuentes bibliográficas que se usan en el documento APA se registran dentro de un archivo particular, siguiendo un formato especial llamado BibTeX. Por esa razón, en el proyecto LaTeX se debe crear un archivo con extensión `.bib` (por ejemplo `fuentes.bib`) en donde se registrará cada una de las fuentes bibliográficas que se referencian en el documento APA. 
 
@@ -1028,11 +1028,11 @@ Debes declarar este archivo `fuentes.bib` en el preámbulo de tu documento APA, 
 
 Una vez agregado tu archivo de fuentes bibliográficas a tu documento APA, podrás referenciar a cualquiera de las fuentes que agregues al archivo utilizando el identificador de la entrada que le asignes. Idealmente, cada identificador que escojas debería ser un mnemónico que te permita recordar fácilmente la fuente cuando estés escribiendo tu documento APA y necesites referenciarla.
 
-### Tipos de Entradas en Bibtex
+### Tipos de entradas en BibTeX
 
 A continuación se detallan algunos tipos de entradas de Bibtex a manera de refernecia para beneficio de los lectores de este artículo.
 
-#### Artículo de Revista
+#### Artículo de revista
 
 Se utiliza para referenciar artículos publicados en revistas académicas o científicas.
 
@@ -1053,7 +1053,7 @@ Se utiliza para referenciar artículos publicados en revistas académicas o cien
 }
 ```
 
-#### Libro Completo
+#### Libro completo
 
 Para referenciar un libro completo, ya sea una monografía, un manual o una obra editada.
 
@@ -1071,7 +1071,7 @@ Para referenciar un libro completo, ya sea una monografía, un manual o una obra
 }
 ```
 
-#### Capítulo de Libro Editado
+#### Capítulo de libro editado
 
 Se usa para referenciar un capítulo específico dentro de un libro que tiene diferentes autores para distintos capítulos, y un editor general para el libro.
 
@@ -1091,7 +1091,7 @@ Se usa para referenciar un capítulo específico dentro de un libro que tiene di
 }
 ```
 
-#### Informe Técnico
+#### Informe técnico
 
 Se utiliza para referenciar informes técnicos, informes de investigación, informes de agencias gubernamentales o documentos de trabajo que a menudo no están publicados en revistas o libros con ISBN, pero que son importantes para la investigación.
 
@@ -1114,7 +1114,7 @@ Se utiliza para referenciar informes técnicos, informes de investigación, info
 }
 ```
 
-#### Casos Misceláneos
+#### Casos misceláneos
 
 Es un tipo de entrada "comodín" para cualquier documento que no encaja bien en las categorías anteriores. Puede ser un sitio web, un video, un informe técnico no publicado, una presentación, etc.
 
@@ -1135,7 +1135,7 @@ Es un tipo de entrada "comodín" para cualquier documento que no encaja bien en 
 
 [Regresar al índice](#toc)
 
-## Citando con Biblatex
+## Citando con biblatex
 
 ### Paráfrasis
 
@@ -1193,7 +1193,7 @@ optimización en diversas aplicaciones.
 
 [Regresar al índice](#toc)
 
-### Cita Textual Corta
+### Cita textual corta
 
 Recuerda que una cita textual corta es una reproducción *exacta*, palabra por palabra, de un fragmento de texto de la fuente original. No cambias ninguna palabra ni el orden de las frases. La cita debe contener menos de 40 palabras. APA exige que este tipo de cita especifique el origen de la información proporcionando un número de página o mecanismo para localizar el origen de la cita dentro de la fuente.
 
@@ -1239,7 +1239,7 @@ no euclidianos'' (p. 45).
 
 [Regresar al índice](#toc)
 
-### Cita Textual Larga
+### Cita textual larga
 
 Este tipo de cita se presenta en un bloque de texto separado, sangrado 0.5 pulgadas (1.27 cm) desde el margen izquierdo. No se utilizan comillas. La cita parentética va después del punto final del bloque de cita. Según APA, por ser cita textual, debería incluirse el número de página u otro mecanismo para localizar el origen del texto citado.
 
@@ -1328,7 +1328,7 @@ abstractas, indicando lo siguiente:
 
 [Regresar al índice](#toc)
 
-## Referencias Citadas
+## Referencias citadas
 
 Incluir las referencias citadas es tan simple como invocar el comando `\printbibliography` al final del documento:
 
@@ -1342,11 +1342,11 @@ Toda referencia citada mediante `\textcite` o `\parencite` será incluida en el 
 
 [Regresar al índice](#toc)
 
-## Plantilla de Proyecto
+## Plantilla de proyecto
 
 Cuando estés listo(a) para iniciar un nuevo proyecto APA usando LaTeX puedes iniciar copiando nuestra [plantilla de documento][0] que contiene ejemplos de todo lo que se menciona en esta guía.
 
-## Lectura Adicional
+## Lectura adicional
 
 * [Descargar esta guía][5]
 * [Plantilla de Proyecto APA][0]

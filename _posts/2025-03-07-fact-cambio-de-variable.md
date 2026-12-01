@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Factorización por cambio de variable"
-description: Guía de como factorizar expresiones algebraicas usando cambio de variable.
+description: Guía de cómo factorizar expresiones algebraicas usando cambio de variable.
 date: 2025-03-07T20:00:00-06:00
 author: edalorzo
 image: '/images/57.png'
@@ -50,7 +50,7 @@ Busca estas señales que indican que el cambio de variable puede ayudar:
 
 ## Ejemplos paso a paso
 
-### Ejemplo 1: Polinomio con exponentes dobles (Básico)
+### Ejemplo 1: Polinomio con exponentes dobles (básico)
 
 Factorizar: $$x^4 - 5x^2 + 4$$
 
@@ -99,7 +99,7 @@ $$x^2 - 1 = x^2 - 1^2 = (x - 1)(x + 1)$$
 #### Verificación:
 Expandiendo: $$(x^2 - 4)(x^2 - 1) = x^4 - x^2 - 4x^2 + 4 = x^4 - 5x^2 + 4$$ ✓
 
-### Ejemplo 2: Expresión con binomio (Intermedio)
+### Ejemplo 2: Expresión con binomio (intermedio)
 
 Factorizar: $$(x+1)^2 - 5(x+1) + 6$$
 
@@ -139,7 +139,7 @@ $$(u - 1)^2 - 3(u - 1) + 2 = u^2 - 2u + 1 - 3u + 3 + 2 = u^2 - 5u + 6$$
 Y finalmente: $$(x + 1)^2 - 5(x + 1) + 6$$ ✓
 
 
-### Ejemplo 3: Polinomio de grado superior (Intermedio-Avanzado)
+### Ejemplo 3: Polinomio de grado superior (intermedio-avanzado)
 
 Factorizar: $$x^4 + x^2 - 2$$
 
@@ -182,7 +182,7 @@ $$x^2 + 2$$ no se puede factorizar más sobre los reales.
 #### Verificación:
 Expandiendo: $$(x^2 + 2)(x^2 - 1) = x^4 - x^2 + 2x^2 - 2 = x^4 + x^2 - 2$$ ✓
 
-### Ejemplo 4: Expresión con trinomio en el cambio (Avanzado)
+### Ejemplo 4: Expresión con trinomio en el cambio (avanzado)
 
 Factorizar: $$(x^2 + 1)^2 - 3(x^2 + 1) + 2$$
 
@@ -314,13 +314,13 @@ El cambio de variable es una técnica fundamental que:
 
 Con la práctica, identificarás rápidamente cuándo un cambio de variable puede transformar un problema complejo en uno simple y familiar.
 
-## Otros Métodos de Factorización:
+## Otros métodos de factorización:
 
 * [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
 * [Completar Cuadrados]({% post_url 2025-03-10-fact-completar-cuadrados %}).
 * [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
 * [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
 
-## Bibliografía Consultada
+## Bibliografía consultada
 
 {% bibliography --file factoring%}

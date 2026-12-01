@@ -2,7 +2,7 @@
 # Configuración del Sitio
 
 title: ASOESEM
-description: Asociación de Estudiantes de la carrera de la Enseñanza de las Matemáticas de la UNED
+description: Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED
 tagline: "Asociación de Estudiantes de la Enseñanza de la Matemática · UNED" # Aparece junto al logo en la cabecera (escritorio).
 logo: "/images/logo-light.png" # Puedes agregar tu logo. Por ejemplo "/images/logo.svg".
 logo_dark: "/images/logo-dark.png"
@@ -35,19 +35,19 @@ menu_settings:
       - url: "/metodo-polya"
         title: "Método de Pólya"
       - url: "/generador-charla-puntos"
-        title: "Charla de Puntos"
+        title: "Charlas de puntos"
       - url: "/generador-charla-numerica"
-        title: "Charla Numéricas"  
+        title: "Charlas numéricas"  
     - title: "LaTeX"
       submenu:
       - url: "/comandos-latex"
         title: "Comandos LaTeX"
       - url: "/articulos/latex-en-foro-de-consultas"
-        title: "LaTeX en Foros"
+        title: "LaTeX en foros"
       - url: "/articulos/como-escribir-un-doc-apa-en-latex"
         title: "LaTeX con APA 7"
       - url: "/articulos/geometria-euclidea-con-latex"
-        title: "LaTeX para Geometría"  
+        title: "LaTeX para geometría"  
     - title: "Comisiones"
       submenu:
       - url: "/cofoma/"
@@ -59,7 +59,7 @@ menu_settings:
       - url: "/organizacion/"
         title: "Organización"
       - url: "/preguntas-frecuentes/"
-        title: "Preguntas Frecuentes"
+        title: "Preguntas frecuentes"
 
 # Botón de llamada a la acción
 cta_button:
@@ -89,7 +89,6 @@ social:
 # Contact Settings
 contact:
   email: xbjvywev # Add your form_id
-  description: Si tienes dudas o consultas no dudes en escribirnos y atenderemos tu mensaje a la mayor brevedad posible. 
 
 # NOTE
 # Danto theme comes with a contact form built-in. You can use this form with Formspree (https://formspree.io/) service and get up to 50 submissions for free. Also, you can easily switch to another service if you want.

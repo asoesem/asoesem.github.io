@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Estatuto oficial de la Asociación"
-description: Estatuto oficiales de la Asociación de Estudiantes de la Carrera de Enseñanza de la Matemática de la UNED.
+description: Estatuto oficial de la Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED.
 date: 2023-09-08 12:00:00
 author: axell
 image: '/images/38.jpg'
@@ -10,9 +10,9 @@ keywords: [estatuto, ASOESEM, asociación estudiantil, miembros, deberes y derec
 toc: true
 ---
 
-# Título I: Disposiciones Generales, Fines y Principios
+# Título I: Disposiciones generales, fines y principios
 
-## Capítulo I: Disposiciones Generales
+## Capítulo I: Disposiciones generales
 
 * **Artículo primero**. La asociación se denominará "ASOCIACIÓN DE ESTUDIANTES DE LA CARRERA DE ENSEÑANZA DE LA MATEMÁTICA DE LA UNED”
 y por su naturaleza, será de duración indefinida.
@@ -22,7 +22,7 @@ y por su naturaleza, será de duración indefinida.
 
 [Regresar al índice](#toc)
 
-## Capítulo II: Fines y Objetivos
+## Capítulo II: Fines y objetivos
 
 * **Artículo quinto**. No tendrá fines de lucro y sus objetivos son:
   - a. Velar por el mejoramiento del sistema educativo a distancia;
@@ -41,7 +41,7 @@ y por su naturaleza, será de duración indefinida.
 
 ---
 
-# Título II: Miembros de la ASOESEM, Deberes, Derechos y Sanciones 
+# Título II: Miembros de la ASOESEM, deberes, derechos y sanciones 
 
 ## Capítulo I: Miembros de la ASOESEM
 
@@ -57,7 +57,7 @@ y por su naturaleza, será de duración indefinida.
 
 ---
 
-## Capítulo II: Deberes y Derechos de los Miembros de la ASOESEM
+## Capítulo II: Deberes y derechos de los miembros de la ASOESEM
 
 * **Artículo décimo primero**. Los asociados tendrán los siguientes derechos: a) Elegir y ser electos en los cargos directivos o de Fiscalía de la Asociación. b) Participar con voz y voto en las Asambleas Generales c) Participar en las actividades educativas, culturales, sociales y de capacitación que organice la Asociación. d) Presentar mociones y sugerencias en las Asambleas. e) Denunciar ante la Fiscalía de la Asociación cualquier irregularidad que notare en el desempeño de las funciones de los directivos y otros miembros de la Asociación. f) Gozar de las regalías como objetos u artículos
 promocionales que la ASOESEM les pueda conferir.
@@ -67,7 +67,7 @@ promocionales que la ASOESEM les pueda conferir.
 
 ---
 
-## Capítulo III: De las Sanciones a los Miembros de la ASOESEM
+## Capítulo III: De las sanciones a los miembros de la ASOESEM
 
 * **Artículo décimo tercero**: Los miembros de la ASOESEM que incumpla con cualquiera de sus obligaciones o cometa falta en perjuicio de la ASOESEM, podrá ser objeto de alguna de las siguientes sanciones por parte de la Asamblea General, posterior a la investigación y recomendaciones de la fiscalía, y en caso de no haber fiscal se nombrará alguna comisión dentro de la Asamblea General: a) Amonestación verbal o en su defecto por escrito. b) Suspensión de sus derechos como miembro de la ASOESEM por un tiempo definido por la Asamblea General. c)Destitución del cargo en algún puesto de la Junta Directiva o nombramiento alguna de las comisiones que la ASOESEM le hubiere conferido. d) Expulsión definitiva de la ASOESEM.
 * **Artículo décimo cuarto**: Para aplicar lo estipulado en el artículo décimo tercero, en el inciso c) y d) se requiere del voto de las dos terceras partes de la Asamblea General.
@@ -76,7 +76,7 @@ promocionales que la ASOESEM les pueda conferir.
 
 ---
 
-# Título III: Organismos e Instancias de la ASOESEM
+# Título III: Organismos e instancias de la ASOESEM
 
 ## Capítulo I: Organismos de la ASOESEM
 
@@ -125,7 +125,7 @@ vacante por el resto del período.
 
 ---
 
-## Capítulo V: El Directorio de Representantes Estudiantiles Nombrado por la FEUNED y la Asamblea General de la ASOESEM.
+## Capítulo V: El directorio de representantes estudiantiles nombrado por la FEUNED y la Asamblea General de la ASOESEM.
 
 * **Artículo trigésimo primero**. Le corresponde a los representantes estudiantiles nombrados por la Asamblea General de la ASOESEM, ante FEUNED, representar a la asociación; su vigencia será lo estipulado
 según la fecha de su nombramiento.
@@ -152,7 +152,7 @@ realizarlas.
 
 ---
 
-# Título IV: Disolución y Reformas del Estatuto
+# Título IV: Disolución y reformas del Estatuto
 
 * **Artículo cuadragésimo tercero**. Las reformas parciales o totales de estos Estatutos deberán aprobarse en Asamblea General Extraordinaria, con el voto de las dos terceras partes de los asociados presentes en la Asamblea y su inscripción se hará conforme al artículo diecinueve de la Ley de Asociaciones y sus reformas. 
 * **Artículo cuadragésimo cuarto**: La asociación podrá disolverse cuando concurran las causas indicadas en los artículos trece, veintisiete y treinta y cuatro de la Ley de Asociaciones y sus reformas, o cuando así se apruebe en Asamblea General Extraordinaria, por no menos de las dos terceras partes de los miembros activos. Para la extinción o disolución, se procederá a solicitar al juez del lugar que designe uno o más liquidadores, que devengarán honorarios que no exceden del cinco por ciento bruto de los bienes liquidados. Los activos que quedaren pasarán a la Federación de Estudiantes de la Universidad Estatal a Distancia.

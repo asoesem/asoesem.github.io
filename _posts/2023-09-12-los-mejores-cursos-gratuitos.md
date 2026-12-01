@@ -13,7 +13,7 @@ archive: true
 
 A continuación se presenta una lista de algunos de los más útiles cursos de matemática y pedagogía gratuitos, impartidos por algunas de las mejores universidades del mundo latinoamericano, en las plataformas  Coursera y Edx.
 
-## Cursos en Español
+## Cursos en español
 
 ### Universidad Autónoma de Barcelona (UAB) - España
 
@@ -27,7 +27,7 @@ A continuación se presenta una lista de algunos de los más útiles cursos de m
 * [Bases Matemáticas: Integrales][31]
 * [Métodos numéricos para matemáticas con Octave][38]
 
-### Universidad Nacional Autónoma de México (UNAM) - España
+### Universidad Nacional Autónoma de México (UNAM) - México
 
 * [Álgebra Básica][13]
 * [Matemáticas Financieras][2]
@@ -109,7 +109,7 @@ A continuación se presenta una lista de algunos de los más útiles cursos de m
 * [Diseño de Actividades con PhET para la Educación STEM][173]
 * [Implementación de Actividades PhET para la Educación STEM][174]
 
-## Cursos en Inglés
+## Cursos en inglés
 
 ### Commonwealth Education Trust - England
 

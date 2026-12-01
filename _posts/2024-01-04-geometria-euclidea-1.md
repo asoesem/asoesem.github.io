@@ -1,7 +1,7 @@
 ---
 layout: post
 title: ¿Cómo es llevar Geometría Euclídea 1?
-description: Describe la experiencia de llevar el curso de Geometría Euclídea I (03420) de la UNED
+description: Describe la experiencia de llevar el curso de Geometría Euclídea I (03420) de la UNED.
 date: 2024-01-04T10:00:00-06:00
 author: edalorzo
 image: '/images/54.png'
@@ -14,7 +14,7 @@ archive: true
 
 Esta es una reseña sobre el curso Geometría Euclídea I (03420) de la carrera de Enseñanza de la Matemática de la UNED.
 
-## Descripción General del Curso
+## Descripción general del curso
 
 La finalidad principal de este curso es dotar a los estudiantes de un entendimiento básico de la geometría euclidiana, así como habilidades para efectuar demostraciones simples de teoremas y proposiciones vinculadas a este campo. Se pretende que los alumnos reconozcan la relevancia de la Geometría Euclidiana como un pilar fundamental en la estructura axiomática de las Matemáticas.
 
@@ -29,7 +29,7 @@ Los objetivos específicos de aprendizaje del curso son:
 
 En conclusión, este curso se centra en brindar una comprensión profunda de los conceptos clave de la Geometría Euclidiana, poniendo especial énfasis en la habilidad de los estudiantes para aplicar estos conceptos en la solución de problemas y en la ejecución de demostraciones geométricas.
 
-## Libro del Curso
+## Libro del curso
 
 La Unidad Didáctica Modular (UDM) es el libro [Geometría Euclídea I][55] de Eugenio Rojas Mora y Ronald Sequeira Salazar.
 Desafortunadamente, el libro no existe en formato digital, pero aquellos que deseen conseguirlo anticipadamente, lo pueden comprar en la [Librería Virtual de la UNED][56]. Si lo compran en línea, la UNED lo enviará a la puerta de sus casas. 
@@ -71,7 +71,7 @@ Haz clic en los enlaces proporcionados para ver solucionarios y ejemplos de los 
 * **Las tareas** son un instrumento muy similar a una tarea comprensiva, con cinco o seis problemas a resolver, solo que se concede una semana de tiempo para entregarla. Algunos problemas pueden tener un grado de dificultad alto, así que es bueno comenzarlas con anticipación.
 * **Las tareas comprensivas** son exámenes cronometrados que usualmente contienen cinco problemas del material correspondiente a una unidad de estudio y que se realizan en un día específico (p. ej. sábado de 6 AM a 12 PM). A menudo los problemas son adaptaciones de [problemas de olimpiadas matemáticas][75], entonces, raras veces son problemas sencillos de resolver. 
 
-## Prerrequisitos y Nivel de Dificultad
+## Prerrequisitos y nivel de dificultad
 
 De acuerdo con el [plan de estudios][57] de la carrera de Enseñanza de la Matemática, este curso tiene como prerrequisito haber aprobado el curso de Matemática Introductoria (03463).
 El curso tiene un valor de 4 créditos, entonces se supone que el curso demanda al menos 12 horas de trabajo semanal.
@@ -80,7 +80,7 @@ Dada la longitud del temario, la numerosa cantidad de evaluaciones, y el nivel d
 
 Quien decida matricular este curso debe considerar con mucho detenimiento su carga curricular, porque Geometría Euclídea I no es un curso fácil de aprobar y, de hecho, hay estudiantes que lo han perdido múltiples veces.
 
-## Desafíos y Dificultades
+## Desafíos y dificultades
 
 Los siguientes son algunos aspectos retadores del curso:
 
@@ -91,7 +91,7 @@ Los siguientes son algunos aspectos retadores del curso:
 * **Velocidad para resolver problemas**: uno de los aspectos clave en este curso es que la tarea comprensiva tiene cinco problemas y hay seis horas para resolverlos. Quitando algo de tiempo para descargar el archivo, leerlo con detenimiento, y para crear el PDF final, la realidad es que apenas hay poco más de una hora por problema. Para obtener una nota sobresaliente en este curso no basta con entender el material, o ser capaz de resolver los problemas, además se debe aprender a resolverlos en tiempo récord para poder aspirar a buenos resultados en las comprensivas. Al quedarse pegado en un problema más de 20 minutos, es mejor moverse al siguiente. Es posible ganar puntos en los problemas, aunque no se resuelvan enteramente, pero es fácil obstinarse en resolver un problema en el que uno está bloqueado y perder tiempo valioso que te impedirá trabajar en otros, potencialmente más accesibles. Hay que realizar las comprensivas estratégicamente y trabajar en mejorar la velocidad para resolver problemas tanto como se pueda.
 * **Frustración y pérdida de confianza**: en muchas ocasiones se puede sentir que el nivel de dificultad de las comprensivas está más allá de la capacidad que se puede desarrollar durante el periodo de estudio otorgado para la evaluación. Es muy común terminar las comprensivas habiendo completado solo una parte de los problemas. Como resultado, es fácil experimentar frustración y pérdida de confianza. La autorreflexión y la adaptabilidad son claves. Para combatir estos sentimientos negativos, conviene concentrarse en lo que uno está mejorando y aprendiendo y no tanto en lo que uno aún no puede hacer. Mejorar la velocidad de resolución de problemas toma tiempo, requiere dominar los postulados, definiciones y teoremas al dedillo, además de reconocer patrones comunes en los problemas, y de aprender a razonar de formas creativas al enfrentarlos. Todo esto toma tiempo y práctica.
 
-## Consejos para el Éxito
+## Consejos para el éxito
 
 Los siguientes consejos pueden ayudar a obtener buenos resultados:
 
@@ -100,7 +100,7 @@ Los siguientes consejos pueden ayudar a obtener buenos resultados:
 * **Dominar las demostraciones geométricas**: el dominio de cómo escribir demostraciones geométricas no se cubre en ninguna parte del libro, pero es una habilidad fundamental para tener éxito en el curso. Invertir algunas calorías extras en dominar como escribirlas apropiadamente es una forma de evitar perder puntos en las tareas y en las comprensivas. Además, vale la pena aprender a escribir demostraciones sucintas y de forma eficiente porque al dar demasiadas explicaciones se pueden perder minutos valiosos para resolver otros problemas. Entonces, aprender a ser efectivo en la escritura de demostraciones puede hacer la diferencia en el número de ejercicios que uno logra resolver durante estos exámenes cronometrados.
 * **Escribir fichas indexadas con postulados, definiciones y teoremas**: a medida que uno avanza en estudiar el material, es bueno crear fichas indexadas para los postulados, definiciones y teoremas. Es difícil sabérselos de memoria al ritmo que avanza el curso. El uso de fichas hace más sencillo consultarlos durante los quizzes, tareas, o comprensivas, en vez de andar buscando como loco en cuál página del libro está ese teorema fundamental que uno necesita aplicar para completar un ejercicio. Algunos teoremas están relacionados entre sí, y el libro no hace un gran trabajo de enseñarlos de una manera ordenada que haga fácil su aprendizaje. Al escribir las notas, siempre se puede optimizar su organización para agrupar teoremas relacionados en una misma ficha.
 
-## Otros Libros Recomendados
+## Otros libros recomendados
 
 * [Introducción a la Geometría Euclídea][59] de Teodora Tsijli Angelaki y Manuel Murillo Tsijli.
 En español, es una de las mejores alternativas a la UDM.  Este libro se puede comprar, tanto físico como en formato digital, en la página de la Editorial del Tecnológico de Costa Rica. Si lo compras físico, la editorial se encarga de enviarlo a la puerta de la casa.
@@ -114,7 +114,7 @@ Este libro cubre todo el mismo material que la UDM pero de una forma magistralme
 * [Everything You Need to Ace Geometry in One Big Fat Notebook][72]: es un excelente libro para estudiar la mayoría de los teoremas que se necesita aprender durante este curso. El libro es muy visual, bellamente diseñado, y simplifica el aprendizaje de muchos teoremas increíblemente. Además, agrupa y representa los teoremas de una forma que tiene muchísimo más sentido que como lo hace la UDM, lo cual ayuda mucho en el aprendizaje de los mismos.
 * [Geometry for Dummies][76] de Mark Ryan es un excelente libro, sobre todo, para aprender como hacer demostraciones geométricas. Se dedican varios capítulos del libro a este tema y se ofrecen ejemplos sencillos y prácticos. Aunque el libro cubre muchos de los teoremas que se ven en el curso, yo lo utilicé primordialmente para el dominio del tema de demostraciones.
 
-## Otros Solucionarios
+## Otros solucionarios
 
 A continuación algunos solucionarios adicionales de ediciones anteriores del curso.
 
@@ -127,14 +127,14 @@ A continuación algunos solucionarios adicionales de ediciones anteriores del cu
 | [Comprensiva 2][64]  | 2022-III |
 | [Comprensiva 3][65]  | 2022-III |
 
-## Otras Herramientas
+## Otras herramientas
 
 Las siguientes herramientas tecnológicas pueden resultar útiles:
 
 * [Geogebra][66]: se puede utilizar para diagramar las hipótesis de los problemas que se desean estudiar a mayor profundidad o simplemente para comprobar si las deducciones son correctas. La diagramación de algunos problemas puede ser intricada y se requiere tener mucho cuidado a fin de asegurarse que el diagrama efectivamente es una representación real de las hipótesis del problema bajo estudio. Consideren, por ejemplo, [este diagrama][68] que desarrollé para uno de los problemas.
 * [Symbolab][67]: tienen una calculadora geométrica que permite ingresar las hipótesis de un problema y hace un esfuerzo por demostrar la tesis. Honestamente, solo logré hacerlo funcionar para problemas relativamente sencillos, pero en algunas ocasiones me ayudó a descubrir deducciones útiles.
 
-## Si Deseo Llevar el Curso
+## Si deseo llevar el curso
 
 Si ya has aprobado Matemática Introductoria (03463) y deseas llevar el curso de Geometría Euclídea I (03420), te recomiendo que visites los siguientes enlaces:
 
@@ -142,7 +142,7 @@ Si ya has aprobado Matemática Introductoria (03463) y deseas llevar el curso de
 * [Oferta Anual de Asignatura][70]: para comprobar disponibilidad del curso.
 * [Formulario de Autorización de Matrículas][71]: para solicitar que se te habilite el curso para matrícula.
 
-## Material Adicional
+## Material adicional
 
 El siguiente es material adicional que los tutores hicieron disponible en la plataforma virtual para que los estudiantes pudiéramos estudiar algunos temas a mayor profundidad.
 

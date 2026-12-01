@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Identidades trigonométricas (parte II)"
-description: Se analiza de donde se derivan las identidades trigometricas de suma y diferencia de ángulos.
+description: Se analiza de dónde se derivan las identidades trigonométricas de suma y diferencia de ángulos.
 date: 2025-05-05T16:00:00-06:00
 author: edalorzo
 image: '/images/63.png'
@@ -16,7 +16,7 @@ En la enseñanza tradicional, las identidades trigonométricas suelen presentars
 
 En este segundo artículo exploraremos dos demostraciones para las identididades trigonométricas de suma y diferencia de dos ángulos.
 
-## Suma de Ángulos
+## Suma de ángulos
 
 En esta sección demostraremos que:
 
@@ -140,7 +140,7 @@ $$
 \end{alignat}
 $$
 
-## Diferencia de Ángulos
+## Diferencia de ángulos
 
 En esta sección demostraremos que:
 
@@ -276,6 +276,6 @@ $$
 \end{align}
 $$
 
-## Lecturas Relacionadas
+## Lecturas relacionadas
 
 * [Identidades Trigonométricas - Parte I]({% post_url 2025-05-05-identidades-trigonometricas-parte-1 %})

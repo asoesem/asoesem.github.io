@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "¿Qué son las normas APA?"
-description: Resumen de las principales disposiones de las Normas APA 7.
+description: Resumen de las principales disposiciones de las normas APA 7.
 date: 2024-03-29T18:00:00-06:00
 author: sebas
 image: '/images/124.jpg'
@@ -16,7 +16,7 @@ Cuando se realiza un trabajo académico que requiera del uso del trabajo de otro
 
 A continuación, se realizará un resumen sustancial de cómo emplear este tipo de normas.
 
-# ¿Cómo darle a formato a mi documento?
+# ¿Cómo darle formato a mi documento?
 
 Los procesadores de texto (Word, Google Docs o cualquier otro) suelen tener un tamaño y margen de página predeterminado. Sin embargo, APA 7 establece que el tamaño de la página debe ser de *Carta*, es decir 21.59 cm por 27.94 cm y el margen de la página tiene que ser de 2.54 cm en cada lado de la página misma.
 

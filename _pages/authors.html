@@ -1,40 +1,23 @@
 ---
 layout: default
 title: Autores
+description: Las personas que escriben en este sitio.
 permalink: /autores/
 ---
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description %}
 
-<!-- begin authors -->
-<section class="section authors">
-  <div class="authors__inner">
-    <div class="container">
-
-      <div class="authors__head">
-        <h1 class="authors__title">{{ page.title }}</h1>
+  <div class="author-list">
+    {% for author in site.authors %}
+    {%- assign author_posts = site.posts | where: "author", author.username -%}
+    <article class="author-list__item">
+      <a class="author-list__image" href="{{ author.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include responsive-image.html src=author.image alt="" sizes="auto, 96px" %}</a>
+      <div class="author-list__info">
+        <h2 class="author-list__name"><a href="{{ author.url | relative_url }}">{{ author.name }}</a></h2>
+        {% if author.content %}<div class="author-list__bio">{{ author.content | strip_html }}</div>{% endif %}
+        <span class="author-list__count">{% if author_posts.size > 0 %}{{ author_posts.size }} {% if author_posts.size == 1 %}artículo{% else %}artículos{% endif %}{% else %}Sin artículos publicados{% endif %}</span>
       </div>
-
-      <div class="row">
-        {% for author in site.authors %}
-        {% assign post_count = site.posts | where:"author", author.username %}
-        <div class="col col-3 col-w-6 col-t-12 animate">
-          <div class="authors__info">
-            <a class="authors__image" href="{{ author.url | prepend: site.baseurl }}">{% include responsive-image.html src=author.image alt=author.name sizes="auto, 100px" %}</a>
-            <div class="authors__meta">
-              <h2 class="authors__name"><a class="authors__link" href="{{ author.url | prepend: site.baseurl }}">{{ author.name }}</a></h2>
-              {% if post_count.size >= 1 %}
-              <span class="authors__posts__count">{{ post_count.size }} {% if post_count.size < 2 %}Artículo{% else %}Artículos{% endif %}</span>
-              {% endif %}
-            </div>
-            {% if author.content %}
-            <p class="authors__description">{{ author.content }}</p>
-            {% endif %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-
-    </div>
+    </article>
+    {% endfor %}
   </div>
-
-</section>
-<!-- end authors -->
+</div>

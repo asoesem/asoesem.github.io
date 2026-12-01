@@ -32,29 +32,29 @@ Más especificamente, los estudiantes de nuestra carrera debería ojear con regu
 Respecto a la matrícula, conviene completar el [**Formulario de autorizaciones de matrícula**](https://uned.ac.cr/index.php/ecen/noticias/autorizaciones-de-matricula), ya que es necesario de completar cuando se quiere **matricular un curso con requisito**. Posee una fecha límite para evitar inconvenientes.
 
 
-# Chats de los Cursos
+# Chats de los cursos
 
 Los siguientes enlaces permiten ingresar a los chats de los cursos de Enseñanza de Matemática en WhatsApp, los cuales son gestionados por la ASOESEM.
 
-## BLOQUE 0
+## Bloque 0
 
 * Matemática Introductoria: [Enlace](https://chat.whatsapp.com/CDaEO4yOQWoJq5GNfOVzHI)
 
-## BLOQUE A
+## Bloque A
 
 * Algebra y Funciones: [Enlace](https://chat.whatsapp.com/HpeVhLcHuK86iKhvcz2AbW)
 * Geometría Euclídea I: [Enlace](https://chat.whatsapp.com/Co3PpqV9YUvACbOblFTucA)
 * Elementos Básicos de la Psicología del Adolescente: [Enlace](https://chat.whatsapp.com/ED14lX4MD9x3ckTWAxxrXN)
 * Introducción a la Pedagogía: [Enlace](https://chat.whatsapp.com/F7TPfYzwowm7RdnizgjT4j)
 
-## BLOQUE B
+## Bloque B
 
 * Geometría Euclídea II: [Enlace](https://chat.whatsapp.com/JB3KMAMtadCCbcHZtyn7RH)
 * Lógica y Teoría de Conjuntos: [Enlace](https://chat.whatsapp.com/CulYn0mkitfJqF0B9yxB0h)
 * Psicopedagogía en la Enseñanza de la Matemática: [Enlace](https://chat.whatsapp.com/Eyruh1xkcjh6Yv1CUUXeLM)
 * Fundamentos Filosóficos para la Educación Matemática: [Enlace](https://chat.whatsapp.com/EliNXBVYfUb0CSsL0O1ceI)
 
-## BLOQUE C
+## Bloque C
 
 * Currículo para la Enseñanza de la Matemática: [Enlace](https://chat.whatsapp.com/GXNp6ABETmO3X48Vzuv6Bx)
 * Cálculo Diferencial: [Enlace](https://chat.whatsapp.com/DsoHkcZeq65JcZyXdsI12m)

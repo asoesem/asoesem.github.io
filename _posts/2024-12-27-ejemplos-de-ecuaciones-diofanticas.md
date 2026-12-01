@@ -1,16 +1,17 @@
 ---
 layout: post
 title: Ejemplos de ecuaciones diofánticas
-description: Algunos ejercicios de ecuaciones diofanticas.
+description: Algunos ejercicios de ecuaciones diofánticas.
 date: 2024-12-27 11:00:00
 author: axell
 image: '/images/135.jpg'
 tags: [teoría de números]
 keywords: [ecuaciones diofánticas, fracciones continuas, soluciones enteras, ejercicios resueltos, aritmética]
 archive: true
+toc: true
 ---
 
-## Ejercicios sobre ecuaciones diofánticas usando fracciones contínuas
+## Ejercicios sobre ecuaciones diofánticas usando fracciones continuas
 
 ### Ejercicio 1:
 
@@ -75,8 +76,7 @@ $$99(-36)+(87) \cdot 41 = 3$$
 
 Ruiz. H. V. (2024). Cuaderno de trabajo tutoria virtual 2. Capítulos 3 y 4. Divisibilidad y Fracciones Continuas. *Universidad Estatal a Distancia. Cátedra de Matemáticas Superiores*. Obtenido de: aprende.uned.ac.cr
 
-[0]:#índice
-[1]:##ejercios-sobre-ecuaciones-diofanticas-usando-fracciones-contínuas
+[0]:#toc
 [11]:###ejercicio-1
 [12]:###ejercicio-2
 [100]:##bibliografia-y-referencias

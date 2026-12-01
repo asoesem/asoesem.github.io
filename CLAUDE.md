@@ -50,7 +50,7 @@ The script first standardizes cover images (the `image:` front matter of posts a
 - **`archive: true`**: evergreen posts for the "Del archivo" section; 4 are picked at random on each build, preferring distinct categories.
 - **`subtitle`** (optional): a short lead for the article header; falls back to `description`.
 - **`keywords`**: 5–8 specific search terms per post (e.g. `[límites, definición épsilon-delta, demostraciones]`), different from the tags: tags are a small, fixed set of topics, keywords describe the post itself. They feed the JSON-LD `keywords`, `<meta name="keywords">` and the site search index (`search.json`, which also indexes the description and topics).
-- **Titles** follow Spanish capitalization: only the first word and proper nouns (course names, LaTeX, APA, UNED, IA...) are capitalized.
+- **Titles and headings** follow Spanish capitalization: only the first word (and the first word after a colon or period in labeled headings like "Capítulo I: Disposiciones generales") and proper nouns (course names, official bodies like Junta Directiva or Asamblea General, LaTeX, APA, UNED, IA...) are capitalized.
 
 ### Videos
 YouTube iframes (from `video_embed` or inside content) are replaced at build time by a lightweight preview (thumbnail + play button) in `_plugins/youtube_facade.rb`; `js/common.js` loads the real player on click. Embed videos as usual with a normal `<iframe src="https://www.youtube.com/embed/...">`.

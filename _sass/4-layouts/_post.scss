@@ -1,37 +1,5 @@
 /* Post + Page */
-.page__title {
-  margin-bottom: 24px;
-  font-size: 60px;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-
-  @media (max-width: $desktop) {
-    margin-bottom: 20px;
-    font-size: 48px;
-  }
-
-  @media (max-width: $tablet) {
-    font-size: 35px;
-  }
-
-  @media (max-width: $mobile) {
-    margin-bottom: 16px;
-    font-size: 32px;
-  }
-}
-
-.page__description {
-  margin-bottom: 0;
-  font-size: 18px;
-  color: var(--text-alt-color);
-
-  @media (max-width: $mobile) {
-    font-size: 16px;
-  }
-}
-
-.post-image,
-.page-image {
+.post-image {
   position: relative;
   transform: translate(0);
   aspect-ratio: 4/3;
@@ -59,16 +27,14 @@
   }
 }
 
-.post-video,
-.page-video {
+.post-video {
   margin-bottom: 32px;
   border-radius: 22px;
   overflow: hidden;
   transform: translate(0);
   background-color: var(--background-alt-color);
 
-  .post-video__wrap,
-  .page-video__wrap {
+  .post-video__wrap {
     position: relative;
     width: 100%;
     height: 0;
@@ -88,8 +54,7 @@
   }
 }
 
-.post,
-.page {
+.post {
   color: var(--text-color);
 
   a {
@@ -125,31 +90,6 @@
   .button {
     border: none;
     text-decoration: none;
-  }
-}
-
-// Page
-.page {
-  max-width: 780px;
-  margin: 48px auto 64px;
-
-  .page__description {
-    margin-bottom: 32px;
-  }
-
-  img[src$='#wide'] {
-    display: block;
-    width: 100vw;
-    max-width: none;
-    margin-left: 50%;
-    transform: translateX(-50%);
-    border-radius: 0;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  @media (max-width: $mobile) {
-    margin: 48px auto;
   }
 }
 
@@ -442,26 +382,6 @@
   }
 }
 
-/* 404 */
-.error {
-  text-align: center;
-
-  .error__title {
-    margin-bottom: 24px;
-    font-size: 140px;
-    line-height: 1;
-  }
-
-  .error__text {
-    color: var(--text-alt-color);
-  }
-  
-  @media (max-width: $mobile) {
-    .error__title {
-      font-size: 100px;
-    }
-  }
-}
 /* ---------------------------------------------------------------
    Article reading typography (inspired by The Economist)
    Serif body text in a narrow column, sans-serif subheadings,
@@ -865,5 +785,46 @@
     font-size: 15px;
     line-height: 1.5;
     color: var(--text-alt-color);
+  }
+}
+
+/* Text pages (_layouts/page.html) and the 404 page */
+.page-article__header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 32px;
+}
+
+.not-found__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: $article-sans-font-family;
+
+  li {
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Forms inside text pages (Contacto) use the interface font, not the reading serif
+.page__content {
+  .form__input,
+  .button {
+    font-family: $article-sans-font-family;
   }
 }

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Enfoque de trabajo de la Asociación para el I semestre 2024"
-description: Ruta de trabajo de la ASOESEM UNED
+description: Ruta de trabajo de la ASOESEM UNED.
 date: 2024-01-03T10:00:00-00:00
 author: axell
 image: '/images/110.jpg'
@@ -10,7 +10,7 @@ keywords: [ASOESEM, plan de trabajo, modelo de competencias, innovación, I seme
 commissions: [cocodi]
 ---
 
-## Presidencia da a conocer el enfoque de trabajo de la ASOESEM UNED para el I Semestre 2024
+## Presidencia da a conocer el enfoque de trabajo de la ASOESEM UNED para el I semestre 2024
 
 Durante el pasado mes de diciembre, el presidente de la ASOESEM UNED presentó en la Junta Directiva la nueva modalidad de trabajo de la Asociación para este I Semestre 2024; lo cual fue aprobada y de forma inmediata se dio aviso a todo el personal de la ASOESEM. 
 El presidente menciona que el enfoque será con un enfoque de competencias mediante los siguientes ejes:
@@ -24,7 +24,7 @@ El presidente menciona que el enfoque será con un enfoque de competencias media
   
 A continuación se detalla cada uno de los enfoques:
 
-### Inovación y Adaptabilidad
+### Innovación y adaptabilidad
 
 Este sub eje se desarrolla de dos formas:
 
