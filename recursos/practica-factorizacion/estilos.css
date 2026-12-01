@@ -191,3 +191,8 @@ h2 {
   .practica__formula { font-size: 18px; }
   .paso-formula .katex-display > .katex { font-size: 1.05em; }
 }
+
+/* Pantallas muy angostas (360 px): el enunciado completo en una línea. */
+@media (max-width: 380px) {
+  .practica__formula { font-size: 16px; padding: 20px 8px; }
+}

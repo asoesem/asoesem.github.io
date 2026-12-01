@@ -20,7 +20,7 @@ Completar el cuadrado consiste en sumar y restar un mismo término para que una 
 
 El método se apoya en dos productos notables. El primero es el **trinomio cuadrado perfecto**, el cuadrado de un binomio:
 
-$$(a + b)^2 = a^2 + 2ab + b^2 \qquad (a - b)^2 = a^2 - 2ab + b^2$$
+$$\begin{gathered} (a + b)^2 = a^2 + 2ab + b^2 \\ (a - b)^2 = a^2 - 2ab + b^2 \end{gathered}$$
 
 Un trinomio es cuadrado perfecto cuando sus extremos son cuadrados y el término central es el doble del producto de sus raíces. Por ejemplo, $$x^2 + 10x + 25 = (x + 5)^2$$, porque $$25 = 5^2$$ y $$10x = 2 \cdot x \cdot 5$$; y $$4x^2 - 12x + 9 = (2x - 3)^2$$, porque $$4x^2 = (2x)^2$$, $$9 = 3^2$$ y $$12x = 2 \cdot 2x \cdot 3$$.
 
@@ -47,7 +47,8 @@ Como $$4 = 2^2$$, es una diferencia de cuadrados con $$a = x + 3$$ y $$b = 2$$:
 
 $$
 \begin{aligned}
-(x + 3)^2 - 2^2 &= \big[(x + 3) + 2\big]\big[(x + 3) - 2\big] \\
+&(x + 3)^2 - 2^2 \\
+&= \big[(x + 3) + 2\big]\big[(x + 3) - 2\big] \\
 &= (x + 5)(x + 1)
 \end{aligned}
 $$
@@ -66,8 +67,11 @@ Cuando el coeficiente de $$x$$ es impar aparecen fracciones, pero el procedimien
 
 $$
 \begin{aligned}
-x^2 + 3x + 2 &= \left(x + \tfrac{3}{2}\right)^2 - \tfrac{9}{4} + 2 = \left(x + \tfrac{3}{2}\right)^2 - \left(\tfrac{1}{2}\right)^2 \\
-&= \left(x + \tfrac{3}{2} + \tfrac{1}{2}\right)\left(x + \tfrac{3}{2} - \tfrac{1}{2}\right) = (x + 2)(x + 1)
+&x^2 + 3x + 2 \\
+&= \left(x + \tfrac{3}{2}\right)^2 - \tfrac{9}{4} + 2 \\
+&= \left(x + \tfrac{3}{2}\right)^2 - \left(\tfrac{1}{2}\right)^2 \\
+&= \left(x + \tfrac{3}{2} + \tfrac{1}{2}\right)\left(x + \tfrac{3}{2} - \tfrac{1}{2}\right) \\
+&= (x + 2)(x + 1)
 \end{aligned}
 $$
 
@@ -75,11 +79,23 @@ $$
 
 El término que queda no siempre es el cuadrado de un entero. En $$x^2 + 4x + 1$$:
 
-$$x^2 + 4x + 1 = x^2 + 4x + 4 - 4 + 1 = (x + 2)^2 - 3$$
+$$
+\begin{aligned}
+&x^2 + 4x + 1 \\
+&= x^2 + 4x + 4 - 4 + 1 \\
+&= (x + 2)^2 - 3
+\end{aligned}
+$$
 
 El 3 no es un cuadrado perfecto, pero es el cuadrado de $$\sqrt{3}$$, así que la diferencia de cuadrados sigue funcionando:
 
-$$x^2 + 4x + 1 = (x + 2)^2 - \left(\sqrt{3}\right)^2 = \left(x + 2 + \sqrt{3}\right)\left(x + 2 - \sqrt{3}\right)$$
+$$
+\begin{aligned}
+&x^2 + 4x + 1 \\
+&= (x + 2)^2 - \left(\sqrt{3}\right)^2 \\
+&= \left(x + 2 + \sqrt{3}\right)\left(x + 2 - \sqrt{3}\right)
+\end{aligned}
+$$
 
 Este trinomio no se puede factorizar con números enteros, como explica el artículo de [inspección](/articulos/fact-inspeccion#cuándo-no-se-puede), pero sí con números reales.
 
@@ -87,7 +103,13 @@ Este trinomio no se puede factorizar con números enteros, como explica el artí
 
 Si al completar el cuadrado queda una suma, la expresión no se puede factorizar con números reales. En $$x^2 + 6x + 13$$:
 
-$$x^2 + 6x + 13 = x^2 + 6x + 9 - 9 + 13 = (x + 3)^2 + 4$$
+$$
+\begin{aligned}
+&x^2 + 6x + 13 \\
+&= x^2 + 6x + 9 - 9 + 13 \\
+&= (x + 3)^2 + 4
+\end{aligned}
+$$
 
 Como un cuadrado nunca es negativo, $$(x + 3)^2 + 4$$ vale al menos 4: nunca es cero, así que no tiene factores de primer grado con coeficientes reales.
 
@@ -109,7 +131,8 @@ Lo mismo ocurre cuando el término central existe pero no es el que el cuadrado 
 
 $$
 \begin{aligned}
-x^4 + x^2y^2 + y^4 &= x^4 + 2x^2y^2 + y^4 - x^2y^2 \\
+&x^4 + x^2y^2 + y^4 \\
+&= x^4 + 2x^2y^2 + y^4 - x^2y^2 \\
 &= (x^2 + y^2)^2 - (xy)^2 \\
 &= (x^2 + xy + y^2)(x^2 - xy + y^2)
 \end{aligned}
