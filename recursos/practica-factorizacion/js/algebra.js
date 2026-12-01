@@ -113,7 +113,7 @@
   // Cadena de igualdades e0 = e1 = e2 = ... Si e0 y la más ancha de las
   // demás caben juntas en un teléfono de 360 px, se alinean en los "=";
   // si no, la expresión original queda sola en la primera línea.
-  var ANCHO_LINEA = 270;
+  var ANCHO_LINEA = 255;
   function cadena(partes) {
     var derecha = Math.max.apply(null, partes.slice(1).map(ancho));
     var cabe = ancho(partes[0]) + derecha + 20 <= ANCHO_LINEA;

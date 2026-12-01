@@ -1,203 +1,174 @@
 ---
 layout: post
 title: "Factorización por división sintética"
-description: Guía de cómo factorizar expresiones algebraicas usando división sintética.
+description: "Cómo factorizar polinomios de grado 3 o mayor con división sintética: el teorema del residuo, el teorema del factor, dónde buscar las raíces (teorema de las raíces racionales), la tabla de la división sintética y cómo repetirla hasta factorizar completamente. Errores comunes y ejercicios con soluciones."
+subtitle: "Encontrar una raíz del polinomio revela uno de sus factores; la división sintética da el otro, y repetir el proceso lo factoriza completamente."
 date: 2025-03-04T10:00:00-06:00
+last_modified_at: 2026-12-01T12:00:00-06:00
 author: edalorzo
 image: '/images/148.png'
 tags: [precálculo, factorización]
-keywords: [división sintética, teorema del residuo, teorema del factor, raíces de polinomios, factorización de polinomios, álgebra]
+keywords: [división sintética, regla de Ruffini, teorema del residuo, teorema del factor, teorema de las raíces racionales, factorización de polinomios]
 commissions: [cofoma]
 toc: true
 archive: true
 ---
 
-La [división sintética][3] (también conocida como regla de Ruffini) es un método eficiente para dividir polinomios entre binomios de la forma $$(x-r)$$ . Esta técnica nos permite encontrar factores de un polinomio y simplificar su factorización, todo con cálculos rápidos y organizados. Entre sus ventajas están que nos permite realizar cálculos sin escribir variables, utiliza pocos cálculos y ocupa mucho menos espacio en el papel que la división larga. Además, las restas en la división larga se convierten en sumas cambiando los signos desde el principio, algo que la división sinténtica simplifica y ayuda a evitar errores de signo.
+Los métodos anteriores de esta serie sirven, sobre todo, para trinomios de segundo grado. Para un polinomio como $$x^3 - 6x^2 + 11x - 6$$ hace falta otra idea: si encontramos un número $$r$$ que anule el polinomio, entonces $$x - r$$ es uno de sus factores, y la **división sintética** (también llamada regla de Ruffini) permite obtener el otro factor con unas pocas sumas y multiplicaciones {% cite precalc2019 --file factoring %}. Repitiendo el proceso, el grado baja hasta llegar a un trinomio que ya sabemos factorizar.
 
-En este artículo, exploraremos los fundamentos de la división sintética, los teoremas en los que se basa y ejemplos detallados para su aplicación.
+## El teorema del residuo
 
-## Fundamentos de la división sintética
+Al dividir un polinomio $$P(x)$$ entre $$x - r$$ se obtiene un cociente $$Q(x)$$ y un residuo $$R$$, que es un número:
 
-La división sintética es una técnica que permite dividir un polinomio $$P(x)$$ entre un binomio lineal $$x-r$$. En lugar de utilizar el procedimiento largo de división polinomial, se usa una tabla para reducir el esfuerzo de los cálculos.
+$$P(x) = (x - r)\,Q(x) + R$$
 
-### Teoremas fundamentales
+Si en esta igualdad sustituimos $$x = r$$, el primer término se anula y queda $$P(r) = R$$. Es decir, **el residuo de dividir $$P(x)$$ entre $$x - r$$ es $$P(r)$$**. Por ejemplo, para $$P(x) = 2x^3 - 3x^2 - 2x + 3$$:
 
-Para comprender mejor la división sintética es preciso entender algunos teoremas fundamentales en los que se basa.
+$$P(2) = 2 \cdot 8 - 3 \cdot 4 - 2 \cdot 2 + 3 = 3$$
 
-#### Teorema del residuo
+así que al dividir $$P(x)$$ entre $$x - 2$$ el residuo es 3.
 
-El [teorema del residuo o del resto][1] establece que si dividimos un polinomio $$P(x)$$ por $$(x-r)$$, el residuo de la división es simplemente $$P(r)$$.
+## El teorema del factor
 
-Veamos un ejemplo: sea $$P(x)=2x^3-3x^2-2x+3$$.
+Cuando $$P(r) = 0$$, el residuo es cero y la igualdad anterior queda $$P(x) = (x - r)\,Q(x)$$: **$$x - r$$ es un factor de $$P(x)$$ si y solo si $$P(r) = 0$$**. Un número $$r$$ que anula el polinomio se llama una **raíz** (o un cero) del polinomio.
 
-Supongamos que calculamos $$P(2)$$:
+En nuestro ejemplo, $$P(1) = 2 - 3 - 2 + 3 = 0$$, así que $$x - 1$$ es un factor de $$2x^3 - 3x^2 - 2x + 3$$.
 
-$$P(2) = 2(2)^3-3(2)^2-2(2)+3 = 2(8)-3(4)-2(2)+3 = 16-12-4+3 = 3$$
+## Dónde buscar las raíces
 
-Entonces, por el teorema del residuo, si dividimos $$(2x^3-3x^2-2x+3) \div (x-2)$$ obtendremos como residuo $$3$$. Tal como se muestra a continuación:
+No hace falta probar números al azar. El **teorema de las raíces racionales** dice que, si un polinomio con coeficientes enteros tiene una raíz racional $$\frac{p}{q}$$ (en su forma más simple), entonces $$p$$ divide al término independiente y $$q$$ divide al coeficiente principal.
 
+En particular, si el coeficiente principal es 1, las raíces enteras posibles son los divisores del término independiente. En $$2x^3 - 3x^2 - 2x + 3$$, los divisores de 3 son $$\pm 1$$ y $$\pm 3$$, y los de 2 son $$\pm 1$$ y $$\pm 2$$, así que las raíces racionales posibles son
 
-$$\begin{array}{rrrr|c}
-\cancel{2x^3} & -3x^2 & -2x & +3 & x-2\\
-\hline
-\cancel{-2x^3}      & +4x^2 &     &   & 2x^2 + x\\
-& \rule{20mm}{0.40pt} &     &   &\\
-& \cancel{x^2}  & \cancel{-2x}  & & \\
-& \cancel{-x^2} & \cancel{+2x}  & & \\
-& & \rule{20mm}{0.40pt} & & \\
-& & & +3 &
-\end{array}$$
+$$\pm 1, \quad \pm 3, \quad \pm \tfrac{1}{2}, \quad \pm \tfrac{3}{2}$$
 
-Es decir: 
+Conviene probar primero las enteras más pequeñas, que son las más fáciles de evaluar.
 
-$$P(x)= (x-r)Q(x)+R$$
+## La división sintética
 
-Donde $$Q(x)$$ es el cociente y $$R$$ es el residuo.
+La división sintética es una forma abreviada de dividir entre $$x - r$$ usando solo los coeficientes. Para dividir $$2x^3 - 3x^2 - 2x + 3$$ entre $$x - 1$$:
 
-Siguiendo nuestro ejemplo:
+1. Se escribe la raíz $$r = 1$$ a la izquierda y los coeficientes en orden, de mayor a menor grado: $$2, -3, -2, 3$$. Si falta alguna potencia de $$x$$, se escribe un 0 en su lugar.
+2. Se baja el primer coeficiente.
+3. Se multiplica ese número por $$r$$, se escribe el resultado bajo el siguiente coeficiente y se suman.
+4. Se repite hasta el final.
 
-$$P(x) = (x-2)(2x^2+x)+3$$
+$$
+\begin{array}{r|rrrr}
+1 & 2 & -3 & -2 & 3 \\
+  &   & 2 & -1 & -3 \\ \hline
+  & 2 & -1 & -3 & 0
+\end{array}
+$$
 
-Este teorema tiene una implicación interesante. Si $$P(r)=0$$ entonces $$r$$ es un cero del polinomio y $$(x-r)$$ es uno de sus factores.
-
-Por ejemplo, al calcular $$P(1)$$ descubrimos que es un cero del polinomio:
-
-$$P(1) = 2(1)^3-3(1)^2-2(1)+3 = 2(1)-3(1)-2(1)+3 = 2-3-2+3 = 0$$
-
-Para verificar esta observación poder hacer la correspondiente división larga como se muestra a continuación:
-
-$$\begin{array}{rrrr|c}
-\cancel{2x^3} & -3x^2 & -2x & +3 & x-1\\
-\hline
-\cancel{-2x^3} & +2x^2 &     &   & 2x^2 - x - 3\\
-& \rule{20mm}{0.40pt} &     &   &\\
-& \cancel{-x^2}  & \cancel{-2x}  & & \\
-& \cancel{+x^2} & \cancel{-x}  & & \\
-& & \rule{20mm}{0.40pt} & & \\
-& & \cancel{-3x} & \cancel{+3} & \\
-& & \cancel{+3x} & \cancel{-3} & \\
-& & & \rule{20mm}{0.40pt} & \\
-& & & 0 & \\
-\end{array}$$
-
-Como el residuo es 0 en este caso, si aplicamos la fórmula que dice que $$P(x)= (x-r)Q(x)+R$$ obtenemos:
-
-$$P(x)= (x-1)(2x^2-x-3)$$
-
-Que es una factorización ideal para el polinomio $$P(x)$$.
-
-Obviamente, la pregunta que nos haríamos ahora es, ¿cómo podemos descubrir cuales son los ceros del polinomio? Para responder a esa pregunta estudiaremos un segundo teorema.
-
-#### Teorema de las raíces racionales
-
-El [teorema del factor o de las raíces racionales][2] nos ayuda a encontrar posibles valores de $$r$$ para los que $$P(r)=0$$. Indica que si el polinomio tiene coeficientes enteros, entonces cualquier raíz racional $$r=\frac{p}{q}$$ debe cumplir que:
-
-* $$p$$ es un divisor del término independiente.
-* $$q$$ es un divisor del coeficiente principal.
-
-Recordemos que un polinomio es de la forma $$a_{n}x^{n} + a_{n-1}x^{n-1} + \ldots + a_{1}x + a_{0}$$.
-
-Se llama término idependiente a $$a_{0}$$ y coeficiente principal $$a_{n}$$. En nuestro ejemplo de $$P(x)=2x^3-3x^2-2x+3$$, el término independiente es $$3$$ y el coeficiente principal es $$2$$.
-
-* Los divisores del término independiente son: $$p \in \{\pm 1, \pm 3\}$$.
-* Los divisores del coeficiente principal son $$q \in \{\pm 1, \pm 2\}$$.
-
-Por teorema de las raíces racionales, $$r=\frac{p}{q}$$, entonces $$r \in \{\pm 1, \pm 2, \pm 3, \pm \frac{1}{2}, \pm \frac{3}{2}\}$$. Es decir, uno o más de los elementos de este conjunto serán ceros del polinomio $$P(x)$$.
-
-En nuestro ejemplo, se puede comprobar  que $$x=-1$$, $$x=1$$ y $$x=\frac{3}{2}$$ son ceros de $$P(x)$$.
+Los números de la última fila son los coeficientes del cociente, que tiene un grado menos que el polinomio, y el último es el residuo: 0, como ya sabíamos. Entonces
 
 $$
 \begin{aligned}
-P(1) = 2(1)^3-3(1)^2-2(1)+3 =  0\\
-P(-1) = 2(-1)^3-3(-1)^2-2(-1)+3 = 0\\
-P\left(\frac{3}{2}\right) = 2\left(\frac{3}{2}\right)^3-3\left(\frac{3}{2}\right)^2-2\left(\frac{3}{2}\right)+3 = 0
+&2x^3 - 3x^2 - 2x + 3 \\
+&= (x - 1)(2x^2 - x - 3)
 \end{aligned}
 $$
 
-Es decir $$(x-1)$$, $$(x+1)$$ y $$\left(x-\frac{3}{2}\right)$$ son factores de $$P(x)$$.
+## Factorizar completamente
 
-Bueno, pero entonces, ¿para qué necesitamos la divisón sintética?
+La factorización todavía no está completa: el cociente $$2x^2 - x - 3$$ es un trinomio que se factoriza por [inspección](/articulos/fact-inspeccion), con el método ac, como $$(x + 1)(2x - 3)$$. Por lo tanto,
 
-La cosa es que saber donde el polinomio se hace cero solo nos dice uno de sus factores: el dividendo $$(x-r)$$. Pero, no nos dice cuál es el otro factor: el cociente de la división. Para eso tendríamos que realizar una división larga como las que hicimos previamente. No obstante, la división sintética es un método para realizar esa división de una forma mucho más sucinta que la división larga de los ejemplos anteriores.
+$$
+\begin{aligned}
+&2x^3 - 3x^2 - 2x + 3 \\
+&= (x - 1)(x + 1)(2x - 3)
+\end{aligned}
+$$
 
-### División sintética
+Si hubiéramos empezado por otra raíz, como $$-1$$ o $$\frac{3}{2}$$, el camino sería distinto, pero el resultado final sería el mismo: la factorización completa de un polinomio es única, salvo el orden de los factores. Por eso conviene empezar por las raíces enteras y dejar que las fraccionarias aparezcan al final, como factores del tipo $$2x - 3$$.
 
-Para dividir un polinomio $$P(x)$$ entre $$(x-r)$$ usando división sintética, seguimos estos pasos:
+Si el polinomio es de grado 4, después de la primera división queda un cociente de grado 3, al que se le aplica de nuevo el procedimiento. Sus raíces también son raíces del polinomio original. Por ejemplo, para $$x^4 - 5x^3 + 5x^2 + 5x - 6$$, que se anula en $$x = 1$$:
 
-* **Escribir los coeficientes**:
-  - Tomamos los coeficientes de $$P(x)$$ en orden descendente, llenando cualquier espacio vacío con un 0.
-* **Colocamos la raíza en la tabla**:
-  - Colocamos el valor de $$r$$ en la parte derecha de la tabla.
-* **Aplicamos la división sintética**
-  - Bajamos el primer coeficiente.
-  - Multiplicamos ese valor por $$r$$ y sumamos el resultado con el siguiente coeficiente.
-  - Repetimos hasta llegar al final.
-* **Interpretación del resultado:**
-  - Los valores obtenidos son los coeficientes del cociente, y el último valor, su residuo.
-
-Siguiendo nuestro ejemplo:
-
-$$\begin{array}{rrrr|c}
-2 & -3 & -2 & 3 & 1\\
-\hline
-\downarrow & 2 & -1 & -3 &\\
-\hline     
-2 & -1 & -3 & 0 & \\
-\downarrow & \downarrow & \downarrow & \\
-2x^2 & -x & -3 &
+$$
+\begin{array}{r|rrrrr}
+1 & 1 & -5 & 5 & 5 & -6 \\
+  &   & 1 & -4 & 1 & 6 \\ \hline
+  & 1 & -4 & 1 & 6 & 0
 \end{array}
 $$
 
-Entonces, una de las factorizacioes del polinomio $$P(x) = 2x^3-3x^2-2x+3$$ sería:
+El cociente $$x^3 - 4x^2 + x + 6$$ se anula en $$x = -1$$:
 
-$$(x-1)(2x^2-x-3)$$
-
-Sabemos que el polinomio $$P(x)$$ tiene otro cero en $$(x+1)$$:
-
-$$\begin{array}{rrrr|c}
-2 & -3 & -2 & 3 & -1\\
-\hline
-\downarrow & -2 & 5 & -3 &\\
-\hline     
-2 & -5 & 3 & 0 & \\
-\downarrow & \downarrow & \downarrow & \\
-2x^2 & -5x & +3 &
+$$
+\begin{array}{r|rrrr}
+-1 & 1 & -4 & 1 & 6 \\
+   &   & -1 & 5 & -6 \\ \hline
+   & 1 & -5 & 6 & 0
 \end{array}
 $$
 
-Entonces, otra factorización del polinomio $$P(x) = 2x^3-3x^2-2x+3$$ sería:
+y el trinomio que queda es $$x^2 - 5x + 6 = (x - 2)(x - 3)$$. En total,
 
-$$(x+1)(2x^2-5x+3)$$
+$$
+\begin{aligned}
+&x^4 - 5x^3 + 5x^2 + 5x - 6 \\
+&= (x - 1)(x + 1)(x - 2)(x - 3)
+\end{aligned}
+$$
 
-Finalmente, sabemos que el polinomio $$P(x)$$ tiene otro cero en $$\left(x-\frac{3}{2}\right)$$:
+### Cuando falta un término
 
-$$\begin{array}{rrrr|c}
-2 & -3 & -2 & 3 & \frac{3}{2}\\
-\hline
-\downarrow & 3 & 0 & -3 &\\
-\hline     
-2 & 0 & -2 & 0 & \\
-\downarrow & \downarrow & \downarrow & \\
-2x^2 & -0x & -2 &
+En $$x^3 - 7x + 6$$ no hay término en $$x^2$$, así que en la tabla se escribe un 0 en su lugar. El polinomio se anula en $$x = 1$$:
+
+$$
+\begin{array}{r|rrrr}
+1 & 1 & 0 & -7 & 6 \\
+  &   & 1 & 1 & -6 \\ \hline
+  & 1 & 1 & -6 & 0
 \end{array}
 $$
 
-Entonces, la otra factorización del polinomio $$P(x) = 2x^3-3x^2-2x+3$$ sería:
+El cociente es $$x^2 + x - 6 = (x + 3)(x - 2)$$, así que $$x^3 - 7x + 6 = (x - 1)(x + 3)(x - 2)$$.
 
-$$\left(x-\frac{3}{2}\right)(2x^2-2)$$
+## Errores comunes
 
-Espero que esta guía les sea de gran utilidad para aplicar la división sintética en la factorización de polinomios de grado mayor o igual a 2.
+**Olvidar los ceros.** Si falta una potencia de $$x$$, hay que escribir un 0 en su lugar; de lo contrario, los coeficientes se desplazan y el resultado es incorrecto.
 
-## Referencias adicionales
+**Equivocarse con el signo de la raíz.** Para dividir entre $$x + 2$$ se escribe $$r = -2$$ en la tabla, porque $$x + 2 = x - (-2)$$.
 
-* [Teorema del Resto][1]
-* [Teorema del Factor][2]
-* [Regla de Ruffini][3]
+**Detenerse demasiado pronto.** $$(x - 1)(2x^2 - x - 3)$$ no es la factorización completa: el cociente todavía se factoriza.
+
+**Probar candidatos que no pueden ser raíces.** Las raíces enteras de un polinomio con coeficiente principal 1 son divisores del término independiente; probar otros números es perder el tiempo.
+
+## Ejercicios
+
+Factoriza completamente cada polinomio.
+
+1. $$x^3 - 6x^2 + 11x - 6$$
+2. $$x^3 + 2x^2 - 5x - 6$$
+3. $$x^3 - 7x - 6$$
+4. $$x^3 - 4x^2 + x + 6$$
+5. $$2x^3 - 3x^2 - 11x + 6$$
+6. $$x^3 - 3x + 2$$
+7. $$x^3 + 3x^2 - 4$$
+8. $$2x^3 + x^2 - 13x + 6$$
+9. $$x^3 - 2x^2 + x - 2$$
+10. $$x^4 + 2x^3 - 7x^2 - 8x + 12$$
+
+<details class="post-references" markdown="1">
+<summary class="post-references__toggle">Ver las soluciones</summary>
+
+1. Raíz 1; cociente $$x^2 - 5x + 6$$: $$(x - 1)(x - 2)(x - 3)$$
+2. Raíz $$-1$$; cociente $$x^2 + x - 6$$: $$(x + 1)(x - 2)(x + 3)$$
+3. Raíz $$-1$$; cociente $$x^2 - x - 6$$: $$(x + 1)(x + 2)(x - 3)$$
+4. Raíz $$-1$$; cociente $$x^2 - 5x + 6$$: $$(x + 1)(x - 2)(x - 3)$$
+5. Raíz $$-2$$; cociente $$2x^2 - 7x + 3$$: $$(x + 2)(x - 3)(2x - 1)$$
+6. Raíz 1; cociente $$x^2 + x - 2$$: $$(x - 1)^2(x + 2)$$
+7. Raíz 1; cociente $$x^2 + 4x + 4$$: $$(x - 1)(x + 2)^2$$
+8. Raíz 2; cociente $$2x^2 + 5x - 3$$: $$(x - 2)(x + 3)(2x - 1)$$
+9. Raíz 2; cociente $$x^2 + 1$$, que no se factoriza con números reales: $$(x - 2)(x^2 + 1)$$
+10. Raíces 1 y $$-2$$; queda $$x^2 + x - 6$$: $$(x - 1)(x + 2)(x - 2)(x + 3)$$
+
+</details>
+
+¿Quieres más práctica? En nuestro [generador de ejercicios de factorización](/recursos/practica-factorizacion/#division-sintetica) puedes resolver polinomios de grado 3 y 4 generados al azar, en varios niveles de dificultad, con su solución paso a paso.
 
 ## Bibliografía consultada
 
-{% bibliography --file factoring%}
-
-[1]: https://es.wikipedia.org/wiki/Teorema_del_resto
-[2]: https://es.wikipedia.org/wiki/Teorema_del_factor
-[3]: https://es.wikipedia.org/wiki/Regla_de_Ruffini
+{% bibliography --file factoring --cited %}
