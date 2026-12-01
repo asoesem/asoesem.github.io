@@ -25,7 +25,7 @@ layout: default
     
       {%if page.image %}
       <div class="page-image">
-        <img class="lazy" data-src="{{page.image | prepend: site.baseurl}}" alt="{{page.title}}" loading="lazy">
+        {% include responsive-image.html src=page.image alt=page.title loading="eager" fetchpriority="high" sizes="(max-width: 576px) 90vw, (max-width: 1024px) 70vw, 780px" %}
       </div>
       {% endif %}
     

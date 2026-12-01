@@ -15,7 +15,7 @@
             {% for author in site.authors limit:5 %}
             {% assign post_count = site.posts | where:"author", author.username %}
               <a href="{{ author.url | prepend: site.baseurl }}" class="section-authors__image">
-                <img class="lazy" data-src="{{ author.image | prepend: site.baseurl }}" alt="{{ author.name }}">
+                {% include responsive-image.html src=author.image alt=author.name sizes="auto, 128px" %}
               </a>
             {% endfor %}
             </div>

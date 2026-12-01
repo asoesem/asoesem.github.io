@@ -28,11 +28,13 @@
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-  <script id="jQuery" src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
   <script src="{{ site.baseurl }}/js/scripts.js"></script>
   <script src="{{ site.baseurl }}/js/common.js"></script>
 
-  <!-- Soporte LaTeX con MathJax -->
+  <!-- Soporte LaTeX con MathJax: solo se carga si la página contiene notación
+       matemática o si la declara con `math: true` (p. ej. páginas que generan
+       fórmulas desde JavaScript). -->
+  {% if page.math == true or content contains '\(' or content contains '\[' or content contains '$$' or content contains '\begin{' %}
   <script>
     MathJax = {
       tex: {
@@ -43,8 +45,8 @@
       },
     };
   </script>
-  <script id="Polyfill" async src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  {% endif %}
 
   {% if site.data.settings.donate.enable == true %}    
   <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>

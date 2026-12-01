@@ -14,7 +14,7 @@
             </svg>
           </div>
           {% endif %}
-          <img class="lazy" data-src="{{site.baseurl}}{{post.image}}" alt="{{post.title}}">
+          {% include responsive-image.html src=post.image alt=post.title sizes="auto, (max-width: 576px) 90vw, 180px" %}
         </a>
       </div>
       {% endif %}

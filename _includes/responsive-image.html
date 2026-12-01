@@ -1,0 +1,21 @@
+{%- comment -%}
+  Imagen con variantes WebP responsivas generadas por _scripts/optimize_images.py.
+
+  Parámetros:
+    src            ruta de la imagen original, p. ej. /images/111.jpg (obligatorio)
+    alt            texto alternativo
+    sizes          ancho que ocupa la imagen en pantalla (atributo sizes)
+    loading        "lazy" (predeterminado) o "eager"
+    fetchpriority  p. ej. "high" para la imagen principal de la página
+
+  Si la imagen no aparece en _data/images.json (por ejemplo, porque se agregó
+  sin correr el script), se usa el original sin srcset.
+{%- endcomment -%}
+{%- assign _rimg_key = include.src | remove_first: site.baseurl -%}
+{%- assign _rimg = site.data.images[_rimg_key] -%}
+{%- assign _rimg_loading = include.loading | default: "lazy" -%}
+{%- assign _rimg_prefix = site.baseurl | append: "/images/optimized/" -%}
+<img src="{{ _rimg_key | prepend: site.baseurl }}"
+  {%- if _rimg %} srcset="{{ _rimg.srcset | replace: '/images/optimized/', _rimg_prefix }}" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} alt="{{ include.alt | escape }}"
+  {%- if _rimg_loading == "lazy" %} loading="lazy"{% endif %}
+  {%- if include.fetchpriority %} fetchpriority="{{ include.fetchpriority }}"{% endif %} decoding="async">
