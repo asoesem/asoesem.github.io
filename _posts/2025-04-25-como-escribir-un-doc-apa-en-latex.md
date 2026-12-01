@@ -5,7 +5,7 @@ description: Guía sobre cómo escribir documentos en formato APA 7 usando LaTeX
 date: 2025-04-25T16:00:00-06:00
 author: edalorzo
 image: '/images/61.png'
-tags: [apa,latex]
+tags: [latex,apa]
 keywords: [LaTeX, APA 7, apa7, clase de documento, portada, documentos académicos, bibliografía]
 commissions: [cofoma]
 toc: true

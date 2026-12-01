@@ -107,9 +107,18 @@
     white-space: nowrap;
   }
 
-  // MathJax in cells: a little extra room for fractions and limits
+  // MathJax in cells: a little extra room for fractions and limits. A
+  // formula is never split across lines; a table too wide for the screen
+  // scrolls sideways instead.
   mjx-container {
     margin: 0;
+    white-space: nowrap;
+
+    // MathJax 4 marks its inline break points with <mjx-break>, which it
+    // styles with white-space: normal.
+    mjx-break {
+      white-space: nowrap;
+    }
   }
 }
 

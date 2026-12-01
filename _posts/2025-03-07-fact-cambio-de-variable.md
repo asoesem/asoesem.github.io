@@ -314,13 +314,6 @@ El cambio de variable es una técnica fundamental que:
 
 Con la práctica, identificarás rápidamente cuándo un cambio de variable puede transformar un problema complejo en uno simple y familiar.
 
-## Otros métodos de factorización:
-
-* [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
-* [Completar Cuadrados]({% post_url 2025-03-10-fact-completar-cuadrados %}).
-* [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
-* [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
-
 ## Bibliografía consultada
 
 {% bibliography --file factoring%}

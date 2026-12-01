@@ -285,13 +285,6 @@ El completado de cuadrados es una técnica fundamental que:
 
 Con la práctica, esta técnica se vuelve invaluable no solo para factorización, sino también para resolver ecuaciones cuadráticas y problemas de cálculo.
 
-## Otros métodos de factorización:
-
-* [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
-* [Cambio de Variable]({% post_url 2025-03-07-fact-cambio-de-variable %}).
-* [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
-* [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
-
 ## Bibliografía consultada
 
 {% bibliography --file factoring%}

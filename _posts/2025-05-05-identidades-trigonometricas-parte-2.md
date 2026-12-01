@@ -275,7 +275,3 @@ $$
 \end{split}
 \end{align}
 $$
-
-## Lecturas relacionadas
-
-* [Identidades Trigonométricas - Parte I]({% post_url 2025-05-05-identidades-trigonometricas-parte-1 %})
