@@ -37,10 +37,19 @@
 
   <script>
     {% if site.data.settings.color_scheme == "auto" %}
-    if (localStorage.getItem("theme") === "dark") {
-      document.documentElement.setAttribute("dark", "");
-      document.documentElement.classList.add('dark-mode');
-    }
+    // Usa la elección guardada del lector ("dark" o "light"); si no hay
+    // ninguna, sigue la preferencia del sistema operativo.
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (e) {}
+      var dark = stored ? stored === "dark"
+        : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) {
+        document.documentElement.setAttribute("dark", "");
+        document.documentElement.classList.add("dark-mode");
+      }
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    })();
     {% elsif site.data.settings.color_scheme == "light" %}
       document.documentElement.setAttribute("light", "");
       document.documentElement.classList.add('light-mode');
