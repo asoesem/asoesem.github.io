@@ -9,7 +9,6 @@ tags: [primaria]
 keywords: [bloques de base 10, valor posicional, sentido numérico, material concreto, reagrupación, suma y resta, primaria]
 commissions: [cofoma]
 toc: true
-featured: true
 ---
 
 # Entendiendo los bloques de base 10

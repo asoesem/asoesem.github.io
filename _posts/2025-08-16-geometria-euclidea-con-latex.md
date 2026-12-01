@@ -9,7 +9,6 @@ tags: [latex, geometría]
 keywords: [tkz-euclide, TikZ, LaTeX, geometría euclídea, figuras geométricas, construcciones geométricas, ejemplos de código]
 commissions: [cofoma]
 toc: false
-featured: true
 ---
 
 Esta entrada contiene decenas de ejemplos de cómo crear diagramas de geometría euclídea en LaTeX utilizando el paquete `tkz-euclide`. 

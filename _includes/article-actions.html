@@ -1,11 +1,20 @@
 {%- comment -%}
-  Botones "Guardar" y "Compartir" de un artículo (js/common.js).
-  Parámetros: url (relativa), title, compact=true (solo íconos).
-  Ocultos hasta que carga JavaScript, porque sin él no funcionan.
+  Botones "Guardar" y "Compartir" de un artículo (js/common.js) y, si el
+  artículo tiene `practice` en su front matter, el enlace "Practicar" a su
+  pestaña de práctica (p. ej. /recursos/practica-factorizacion/#inspeccion).
+  Parámetros: url (relativa), title, practice, compact=true (solo íconos).
+  Guardar y Compartir están ocultos hasta que carga JavaScript, porque sin
+  él no funcionan; Practicar es un enlace y siempre se muestra.
 {%- endcomment -%}
 {%- assign _label_class = "article-action__label" -%}
 {%- if include.compact -%}{%- assign _label_class = "article-action__label screen-reader-text" -%}{%- endif -%}
 <div class="article-actions{% if include.compact %} article-actions--compact{% endif %}">
+  {%- if include.practice and include.compact != true %}
+  <a class="article-action article-action--practice" href="{{ include.practice | relative_url }}">
+    {% include icon.html name="create-outline" %}
+    <span class="{{ _label_class }}">Practicar</span>
+  </a>
+  {%- endif %}
   <button type="button" class="article-action save-button" data-url="{{ include.url }}" aria-pressed="false" hidden>
     <span class="save-button__off">{% include icon.html name="bookmark-outline" %}</span><span class="save-button__on">{% include icon.html name="bookmark" %}</span>
     <span class="{{ _label_class }} save-button__label">Guardar</span>{% if include.compact %}<span class="screen-reader-text"> «{{ include.title | strip_html }}»</span>{% endif %}

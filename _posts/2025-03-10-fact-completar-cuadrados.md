@@ -12,6 +12,7 @@ keywords: [completar cuadrados, trinomio cuadrado perfecto, diferencia de cuadra
 commissions: [cofoma]
 archive: true
 toc: true
+practice: /recursos/practica-factorizacion/#completar-cuadrados
 ---
 
 Completar el cuadrado consiste en sumar y restar un mismo término para que una parte de la expresión se convierta en un trinomio cuadrado perfecto. Sumar y restar lo mismo no cambia el valor de la expresión, pero sí su forma: lo que queda suele ser una **diferencia de cuadrados**, que siempre se sabe factorizar {% cite precalc2019 --file factoring %}. El método sirve para cualquier trinomio de segundo grado, incluso cuando la [inspección](/articulos/fact-inspeccion) no encuentra números enteros, y para algunas expresiones de cuarto grado que ningún otro método resuelve.

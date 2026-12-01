@@ -12,6 +12,7 @@ keywords: [cambio de variable, sustitución, polinomios bicuadrados, factorizaci
 commissions: [cofoma]
 archive: true
 toc: true
+practice: /recursos/practica-factorizacion/#cambio-de-variable
 ---
 
 A primera vista, $$x^4 - 5x^2 + 4$$ no se parece a nada conocido: es de cuarto grado, y los métodos que hemos visto en esta serie trabajan con trinomios de segundo grado. Pero si observamos que $$x^4 = (x^2)^2$$, la expresión es $$(x^2)^2 - 5(x^2) + 4$$: un trinomio de segundo grado en el que el papel de la variable lo juega $$x^2$$. El cambio de variable consiste en hacer explícita esa observación, llamando $$u$$ a la expresión que se repite, para factorizar con los métodos que ya conocemos {% cite precalc2019 --file factoring %}.
