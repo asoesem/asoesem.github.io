@@ -1,0 +1,11 @@
+# Direcciones de artículos retirados o fusionados con otro. Cada una genera
+# una página que redirige a `to` (_plugins/redirects.rb). Las de los
+# recursos van en el `redirect_from` de _data/recursos.yml.
+
+- from: /articulos/factorizacion-por-factor-2
+  to: /articulos/factorizacion-por-factor-comun
+  title: Factorización por factor común
+
+- from: /factor_comun_widget.html
+  to: /recursos/practica-factorizacion/#factor-comun
+  title: Practica la factorización

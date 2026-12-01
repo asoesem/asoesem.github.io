@@ -62,3 +62,9 @@
   image: /images/recursos/charlas-numericas.png
   redirect_from:
     - /generador-charla-numerica
+
+- title: Practica la factorización
+  url: /recursos/practica-factorizacion/
+  kind: Generador
+  description: "Ejercicios de factorización generados al azar, por método y nivel de dificultad, con su solución paso a paso."
+  image: /images/recursos/practica-factorizacion.png

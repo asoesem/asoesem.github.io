@@ -186,6 +186,14 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
+// A list item that is only a formula (lists of exercises or answers) is
+// rendered by kramdown as display math: align it with its number instead
+// of centering it.
+li > mjx-container[jax][display="true"] {
+  margin: 0.25em 0;
+  text-align: left;
+}
+
 // Global table styles: kept for the tool pages (Bloom, MEP...). Tables
 // inside posts and pages use _sass/3-modules/_tables.scss.
 .table-container {
