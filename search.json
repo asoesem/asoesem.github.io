@@ -23,6 +23,20 @@ layout: null
     "keywords": {{ post.keywords | join: ", " | jsonify }},
     "tags": {{ post.tags | join: "|" | jsonify }},
     "timestamp": {{ post.date | date: "%s" | jsonify }}
+  },
+  {%- endfor %}
+  {%- for r in site.data.recursos %}
+  {%- assign search_img = site.data.images[r.image] %}
+  {
+    "title": {{ r.title | jsonify }},
+    "url": {{ r.url | relative_url | jsonify }},
+    "date": {{ r.kind | jsonify }},
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ r.image | relative_url | jsonify }}{% endif %},
+    "description": {{ r.description | jsonify }},
+    "topics": "Recursos",
+    "keywords": "",
+    "tags": "",
+    "timestamp": ""
   }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
 ]

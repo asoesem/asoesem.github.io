@@ -1,0 +1,55 @@
+# Recursos: aplicaciones, guías interactivas y generadores.
+#
+# Cada recurso es un sitio independiente en recursos/<nombre>/ (HTML, CSS y
+# JS propios, sin plantillas de Jekyll) que incluye la barra común
+# recursos/comun/barra.js para volver al sitio. Ver CLAUDE.md.
+#
+# Esta lista alimenta el catálogo /recursos/, el mapa del sitio y la
+# búsqueda. Campos:
+#   title          nombre del recurso
+#   url            dirección (termina en / si es una carpeta de recursos/)
+#   kind           tipo, se muestra en rojo sobre el nombre
+#   description    una o dos oraciones
+#   image          captura de 1200x900 en images/recursos/
+#   redirect_from  direcciones anteriores; _plugins/recursos.rb genera
+#                  páginas que redirigen de ellas a url
+#
+# Los recursos aún no migrados siguen en sus direcciones de siempre.
+
+- title: Planificador académico
+  url: /recursos/planificador/
+  kind: Aplicación
+  description: "Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué puedes matricular."
+  image: /images/recursos/planificador.png
+  redirect_from:
+    - /planificador/
+
+- title: Currículo de Matemáticas del MEP
+  url: /curriculo-mep
+  kind: Guía interactiva
+  description: "La estructura, los fundamentos y las expectativas del programa de Matemáticas del MEP para I y II Ciclo, III Ciclo y Diversificada."
+  image: /images/recursos/curriculo-mep.png
+
+- title: Taxonomía de Bloom
+  url: /taxonomia-bloom
+  kind: Guía interactiva
+  description: "La taxonomía revisada de Bloom aplicada a la enseñanza de la matemática, con un constructor de objetivos y un banco de ejemplos."
+  image: /images/recursos/taxonomia-bloom.png
+
+- title: Método de Pólya
+  url: /metodo-polya
+  kind: Guía interactiva
+  description: "Las cuatro fases del método de George Pólya para resolver problemas matemáticos: comprender, planificar, ejecutar y revisar."
+  image: /images/recursos/metodo-polya.png
+
+- title: Charlas de puntos
+  url: /generador-charla-puntos
+  kind: Generador
+  description: "Crea tarjetas de puntos para charlas de sentido numérico con estudiantes de primaria."
+  image: /images/recursos/charlas-de-puntos.png
+
+- title: Charlas numéricas
+  url: /generador-charla-numerica
+  kind: Generador
+  description: "Genera secuencias de problemas que provocan estrategias específicas de cálculo mental, para primaria y secundaria."
+  image: /images/recursos/charlas-numericas.png

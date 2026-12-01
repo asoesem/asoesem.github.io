@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador académico de matrículas · ASOESEM</title>
+<meta name="description" content="Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué cursos puedes matricular.">
+<link rel="canonical" href="https://asoesem.org/recursos/planificador/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASOESEM">
+<meta property="og:locale" content="es_CR">
+<meta property="og:title" content="Planificador académico de matrículas">
+<meta property="og:description" content="Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué cursos puedes matricular.">
+<meta property="og:url" content="https://asoesem.org/recursos/planificador/">
+<meta property="og:image" content="https://asoesem.org/images/recursos/planificador.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+
+<!-- Barra de la ASOESEM y tema claro/oscuro (común a todos los recursos). -->
+<script src="/recursos/comun/barra.js"></script>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+    // Oculta el aviso de Tailwind CDN sobre el uso en producción.
+    if (typeof console !== 'undefined' && console.warn) {
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            if (args.join(' ').includes('cdn.tailwindcss.com should not be used in production')) return;
+            originalWarn.apply(console, args);
+        };
+    }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<!-- Chosen Palette: Slate & Amber -->
+<!-- Application Structure Plan: Se diseñó una aplicación de página única con una estructura de navegación por pestañas para separar las funcionalidades clave: "Mi Avance" (el panel de control principal con selección de cursos y progreso de credenciales), "Malla Curricular" (una vista visual e interactiva del plan de estudios) y "Cursos Disponibles" (una herramienta proactiva que muestra qué matricular a continuación). Esta estructura orientada a tareas permite al usuario responder rápidamente a sus preguntas más comunes ("¿cómo voy?", "¿cuál es el plan completo?", "¿qué sigue?") de una manera intuitiva y sin salir de la página, centralizando la información que antes estaba dispersa. -->
+<!-- Visualization & Content Choices: 
+    - Progreso General: Goal: Informar. Viz: Gráfico de dona (Chart.js) para mostrar créditos aprobados vs. pendientes, y tarjetas de estadísticas. Interaction: Actualización en tiempo real al marcar cursos. Justification: Ofrece un resumen visual inmediato del avance.
+    - Malla Curricular: Goal: Organizar/Explorar. Viz: Diagrama de bloques con tarjetas de cursos (HTML/CSS con Tailwind Grid). Interaction: Clic en cursos para ver detalles en un modal, con codificación por colores (aprobado, disponible, bloqueado). Justification: Mucho más intuitivo que las listas para entender dependencias y planificar a futuro.
+    - Credenciales: Goal: Informar. Viz: Listas con barras de progreso (HTML/CSS). Interaction: Clic para ver desglose de requisitos. Justification: Automatiza el seguimiento manual, un punto de dolor clave.
+    - Cursos Disponibles: Goal: Decidir. Viz: Lista filtrable de tarjetas de cursos. Interaction: Filtros por periodo académico. Justification: Resuelve la pregunta más crítica del estudiante de manera directa y eficiente.
+    - Library/Method: Vanilla JS para toda la lógica, Tailwind para el diseño, Chart.js para el gráfico de progreso. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body>
+<asoesem-barra></asoesem-barra>
+
+<p id="error-carga" class="container mx-auto p-4 text-red-600" role="alert" hidden>No se pudo cargar el plan de estudios. Recarga la página para intentarlo de nuevo.</p>
+
+<div id="app" class="container mx-auto p-4 md:p-8">
+    
+    <header class="mb-8 text-center">
+        <h1 class="text-4xl font-bold text-slate-800">Planificador Académico de Matrículas</h1>
+        <p class="text-slate-600 mt-2">Carrera de Enseñanza de la Matemática - UNED</p>
+    </header>
+
+    <main id="main-content" class="rounded-xl shadow-lg p-6 md:p-8" style="background-color: var(--color-surface);">
+        
+        <div id="setup-section" class="mb-8">
+            <label for="plan-select" class="flex items-center text-lg font-semibold text-slate-700 mb-2">
+                <ion-icon name="school" class="text-amber-600 text-xl mr-2"></ion-icon>
+                1. Escoge Plan de Estudios:
+            </label>
+            <select id="plan-select" class="w-full max-w-md p-3 border border-slate-300 rounded-lg shadow-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+            </select>
+        </div>
+
+        <div id="app-body" class="hidden">
+            <div class="border-b border-slate-200 mb-6">
+                <nav class="-mb-px flex flex-wrap gap-1 sm:gap-6" aria-label="Tabs">
+                    <button data-tab="avance" class="tab-btn tab-active flex items-center py-3 px-2 sm:py-4 sm:px-1 border-b-2 font-medium text-xs sm:text-sm flex-1 sm:flex-initial justify-center sm:justify-start min-w-0">
+                        <ion-icon name="analytics" class="text-base mr-1 sm:mr-2 flex-shrink-0"></ion-icon>
+                        <span class="hidden sm:inline">Mi Avance</span>
+                        <span class="sm:hidden truncate">Avance</span>
+                    </button>
+                    <button data-tab="malla" class="tab-btn flex items-center py-3 px-2 sm:py-4 sm:px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium text-xs sm:text-sm flex-1 sm:flex-initial justify-center sm:justify-start min-w-0">
+                        <ion-icon name="grid" class="text-base mr-1 sm:mr-2 flex-shrink-0"></ion-icon>
+                        <span class="hidden sm:inline">Malla Curricular</span>
+                        <span class="sm:hidden truncate">Malla</span>
+                    </button>
+                    <button data-tab="disponibles" class="tab-btn flex items-center py-3 px-2 sm:py-4 sm:px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium text-xs sm:text-sm flex-1 sm:flex-initial justify-center sm:justify-start min-w-0">
+                        <ion-icon name="list" class="text-base mr-1 sm:mr-2 flex-shrink-0"></ion-icon>
+                        <span class="hidden sm:inline">Cursos Disponibles</span>
+                        <span class="sm:hidden truncate">Cursos</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div id="tab-content">
+                <div id="avance-tab" class="tab-pane">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Panel de Avance</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                        <div class="lg:col-span-1 flex flex-col items-center justify-center p-6 bg-slate-50 rounded-lg">
+                                <h3 class="flex items-center justify-center text-lg font-semibold text-slate-700 mb-4">
+                                <ion-icon name="pie-chart" class="text-amber-600 text-xl mr-2"></ion-icon>
+                                Progreso de Créditos
+                            </h3>
+                            <div class="chart-container w-full max-w-xs mx-auto h-64">
+                                <canvas id="credits-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h3 class="flex items-center text-lg font-semibold text-slate-700 mb-4">
+                                <ion-icon name="bar-chart" class="text-amber-600 text-xl mr-2"></ion-icon>
+                                Estadísticas Clave
+                            </h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                <div class="bg-slate-100 p-4 rounded-lg text-center">
+                                    <div class="flex items-center justify-center mb-2">
+                                        <ion-icon name="checkmark-circle" class="text-green-600 text-2xl"></ion-icon>
+                                    </div>
+                                    <div id="approved-courses-count" class="text-3xl font-bold text-slate-800">0</div>
+                                    <div class="text-sm text-slate-600">Cursos Aprobados</div>
+                                </div>
+                                <div class="bg-slate-100 p-4 rounded-lg text-center">
+                                    <div class="flex items-center justify-center mb-2">
+                                        <ion-icon name="trophy" class="text-green-600 text-2xl"></ion-icon>
+                                    </div>
+                                    <div id="approved-credits-count" class="text-3xl font-bold text-slate-800">0</div>
+                                    <div class="text-sm text-slate-600">Créditos Ganados</div>
+                                </div>
+                                <div class="bg-slate-100 p-4 rounded-lg text-center">
+                                    <div class="flex items-center justify-center mb-2">
+                                        <ion-icon name="library" class="text-slate-600 text-2xl"></ion-icon>
+                                    </div>
+                                    <div id="total-credits" class="text-3xl font-bold text-slate-800">0</div>
+                                    <div class="text-sm text-slate-600">Créditos del Plan</div>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h3 class="flex items-center text-lg font-semibold text-slate-700 mb-4">
+                                    <ion-icon name="ribbon" class="text-amber-600 text-xl mr-2"></ion-icon>
+                                    Progreso de Credenciales
+                                </h3>
+                                <div id="credentials-progress" class="space-y-4"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-8 mb-4">
+                        <h3 class="flex items-center text-xl font-semibold text-slate-800">
+                            <ion-icon name="checkbox" class="text-amber-600 text-2xl mr-3"></ion-icon>
+                            2. Marca los cursos que ha aprobado:
+                        </h3>
+                        <button id="reset-button" class="flex items-center px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-medium transition-colors">
+                            <ion-icon name="refresh" class="text-white text-base mr-2"></ion-icon>
+                            Volver a empezar
+                        </button>
+                    </div>
+                    <div id="courses-checklist" class="space-y-6"></div>
+                </div>
+                
+                <div id="malla-tab" class="tab-pane hidden">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Malla Curricular Interactiva</h2>
+                        <p class="text-slate-600 mb-6">Haz clic en un curso para ver sus detalles, prerrequisitos y qué cursos desbloquea.</p>
+                    
+                    <!-- Course Status Filters -->
+                    <div class="mb-6 p-4 bg-slate-50 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <ion-icon name="options" class="text-amber-600 text-lg mr-2"></ion-icon>
+                            <h3 class="text-lg font-semibold text-slate-700">Filtrar por estado:</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="filter-approved" class="status-filter sr-only">
+                                <div class="flex items-center select-none">
+                                    <div class="w-5 h-5 bg-white border-2 rounded mr-2 flex items-center justify-center checkbox-custom" data-status="approved" style="border-color: var(--status-approved);">
+                                        <ion-icon name="checkmark" class="text-sm hidden" style="color: var(--status-approved);"></ion-icon>
+                                    </div>
+                                    <div class="w-6 h-6 rounded-full mr-2 flex items-center justify-center" style="background-color: var(--status-approved);">
+                                        <ion-icon name="checkmark-circle" class="text-white text-sm"></ion-icon>
+                                    </div>
+                                    <span class="text-sm font-medium">Aprobado</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="filter-available" class="status-filter sr-only" checked>
+                                <div class="flex items-center select-none">
+                                    <div class="w-5 h-5 border-2 rounded mr-2 flex items-center justify-center checkbox-custom" data-status="available" style="background-color: var(--status-available); border-color: var(--status-available);">
+                                        <ion-icon name="checkmark" class="text-white text-sm"></ion-icon>
+                                    </div>
+                                    <div class="w-6 h-6 rounded-full mr-2 flex items-center justify-center" style="background-color: var(--status-available);">
+                                        <ion-icon name="play-circle" class="text-white text-sm"></ion-icon>
+                                    </div>
+                                    <span class="text-sm font-medium">Disponible</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="filter-locked" class="status-filter sr-only">
+                                <div class="flex items-center select-none">
+                                    <div class="w-5 h-5 bg-white border-2 rounded mr-2 flex items-center justify-center checkbox-custom" data-status="locked" style="border-color: var(--status-locked);">
+                                        <ion-icon name="checkmark" class="text-sm hidden" style="color: var(--status-locked);"></ion-icon>
+                                    </div>
+                                    <div class="w-6 h-6 rounded-full mr-2 flex items-center justify-center" style="background-color: var(--status-locked);">
+                                        <ion-icon name="lock-closed" class="text-white text-sm"></ion-icon>
+                                    </div>
+                                    <span class="text-sm font-medium">Bloqueado</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div id="curriculum-map" class="space-y-8"></div>
+                </div>
+
+                <div id="disponibles-tab" class="tab-pane hidden">
+                    <h2 class="flex items-center text-2xl font-bold text-slate-800 mb-2">
+                        <ion-icon name="school-outline" class="text-amber-600 text-3xl mr-3"></ion-icon>
+                        Asistente de Matrícula
+                    </h2>
+                    <p class="flex items-center text-slate-600 mb-6">
+                        <ion-icon name="information-circle-outline" class="text-slate-500 text-lg mr-2"></ion-icon>
+                        Estos son los cursos que puedes matricular según tu avance. Filtra por periodo para planificar. Haz click en el curso para ver más detalles.
+                    </p>
+                    <div class="mb-6">
+                        <label for="period-filter" class="flex items-center font-semibold text-slate-700">
+                            <ion-icon name="filter" class="text-amber-600 text-lg mr-2"></ion-icon>
+                            Filtrar por periodo de oferta:
+                        </label>
+                        <div id="period-filter" class="flex flex-wrap gap-2 mt-2">
+                            <button data-period="all" class="period-btn bg-amber-500 text-white px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="apps" class="text-sm mr-1"></ion-icon>
+                                Todos
+                            </button>
+                            <button data-period="q1" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
+                                I Cuatrimestre
+                            </button>
+                            <button data-period="q2" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
+                                II Cuatrimestre
+                            </button>
+                            <button data-period="q3" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
+                                III Cuatrimestre
+                            </button>
+                            <button data-period="s1" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="time" class="text-sm mr-1"></ion-icon>
+                                I Semestre
+                            </button>
+                            <button data-period="s2" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
+                                <ion-icon name="time" class="text-sm mr-1"></ion-icon>
+                                II Semestre
+                            </button>
+                        </div>
+                    </div>
+                    <div id="available-courses-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="course-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center p-4 z-50 hidden modal-backdrop">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto modal-content transform scale-95 opacity-0">
+        <div class="p-6 md:p-8">
+            <!-- Header Section -->
+            <div class="flex justify-between items-start mb-6">
+                <div class="flex items-start">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 shadow-lg">
+                        <ion-icon name="book" class="text-white text-2xl"></ion-icon>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 id="modal-course-name" class="text-2xl font-bold text-slate-800"></h3>
+                        </div>
+                        <div class="flex items-center gap-4 mb-3">
+                            <span id="modal-course-code" class="text-sm font-mono bg-slate-100 px-3 py-1 rounded-full text-slate-700"></span>
+                            <a id="modal-course-syllabus-link" href="#" target="_blank" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors" title="Descargar orientaciones académicas">
+                                <ion-icon name="download-outline" class="text-base"></ion-icon>
+                                Descargar orientaciones
+                            </a>
+                        </div>
+                        <div id="modal-course-chair" class="flex items-center gap-2 text-slate-600">
+                            <ion-icon name="business-outline" class="text-slate-500"></ion-icon>
+                            <span class="text-sm font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+                <button id="modal-close-btn" class="text-slate-400 hover:text-slate-600 text-2xl p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                    <ion-icon name="close"></ion-icon>
+                </button>
+            </div>
+
+            <!-- Quick Info Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-amber-600 text-sm font-medium">Créditos</div>
+                            <div id="modal-course-credits" class="text-2xl font-bold text-amber-800"></div>
+                        </div>
+                        <ion-icon name="star" class="text-amber-500 text-2xl"></ion-icon>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-blue-600 text-sm font-medium">Nivel</div>
+                            <div id="modal-course-level" class="text-2xl font-bold text-blue-800"></div>
+                        </div>
+                        <ion-icon name="trending-up" class="text-blue-500 text-2xl"></ion-icon>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-green-600 text-sm font-medium">Disponibilidad</div>
+                            <div id="modal-course-availability" class="text-lg font-semibold text-green-800"></div>
+                        </div>
+                        <ion-icon name="calendar-outline" class="text-green-500 text-2xl"></ion-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prerequisites Section -->
+            <div class="mb-6">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h4 class="flex items-center font-semibold text-red-700 mb-3">
+                        <ion-icon name="arrow-back-circle" class="text-red-500 text-xl mr-2"></ion-icon>
+                        Prerrequisitos (necesitas aprobar)
+                    </h4>
+                    <div id="modal-course-prerequisites" class="space-y-2 ml-7"></div>
+                </div>
+            </div>
+
+            <!-- Unlocks Section -->
+            <div class="mb-6">
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="flex items-center font-semibold text-green-700 mb-3">
+                        <ion-icon name="arrow-forward-circle" class="text-green-500 text-xl mr-2"></ion-icon>
+                        Desbloquea los siguientes cursos
+                    </h4>
+                    <div id="modal-course-unlocks" class="space-y-2 ml-7"></div>
+                </div>
+            </div>
+
+            <!-- Authorization Section -->
+            <div id="modal-course-authorization" class="mb-6 hidden">
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <h4 class="flex items-center font-semibold text-amber-700 mb-4">
+                        <ion-icon name="shield-checkmark" class="text-amber-500 text-xl mr-2"></ion-icon>
+                        Autorización requerida
+                    </h4>
+                    <div class="ml-7">
+                        <p class="text-amber-700 mb-4 text-sm">
+                            <ion-icon name="warning" class="text-amber-600 mr-2"></ion-icon>
+                            Este curso requiere autorización previa para matricular.
+                        </p>
+                        <a href="https://forms.gle/mMQis2ajYxUk9MTPA" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-lg text-sm font-medium transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <ion-icon name="document-text" class="text-white mr-2"></ion-icon>
+                            Solicitar Autorización
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="credential-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center p-4 z-50 hidden modal-backdrop">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-content transform scale-95 opacity-0">
+            <div class="p-6 md:p-8">
+            <div class="flex justify-between items-start">
+                <h3 id="modal-credential-name" class="text-2xl font-bold text-slate-800"></h3>
+                <button id="credential-modal-close-btn" class="text-slate-400 hover:text-slate-600">&times;</button>
+            </div>
+            <div class="mt-6 border-t pt-6">
+                <h4 class="font-semibold text-slate-700 mb-3">Requisitos:</h4>
+                <div id="modal-credential-rules" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirm-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center p-4 z-50 hidden modal-backdrop">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md modal-content transform scale-95 opacity-0">
+        <div class="p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800">Confirmar reinicio</h3>
+            </div>
+            <p class="text-slate-600 mb-6">¿Estás seguro de que deseas eliminar todos los cursos aprobados y volver a empezar? Esta acción no se puede deshacer.</p>
+            <div class="flex gap-3 justify-end">
+                <button id="confirm-cancel" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">Cancelar</button>
+                <button id="confirm-reset" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors">Volver a empezar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2"></script>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

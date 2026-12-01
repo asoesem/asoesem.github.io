@@ -24,9 +24,9 @@ menu_settings:
       url: "/destacados/"
     # - title: "Autores"
     #   url: "/autores/"
-    - title: "Herramientas"
+    - title: "Recursos"
       submenu:
-      - url: "/planificador/"
+      - url: "/recursos/planificador/"
         title: "Planificador"
       - url: "/curriculo-mep"
         title: "Currículo del MEP"
@@ -37,7 +37,9 @@ menu_settings:
       - url: "/generador-charla-puntos"
         title: "Charlas de puntos"
       - url: "/generador-charla-numerica"
-        title: "Charlas numéricas"  
+        title: "Charlas numéricas"
+      - url: "/recursos/"
+        title: "Todos los recursos"
     - title: "LaTeX"
       submenu:
       - url: "/comandos-latex"

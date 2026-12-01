@@ -20,6 +20,7 @@ columns:
       - { title: "Blog", url: "/blog/" }
       - { title: "Videos", url: "/videos/" }
       - { title: "Destacados", url: "/destacados/" }
+      - { title: "Recursos", url: "/recursos/" }
   - title: Contacto
     links:
       - { title: "Escríbenos", url: "/contacto/" }

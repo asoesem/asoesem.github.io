@@ -62,6 +62,16 @@ The script first standardizes cover images (the `image:` front matter of posts a
 ### Tables
 Write tables in Markdown as usual. `_plugins/tables.rb` wraps each table of a Markdown post or page in `.table-wrap` (horizontal scroll on narrow screens; `js/common.js` makes it keyboard-focusable when it overflows) and adds classes: `num` for numeric columns (right-aligned), `table--wide` for 4+ columns (up to 900px on desktop), `table--stack` for long-text tables (cards on phones, using `data-label`), `table--headless` and `is-continued` (a row followed by one whose first cell is empty, to group them). Styles: `_sass/3-modules/_tables.scss`, only for processed tables; tool pages keep the global table styles in `_base.scss`. Table headers follow Spanish sentence case too.
 
+### Resources (`recursos/`)
+Applications, interactive guides and generators live outside the blog design, each as an independent site in `recursos/<nombre>/` (its own `index.html`, CSS, JS, data and libraries). Jekyll copies those files byte for byte because they have **no front matter**: no layouts, Liquid or plugins touch them. Rules:
+- Never start a file in `recursos/` with `---` (Jekyll would process it; `_plugins/recursos.rb` warns about it). Folder or file names starting with `_` or `.` are ignored by Jekyll unless added to `include:` in `_config.yml`.
+- Each resource's `<head>` loads `<script src="/recursos/comun/barra.js"></script>` (no defer) and its `<body>` starts with `<asoesem-barra></asoesem-barra>`: a bar with the logo, "Recursos" and "Volver al sitio", plus the theme button. It applies the site's light/dark theme (`localStorage` key `theme`) before the page paints, marking `<html dark class="dark-mode">` like the site; its styles live in a shadow DOM. If the resource has `id="main-content"`, the bar adds a skip link.
+- Include title, description, canonical and `og:` tags, `lang="es"` and `/favicon.ico`. Pin CDN library versions. Use relative paths for the resource's own files.
+- Register it in `_data/recursos.yml` (title, url, kind, description, 1200x900 image in `images/recursos/`, `redirect_from` for old URLs). That list feeds the catalog `/recursos/` (`_pages/recursos.html`), the search index and the redirect pages (`_layouts/redirect.html`). The menu entries are in `_data/settings.yml`.
+- Testing: `bundle exec jekyll serve` serves the resources at their real URLs together with the site, but rebuilds the whole site on every change (~15 s). While working on a resource, serve the repository root with a plain static server (`python3 -m http.server 8000`) and open `http://localhost:8000/recursos/<nombre>/`: changes show on reload and the bar still works.
+- A resource that needs a build step (React, Vite...) commits its built output to `recursos/<nombre>/`; keep its source elsewhere.
+- Migrated so far: the Planificador (`recursos/planificador/`, its data in `curriculumdb.json`). Bloom, MEP, Pólya and the two talk generators are still Jekyll pages in `_pages/`.
+
 ### Videos
 YouTube iframes (from `video_embed` or inside content) are replaced at build time by a lightweight preview (thumbnail + play button) in `_plugins/youtube_facade.rb`; `js/common.js` loads the real player on click. Embed videos as usual with a normal `<iframe src="https://www.youtube.com/embed/...">`.
 
