@@ -2,6 +2,7 @@
 layout: post
 title: "Aprender y Enseñar Matemática en la Era de la IA"
 description: "Desde los terremotos recientes en la frontera de la investigación matemática hasta el día a día en nuestras aulas, la inteligencia artificial obliga a replantear qué significa aprender y enseñar matemática. A partir de la distinción de Richard Mayer entre retención y transferencia, la fricción creativa y el colapso del modelo evaluativo tradicional, este ensayo invita a los futuros docentes a dejar atrás la enseñanza mecánica y formar mentes con verdaderos grados de libertad en el pensamiento de orden superior."
+subtitle: "Desde los terremotos recientes en la frontera de la investigación matemática hasta el día a día en nuestras aulas, la inteligencia artificial obliga a replantear qué significa aprender y enseñar matemática."
 date: 2026-11-30T08:00:00-06:00
 author: edalorzo
 image: '/images/111.jpg'
