@@ -1095,6 +1095,54 @@
     "small": "/images/optimized/piramide-giza-jpg-480.webp",
     "large": "/images/optimized/piramide-giza-jpg-1200.webp"
   },
+  "/images/recursos/charlas-de-puntos.png": {
+    "sha1": "bb9b07fbba8b3bdf01adceac6bdbea4b5ae2fc1b",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/charlas-de-puntos-png-480.webp 480w, /images/optimized/recursos/charlas-de-puntos-png-720.webp 720w, /images/optimized/recursos/charlas-de-puntos-png-960.webp 960w, /images/optimized/recursos/charlas-de-puntos-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/charlas-de-puntos-png-480.webp",
+    "large": "/images/optimized/recursos/charlas-de-puntos-png-1200.webp"
+  },
+  "/images/recursos/charlas-numericas.png": {
+    "sha1": "c5828984a484399308c5dc96719401dc406262de",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/charlas-numericas-png-480.webp 480w, /images/optimized/recursos/charlas-numericas-png-720.webp 720w, /images/optimized/recursos/charlas-numericas-png-960.webp 960w, /images/optimized/recursos/charlas-numericas-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/charlas-numericas-png-480.webp",
+    "large": "/images/optimized/recursos/charlas-numericas-png-1200.webp"
+  },
+  "/images/recursos/curriculo-mep.png": {
+    "sha1": "bf6383517a55d7675e148a3096cabe87dff51b02",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/curriculo-mep-png-480.webp 480w, /images/optimized/recursos/curriculo-mep-png-720.webp 720w, /images/optimized/recursos/curriculo-mep-png-960.webp 960w, /images/optimized/recursos/curriculo-mep-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/curriculo-mep-png-480.webp",
+    "large": "/images/optimized/recursos/curriculo-mep-png-1200.webp"
+  },
+  "/images/recursos/metodo-polya.png": {
+    "sha1": "f7332361399acccb3d20e7e8c050bc6aeae4a71b",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/metodo-polya-png-480.webp 480w, /images/optimized/recursos/metodo-polya-png-720.webp 720w, /images/optimized/recursos/metodo-polya-png-960.webp 960w, /images/optimized/recursos/metodo-polya-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/metodo-polya-png-480.webp",
+    "large": "/images/optimized/recursos/metodo-polya-png-1200.webp"
+  },
+  "/images/recursos/planificador.png": {
+    "sha1": "4390eb70345c3520ee3ba57d6ce280a850090e4c",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/planificador-png-480.webp 480w, /images/optimized/recursos/planificador-png-720.webp 720w, /images/optimized/recursos/planificador-png-960.webp 960w, /images/optimized/recursos/planificador-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/planificador-png-480.webp",
+    "large": "/images/optimized/recursos/planificador-png-1200.webp"
+  },
+  "/images/recursos/taxonomia-bloom.png": {
+    "sha1": "a2f3754657f353cf776fe390c4dc5379a38db6a0",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/taxonomia-bloom-png-480.webp 480w, /images/optimized/recursos/taxonomia-bloom-png-720.webp 720w, /images/optimized/recursos/taxonomia-bloom-png-960.webp 960w, /images/optimized/recursos/taxonomia-bloom-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/taxonomia-bloom-png-480.webp",
+    "large": "/images/optimized/recursos/taxonomia-bloom-png-1200.webp"
+  },
   "/images/trig-dif-ident.png": {
     "sha1": "ae65a895acc23105474e9dac01f64889f71fe48d",
     "width": 548,

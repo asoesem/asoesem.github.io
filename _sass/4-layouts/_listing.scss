@@ -599,3 +599,29 @@
     margin-left: calc(40% + 14px);
   }
 }
+
+/* Catalog of resources (/recursos/, _data/recursos.yml) */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px 32px;
+  margin: 8px 0 56px;
+}
+
+.story--resource {
+  padding-top: 14px;
+  border-top: 1px solid var(--heading-font-color);
+
+  .story__image {
+    margin-bottom: 14px;
+    border: 1px solid var(--border-color);
+  }
+
+  .story__title {
+    font-size: 23px;
+  }
+
+  .story__desc {
+    font-size: 17px;
+  }
+}

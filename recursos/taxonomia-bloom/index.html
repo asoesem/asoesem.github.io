@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxonomía Revisada de Bloom — Enseñanza de la Matemática · ASOESEM</title>
+<meta name="description" content="Guía interactiva de la Taxonomía Revisada de Bloom aplicada a la enseñanza de la matemática. Tabla taxonómica, constructor de objetivos, banco de ejemplos y análisis de la relación con la inteligencia artificial.">
+<link rel="canonical" href="https://asoesem.org/recursos/taxonomia-bloom/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASOESEM">
+<meta property="og:locale" content="es_CR">
+<meta property="og:title" content="Taxonomía Revisada de Bloom — Enseñanza de la Matemática">
+<meta property="og:description" content="Guía interactiva de la Taxonomía Revisada de Bloom aplicada a la enseñanza de la matemática. Tabla taxonómica, constructor de objetivos, banco de ejemplos y análisis de la relación con la inteligencia artificial.">
+<meta property="og:url" content="https://asoesem.org/recursos/taxonomia-bloom/">
+<meta property="og:image" content="https://asoesem.org/images/recursos/taxonomia-bloom.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+
+<!-- Barra de la ASOESEM y tema claro/oscuro (común a todos los recursos). -->
+<script src="/recursos/comun/barra.js"></script>
+
+<!-- Fuentes del sitio que usan los estilos heredados. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<asoesem-barra></asoesem-barra>
+
+<main id="main-content" tabindex="-1">
+<!-- ── In-page section navigation (replaces standalone sticky nav) ── -->
+<nav class="bloom-page-nav" aria-label="Secciones de este artículo">
+  <div class="bloom-page-nav-inner">
+    <a href="#que-es"><i class="fa-solid fa-circle-question"></i> ¿Qué es?</a>
+    <a href="#tabla"><i class="fa-solid fa-table-cells"></i> Tabla Taxonómica</a>
+    <a href="#niveles"><i class="fa-solid fa-layer-group"></i> Niveles Cognitivos</a>
+    <a href="#constructor"><i class="fa-solid fa-pen-ruler"></i> Constructor de Objetivos</a>
+    <a href="#banco"><i class="fa-solid fa-list-check"></i> Banco de Objetivos</a>
+    <a href="#pot"><i class="fa-solid fa-code-compare"></i> POI / POS</a>
+    <a href="#ia"><i class="fa-solid fa-robot"></i> Bloom e IA</a>
+    <a href="#referencias"><i class="fa-solid fa-graduation-cap"></i> Referencias</a>
+  </div>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Recurso Pedagógico</div>
+    <h1>Construye objetivos de aprendizaje más poderosos</h1>
+    <p>Una guía interactiva de la Taxonomía Revisada de Bloom aplicada a la enseñanza de la matemática, para docentes en formación y en ejercicio.</p>
+    <a href="#constructor" class="hero-cta"><i class="fa-solid fa-pen-ruler" style="margin-right:.45rem"></i>Construir un objetivo</a>
+  </div>
+  <div class="hero-pyramid">
+    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:4px">
+      <span style="font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .55rem;border-radius:20px;background:var(--hot-l);color:var(--hot)">Pensamiento de Orden Superior</span>
+    </div>
+    <div class="pyramid-level pl-6">
+      <span><i class="fa-solid fa-wand-magic-sparkles" style="margin-right:.35rem;opacity:.85"></i>6. Crear</span><span>Generar · Planificar · Producir</span>
+    </div>
+    <div class="pyramid-level pl-5">
+      <span><i class="fa-solid fa-scale-balanced" style="margin-right:.35rem;opacity:.85"></i>5. Evaluar</span><span>Verificar · Criticar</span>
+    </div>
+    <div class="pyramid-level pl-4">
+      <span><i class="fa-solid fa-magnifying-glass" style="margin-right:.35rem;opacity:.85"></i>4. Analizar</span><span>Diferenciar · Organizar · Atribuir</span>
+    </div>
+    <div style="height:2px;background:var(--bloom-border-m);border-radius:2px;margin:3px 0;position:relative">
+      <span style="position:absolute;right:0;top:-8px;font-size:.65rem;color:var(--bloom-gold);background:var(--bloom-gold-l);border:1px solid rgba(201,135,43,.3);padding:.1rem .4rem;border-radius:20px">zona fronteriza</span>
+    </div>
+    <div class="pyramid-level pl-3" style="border:1.5px dashed rgba(201,135,43,.4)">
+      <span><i class="fa-solid fa-screwdriver-wrench" style="margin-right:.35rem;opacity:.85"></i>3. Aplicar</span><span>Ejecutar · Implementar</span>
+    </div>
+    <div style="height:2px;background:var(--bloom-border-m);border-radius:2px;margin:3px 0"></div>
+    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:2px">
+      <span style="font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .55rem;border-radius:20px;background:var(--lot-l);color:var(--lot)">Pensamiento de Orden Inferior</span>
+    </div>
+    <div class="pyramid-level pl-2">
+      <span><i class="fa-solid fa-lightbulb" style="margin-right:.35rem;opacity:.85"></i>2. Comprender</span><span>Interpretar · Inferir · Explicar…</span>
+    </div>
+    <div class="pyramid-level pl-1">
+      <span><i class="fa-solid fa-clock-rotate-left" style="margin-right:.35rem;opacity:.85"></i>1. Recordar</span><span>Reconocer · Recordar</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── ¿Qué es? ────────────────────────────────────────────────────── -->
+<section class="section" id="que-es">
+  <div class="section-label"><span><i class="fa-solid fa-book-open"></i> Fundamento teórico</span></div>
+  <h2>La Taxonomía Revisada: dos dimensiones</h2>
+  <p>Anderson y Krathwohl (2001) actualizaron el modelo original de Bloom transformándolo en un marco <strong>bidimensional</strong>: el tipo de conocimiento (sustantivo) y el proceso cognitivo (verbo). Todo objetivo de aprendizaje puede ubicarse en la intersección de ambas dimensiones.</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="icon-box" style="background:var(--bloom-teal-l);color:var(--bloom-teal)"><i class="fa-solid fa-layer-group"></i></div>
+      <h4>Dimensión del Conocimiento</h4>
+      <p>Clasifica <em>qué</em> aprende el estudiante. Va de lo concreto a lo abstracto: <strong>Factual</strong> (terminología, hechos específicos), <strong>Conceptual</strong> (clasificaciones, principios, teorías), <strong>Procedimental</strong> (algoritmos, técnicas, criterios) y <strong>Metacognitivo</strong> (estrategias de aprendizaje, autoconocimiento).</p>
+    </div>
+    <div class="about-card">
+      <div class="icon-box" style="background:var(--bloom-gold-l);color:var(--bloom-gold)"><i class="fa-solid fa-brain"></i></div>
+      <h4>Dimensión del Proceso Cognitivo</h4>
+      <p>Clasifica <em>cómo</em> opera el estudiante sobre ese conocimiento. Seis categorías de menor a mayor complejidad: <strong>Recordar, Comprender, Aplicar, Analizar, Evaluar</strong> y <strong>Crear</strong>. La revisión cambió la nomenclatura a verbos y elevó Crear sobre Evaluar.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon-box" style="background:var(--lv5-l);color:var(--lv5)"><i class="fa-solid fa-bullseye"></i></div>
+      <h4>Alineación curricular</h4>
+      <p>La Tabla Taxonómica permite verificar que los <em>objetivos</em>, las <em>actividades de aprendizaje</em> y las <em>evaluaciones</em> apunten a la misma celda. La desalineación es una causa frecuente de enseñanza ineficaz y evaluación injusta.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon-box" style="background:var(--lv4-l);color:var(--lv4)"><i class="fa-solid fa-compass-drafting"></i></div>
+      <h4>Aplicación en matemática</h4>
+      <p>En matemática la mayoría de currículos enfatizan el nivel <em>Recordar</em> (fórmulas, definiciones) y el nivel <em>Aplicar</em> (ejercicios). La taxonomía invita a diseñar objetivos que alcancen también los niveles de <em>Analizar, Evaluar</em> y <em>Crear</em>, promoviendo el aprendizaje significativo.</p>
+    </div>
+  </div>
+  <div class="callout-gold" style="margin-top:2rem">
+    <p class="callout-label">Hallazgo de investigación</p>
+    <p>Jurić, Mišurac y Vežić (2019) analizaron libros de texto de matemática de primaria y encontraron que <strong>únicamente los primeros cuatro niveles de la taxonomía estaban presentes</strong>; los niveles de creación y evaluación estaban completamente ausentes. La mayoría de tareas se concentraban en conocimiento factual y automatización del cálculo. Esto implica que el docente debe diseñar deliberadamente actividades y objetivos que alcancen los niveles superiores, ya que los materiales curriculares típicos no lo hacen por sí solos.</p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Tabla Taxonómica ────────────────────────────────────────────── -->
+<section class="section" id="tabla">
+  <div class="section-label"><span><i class="fa-solid fa-table-cells"></i> Herramienta visual</span></div>
+  <h2>Tabla Taxonómica Interactiva</h2>
+  <p>Cada celda representa la intersección de un tipo de conocimiento con un nivel cognitivo. Haz clic en cualquier celda para ver verbos y ejemplos matemáticos específicos.</p>
+  <div class="table-wrapper">
+    <table class="tax-table" id="taxTable">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="level-th th-1">1. Recordar</th>
+          <th class="level-th th-2">2. Comprender</th>
+          <th class="level-th th-3">3. Aplicar</th>
+          <th class="level-th th-4">4. Analizar</th>
+          <th class="level-th th-5">5. Evaluar</th>
+          <th class="level-th th-6">6. Crear</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Niveles ────────────────────────────────────────────────────── -->
+<section class="section" id="niveles">
+  <div class="section-label"><span><i class="fa-solid fa-layer-group"></i> Referencia de aula</span></div>
+  <h2>Verbos y ejemplos por nivel cognitivo</h2>
+  <p>Expande cada nivel para ver sus procesos cognitivos, verbos recomendados para objetivos matemáticos y ejemplos concretos por tipo de conocimiento.</p>
+  <div class="levels-grid" id="levelsGrid"></div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Constructor ────────────────────────────────────────────────── -->
+<section class="section" id="constructor">
+  <div class="section-label"><span><i class="fa-solid fa-pen-ruler"></i> Herramienta interactiva</span></div>
+  <h2>Constructor de Objetivos de Aprendizaje</h2>
+  <p>Selecciona el tipo de conocimiento y el nivel cognitivo que deseas trabajar. El constructor te mostrará verbos apropiados y ejemplos de objetivos matemáticos redactados correctamente.</p>
+  <div class="builder-section">
+    <div class="builder-form">
+      <div class="form-group">
+        <label>Tipo de conocimiento (sustantivo)</label>
+        <select id="selKnowledge">
+          <option value="">— Selecciona —</option>
+          <option value="factual">A. Conocimiento Factual</option>
+          <option value="conceptual">B. Conocimiento Conceptual</option>
+          <option value="procedural">C. Conocimiento Procedimental</option>
+          <option value="metacognitive">D. Conocimiento Metacognitivo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nivel cognitivo (verbo)</label>
+        <select id="selLevel">
+          <option value="">— Selecciona —</option>
+          <option value="1">1. Recordar</option>
+          <option value="2">2. Comprender</option>
+          <option value="3">3. Aplicar</option>
+          <option value="4">4. Analizar</option>
+          <option value="5">5. Evaluar</option>
+          <option value="6">6. Crear</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gen" onclick="generateObjective()"><i class="fa-solid fa-wand-magic-sparkles" style="margin-right:.45rem"></i>Generar orientaciones</button>
+    <div id="builderLevelAlert" class="builder-alert"></div>
+    <div class="builder-output" id="builderOutput" style="margin-top:1.25rem">
+      <p style="color:var(--bloom-ink-m);font-size:.9rem">Selecciona ambas dimensiones y haz clic en el botón para recibir orientaciones personalizadas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Banco de Objetivos ─────────────────────────────────────────── -->
+<section class="section" id="banco">
+  <div class="section-label"><span><i class="fa-solid fa-list-check"></i> Referencia práctica</span></div>
+  <h2>Banco de Objetivos Matemáticos</h2>
+  <p>Ejemplos de objetivos bien redactados para distintos niveles. Recuerda que un buen objetivo contiene un <em>verbo de proceso cognitivo</em> + el <em>tipo de conocimiento</em> involucrado.</p>
+  <div class="bank-tabs" id="bankTabs"></div>
+  <div id="bankContent"></div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── POI / POS ──────────────────────────────────────────────────── -->
+<section class="lot-hot-section" id="pot">
+  <div class="section-label"><span><i class="fa-solid fa-code-compare"></i> Distinción fundamental</span></div>
+  <h2>Pensamiento de Orden Inferior y de Orden Superior</h2>
+  <p style="max-width:72ch;color:var(--bloom-ink-l)">La taxonomía no solo clasifica niveles — establece una frontera crítica entre dos tipos de demanda cognitiva. Comprender esta distinción es esencial para diseñar objetivos, actividades y evaluaciones que realmente desarrollen el pensamiento matemático.</p>
+
+  <div class="lot-hot-grid">
+    <div class="lh-card lot">
+      <span class="lh-badge">POI — Pensamiento de Orden Inferior</span>
+      <h3>Recordar · Comprender</h3>
+      <p>Implica operar con información o procedimientos que el estudiante <strong>ya conoce y ha practicado</strong>. El camino a la solución es predecible: se aplica un algoritmo conocido, se recupera información memorizada, o se usa un procedimiento tal como fue enseñado.</p>
+      <p style="margin-top:.6rem;font-size:.82rem;color:var(--bloom-ink-m);font-style:italic">Ejemplo en álgebra: Simplificar 3x − 7y + 5 − x + 8y siguiendo los pasos practicados en clase.</p>
+      <div class="lh-levels">
+        <span class="lh-level-chip">1. Recordar</span>
+        <span class="lh-level-chip">2. Comprender</span>
+      </div>
+    </div>
+    <div class="lh-card hot">
+      <span class="lh-badge">POS — Pensamiento de Orden Superior</span>
+      <h3>Analizar · Evaluar · Crear</h3>
+      <p>Implica que <strong>no existe un algoritmo enseñado</strong> para resolver la tarea, o que el estudiante debe aplicar conocimientos en un contexto o situación genuinamente nueva o no practicada. Requiere razonamiento, juicio o producción original.</p>
+      <p style="margin-top:.6rem;font-size:.82rem;color:var(--bloom-ink-m);font-style:italic">Ejemplo en álgebra: Para 2x² − bx + 3, ¿qué valores enteros de b hacen que la ecuación sea factorizable? Razona y justifica.</p>
+      <div class="lh-levels">
+        <span class="lh-level-chip">4. Analizar</span>
+        <span class="lh-level-chip">5. Evaluar</span>
+        <span class="lh-level-chip">6. Crear</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="familiarity-box">
+    <h4>El criterio de familiaridad: la clave que los docentes suelen omitir</h4>
+    <p>Thompson (2008) encontró que el factor decisivo para distinguir POI de POS no es la dificultad del problema ni la cantidad de pasos, sino el <strong>grado de familiaridad del estudiante con el procedimiento o la situación</strong>. Bloom lo estableció con claridad desde 1956: <em>un ítem no es de nivel Aplicar o superior si el estudiante solo necesita recordar cómo resolvió un problema idéntico en clase, aunque cambien los números.</em></p>
+    <div class="familiarity-test">
+      <div class="ft-col lot">
+        <strong>Es POI si…</strong>
+        El estudiante fue enseñado el algoritmo específico para esta situación. El camino es conocido; solo cambian los datos. No se requiere justificación ni explicación del razonamiento. Hay una única respuesta posible y un único método esperado.
+      </div>
+      <div class="ft-col hot">
+        <strong>Es POS si…</strong>
+        No se enseñó un algoritmo para esta situación específica. El estudiante debe decidir qué conocimiento aplicar y cómo. Se requiere justificación, explicación o prueba del razonamiento. Puede haber más de una solución o más de un enfoque válido.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem">
+    <p style="font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bloom-ink-m);font-weight:500;margin-bottom:.75rem">Nivel Aplicar: la zona fronteriza</p>
+    <div class="callout-frontier">
+      <p style="font-size:.9rem;color:var(--bloom-ink-l);line-height:1.65">El nivel <strong style="color:var(--bloom-ink)">Aplicar</strong> es ambivalente: puede ser POI o POS según el contexto. Si el estudiante aplica un procedimiento ya practicado en una situación familiar (ejecutar), es POI. Si aplica ese mismo procedimiento en un contexto genuinamente nuevo que no ha visto antes (implementar), se convierte en POS. Esta distinción es la que más frecuentemente se malinterpreta: muchos docentes clasifican como POS cualquier ejercicio con múltiples pasos o que parezca difícil, cuando en realidad sigue siendo POI si el procedimiento fue enseñado y practicado con situaciones similares (Thompson, 2008).</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem">
+    <p style="font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bloom-ink-m);font-weight:500;margin-bottom:.75rem">Errores de interpretación más comunes en docentes de matemática</p>
+    <div class="misconceptions-grid">
+      <div class="mc-card">
+        <div class="mc-label">Error 1</div>
+        <h4>Confundir dificultad con orden superior</h4>
+        <p>Un problema algorítmico puede ser muy difícil y seguir siendo POI. La complejidad computacional no determina el nivel cognitivo; lo determina la familiaridad con el procedimiento.</p>
+      </div>
+      <div class="mc-card">
+        <div class="mc-label">Error 2</div>
+        <h4>Contar pasos para clasificar</h4>
+        <p>Que un problema requiera tres o más pasos no lo convierte en POS. Si cada paso fue enseñado y practicado, el proceso completo sigue siendo POI, independientemente de cuántos pasos tome.</p>
+      </div>
+      <div class="mc-card">
+        <div class="mc-label">Error 3</div>
+        <h4>Clasificar por el tema ("matemática avanzada = POS")</h4>
+        <p>El cálculo, el álgebra lineal o la estadística inferencial pueden evaluarse a nivel POI si solo se pide aplicar fórmulas conocidas. El tema en sí no determina el nivel cognitivo del objetivo.</p>
+      </div>
+      <div class="mc-card">
+        <div class="mc-label">Error 4</div>
+        <h4>Malinterpretar "evaluar" como "calcular un valor"</h4>
+        <p>Thompson (2008) documentó que muchos docentes interpretan Evaluar (nivel 5) como "encontrar el valor de una expresión", cuando en la taxonomía significa emitir un juicio fundamentado en criterios explícitos.</p>
+      </div>
+      <div class="mc-card">
+        <div class="mc-label">Error 5</div>
+        <h4>Creer que pedir "explica" garantiza POS</h4>
+        <p>Agregar "explica cómo lo resolviste" a un procedimiento ya practicado no eleva automáticamente el nivel cognitivo. La explicación es POS solo si el razonamiento mismo es no algorítmico o la situación es desconocida.</p>
+      </div>
+      <div class="mc-card">
+        <div class="mc-label">Dato investigativo</div>
+        <h4>El 55% de los ítems mal clasificados</h4>
+        <p>Thompson (2008) encontró que el 55% de los ítems que los docentes etiquetaron como POS eran en realidad POI. Reconocer esta tendencia es el primer paso para corregirla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Bloom e IA ─────────────────────────────────────────────────── -->
+<section class="ai-section" id="ia">
+  <div class="section-label"><span><i class="fa-solid fa-robot"></i> Contexto contemporáneo</span></div>
+  <h2>La Taxonomía de Bloom en la era de la IA</h2>
+  <p style="max-width:72ch;color:var(--bloom-ink-l)">La IA generativa puede realizar con facilidad muchas tareas de los niveles inferiores de la taxonomía. Esto no hace obsoletos esos niveles, pero sí transforma el rol del docente: el foco debe desplazarse hacia las habilidades que son distintivamente humanas y hacia el diseño de objetivos donde la IA sea un complemento, no un sustituto del aprendizaje.</p>
+
+  <div class="callout-gold" style="margin-top:1.5rem">
+    <p class="callout-label">Principio orientador</p>
+    <p>Oregon State University (2024) propone usar la taxonomía como brújula para identificar qué habilidades son <strong>distintivamente humanas</strong> y cuáles pueden ser complementadas por la IA. No se trata de prohibir ni de permitir sin criterio, sino de <strong>diseñar deliberadamente</strong> cómo la IA apoya el proceso sin reemplazar el aprendizaje que le corresponde al estudiante.</p>
+  </div>
+
+  <div style="overflow-x:auto;margin-top:2rem">
+    <table class="ai-level-table">
+      <thead>
+        <tr>
+          <th>Nivel</th>
+          <th>Habilidad humana distintiva en matemática</th>
+          <th>Qué puede hacer la IA como complemento</th>
+          <th>Cómo usar la IA en objetivos matemáticos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ai-level-row r6">
+          <td>6. Crear</td>
+          <td>Formular problemas originales desde la experiencia vivida; generar demostraciones propias; diseñar modelos matemáticos para situaciones reales inéditas; aplicar intuición, reflexión y juicio creativo</td>
+          <td>Sugerir variantes de un problema; generar contraejemplos; crear representaciones visuales de borradores del estudiante; ofrecer retroalimentación sobre coherencia interna</td>
+          <td><ul><li>El estudiante propone el problema; la IA genera una versión alternativa para comparar</li><li>El estudiante diseña una demostración; la IA verifica la notación y señala posibles vacíos lógicos</li><li>El estudiante evalúa si el resultado de la IA es correcto o incorrecto</li></ul></td>
+        </tr>
+        <tr class="ai-level-row r5">
+          <td>5. Evaluar</td>
+          <td>Reflexión metacognitiva; ponderar consecuencias éticas de modelos matemáticos; situar resultados en contexto disciplinar completo; emitir juicios holísticos con criterios propios</td>
+          <td>Identificar pros y contras de métodos alternativos; elaborar rúbricas de evaluación como punto de partida; contrastar soluciones según criterios explícitos</td>
+          <td><ul><li>La IA genera dos soluciones distintas; el estudiante justifica cuál es más eficiente y por qué</li><li>La IA propone una rúbrica; el estudiante la revisa, critica y mejora</li><li>El estudiante evalúa si una demostración producida por la IA es válida</li></ul></td>
+        </tr>
+        <tr class="ai-level-row r4">
+          <td>4. Analizar</td>
+          <td>Pensar crítica y creativamente dentro de los dominios cognitivo y afectivo; justificar análisis con profundidad y claridad; detectar sesgos y falacias en argumentos matemáticos</td>
+          <td>Comparar y contrastar datos en contextos bien definidos; inferir tendencias; computar; interpretar y relacionar con problemas reales; predecir resultados</td>
+          <td><ul><li>La IA procesa un conjunto de datos; el estudiante interpreta el significado matemático y las limitaciones</li><li>El estudiante analiza si la solución de la IA contiene errores de razonamiento</li><li>La IA visualiza una función; el estudiante analiza sus propiedades a partir de la gráfica</li></ul></td>
+        </tr>
+        <tr class="ai-level-row r3">
+          <td>3. Aplicar</td>
+          <td>Operar, ejecutar y experimentar en situaciones reales; aplicar creatividad e imaginación humana al desarrollo de ideas y soluciones; trabajar con herramientas físicas y contextos vividos</td>
+          <td>Usar un proceso o método para resolver una consulta cuantitativa o cualitativa; ayudar al estudiante a identificar dónde cometió un error al resolver un problema</td>
+          <td><ul><li>El estudiante resuelve el problema; usa la IA para verificar los pasos y localizar el error específico</li><li>La IA aplica un método conocido; el estudiante adapta el procedimiento a una situación con condiciones distintas</li><li>Cuidado: si la IA hace todo el procedimiento, el estudiante pierde la oportunidad de practicar la ejecución</li></ul></td>
+        </tr>
+        <tr class="ai-level-row r2">
+          <td>2. Comprender</td>
+          <td>Contextualizar respuestas con consideraciones éticas, morales o emocionales; seleccionar información relevante con criterio propio; explicar la significancia en un contexto amplio</td>
+          <td>Describir un concepto con otras palabras; reconocer un ejemplo relacionado; traducir entre representaciones (verbal, simbólica, gráfica)</td>
+          <td><ul><li>El estudiante explica con sus propias palabras; la IA ofrece una formulación alternativa para comparar</li><li>La IA traduce un enunciado a lenguaje algebraico; el estudiante verifica si la traducción es fiel al contexto</li><li>El estudiante selecciona cuál explicación de la IA es más precisa y fundamenta por qué</li></ul></td>
+        </tr>
+        <tr class="ai-level-row r1">
+          <td>1. Recordar</td>
+          <td>Recordar información en situaciones donde la tecnología no está disponible; construir fluidez conceptual que soporte el pensamiento superior</td>
+          <td>Recuperar información factual; listar posibles respuestas; definir términos; construir cronologías o líneas de tiempo básicas</td>
+          <td><ul><li>Usar la IA como glosario interactivo o generador de tarjetas de estudio</li><li>La IA genera un quiz de términos; el estudiante lo usa para autoevaluación antes de una clase</li><li>No evaluar solo con tareas que la IA puede completar trivialmente (definir, listar, enunciar)</li></ul></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <p style="font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bloom-ink-m);font-weight:500;margin-bottom:.75rem">Advertencias para el diseño de objetivos</p>
+    <div class="ai-warning-grid">
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--bloom-gold-l)"><i class="fa-solid fa-arrow-up-wide-short" style="color:var(--bloom-gold)"></i></div>
+        <h4>La IA invierte la jerarquía tradicional</h4>
+        <p>Rivers y Holland (2023) proponen que la IA efectivamente invierte la jerarquía de Bloom: ejecuta con facilidad tareas de los niveles 1–3, pero tiene dificultades genuinas con los niveles 4–6. Esto significa que los objetivos de orden superior protegen el aprendizaje humano de ser reemplazado.</p>
+      </div>
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--lv3-l)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--lv3)"></i></div>
+        <h4>En matemática: la IA falla en exactitud</h4>
+        <p>Pham et al. (2024) encontraron que más de 1 de cada 10 preguntas generadas por IA en matemáticas eran incorrectas o inapropiadas. Los docentes deben entrenar a los estudiantes para verificar críticamente cualquier solución matemática producida por IA.</p>
+      </div>
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--lv1-l)"><i class="fa-solid fa-chart-bar" style="color:var(--lv1)"></i></div>
+        <h4>Aplicar tiene el menor impacto cuando la IA lo hace</h4>
+        <p>Un estudio de 2024 con estudiantes de primaria encontró que el nivel Aplicar mostró la influencia más baja cuando la IA resolvía las tareas. Si el estudiante no ejecuta el procedimiento matemático, no desarrolla la habilidad.</p>
+      </div>
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--lv5-l)"><i class="fa-solid fa-shuffle" style="color:var(--lv5)"></i></div>
+        <h4>La IA confunde niveles al generar ítems</h4>
+        <p>Las plataformas de IA etiquetan incorrectamente los niveles cognitivos con frecuencia — por ejemplo, tratan "comparar y contrastar" como Comprender en lugar de Analizar. No delegar a la IA la clasificación final de los objetivos.</p>
+      </div>
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--bloom-teal-l)"><i class="fa-solid fa-lock" style="color:var(--bloom-teal)"></i></div>
+        <h4>La comprensión real no puede delegarse</h4>
+        <p>La comprensión genuina implica juicio, reflexión y construcción de significado desde la experiencia vivida — capacidades humanas ausentes en la IA. Si un objetivo puede cumplirse completamente con IA sin aprendizaje real, el objetivo necesita ser rediseñado.</p>
+      </div>
+      <div class="ai-warn-card">
+        <div class="aw-icon" style="background:var(--lv2-l)"><i class="fa-solid fa-layer-group" style="color:var(--lv2)"></i></div>
+        <h4>La IA como andamiaje, no como autor</h4>
+        <p>El rol pedagógico apropiado de la IA es de <em>andamiaje</em>: apoya el proceso del estudiante, ofrece retroalimentación inmediata y genera variantes para explorar — pero el razonamiento, la creación y el juicio deben seguir siendo del estudiante.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <p style="font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bloom-ink-m);font-weight:500;margin-bottom:.75rem">Principios para redactar objetivos matemáticos en la era de la IA</p>
+    <div class="design-cards">
+      <div class="design-card">
+        <h4>Pregúntate: ¿puede la IA cumplir este objetivo sin aprendizaje humano?</h4>
+        <p>Si la respuesta es sí, el objetivo probablemente sea solo POI (niveles 1–2). Considera añadir una capa de análisis, evaluación o creación que exija razonamiento propio.</p>
+      </div>
+      <div class="design-card">
+        <h4>Diseña tareas donde la IA sea materia prima, no autor final</h4>
+        <p>El estudiante recibe un resultado de IA y debe criticarlo, corregirlo, ampliarlo o compararlo con su propia solución. Esto activa los niveles 4 y 5 de la taxonomía.</p>
+      </div>
+      <div class="design-card">
+        <h4>Incluye el criterio de novedad en los objetivos de Aplicar</h4>
+        <p>Especifica explícitamente que la situación es nueva para el estudiante. Esto convierte un objetivo de POI en POS y dificulta que la IA resuelva la tarea en lugar del estudiante.</p>
+      </div>
+      <div class="design-card">
+        <h4>Diseña para la verificación, no solo para la producción</h4>
+        <p>Objetivos del tipo "verifica si la solución de la IA es correcta y corrige los errores" activan el nivel Evaluar, desarrollan pensamiento crítico y resisten la delegación automática a la IA.</p>
+      </div>
+      <div class="design-card">
+        <h4>Usa el nivel Crear para anclar la autenticidad</h4>
+        <p>Pide al estudiante que genere los datos, el problema, la demostración o el modelo. La IA puede sugerir variantes, pero la idea original debe ser del estudiante.</p>
+      </div>
+      <div class="design-card">
+        <h4>Evalúa el proceso, no solo el producto</h4>
+        <p>En entornos con IA disponible, los objetivos que evalúan el razonamiento documentado, las decisiones tomadas y las justificaciones dadas son más resistentes al reemplazo que los que solo evalúan la respuesta final.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-teal" style="margin-top:2rem">
+    <p class="callout-label">Ejemplo de transformación de un objetivo en el contexto de IA</p>
+    <div class="transform-grid">
+      <div>
+        <p class="t-label before">OBJETIVO ORIGINAL (vulnerable a delegación)</p>
+        <p class="transform-box before">"Resolver un sistema de ecuaciones lineales 3×3 usando el método de Gauss-Jordan."</p>
+        <p class="transform-note">Una IA puede ejecutar este procedimiento completo. Si el estudiante copia el resultado, el objetivo queda vacío.</p>
+      </div>
+      <div>
+        <p class="t-label after">OBJETIVO REDISEÑADO (resistente a delegación)</p>
+        <p class="transform-box after">"Dada la solución de un sistema 3×3 generada por una herramienta de IA, identificar en qué paso el procedimiento contiene un error, corregirlo y justificar por qué el paso original es incorrecto."</p>
+        <p class="transform-note">Activa niveles 4 y 5. La IA apoya como generadora del material; el razonamiento crítico es del estudiante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Referencias ────────────────────────────────────────────────── -->
+<section class="section" id="referencias">
+  <div class="section-label"><span><i class="fa-solid fa-graduation-cap"></i> Fuentes académicas</span></div>
+  <h2>Referencias bibliográficas</h2>
+  <div class="ref-list">
+    <div class="ref-item">Anderson, L. W. (Ed.), Krathwohl, D. R. (Ed.), Airasian, P. W., Cruikshank, K. A., Mayer, R. E., Pintrich, P. R., Raths, J., &amp; Wittrock, M. C. (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</em> (Complete edition). New York: Longman.</div>
+    <div class="ref-item">Bloom, B. S. (Ed.), Engelhart, M. D., Furst, E. J., Hill, W. H., &amp; Krathwohl, D. R. (1956). <em>Taxonomy of educational objectives: The classification of educational goals. Handbook I: Cognitive domain</em>. New York: David McKay.</div>
+    <div class="ref-item">Heer, R. (2015). <em>A model of learning objectives: Based on A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</em>. Ames, IA: Center for Excellence in Learning and Teaching, Iowa State University.</div>
+    <div class="ref-item">Jurić, J., Mišurac, I., &amp; Vežić, I. (2019). Task structure by Bloom taxonomy in the mathematics textbooks of lower elementary classes. <em>Školski vjesnik, 68</em>(2), 488-507.</div>
+    <div class="ref-item">Krathwohl, D. R. (2002). A revision of Bloom's taxonomy: An overview. <em>Theory Into Practice, 41</em>(4), 212-218.</div>
+    <div class="ref-item">Mayer, R. E. (2002). Rote versus meaningful learning. <em>Theory Into Practice, 41</em>(4), 226-232.</div>
+    <div class="ref-item">Oregon State University Ecampus. (2024). <em>Bloom's taxonomy revisited</em> (Versión 2.0). Corvallis, OR: Oregon State University.</div>
+    <div class="ref-item">Pham Van Long, P., Vu, D. A., Hoang, N. M., Do, X. L., &amp; Luu, A. T. (2024). ChatGPT as a math questioner? Evaluating ChatGPT on generating pre-university math questions. En <em>Proceedings of the 39th ACM/SIGAPP Symposium on Applied Computing</em> (SAC '24). New York: ACM. https://doi.org/10.48550/arXiv.2312.01661</div>
+    <div class="ref-item">Pintrich, P. R. (2002). The role of metacognitive knowledge in learning, teaching, and assessing. <em>Theory Into Practice, 41</em>(4), 219-225.</div>
+    <div class="ref-item">Raths, J. (2002). Improving instruction. <em>Theory Into Practice, 41</em>(4), 233-237.</div>
+    <div class="ref-item">Rivers, C., &amp; Holland, A. (2023, 12 de octubre). How can ChatGPT intersect with Bloom's taxonomy? <em>Times Higher Education Campus</em>.</div>
+    <div class="ref-item">Shorser, L. (s.f.). <em>Bloom's taxonomy interpreted for mathematics</em>. Toronto: Department of Mathematics, University of Toronto.</div>
+    <div class="ref-item">Thompson, T. (2008). Mathematics teachers' interpretation of higher-order thinking in Bloom's taxonomy. <em>International Electronic Journal of Mathematics Education, 3</em>(2), 96-109.</div>
+    <div class="ref-item">Zaphir, L., Lodge, J. M., Lisec, J., McGrath, D., &amp; Khosravi, H. (2024). <em>How critically can an AI think? A framework for evaluating the quality of thinking of generative artificial intelligence</em>. Preprint, arXiv:2406.14769.</div>
+  </div>
+</section>
+
+<!-- ── Modal overlay ───────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="modal-verbs" id="modalVerbs"></div>
+    <div class="modal-examples">
+      <h4>Ejemplos de objetivos matemáticos</h4>
+      <div id="modalExamples"></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

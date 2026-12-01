@@ -1,0 +1,19 @@
+<!doctype html>
+{%- comment -%}
+  Redirección a page.redirect_to (páginas generadas por _plugins/recursos.rb).
+  Conserva la consulta y el fragmento de la dirección anterior.
+{%- endcomment -%}
+{%- assign _to = page.redirect_to | relative_url -%}
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }} · {{ site.data.settings.title }}</title>
+  <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ _to }}">
+  <script>location.replace({{ _to | jsonify }} + location.search + location.hash);</script>
+</head>
+<body>
+  <p>{{ page.title }} ahora está en <a href="{{ _to }}">{{ page.redirect_to | absolute_url }}</a>.</p>
+</body>
+</html>

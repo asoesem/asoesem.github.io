@@ -1,0 +1,30 @@
+---
+layout: default
+title: Recursos
+description: Aplicaciones, guías interactivas y generadores para estudiantes y docentes de matemática.
+permalink: /recursos/
+image: /images/recursos/planificador.png
+---
+{%- comment -%}
+  Catálogo de recursos, a partir de _data/recursos.yml. Cada recurso es un
+  sitio independiente (recursos/<nombre>/); al abrirlo se sale del diseño
+  del blog, y su barra superior permite volver.
+{%- endcomment -%}
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description %}
+
+  <div class="resource-grid">
+    {% for r in site.data.recursos %}
+    <article class="story story--resource">
+      <a class="story__link" href="{{ r.url | relative_url }}">
+        {% if r.image %}<span class="story__image">{% include responsive-image.html src=r.image alt="" sizes="(max-width: 576px) 100vw, (max-width: 1024px) 50vw, 380px" %}</span>{% endif %}
+        <div class="story__text">
+          {% if r.kind %}<span class="story__category">{{ r.kind }}</span>{% endif %}
+          <h2 class="story__title">{{ r.title }}</h2>
+          <span class="story__desc">{{ r.description }}</span>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</div>
