@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ¿Qué son las Normas APA?
+title: "¿Qué son las normas APA?"
 description: Resumen de las principales disposiones de las Normas APA 7.
 date: 2024-03-29T18:00:00-06:00
 author: sebas

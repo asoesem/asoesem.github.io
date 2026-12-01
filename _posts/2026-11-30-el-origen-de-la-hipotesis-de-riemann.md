@@ -1,13 +1,13 @@
 ---
 layout: post
-title: El Origen de la Hipótesis de Riemann
+title: "El origen de la hipótesis de Riemann"
 description: "La Hipótesis de Riemann estuvo 167 años sin resolver. Durante décadas, nadie pudo demostrar más del 41% de los ceros de la función zeta en la línea crítica. En 2026, con ayuda de una inteligencia artificial (Claude, de Anthropic), ese número llegó a 67% y luego apareció una demostración completa."
 date: 2026-11-30T09:00:00-06:00
 author: edalorzo
 image: '/images/141.jpg'
 video_embed: https://www.youtube.com/embed/18uhGgxFDVo?si=HiJrd0qjRG4Y76Yu
+tags: [historia, teoría de números]
 featured: true
-tags: [historia,números primos]
 ---
 
 La Hipótesis de Riemann estuvo 167 años sin resolver. Durante décadas, nadie pudo demostrar más del 41% de los ceros de la función zeta en la línea crítica. En 2026, con ayuda de una inteligencia artificial (Claude, de Anthropic), ese número llegó a 67% y luego apareció una demostración completa.

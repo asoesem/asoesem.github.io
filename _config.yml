@@ -18,15 +18,11 @@ locale: "es_CR"
 markdown: kramdown
 permalink: /:title
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-scholar
   - jekyll-toc
   - jekyll-figure
   - jekyll-mermaid
-
-paginate: 10
-paginate_path: "/blog/page/:num"
 
 timezone: "America/Costa_Rica"
 

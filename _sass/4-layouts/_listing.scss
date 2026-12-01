@@ -1,0 +1,183 @@
+/* ---------------------------------------------------------------
+   Listing pages (topics, blog, featured, videos, commissions,
+   authors), in the style of The Economist's section pages.
+   --------------------------------------------------------------- */
+.listing {
+  padding-top: 40px;
+  padding-bottom: 56px;
+
+  @media (max-width: $mobile) {
+    padding-top: 24px;
+  }
+}
+
+.listing-header {
+  max-width: 760px;
+  margin-bottom: 24px;
+
+  .listing-header__title {
+    margin: 0 0 10px;
+    font-family: $article-sans-font-family;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--heading-font-color);
+
+    @media (max-width: $mobile) {
+      font-size: 34px;
+    }
+  }
+
+  .listing-header__description {
+    margin: 0 0 8px;
+    font-family: $article-font-family;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--text-color);
+
+    @media (max-width: $mobile) {
+      font-size: 18px;
+    }
+  }
+
+  .listing-header__count {
+    margin: 0;
+    font-family: $article-sans-font-family;
+    font-size: 14px;
+    color: var(--text-alt-color);
+  }
+}
+
+// The list itself reuses the home page's two-column stories (.story-columns)
+.listing .story-columns {
+  border-top: 1px solid var(--heading-font-color);
+}
+
+.story[hidden] {
+  display: none;
+}
+
+.post-list__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.post-list__button {
+  padding: 12px 28px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--heading-font-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .2s ease;
+
+  &:hover {
+    background-color: var(--background-alt-color);
+  }
+}
+
+.listing-footer {
+  margin-top: 24px;
+}
+
+/* Topic index (/temas/) */
+.topic-index {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--heading-font-color);
+
+  @media (max-width: $desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.topic-index__item {
+  padding: 20px 24px 24px 0;
+  border-bottom: 1px solid var(--border-color);
+
+  @media (max-width: $mobile) {
+    padding-right: 0;
+  }
+
+  .topic-index__title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 6px;
+    font-family: $article-sans-font-family;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-alt-color);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .topic-index__description {
+    margin: 0 0 10px;
+    font-family: $article-font-family;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--text-alt-color);
+  }
+
+  .topic-index__posts {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 6px 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    a {
+      font-family: $heading-font-family;
+      font-size: 16px;
+      line-height: 1.3;
+      color: var(--heading-font-color);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .topic-index__more {
+    font-family: $article-sans-font-family;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--heading-font-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# Temas del sitio. La clave es la etiqueta tal como se escribe en el front
+# matter de los artículos (en minúscula). Cada tema tiene su página en
+# /temas/<nombre-sin-tildes>/, generada por _plugins/topic_pages.rb.
+#
+#   name:        nombre para mostrar (si se omite, la etiqueta con mayúscula inicial)
+#   description: una frase que describe el tema (aparece bajo el título)
+#   aliases:     etiquetas antiguas que ahora forman parte de este tema; sus
+#                URLs viejas (/tags/?tag=...) redirigen aquí
+
+apa:
+  name: APA
+  description: Las normas APA para citar y presentar trabajos académicos, con atención especial a las particularidades de los textos matemáticos.
+
+cálculo:
+  description: Límites, derivadas y los fundamentos del cálculo diferencial, con demostraciones y ejemplos desarrollados paso a paso.
+  aliases: [calculo, talleres]
+
+cursos:
+  description: Experiencias y consejos para llevar los cursos de la carrera de Enseñanza de la Matemática en la UNED.
+
+didáctica:
+  description: Estrategias, actividades y recursos para enseñar matemática en el aula y seguir formándose como docente.
+  aliases: [pedagogía]
+
+factorización:
+  description: Las técnicas para factorizar polinomios, explicadas con ejemplos resueltos, desde el factor común hasta la división sintética.
+  aliases: [álgebra]
+
+geometría:
+  description: La geometría euclídea y las no euclidianas, su historia y cómo construir y representar figuras.
+
+historia:
+  description: Las historias detrás de las ideas matemáticas, de quiénes las concibieron, cómo surgieron y por qué importan.
+
+inteligencia artificial:
+  description: El impacto de la inteligencia artificial en la enseñanza y el aprendizaje de la matemática, y cómo aprovecharla en el aula.
+  aliases: [tecnología, educación]
+
+latex:
+  name: LaTeX
+  description: Cómo escribir matemática con LaTeX, desde fórmulas y documentos académicos hasta figuras geométricas y su uso en los foros de la UNED.
+
+matrícula:
+  description: Guías y consejos para el proceso de matrícula y la elección de cursos en la UNED.
+
+noticias:
+  description: Novedades, proyectos y comunicados de la Asociación.
+  aliases: [proyectos]
+
+opinión:
+  description: Ensayos y artículos de opinión sobre la enseñanza y el aprendizaje de la matemática.
+
+precálculo:
+  description: El álgebra y las funciones que preparan el camino hacia el cálculo, con explicaciones y ejercicios resueltos.
+
+primaria:
+  description: Actividades y recursos para desarrollar el sentido numérico y el pensamiento matemático en primaria.
+
+reglamentos:
+  description: El estatuto y los reglamentos que rigen el funcionamiento de la Asociación.
+
+secundaria:
+  description: Recursos y actividades para la enseñanza de la matemática en secundaria.
+
+teoría de números:
+  description: La divisibilidad, las congruencias, las ecuaciones diofánticas y los números primos.
+  aliases: [teoría números, números primos]
+
+trigonometría:
+  description: Las identidades trigonométricas y sus demostraciones, explicadas de forma visual.

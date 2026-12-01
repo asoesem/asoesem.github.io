@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Estatuto Oficial de la Asociación
+title: "Estatuto oficial de la Asociación"
 description: Estatuto oficiales de la Asociación de Estudiantes de la Carrera de Enseñanza de la Matemática de la UNED.
 date: 2023-09-08 12:00:00
 author: axell

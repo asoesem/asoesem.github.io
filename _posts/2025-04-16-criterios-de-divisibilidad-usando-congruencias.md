@@ -5,7 +5,7 @@ description: Se presentan los criterios de divisibilidad del 1 al 19 usando cong
 date: 2025-04-16T15:00:00-00:00
 author: axell
 image: '/images/136.jpg'
-tags: [teoría números]
+tags: [teoría de números]
 featured: true
 ---
 

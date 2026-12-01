@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Factorización por División Sintética
+title: "Factorización por división sintética"
 description: Guía de como factorizar expresiones algebraicas usando división sintética.
 date: 2025-03-04T10:00:00-06:00
 author: edalorzo
 image: '/images/56.png'
-tags: [precálculo,álgebra,factorización]
+tags: [precálculo, factorización]
 commissions: [cofoma]
-featured: true
 toc: true
+archive: true
 ---
 
 La [división sintética][3] (también conocida como regla de Ruffini) es un método eficiente para dividir polinomios entre binomios de la forma $$(x-r)$$ . Esta técnica nos permite encontrar factores de un polinomio y simplificar su factorización, todo con cálculos rápidos y organizados. Entre sus ventajas están que nos permite realizar cálculos sin escribir variables, utiliza pocos cálculos y ocupa mucho menos espacio en el papel que la división larga. Además, las restas en la división larga se convierten en sumas cambiando los signos desde el principio, algo que la división sinténtica simplifica y ayuda a evitar errores de signo.

@@ -1,31 +1,11 @@
 ---
 layout: default
 title: Videos
-description: Tutoriales, noticias, videos interesantes, y mucho más.
+description: Talleres, charlas y videos sobre matemática y su enseñanza.
 permalink: /videos/
 ---
-
-<!-- begin hero -->
-<section class="hero hero--left">
-  <div class="container">
-    {% if page.title %}
-    <h1 class="hero__title">{{ page.title }}</h1>
-    {% endif %}
-  </div>
-</section>
-<!-- end hero -->
-
-<section class="section videos-page animate">
-  {% assign sorted = site.posts | where_exp: 'post', "post.video_embed != nil" %}
-  <div class="container">
-    <div class="row">
-      {% for post in sorted %}
-      {% if post.video_embed %}
-      <div class="col col-4 col-d-6 col-t-12">
-        {% include article.html %}
-      </div>
-      {% endif %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
+{%- assign video_posts = site.posts | where_exp: "post", "post.video_embed" -%}
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description count=video_posts.size %}
+  {% include post-list.html posts=video_posts %}
+</div>

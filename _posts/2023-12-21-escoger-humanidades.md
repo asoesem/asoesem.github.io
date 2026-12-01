@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Como escoger tus materias de Humanidades
+title: "Cómo escoger tus materias de Humanidades"
 description: Guía para escoger las materias del programa de humanidades que debes llevar.
 date: 2023-12-21T18:00:00-06:00
 author: edalorzo

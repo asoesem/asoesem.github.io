@@ -7,8 +7,8 @@ author: edalorzo
 image: '/images/68.png'
 tags: [cursos]
 commissions: [cofoma]
-featured: true
 toc: true
+featured: true
 ---
 
 Esta es una reseña sobre el curso Cálculo Diferencial (03427) de la carrera de Enseñanza de la Matemática de la UNED.

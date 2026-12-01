@@ -7,8 +7,8 @@ author: edalorzo
 image: '/images/66.png'
 tags: [cursos]
 commissions: [cofoma]
-featured: true
 toc: true
+archive: true
 ---
 
 Esta es una reseña sobre el curso Geometría Euclídea II (03422) de la carrera de Enseñanza de la Matemática de la UNED.

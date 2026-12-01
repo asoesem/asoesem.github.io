@@ -1,13 +1,12 @@
 ---
 layout: post
-title: "Factorización por Factor Común II: El Arte de Extraer Patrones Ocultos"
+title: "Factorización por factor común II: el arte de extraer patrones ocultos"
 description: "Aprende factorización por factor común a nivel avanzado con teoremas, estrategias, ejemplos resueltos paso a paso, agrupación y ejercicios progresivos."
 date: 2026-03-30T18:00:00-06:00
 author: axell
 image: '/images/140.png'
-tags: [precálculo, álgebra, factorización]
+tags: [precálculo, factorización]
 commissions: [cofoma]
-featured: false
 toc: true
 ---
 

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: Propuestas de Proyectos de Activación Comunitaria
+title: "Propuestas de proyectos de activación comunitaria"
 description: Listado de potenciales proyectos matemáticos de activación comunitaria.
 date: 2024-03-27T18:00:00-06:00
 author: edalorzo
 image: '/images/55.png'
-tags: [proyectos]
+tags: [noticias]
 commissions: [cofoma]
 toc: true
 ---

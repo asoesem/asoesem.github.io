@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Cursos Gratuitos de Matemática y Pedagogía
+title: "Cursos gratuitos de matemática y pedagogía"
 description: Un listado de algunos de los mejores cursos gratuitos ofrecidos por algunas de las mejores universidades del mundo.
 date: 2023-12-06T11:00:00-06:00
 author: edalorzo
 image: '/images/39.jpg'
-tags: [matemáticas,pedagogía]
+tags: [didáctica]
 commissions: [cofoma]
-featured: true
+archive: true
 ---
 
 A continuación se presenta una lista de algunos de los más útiles cursos de matemática y pedagogía gratuitos, impartidos por algunas de las mejores universidades del mundo latinoamericano, en las plataformas  Coursera y Edx.

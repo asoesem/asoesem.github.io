@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Demostraciones de Límites"
+title: "Demostraciones de límites"
 description: Una breve exploración sobre la definición de límite y demostraciones de los mismos.
 date: 2026-01-22T15:00:00-06:00
 author: edalorzo
 image: '/images/67.png'
-tags: [matemáticas,calculo]
+tags: [cálculo]
 commissions: [cofoma]
-featured: true
 toc: true
+featured: true
 ---
 
 

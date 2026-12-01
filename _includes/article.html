@@ -19,16 +19,9 @@
 
     <div class="article__content">
 
-      <div class="article__meta">
-        {% if post.tags.size >= 1 %}
-        <div class="article__tags">
-        {% for tag in post.tags %}
-          <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="article__tag">{{ tag }}</a>
-        {% endfor %}
-        </div>
-        {% endif %}
-        <span class="article__date">•<time datetime="{{ post.date | date_to_xmlschema }}">{% assign month = post.date | date: "%-m" | minus: 1 %}{{ post.date | date: "%d" }} {{ site.data.settings.months[month] }} {{ post.date | date: "%Y" }}</time></span>
-      </div>
+      {% if post.tags[0] %}
+      <a class="story__category article__category" href="{{ post.tags[0] | topic_url }}">{{ post.tags[0] | topic_name }}</a>
+      {% endif %}
 
       <h2 class="article__title">
         <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
@@ -39,10 +32,9 @@
       {% endif %}
 
       <div class="article__info">
-        {% assign author = site.authors | where: 'username', post.author | first %}
-        {% if author %}
-          Por <a class="article__author__name" href="{{ author.url | prepend: site.baseurl }}">{{ author.name }}</a>
-        {% endif %}
+        {%- assign author = site.authors | where: 'username', post.author | first -%}
+        {%- assign month = post.date | date: "%-m" | minus: 1 -%}
+        {% if author %}Por <a class="article__author__name" href="{{ author.url | prepend: site.baseurl }}">{{ author.name }}</a> · {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d" }} {{ site.data.settings.months[month] | downcase }} {{ post.date | date: "%Y" }}</time>
       </div>
 
     </div>

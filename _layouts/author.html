@@ -37,15 +37,9 @@ layout: default
   </div>
 
   {% if post_count.size >= 1 %}
-  <div class="container">
-    <h2 class="author__posts__count">{{ post_count.size }}{% if post_count.size < 2 %}Artículo{% else %} Artículos{% endif %}</h2>
-    <div class="row animate">
-      {% for post in post_count %}
-      <div class="col col-4 col-d-6 col-t-12">
-        {% include article.html %}
-      </div>
-      {% endfor %}
-    </div>
+  <div class="container listing">
+    <h2 class="home-head">{{ post_count.size }} {% if post_count.size == 1 %}artículo{% else %}artículos{% endif %}</h2>
+    {% include post-list.html posts=post_count %}
   </div>
   {% endif %}
 

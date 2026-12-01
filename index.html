@@ -2,11 +2,166 @@
 layout: default
 image: '/images/logo-light.png'
 ---
+{%- comment -%}
+  Portada al estilo de The Economist.
 
-{% include section-hero.html %}
+  - Destacados (featured: true): el más reciente va en grande, los dos
+    siguientes al lado y cuatro más en la fila de abajo. Se elige el destacado
+    más reciente de cada categoría (la primera etiqueta), de modo que las siete
+    categorías sean distintas; solo si no alcanzan se repite alguna.
+  - Lo más reciente: los últimos artículos que no aparecen arriba.
+  - Videos recientes: los últimos artículos con video.
+  - Del archivo: cuatro artículos con archive: true, elegidos al azar cada vez
+    que se construye el sitio.
+  Ningún artículo se repite entre secciones.
+{%- endcomment -%}
 
-{% include section-featured-posts.html %}
+{%- assign featured = site.posts | where: "featured", true -%}
+{%- assign picks = "" -%}
+{%- assign categories = "" -%}
+{%- assign picked = 0 -%}
+{%- for post in featured -%}
+  {%- if picked >= 7 -%}{%- break -%}{%- endif -%}
+  {%- capture category -%}|{{ post.tags[0] }}|{%- endcapture -%}
+  {%- unless categories contains category -%}
+    {%- assign picks = picks | append: post.url | append: "|" -%}
+    {%- assign categories = categories | append: category -%}
+    {%- assign picked = picked | plus: 1 -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- for post in featured -%}
+  {%- if picked >= 7 -%}{%- break -%}{%- endif -%}
+  {%- capture key -%}{{ post.url }}|{%- endcapture -%}
+  {%- unless picks contains key -%}
+    {%- assign picks = picks | append: key -%}
+    {%- assign picked = picked | plus: 1 -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign pick_urls = picks | split: "|" -%}
+{%- assign used = picks -%}
 
-{% include section-tags.html %}
+<div class="container home">
 
-{% include section-authors.html %}
+  {% if pick_urls.size > 0 %}
+  <h1 class="screen-reader-text">{{ site.data.settings.title }}: {{ site.data.settings.tagline }}</h1>
+
+  <section class="home-front" aria-label="Destacados">
+    {%- assign lead = site.posts | where: "url", pick_urls[0] | first -%}
+    <div class="home-front__lead">
+      {% include home-story.html post=lead variant="lead" eager=true sizes="(max-width: 860px) calc(100vw - 32px), 560px" %}
+    </div>
+
+    <div class="home-front__side">
+      {% for url in pick_urls offset: 1 limit: 2 %}
+      {%- assign post = site.posts | where: "url", url | first -%}
+      {% include home-story.html post=post variant="side" sizes="auto, (max-width: 576px) 110px, 240px" %}
+      {% endfor %}
+    </div>
+
+    <aside class="home-front__rail home-topics">
+      <h2 class="home-head">Explorar por tema</h2>
+      {%- comment -%}
+        Orden: por número de artículos (de mayor a menor) y, en caso de empate,
+        alfabético sin tomar en cuenta las tildes. Cada tema se convierte en
+        "999-cantidad#nombre-sin-tildes#número#etiqueta" para ordenarlo como texto.
+      {%- endcomment -%}
+      {%- capture tag_list -%}{% for tag in site.tags %}{% assign inverse = 999 | minus: tag[1].size %}{{ inverse | prepend: "000" | slice: -3, 3 }}#{{ tag[0] | slugify: "latin" }}#{{ tag[1].size }}#{{ tag[0] }}{% unless forloop.last %}^{% endunless %}{% endfor %}{%- endcapture -%}
+      {%- assign tag_list = tag_list | split: "^" | sort -%}
+      <ul>
+        {% for item in tag_list limit: 10 %}
+        {%- assign parts = item | split: "#" -%}
+        <li><a href="{{ parts[3] | topic_url }}"><span>{{ parts[3] | topic_name }}</span><span>{{ parts[2] }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <a class="home-more" href="{{ '/temas/' | relative_url }}">Todos los temas →</a>
+    </aside>
+  </section>
+
+  {% if pick_urls.size > 3 %}
+  <section class="home-row" aria-label="Más destacados">
+    {% for url in pick_urls offset: 3 limit: 4 %}
+    {%- assign post = site.posts | where: "url", url | first -%}
+    {% include home-story.html post=post variant="row" sizes="auto, (max-width: 1024px) 45vw, 300px" %}
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endif %}
+
+  <section class="home-section home-recent" aria-labelledby="home-recent-title">
+    <h2 class="home-head" id="home-recent-title">Lo más reciente</h2>
+    <div class="story-columns">
+      {%- assign shown = 0 -%}
+      {% for post in site.posts %}
+        {%- if shown >= 6 -%}{%- break -%}{%- endif -%}
+        {%- capture key -%}{{ post.url }}|{%- endcapture -%}
+        {%- if used contains key or post.video_embed -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign used = used | append: key -%}
+      {% include home-story.html post=post variant="recent" no_desc=true sizes="auto, (max-width: 576px) 110px, 240px" %}
+      {% endfor %}
+    </div>
+    <a class="home-more" href="{{ '/blog/' | relative_url }}">Ver todos los artículos →</a>
+  </section>
+
+  {%- assign videos = site.posts | where_exp: "post", "post.video_embed" -%}
+  {% if videos.size > 0 %}
+  <section class="home-section" aria-labelledby="home-videos-title">
+    <h2 class="home-head" id="home-videos-title"><a href="{{ '/videos/' | relative_url }}">Videos recientes →</a></h2>
+    <div class="home-videos">
+      {%- assign shown = 0 -%}
+      {% for post in videos %}
+        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+        {%- capture key -%}{{ post.url }}|{%- endcapture -%}
+        {%- if used contains key -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign used = used | append: key -%}
+      <a class="home-video" href="{{ post.url | relative_url }}">
+        <span class="home-video__image">{% include responsive-image.html src=post.image alt="" sizes="auto, (max-width: 576px) 72vw, 300px" %}</span>
+        <span class="home-video__body">
+          {% if post.tags[0] %}<span class="story__category">{{ post.tags[0] | topic_name }}</span>{% endif %}
+          <span class="home-video__title">{{ post.title }}</span>
+          <span class="home-video__play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver video</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {%- assign archive = site.posts | where: "archive", true -%}
+  {% if archive.size > 0 %}
+  <section class="home-section" aria-labelledby="home-archive-title">
+    <h2 class="home-head" id="home-archive-title">Del archivo</h2>
+    <div class="home-archive">
+      {%- comment -%} Al azar, prefiriendo categorías distintas; solo se repite
+          una categoría si no hay suficientes. {%- endcomment -%}
+      {%- assign pool = archive | sample: archive.size -%}
+      {%- assign archive_picks = "" -%}
+      {%- assign archive_categories = "" -%}
+      {%- assign shown = 0 -%}
+      {%- for post in pool -%}
+        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+        {%- capture key -%}{{ post.url }}|{%- endcapture -%}
+        {%- capture category -%}|{{ post.tags[0] }}|{%- endcapture -%}
+        {%- if used contains key or archive_categories contains category -%}{%- continue -%}{%- endif -%}
+        {%- assign archive_picks = archive_picks | append: key -%}
+        {%- assign archive_categories = archive_categories | append: category -%}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+      {%- for post in pool -%}
+        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+        {%- capture key -%}{{ post.url }}|{%- endcapture -%}
+        {%- if used contains key or archive_picks contains key -%}{%- continue -%}{%- endif -%}
+        {%- assign archive_picks = archive_picks | append: key -%}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+      {%- assign archive_urls = archive_picks | split: "|" -%}
+      {% for url in archive_urls %}
+      {%- assign post = site.posts | where: "url", url | first -%}
+      {% include home-story.html post=post variant="archive" sizes="auto, (max-width: 576px) 110px, 220px" %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+</div>

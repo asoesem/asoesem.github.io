@@ -187,11 +187,27 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   // =====================
-  // Load More Posts
+  // Cargar más: las listas muestran 12 artículos y el botón revela 12 más.
+  // Sin JavaScript se ven todos (_includes/post-list.html).
   // =====================
-  var load_posts_button = document.querySelector('.load-more-posts');
+  document.querySelectorAll(".post-list").forEach((list) => {
+    const size = parseInt(list.dataset.pageSize, 10) || 12;
+    const items = Array.from(list.children);
+    const more = list.nextElementSibling;
+    const button = more && more.querySelector(".post-list__button");
+    if (!button || items.length <= size) return;
 
-  load_posts_button&&load_posts_button.addEventListener("click",function(e){e.preventDefault();var o=document.querySelector(".pagination"),e=pagination_next_url.split("/page")[0]+"/page/"+pagination_next_page_number+"/";fetch(e).then(function(e){if(e.ok)return e.text()}).then(function(e){var n=document.createElement("div");n.innerHTML=e;for(var t=document.querySelector(".grid"),a=n.querySelectorAll(".grid__post"),i=0;i<a.length;i++)t.appendChild(a.item(i));pagination_next_page_number++,pagination_next_page_number>pagination_available_pages_number&&(o.style.display="none")})});
+    items.slice(size).forEach((item) => { item.hidden = true; });
+    button.hidden = false;
+
+    button.addEventListener("click", () => {
+      const next = items.filter((item) => item.hidden).slice(0, size);
+      next.forEach((item) => { item.hidden = false; });
+      const firstLink = next[0] && next[0].querySelector("a");
+      if (firstLink) firstLink.focus({ preventScroll: true });
+      if (!items.some((item) => item.hidden)) more.remove();
+    });
+  });
 
 
   /* =======================
