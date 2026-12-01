@@ -1,0 +1,7 @@
+{%- comment -%}
+  Nombre para mostrar de una etiqueta. Usa _data/tag_names.yml para las que
+  no se escriben con una simple mayúscula inicial (LaTeX, APA, ...).
+  Parámetro: tag
+{%- endcomment -%}
+{%- assign _tn_tag = include.tag | strip -%}
+{%- if site.data.tag_names[_tn_tag] -%}{{ site.data.tag_names[_tn_tag] }}{%- else -%}{{ _tn_tag | capitalize }}{%- endif -%}

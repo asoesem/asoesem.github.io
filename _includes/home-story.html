@@ -1,0 +1,47 @@
+{%- comment -%}
+  Un artículo en la portada.
+  Parámetros:
+    post     el artículo
+    variant  lead | side | row | recent | archive
+    sizes    atributo sizes de la imagen
+    eager    true para la imagen principal (carga inmediata)
+{%- endcomment -%}
+{%- assign _s = include.post -%}
+{%- if _s -%}
+{%- assign _v = include.variant -%}
+{%- assign _author = site.authors | where: 'username', _s.author | first -%}
+{%- capture _img -%}
+  {%- if _s.image -%}
+  <span class="story__image">
+    {%- if include.eager -%}
+    {% include responsive-image.html src=_s.image alt="" loading="eager" fetchpriority="high" sizes=include.sizes %}
+    {%- else -%}
+    {% include responsive-image.html src=_s.image alt="" sizes=include.sizes %}
+    {%- endif -%}
+  </span>
+  {%- endif -%}
+{%- endcapture -%}
+<article class="story story--{{ _v }}">
+  <a class="story__link" href="{{ _s.url | relative_url }}">
+    {% if _v == "lead" or _v == "row" %}{{ _img }}{% endif %}
+    <div class="story__text">
+      {% if _s.tags[0] %}<span class="story__category">{%- assign _cat = _s.tags[0] -%}{% include tag-name.html tag=_cat %}</span>{% endif %}
+      {% if _v == "lead" %}<h2 class="story__title">{{ _s.title }}</h2>{% else %}<h3 class="story__title">{{ _s.title }}</h3>{% endif %}
+      {%- if _v == "lead" or _v == "side" or _v == "recent" -%}
+      {%- assign _desc = _s.subtitle | default: _s.description -%}
+      {%- if _v == "lead" %}{% assign _len = 200 %}{% elsif _v == "side" %}{% assign _len = 110 %}{% else %}{% assign _len = 130 %}{% endif -%}
+      {% if _desc %}<span class="story__desc">{{ _desc | strip_html | truncate: _len }}</span>{% endif %}
+      {%- endif %}
+      <span class="story__meta">
+        {%- if _v == "lead" or _v == "side" or _v == "recent" -%}
+        Por <b>{{ _author.name }}</b> ·
+        {%- endif -%}
+        {%- if _v == "recent" -%}
+        {%- assign _m = _s.date | date: "%-m" | minus: 1 %} {{ _s.date | date: "%-d" }} {{ site.data.settings.months[_m] | downcase }} {{ _s.date | date: "%Y" }} ·
+        {%- endif %} {% include reading-time.html post=_s %}
+      </span>
+    </div>
+    {% if _v == "side" or _v == "recent" or _v == "archive" %}{{ _img }}{% endif %}
+  </a>
+</article>
+{%- endif -%}

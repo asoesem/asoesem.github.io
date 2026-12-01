@@ -3,10 +3,6 @@ layout: default
 ---
 {%- assign author = site.authors | where: 'username', page.author | first -%}
 {%- assign month = page.date | date: "%-m" | minus: 1 -%}
-{%- comment -%} Tiempo de lectura: ~230 palabras por minuto, sin contar la bibliografía. {%- endcomment -%}
-{%- assign body = content | split: '<ol class="bibliography"' | first -%}
-{%- assign words = body | strip_html | number_of_words -%}
-{%- assign reading_minutes = words | plus: 229 | divided_by: 230 | at_least: 1 -%}
 
 <!-- begin post -->
 <div class="container">
@@ -15,7 +11,7 @@ layout: default
     <header class="post-header">
       {% if page.tags.size >= 1 %}
       <div class="post-header__kicker">
-        {% for tag in page.tags %}<a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}">{{ tag }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
+        {% for tag in page.tags %}<a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}">{% include tag-name.html tag=tag %}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
       </div>
       {% endif %}
 
@@ -41,7 +37,7 @@ layout: default
           <span class="post-byline__meta">
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} {{ site.data.settings.months[month] | downcase }} {{ page.date | date: "%Y" }}</time>
             <span aria-hidden="true">·</span>
-            {% if page.video_embed %}Video{% else %}{{ reading_minutes }} min de lectura{% endif %}
+            {% include reading-time.html %}
           </span>
         </div>
       </div>
@@ -74,7 +70,7 @@ layout: default
       {% if page.tags.size >= 1 %}
       <div class="post-footer__tags">
         {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="post__tag">{{ tag }}</a>
+        <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="post__tag">{% include tag-name.html tag=tag %}</a>
         {% endfor %}
       </div>
       {% endif %}

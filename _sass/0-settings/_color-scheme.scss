@@ -2,6 +2,8 @@
 
 :root {
   --primary-color: #f8ce5f;
+  // Category labels (in the style of The Economist's red section labels)
+  --accent-color: #d7191f;
   --white: #fff;
   --light-gray: #f0f0f0;
   --lighten-blue: #eaecef;
@@ -48,6 +50,7 @@
 
 :root[dark] {
   --primary-color: #fbdab1;
+  --accent-color: #ff6b63;
   --white: #fff;
   --light-gray: #f5f5f5;
   --gray: #9a9a9a;

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Tiempo de lectura de un artículo: ~230 palabras por minuto, sin contar la
+  bibliografía. En los artículos con video muestra "Video".
+  Parámetro: post (el artículo; por defecto, la página actual).
+{%- endcomment -%}
+{%- assign _rt_post = include.post | default: page -%}
+{%- if _rt_post.video_embed -%}
+Video
+{%- else -%}
+{%- assign _rt_words = _rt_post.content | split: '<ol class="bibliography"' | first | strip_html | number_of_words -%}
+{%- assign _rt_minutes = _rt_words | plus: 229 | divided_by: 230 | at_least: 1 -%}
+{{ _rt_minutes }} min de lectura
+{%- endif -%}
