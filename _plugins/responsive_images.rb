@@ -1,7 +1,7 @@
 # Optimiza las imágenes que aparecen dentro del contenido de artículos y páginas.
 #
 # Después de convertir el Markdown, reemplaza el src de cada <img> que apunta a
-# una imagen de /images/ por su variante WebP más grande (máximo 1600 px),
+# una imagen de /images/ por su variante WebP más grande (máximo 1200 px, el doble de la columna de texto),
 # generada por _scripts/optimize_images.py y registrada en _data/images.json.
 #
 # Se usa una sola variante (y no srcset) porque el zoom de imágenes (Lightense)

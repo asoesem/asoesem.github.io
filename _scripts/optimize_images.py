@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Genera versiones WebP optimizadas de las imágenes del sitio.
 
-Para cada imagen JPEG/PNG en images/ crea variantes WebP en
-images/optimized/ con anchos de 480, 960 y 1600 píxeles (nunca más anchas
-que el original) y escribe el manifiesto _data/images.json, que usan
-_includes/responsive-image.html y _plugins/responsive_images.rb.
+1. Estandariza las imágenes de portada (el campo `image:` de los artículos
+   y páginas): las recorta al centro a proporción 4:3 y las reduce a un
+   máximo de 1200x900. El sitio ya muestra estas imágenes recortadas a 4:3
+   (object-fit: cover), así que solo se eliminan píxeles que nadie ve.
+   Esto modifica el archivo original.
 
-Las imágenes originales nunca se modifican. El manifiesto guarda la huella
-SHA-1 de cada original; si una imagen se agrega o se reemplaza sin correr
-este script, el sitio usa el original (ver _plugins/responsive_images.rb).
+2. Para cada imagen JPEG/PNG en images/ crea variantes WebP en
+   images/optimized/ con anchos de 480, 720, 960 y 1200 píxeles (nunca más
+   anchas que el original) y escribe el manifiesto _data/images.json, que
+   usan _includes/responsive-image.html y _plugins/responsive_images.rb.
+
+Las demás imágenes (ilustraciones dentro de los artículos) conservan su
+original y sus proporciones; nunca se sirven a más de 1200 px. El
+manifiesto guarda la huella SHA-1 de cada original; si una imagen se agrega
+o se reemplaza sin correr este script, el sitio usa el original (ver
+_plugins/responsive_images.rb).
 
 Uso (requiere cwebp y sips, disponibles en macOS con MacPorts `webp`):
 
@@ -18,6 +26,7 @@ Uso (requiere cwebp y sips, disponibles en macOS con MacPorts `webp`):
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -28,7 +37,16 @@ IMAGES = ROOT / "images"
 OUT = IMAGES / "optimized"
 MANIFEST = ROOT / "_data" / "images.json"
 
-WIDTHS = (480, 960, 1600)
+# Anchos estándar, elegidos según el ancho real de cada lugar en pantallas de
+# alta densidad: miniaturas (480), tarjetas de ~300 px (720), tarjetas de
+# ~410 px (960) y la columna de texto de 600 px o la imagen principal (1200).
+# Ninguna imagen se sirve a más de 1200 px.
+WIDTHS = (480, 720, 960, 1200)
+
+# Imágenes de portada: proporción 4:3, máximo 1200x900.
+COVER_RATIO = (4, 3)
+COVER_MAX_WIDTH = 1200
+COVER_SOURCES = ("_posts/*.md", "_pages/*")
 EXTENSIONS = {".jpg", ".jpeg", ".png"}
 SRGB_PROFILES = {"sRGB IEC61966-2.1", "sRGB", "<nil>", ""}
 SRGB_ICC = "/System/Library/ColorSync/Profiles/sRGB Profile.icc"
@@ -62,6 +80,43 @@ def encode(source, target, width, is_png):
     )
 
 
+def cover_images():
+    """Rutas de las imágenes de portada declaradas en el front matter."""
+    covers = set()
+    for pattern in COVER_SOURCES:
+        for doc in ROOT.glob(pattern):
+            text = doc.read_text(encoding="utf-8", errors="ignore")
+            if not text.startswith("---"):
+                continue
+            front_matter = text.split("---", 2)[1]
+            match = re.search(r"^image:\s*['\"]?([^'\"\n]+)", front_matter, re.M)
+            if match and match.group(1).strip().startswith("/images/"):
+                covers.add(ROOT / match.group(1).strip().lstrip("/"))
+    return covers
+
+
+def standardize_cover(path):
+    """Recorta al centro a 4:3 y reduce a 1200x900 como máximo. Devuelve True si cambió."""
+    width, height, _ = sips_props(path)
+    rw, rh = COVER_RATIO
+    if width * rh > height * rw:
+        crop_w, crop_h = round(height * rw / rh), height
+    else:
+        crop_w, crop_h = width, round(width * rh / rw)
+    final_w = min(crop_w, COVER_MAX_WIDTH)
+    final_h = round(final_w * rh / rw)
+    if (width, height) == (final_w, final_h):
+        return False
+    options = ["-s", "formatOptions", "90"] if path.suffix.lower() in {".jpg", ".jpeg"} else []
+    subprocess.run(["sips", *options, "-c", str(crop_h), str(crop_w), str(path)],
+                   capture_output=True, check=True)
+    if final_w != crop_w:
+        subprocess.run(["sips", *options, "-z", str(final_h), str(final_w), str(path)],
+                       capture_output=True, check=True)
+    print(f"  portada {path.relative_to(ROOT)}: {width}x{height} -> {final_w}x{final_h}")
+    return True
+
+
 def sha1(path):
     return hashlib.sha1(path.read_bytes()).hexdigest()
 
@@ -71,6 +126,11 @@ def main():
     previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     manifest = {}
     created = 0
+
+    covers = cover_images()
+    for cover in sorted(covers):
+        if cover.is_file():
+            standardize_cover(cover)
 
     sources = sorted(
         p for p in IMAGES.rglob("*")

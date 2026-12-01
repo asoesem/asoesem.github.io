@@ -41,7 +41,7 @@ After adding or replacing images in `images/`, generate their optimized WebP var
 ```bash
 python3 _scripts/optimize_images.py   # requires cwebp (MacPorts: webp) and sips
 ```
-This writes 480/960/1600px variants to `images/optimized/` and the manifest `_data/images.json`; commit both. Originals are never modified and keep being used for `og:image`. Templates render images through `_includes/responsive-image.html` (srcset + native lazy loading), and `_plugins/responsive_images.rb` swaps images inside post/page content to their largest variant. An image without variants still works; it is just served unoptimized.
+The script first standardizes cover images (the `image:` front matter of posts and pages): it center-crops the original to 4:3 and shrinks it to at most 1200x900, matching how the site already displays them (`object-fit: cover`, 4:3). Then it writes 480/720/960/1200px WebP variants of every image to `images/optimized/` and the manifest `_data/images.json`; commit everything. Images inside articles keep their original file and proportions, but are never served wider than 1200px. Originals are used for `og:image`. Templates render images through `_includes/responsive-image.html` (srcset + native lazy loading), and `_plugins/responsive_images.rb` swaps images inside post/page content to their largest variant. An image without variants still works; it is just served unoptimized.
 
 ### Math
 MathJax is only loaded on pages whose rendered content contains math (`\(`, `\[`, `$$`, `\begin{`). Pages that generate math from JavaScript must declare `math: true` in their front matter.
