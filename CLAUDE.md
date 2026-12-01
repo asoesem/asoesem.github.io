@@ -59,6 +59,9 @@ The script first standardizes cover images (the `image:` front matter of posts a
 - **`keywords`**: 5–8 specific search terms per post (e.g. `[límites, definición épsilon-delta, demostraciones]`), different from the tags: tags are a small, fixed set of topics, keywords describe the post itself. They feed the JSON-LD `keywords`, `<meta name="keywords">` and the site search index (`search.json`, which also indexes the description and topics).
 - **Titles and headings** follow Spanish capitalization: only the first word (and the first word after a colon or period in labeled headings like "Capítulo I: Disposiciones generales") and proper nouns (course names, official bodies like Junta Directiva or Asamblea General, LaTeX, APA, UNED, IA...) are capitalized.
 
+### Tables
+Write tables in Markdown as usual. `_plugins/tables.rb` wraps each table of a Markdown post or page in `.table-wrap` (horizontal scroll on narrow screens; `js/common.js` makes it keyboard-focusable when it overflows) and adds classes: `num` for numeric columns (right-aligned), `table--wide` for 4+ columns (up to 900px on desktop), `table--stack` for long-text tables (cards on phones, using `data-label`), `table--headless` and `is-continued` (a row followed by one whose first cell is empty, to group them). Styles: `_sass/3-modules/_tables.scss`, only for processed tables; tool pages keep the global table styles in `_base.scss`. Table headers follow Spanish sentence case too.
+
 ### Videos
 YouTube iframes (from `video_embed` or inside content) are replaced at build time by a lightweight preview (thumbnail + play button) in `_plugins/youtube_facade.rb`; `js/common.js` loads the real player on click. Embed videos as usual with a normal `<iframe src="https://www.youtube.com/embed/...">`.
 
