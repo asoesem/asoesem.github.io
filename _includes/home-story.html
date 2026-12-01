@@ -2,7 +2,7 @@
   Un artículo en la portada.
   Parámetros:
     post     el artículo
-    variant  lead | side | row | recent | archive
+    variant  lead | side | row | recent | archive | compact
     sizes    atributo sizes de la imagen
     eager    true para la imagen principal (carga inmediata)
     no_desc  true para omitir la descripción
@@ -45,7 +45,7 @@
         {%- endif %} {% include reading-time.html post=_s %}
       </span>
     </div>
-    {% if _v == "side" or _v == "recent" or _v == "archive" %}{{ _img }}{% endif %}
+    {% if _v == "side" or _v == "recent" or _v == "archive" or _v == "compact" %}{{ _img }}{% endif %}
   </a>
 </article>
 {%- endif -%}

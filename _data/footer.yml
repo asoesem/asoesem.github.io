@@ -1,0 +1,39 @@
+# Columnas de enlaces del pie de página (_includes/footer.html).
+columns:
+  - title: La Asociación
+    links:
+      - { title: "Acerca de", url: "/acerca/" }
+      - { title: "Organización", url: "/organizacion/" }
+      - { title: "Afiliación", url: "/articulos/afiliacion" }
+      - { title: "Preguntas frecuentes", url: "/preguntas-frecuentes/" }
+      - { title: "COFOMA", url: "/cofoma/" }
+  - title: Documentos
+    links:
+      - { title: "Estatuto", url: "/articulos/estatuto-oficial-asoesem" }
+      - { title: "Reglamento de la Junta Directiva", url: "/articulos/reglamento-de-junta-directiva" }
+      - { title: "Reglamento general de comisiones", url: "/articulos/reglamento-general-de-comisiones" }
+      - { title: "Reglamento de la Comisión de Asociados", url: "/articulos/reglamento-comision-asociados" }
+  - title: Explorar
+    links:
+      - { title: "Temas", url: "/temas/" }
+      - { title: "Para ti", url: "/para-ti/" }
+      - { title: "Blog", url: "/blog/" }
+      - { title: "Videos", url: "/videos/" }
+      - { title: "Destacados", url: "/destacados/" }
+  - title: Contacto
+    links:
+      - { title: "Escríbenos", url: "/contacto/" }
+      - { title: "asoesem@uned.ac.cr", url: "mailto:asoesem@uned.ac.cr" }
+
+# Enlaces de la línea inferior
+bottom_links:
+  - { title: "Mapa del sitio", url: "/mapa-del-sitio/" }
+  - { title: "RSS", url: "/feed.xml" }
+
+# Mapa del sitio (/mapa-del-sitio/): páginas que no se listan aunque sigan en
+# el menú, y enlaces de la columna "Más".
+sitemap_exclude: ["/cocodi/"]
+sitemap_more:
+  - { title: "Autores", url: "/autores/" }
+  - { title: "RSS", url: "/feed.xml" }
+  - { title: "sitemap.xml (para buscadores)", url: "/sitemap.xml" }

@@ -1,37 +1,160 @@
-/* Footer */
-/* Footer Info */
-.footer__info {
+/* ---------------------------------------------------------------
+   Footer, in the style of The Economist: a dark band with social
+   links, columns of links and a bottom line. Dark in both themes.
+   --------------------------------------------------------------- */
+.footer {
+  --footer-bg: #1d1d1d;
+  --footer-text: #e6e6e6;
+  --footer-muted: #a8a8a8;
+  --footer-rule: #3a3a3a;
+
+  margin-top: 24px;
+  padding: 28px 0 32px;
+  font-family: $article-sans-font-family;
+  color: var(--footer-text);
+  background-color: var(--footer-bg);
+
+  a {
+    color: var(--footer-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+}
+
+:root[dark] .footer {
+  --footer-bg: #0f0f0f;
+  border-top: 1px solid #2a2a2a;
+}
+
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--footer-rule);
+}
+
+.footer__social-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-icons__link {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--footer-bg) !important;
+  background-color: var(--footer-text);
+  border-radius: 50%;
+  transition: opacity .15s ease;
+
+  &:hover {
+    opacity: .8;
+  }
+}
+
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--footer-rule);
+
+  @media (max-width: $desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer__heading {
+  margin: 0 0 12px;
+  font-family: $article-sans-font-family;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--footer-text);
+}
+
+.footer__column li {
+  padding: 5px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer__bottom {
+  padding-top: 20px;
+}
+
+.footer__bottom-links {
+  display: flex;
   flex-wrap: wrap;
-  padding: 32px 0;
+  gap: 8px 20px;
+  margin-bottom: 14px !important;
+
+  a {
+    font-size: 14px;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+}
+
+.footer__info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 
   @media (max-width: $tablet) {
     flex-direction: column;
-    align-items: flex-start;
   }
-}
-
-.footer__info__right {
-  display: flex;
-  align-items: center;
 }
 
 .copyright {
-  margin-right: auto;
-  font-size: 14px;
-  color: var(--heading-font-color);
+  max-width: 820px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--footer-muted);
 
   a {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
+    color: var(--footer-muted) !important;
+    text-decoration: underline !important;
     text-underline-offset: 2px;
-    color: var(--heading-font-color);
-
-    &:hover {
-      text-decoration-color: var(--heading-font-color);
-    }
   }
 }
 
+.footer .top {
+  flex-shrink: 0;
+  color: var(--footer-text);
+}
+
+.footer .top:hover .top__text {
+  text-decoration-color: currentColor;
+}
