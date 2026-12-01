@@ -6,6 +6,7 @@ date: 2024-12-27 11:00:00
 author: axell
 image: '/images/135.jpg'
 tags: [teoría de números]
+keywords: [ecuaciones diofánticas, fracciones continuas, soluciones enteras, ejercicios resueltos, aritmética]
 archive: true
 ---
 

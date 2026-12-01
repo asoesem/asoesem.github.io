@@ -535,6 +535,53 @@
   figcaption {
     color: var(--text-alt-color);
   }
+
+  .bibliography__link {
+    overflow-wrap: anywhere;
+  }
+
+  // Collapsible references (see _plugins/bibliography_links.rb)
+  .post-references {
+    margin: 0 0 1.1em;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+
+    .post-references__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-family: $article-sans-font-family;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--heading-font-color);
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-right: 4px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform .2s ease;
+      }
+    }
+
+    &[open] .post-references__toggle::after {
+      transform: rotate(45deg) translateY(-3px);
+    }
+
+    .bibliography {
+      margin-top: 4px;
+    }
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -752,7 +799,6 @@
     font-family: $article-sans-font-family;
     font-size: 12px;
     font-weight: 500;
-    text-transform: capitalize;
     text-decoration: none;
     border-radius: 60px;
     color: var(--heading-font-color);

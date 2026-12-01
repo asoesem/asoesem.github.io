@@ -6,6 +6,7 @@ date: 2026-01-22T15:00:00-06:00
 author: edalorzo
 image: '/images/67.png'
 tags: [cálculo]
+keywords: [límites, definición épsilon-delta, demostraciones, épsilon, delta, cálculo diferencial, ejemplos resueltos]
 commissions: [cofoma]
 toc: true
 featured: true

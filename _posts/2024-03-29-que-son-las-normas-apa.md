@@ -6,6 +6,7 @@ date: 2024-03-29T18:00:00-06:00
 author: sebas
 image: '/images/124.jpg'
 tags: [apa]
+keywords: [normas APA, APA 7, citas textuales, paráfrasis, referencias bibliográficas, formato de documentos, títulos y subtítulos]
 toc: true
 ---
 

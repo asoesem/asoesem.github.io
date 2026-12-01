@@ -1,0 +1,106 @@
+/* ---------------------------------------------------------------
+   Print / "Save as PDF": only the article, black on white.
+   --------------------------------------------------------------- */
+@media print {
+  :root,
+  :root[dark] {
+    --background-color: #fff;
+    --background-alt-color: #f2f2f2;
+    --text-color: #000;
+    --text-alt-color: #444;
+    --heading-font-color: #000;
+    --link-color: #000;
+    --border-color: #bbb;
+    --accent-color: #b3141a;
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  // Everything that is not the article itself
+  .skip-link,
+  .header,
+  .search,
+  .footer,
+  .post__navigation,
+  .related-posts,
+  .post-toc,
+  .post-references__toggle,
+  .post-video,
+  .video-facade,
+  .post__share,
+  .post-list__more,
+  .lightense-backdrop,
+  .theme-toggle {
+    display: none !important;
+  }
+
+  .post {
+    max-width: none;
+  }
+
+  .post-header {
+    margin-top: 0;
+  }
+
+  .post-header__title {
+    font-size: 24pt;
+  }
+
+  .post-header__lead {
+    font-size: 13pt;
+  }
+
+  .post-image {
+    max-width: 120mm;
+  }
+
+  .post__content {
+    font-size: 11.5pt;
+    line-height: 1.5;
+
+    p {
+      orphans: 3;
+      widows: 3;
+    }
+
+    h2,
+    h3,
+    h4 {
+      break-after: avoid;
+    }
+
+    figure,
+    img,
+    table,
+    pre,
+    .math-block,
+    mjx-container[display="true"] {
+      break-inside: avoid;
+    }
+
+    img {
+      max-width: 100% !important;
+    }
+
+    // Show where external links point (useful when citing from paper)
+    a[href^="http"]:not(:has(img)):not(.bibliography__link)::after {
+      content: " (" attr(href) ")";
+      font-size: 9pt;
+      color: #444;
+      word-break: break-all;
+    }
+  }
+
+  a {
+    color: inherit !important;
+  }
+}

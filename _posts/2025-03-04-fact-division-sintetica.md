@@ -6,6 +6,7 @@ date: 2025-03-04T10:00:00-06:00
 author: edalorzo
 image: '/images/56.png'
 tags: [precálculo, factorización]
+keywords: [división sintética, teorema del residuo, teorema del factor, raíces de polinomios, factorización de polinomios, álgebra]
 commissions: [cofoma]
 toc: true
 archive: true

@@ -6,6 +6,7 @@ date: 2025-05-05T16:00:00-06:00
 author: edalorzo
 image: '/images/62.png'
 tags: [trigonometría]
+keywords: [identidades trigonométricas, círculo unitario, identidades pitagóricas, ángulo doble, reducción de potencia, demostraciones]
 commissions: [cofoma]
 toc: true
 featured: true

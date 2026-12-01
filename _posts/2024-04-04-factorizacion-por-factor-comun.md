@@ -6,6 +6,7 @@ date: 2024-04-04T11:00:00-06:00
 author: axell
 image: '/images/117.png'
 tags: [precálculo, factorización]
+keywords: [factor común, factorización de polinomios, álgebra, polinomios, ejemplos resueltos, expresiones algebraicas]
 commissions: [cofoma]
 archive: true
 ---

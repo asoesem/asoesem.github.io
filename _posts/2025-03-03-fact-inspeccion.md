@@ -6,6 +6,7 @@ date: 2025-03-03T11:00:00-06:00
 author: edalorzo
 image: '/images/59.png'
 tags: [precálculo, factorización]
+keywords: [factorización por inspección, trinomios, ecuaciones cuadráticas, álgebra, ejemplos resueltos, polinomios]
 commissions: [cofoma]
 archive: true
 ---

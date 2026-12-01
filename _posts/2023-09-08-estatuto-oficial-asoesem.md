@@ -6,6 +6,7 @@ date: 2023-09-08 12:00:00
 author: axell
 image: '/images/38.jpg'
 tags: [reglamentos]
+keywords: [estatuto, ASOESEM, asociación estudiantil, miembros, deberes y derechos, sanciones, asamblea general, UNED]
 toc: true
 ---
 

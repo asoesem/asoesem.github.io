@@ -7,6 +7,7 @@ author: edalorzo
 image: '/images/141.jpg'
 video_embed: https://www.youtube.com/embed/18uhGgxFDVo?si=HiJrd0qjRG4Y76Yu
 tags: [historia, teoría de números]
+keywords: [hipótesis de Riemann, función zeta, números primos, ceros de la función zeta, Bernhard Riemann, inteligencia artificial, video]
 featured: true
 ---
 

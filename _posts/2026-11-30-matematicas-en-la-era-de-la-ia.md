@@ -7,6 +7,7 @@ date: 2026-11-30T08:00:00-06:00
 author: edalorzo
 image: '/images/111.jpg'
 tags: [opinión, inteligencia artificial]
+keywords: [inteligencia artificial, enseñanza de la matemática, aprendizaje significativo, Richard Mayer, retención y transferencia, rendición cognitiva, evaluación, formación docente]
 toc: true
 featured: true
 ---

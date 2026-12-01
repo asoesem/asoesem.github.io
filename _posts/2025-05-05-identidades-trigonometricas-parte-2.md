@@ -6,6 +6,7 @@ date: 2025-05-05T16:00:00-06:00
 author: edalorzo
 image: '/images/63.png'
 tags: [trigonometría]
+keywords: [identidades trigonométricas, suma de ángulos, diferencia de ángulos, seno, coseno, demostración geométrica]
 commissions: [cofoma]
 toc: true
 archive: true

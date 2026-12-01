@@ -6,6 +6,7 @@ date: 2023-09-08 10:00:00
 author: axell
 image: '/images/51.jpg'
 tags: [reglamentos]
+keywords: [Comisión de Asociados, reglamento, ASOESEM, conformación, requisitos, funciones, UNED]
 toc: true
 ---
 

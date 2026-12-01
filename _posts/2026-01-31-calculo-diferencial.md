@@ -6,6 +6,7 @@ date: 2026-01-31T10:00:00-06:00
 author: edalorzo
 image: '/images/68.png'
 tags: [cursos]
+keywords: [cálculo diferencial, 03427, curso UNED, evaluación, consejos, derivadas, pósters]
 commissions: [cofoma]
 toc: true
 featured: true

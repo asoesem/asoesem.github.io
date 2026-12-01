@@ -6,6 +6,7 @@ date: 2024-01-03T10:00:00-00:00
 author: axell
 image: '/images/116.png'
 tags: [noticias]
+keywords: [afiliación, ASOESEM, beneficios, requisitos, asociados, UNED]
 ---
 
 ## ¿Qué es la afiliación?

@@ -68,6 +68,7 @@
 ======================= */
 /* >>>>>>>>>>>>>> :: 2.1-Base <<<<<<<<<<<<<<< */
 @import '2-base/base';
+@import '2-base/accessibility';
 
 
 /* =======================
@@ -78,7 +79,6 @@
 /* >>>>>>>>>>>>>> :: 3.2-Search <<<<<<<<<<<<<<< */
 @import '3-modules/search';
 /* >>>>>>>>>>>>>> :: 3.3-Pagination <<<<<<<<<<<<<<< */
-@import '3-modules/pagination';
 /* >>>>>>>>>>>>>> :: 3.4-Footer <<<<<<<<<<<<<<< */
 @import '3-modules/footer';
 /* >>>>>>>>>>>>>> :: 3.5-Gallery <<<<<<<<<<<<<<< */
@@ -120,3 +120,6 @@
 ======================= */
 /* >>>>>>>>>>>>>> :: 5.1-Theorems <<<<<<<<<<<<<<< */
 @import '5-theorems/theorems';
+
+// Last, so it can override everything else when printing
+@import '2-base/print';

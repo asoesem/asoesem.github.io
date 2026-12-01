@@ -6,6 +6,7 @@ date: 2025-04-16T15:00:00-00:00
 author: axell
 image: '/images/136.jpg'
 tags: [teoría de números]
+keywords: [criterios de divisibilidad, congruencias, aritmética modular, divisibilidad, números enteros]
 featured: true
 ---
 
