@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Geometría Euclídea con LaTex"
+title: "Geometría euclídea con LaTeX"
 description: "Explora ejemplos de código LaTeX para geometría euclídea utilizando tkz-euclide."
 date: 2025-08-16T18:57:00-06:00
 author: edalorzo
 image: '/images/64.jpeg'
 tags: [latex, geometría]
 commissions: [cofoma]
-featured: true
 toc: false
+featured: true
 ---
 
 Esta entrada contiene decenas de ejemplos de cómo crear diagramas de geometría euclídea en LaTeX utilizando el paquete `tkz-euclide`. 

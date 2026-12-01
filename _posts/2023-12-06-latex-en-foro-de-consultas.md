@@ -8,7 +8,7 @@ image: '/images/42.jpg'
 tags: [latex]
 commissions: [cofoma]
 toc: true
-featured: true
+archive: true
 ---
 
 Para aquellos que estamos llevando alguna materia de matemática y, especialmente, para los que somos estudiantes de carreras de ciencias en exactas, puede ser fundamental realizar consultas en los foros del entorno virtual utilizando lenguaje matemático.

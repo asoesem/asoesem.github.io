@@ -1,0 +1,6 @@
+# Nombre para mostrar de las etiquetas que no se escriben solo con mayúscula
+# inicial. Las etiquetas en el front matter de los artículos van en minúscula.
+latex: LaTeX
+apa: APA
+teoría números: Teoría de números
+números primos: Números primos

@@ -1,12 +1,11 @@
 ---
 layout: post
-title: "Inteligencia Artificial para Docentes - Parte 2"
+title: "Inteligencia artificial para docentes (parte 2)"
 description: Vídeo taller que explora el uso de la Inteligencia Artificial (IA) en la educación.
 date: 2025-09-09T21:00:00-06:00
 author: edalorzo
 image: '/images/137.png'
 video_embed: https://www.youtube.com/embed/sLewKS72RCQ?si=pMwHJHC-uHb7xsxe
-featured: false
 tags: [tecnología,educación]
 ---
 

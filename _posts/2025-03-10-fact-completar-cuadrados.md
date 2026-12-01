@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Factorización por Completado de Cuadrados
+title: "Factorización por completado de cuadrados"
 description: Guía de como factorizar expresiones algebraicas usando completado de cuadrados.
 date: 2025-03-10T08:00:00-06:00
 author: edalorzo
 image: '/images/58.png'
 tags: [precálculo,álgebra,factorización]
 commissions: [cofoma]
-featured: true
+archive: true
 ---
 
 ## ¿Cuándo y por qué usar el completado de cuadrados?

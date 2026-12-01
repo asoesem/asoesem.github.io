@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Factorización por Cambio de Variable
+title: "Factorización por cambio de variable"
 description: Guía de como factorizar expresiones algebraicas usando cambio de variable.
 date: 2025-03-07T20:00:00-06:00
 author: edalorzo
 image: '/images/57.png'
 tags: [precálculo,álgebra,factorización]
 commissions: [cofoma]
-featured: true
+archive: true
 ---
 
 ## ¿Por qué cambiar variables?

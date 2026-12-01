@@ -1,6 +1,6 @@
 ---
 layout: post
-title: La Fascinante Historia de las Geometrías no Euclidianas
+title: "La fascinante historia de las geometrías no euclidianas"
 description: Interesante video de Veritasium sobre el descubrimiento de las geometrías no euclidianas.
 date: 2025-03-02T18:00:00-06:00
 author: edalorzo

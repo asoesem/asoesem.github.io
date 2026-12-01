@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Cómo Escribir un Documento APA en LaTeX
+title: "Cómo escribir un documento APA en LaTeX"
 description: Guía sobre como escribir documentos en formato APA 7 usando LaTeX.
 date: 2025-04-25T16:00:00-06:00
 author: edalorzo
 image: '/images/61.png'
 tags: [apa,latex]
 commissions: [cofoma]
-featured: true
 toc: true
+archive: true
 ---
 
 Como parte de las herramientas para facilitar su vida académica, te traemos esta guía sobre cómo utilizar LaTeX para formatear tus trabajos según las normas APA 7. Si bien la idea es complementar un taller que tendremos próximamente, este post les servirá como referencia rápida cuando necesiten escribir sus documentos.

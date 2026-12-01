@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Construyendo con Números: Una Guía Creativa de Bloques de Base 10 para Matemáticas de Primaria"
+title: "Construyendo con números: una guía creativa de bloques de base 10 para matemáticas de primaria"
 description: Una guía completa para enseñar conceptos matemáticos fundamentales usando bloques de base 10 en primaria, incluyendo actividades creativas, juegos y estrategias para superar concepciones erróneas comunes.
 date: 2025-10-17T14:00:00-06:00
 author: edalorzo
 image: '/images/base-10-blocks-0.jpg'
-tags: [matemáticas,primaria]
+tags: [primaria, matemáticas]
 commissions: [cofoma]
-featured: true
 toc: true
+featured: true
 ---
 
 # Entendiendo los Bloques de Base 10

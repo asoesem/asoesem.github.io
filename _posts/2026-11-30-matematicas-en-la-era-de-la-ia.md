@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Aprender y Enseñar Matemática en la Era de la IA"
+title: "Aprender y enseñar matemática en la era de la IA"
 description: "Desde los terremotos recientes en la frontera de la investigación matemática hasta el día a día en nuestras aulas, la inteligencia artificial obliga a replantear qué significa aprender y enseñar matemática. A partir de la distinción de Richard Mayer entre retención y transferencia, la fricción creativa y el colapso del modelo evaluativo tradicional, este ensayo invita a los futuros docentes a dejar atrás la enseñanza mecánica y formar mentes con verdaderos grados de libertad en el pensamiento de orden superior."
 subtitle: "Desde los terremotos recientes en la frontera de la investigación matemática hasta el día a día en nuestras aulas, la inteligencia artificial obliga a replantear qué significa aprender y enseñar matemática."
 date: 2026-11-30T08:00:00-06:00
 author: edalorzo
 image: '/images/111.jpg'
-featured: true
 tags: [opinión,educación,tecnología]
 toc: true
+featured: true
 ---
 
 Un terremoto silencioso sacude hoy los cimientos de la investigación matemática: modelos de inteligencia artificial están logrando avances inéditos en problemas que durante décadas resistieron el ingenio humano —desde las ecuaciones de Navier-Stokes hasta la célebre Hipótesis de Riemann—, obligando a la comunidad científica a preguntarse qué queda para el matemático cuando una máquina puede explorar territorios enteros del conocimiento en cuestión de horas {% cite economist2026golden economist2026conquered economist2026turning --file ia-aprender-matematica %}. Pero si este sismo reconfigura la frontera de la disciplina, para quienes nos formamos hoy como futuros docentes de matemática abre una pregunta aún más urgente y radical: en un mundo donde las respuestas y los procedimientos pueden generarse al instante, ¿qué significa realmente aprender, comprender y enseñar matemática?
