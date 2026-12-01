@@ -8,6 +8,7 @@ image: '/images/38.jpg'
 tags: [reglamentos]
 keywords: [estatuto, ASOESEM, asociación estudiantil, miembros, deberes y derechos, sanciones, asamblea general, UNED]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
 # Título I: Disposiciones generales, fines y principios

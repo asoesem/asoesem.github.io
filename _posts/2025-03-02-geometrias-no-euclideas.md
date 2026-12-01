@@ -10,5 +10,5 @@ tags: [geometría,historia]
 keywords: [geometrías no euclidianas, quinto postulado, Euclides, geometría hiperbólica, Veritasium, video]
 ---
 
-Magínifico video de Veritasimum con la fascinante historia del descubrimiento de las geometrías no euclidianas.
+Magnífico video de Veritasium con la fascinante historia del descubrimiento de las geometrías no euclidianas.
 

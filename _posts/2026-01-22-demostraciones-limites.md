@@ -17,7 +17,7 @@ featured: true
 
 ## Definición
 
-Sea $$f$$ una función. Se dice que el límite de $$f$$ cuando $$x$$ tiene a un valor $$a$$ es $$L$$ si para "acercar" el valor de $$f(x)$$ a $$L$$ tanto como se quiera basta con "acercar suficientemente" $$x$$ al valor $$a$$ y se denota como:
+Sea $$f$$ una función. Se dice que el límite de $$f$$ cuando $$x$$ tiende a un valor $$a$$ es $$L$$ si para "acercar" el valor de $$f(x)$$ a $$L$$ tanto como se quiera basta con "acercar suficientemente" $$x$$ al valor $$a$$ y se denota como:
 
 $$\begin{equation} \label{eq:limit0}
 \lim_{x \to a} f(x) = L

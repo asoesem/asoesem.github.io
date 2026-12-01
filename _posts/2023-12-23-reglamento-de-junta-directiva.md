@@ -8,6 +8,7 @@ image: '/images/109.jpg'
 tags: [reglamentos]
 keywords: [Junta Directiva, reglamento, ASOESEM, sesiones, funciones, faltas y sanciones, UNED]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
 ### **Capítulo I. Disposiciones generales**

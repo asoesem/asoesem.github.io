@@ -828,3 +828,37 @@
     font-family: $article-sans-font-family;
   }
 }
+
+/* Drop cap and small-caps lead-in on the first paragraph of each post
+   (see _plugins/dropcap.rb), in the style of The Economist. */
+.post__content .has-dropcap {
+  &::first-letter {
+    float: left;
+    margin: 0.08em 0.1em 0 0;
+    font-family: $heading-font-family;
+    font-size: 3.55em;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--heading-font-color);
+  }
+
+  // Browsers that support it align the letter exactly to three lines
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    &::first-letter {
+      float: none;
+      margin: 0 0.12em 0 0;
+      font-size: inherit;
+      line-height: inherit;
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+    }
+  }
+
+  .lead-in {
+    font-size: 0.86em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+}

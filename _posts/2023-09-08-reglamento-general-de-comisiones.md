@@ -8,6 +8,7 @@ image: '/images/45.jpg'
 tags: [reglamentos]
 keywords: [comisiones, reglamento, ASOESEM, elección de integrantes, votaciones, Junta Directiva, trabajo colaborativo]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
 ## Título I
