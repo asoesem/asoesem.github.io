@@ -15,7 +15,8 @@
   --background-alt-color: var(--lighten-blue);
   --background-alt-color-2: var(--light-blue);
   
-  --text-color: var(--dark);
+  // Texto del cuerpo un poco más suave que el negro puro de los títulos.
+  --text-color: #1a1a1a;
   --text-alt-color: var(--blue-gray);
   
   --heading-font-color: var(--dark);
@@ -57,10 +58,12 @@
   --background-alt-color: var(--dark);
   --background-alt-color-2: #262729;
   
-  --text-color: var(--gray);
-  --text-alt-color: var(--gray);
+  // Jerarquía en modo oscuro: títulos casi blancos, cuerpo gris claro y
+  // textos secundarios (entradilla, fechas, autor) en un gris más tenue.
+  --text-color: #d4d4d4;
+  --text-alt-color: #a3a3a3;
   
-  --heading-font-color: var(--light-gray);
+  --heading-font-color: #f0f0f0;
 
   --link-color: var(--light-gray);
   --link-color-hover: var(--light-gray);

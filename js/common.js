@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function() {
     searchOverlay = document.querySelector(".search__overlay"),
     searchInput = document.querySelector(".search__text"),
     search = document.querySelector(".search"),
-    toggleTheme = document.querySelector(".toggle-theme"),
+    toggleTheme = document.querySelector(".theme-toggle"),
     btnScrollToTop = document.querySelector(".top");
 
 
@@ -68,23 +68,41 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   // Theme Switcher
-  if (toggleTheme) {
-    toggleTheme.addEventListener("click", () => {
-      darkMode();
-    });
-  };
-
-  function darkMode() {
-    if (html.classList.contains('dark-mode')) {
-      html.classList.remove('dark-mode');
-      localStorage.removeItem("theme");
-      document.documentElement.removeAttribute("dark");
+  // El tema inicial se decide en head.html (elección guardada o preferencia
+  // del sistema). El botón guarda una elección explícita: "dark" o "light".
+  function applyTheme(dark) {
+    html.classList.toggle('dark-mode', dark);
+    if (dark) {
+      html.setAttribute("dark", "");
     } else {
-      html.classList.add('dark-mode');
-      localStorage.setItem("theme", "dark");
-      document.documentElement.setAttribute("dark", "");
+      html.removeAttribute("dark");
     }
-  };
+    html.style.colorScheme = dark ? "dark" : "light";
+    if (toggleTheme) {
+      toggleTheme.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+      toggleTheme.setAttribute("title", dark ? "Modo claro" : "Modo oscuro");
+    }
+  }
+
+  function storedTheme() {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  }
+
+  if (toggleTheme) {
+    applyTheme(html.classList.contains('dark-mode'));
+    toggleTheme.addEventListener("click", () => {
+      const dark = !html.classList.contains('dark-mode');
+      applyTheme(dark);
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+
+    // Mientras el lector no haya elegido, sigue los cambios del sistema.
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+        if (!storedTheme()) applyTheme(e.matches);
+      });
+    }
+  }
 
 
   /* ================================================================
@@ -120,6 +138,26 @@ document.addEventListener("DOMContentLoaded", function() {
     json: "/search.json",
     searchResultTemplate: '<div class="search-results__item"><a href="{url}" class="search-results__image" style="background-image: url({image})"></a> <a href="{url}" class="search-results__link"><time class="search-results-date" datetime="{date}">{date}</time><div class="search-results-title">{title}</div></a></div>',
     noResultsText: '<div class="no-results">No results found...</div>'
+  });
+
+
+  /* =======================
+  // YouTube: vista previa liviana (ver _plugins/youtube_facade.rb)
+  ======================= */
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".video-facade__play");
+    if (!button) return;
+    const facade = button.closest(".video-facade");
+    const src = facade.dataset.embed;
+    const iframe = document.createElement("iframe");
+    iframe.src = src + (src.includes("?") ? "&" : "?") + "autoplay=1";
+    iframe.title = facade.dataset.title || "Video de YouTube";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    facade.replaceChildren(iframe);
+    facade.classList.add("is-playing");
+    iframe.focus();
   });
 
 
