@@ -6,9 +6,9 @@ images/optimized/ con anchos de 480, 960 y 1600 píxeles (nunca más anchas
 que el original) y escribe el manifiesto _data/images.json, que usan
 _includes/responsive-image.html y _plugins/responsive_images.rb.
 
-Las imágenes originales nunca se modifican. Si una imagen no tiene
-variantes (por ejemplo, porque se agregó sin correr este script), el sitio
-simplemente usa el original.
+Las imágenes originales nunca se modifican. El manifiesto guarda la huella
+SHA-1 de cada original; si una imagen se agrega o se reemplaza sin correr
+este script, el sitio usa el original (ver _plugins/responsive_images.rb).
 
 Uso (requiere cwebp y sips, disponibles en macOS con MacPorts `webp`):
 
@@ -16,8 +16,8 @@ Uso (requiere cwebp y sips, disponibles en macOS con MacPorts `webp`):
     python3 _scripts/optimize_images.py --force  # regenera todas las variantes
 """
 
+import hashlib
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -62,8 +62,13 @@ def encode(source, target, width, is_png):
     )
 
 
+def sha1(path):
+    return hashlib.sha1(path.read_bytes()).hexdigest()
+
+
 def main():
     force = "--force" in sys.argv
+    previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     manifest = {}
     created = 0
 
@@ -80,9 +85,14 @@ def main():
         stem = rel.with_suffix("").as_posix() + "-" + rel.suffix.lower().lstrip(".")
         targets = {w: OUT / f"{stem}-{w}.webp" for w in widths}
 
-        stale = force or any(
-            not t.exists() or t.stat().st_mtime < source.stat().st_mtime
-            for t in targets.values()
+        key = f"/images/{rel.as_posix()}"
+        digest = sha1(source)
+        # Regenera si la imagen original cambió (según su huella SHA-1) o si
+        # falta alguna variante.
+        stale = (
+            force
+            or previous.get(key, {}).get("sha1") != digest
+            or any(not t.exists() for t in targets.values())
         )
         if stale:
             with tempfile.TemporaryDirectory() as tmp:
@@ -103,7 +113,8 @@ def main():
             print(f"  {rel} ({width}x{height}, {profile or 'sin perfil'}) -> {widths}")
 
         url = lambda w: f"/images/optimized/{stem}-{w}.webp"
-        manifest[f"/images/{rel.as_posix()}"] = {
+        manifest[key] = {
+            "sha1": digest,
             "width": width,
             "height": height,
             "srcset": ", ".join(f"{url(w)} {w}w" for w in widths),

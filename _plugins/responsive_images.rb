@@ -44,6 +44,26 @@ module ResponsiveImages
   end
 end
 
+# Descarta del manifiesto las imágenes cuyo original cambió (o desapareció)
+# desde la última vez que se corrió _scripts/optimize_images.py. Así nunca se
+# sirve una variante desactualizada: se usa el original y se avisa en el build.
+Jekyll::Hooks.register :site, :post_read do |site|
+  images = site.data["images"]
+  next unless images.is_a?(Hash)
+
+  require "digest"
+  stale = images.select do |path, entry|
+    file = File.join(site.source, path)
+    !File.file?(file) || Digest::SHA1.file(file).hexdigest != entry["sha1"]
+  end
+  stale.each_key { |path| images.delete(path) }
+  unless stale.empty?
+    Jekyll.logger.warn "Imágenes:", "#{stale.size} sin variantes actualizadas " \
+      "(#{stale.keys.first(3).join(', ')}#{stale.size > 3 ? ', …' : ''}). " \
+      "Corre python3 _scripts/optimize_images.py"
+  end
+end
+
 Jekyll::Hooks.register [:pages, :documents], :post_convert do |doc|
   ResponsiveImages.rewrite(doc)
 end
