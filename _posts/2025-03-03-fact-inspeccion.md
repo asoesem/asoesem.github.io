@@ -1,273 +1,228 @@
 ---
 layout: post
 title: "Factorización por inspección"
-description: Guía de cómo factorizar expresiones algebraicas por inspección.
+description: "Cómo factorizar trinomios de segundo grado por inspección: dos números con una suma y un producto dados, la regla de los signos, el método ac con agrupación, trinomios con dos variables, cuándo un trinomio no se puede factorizar, errores comunes y ejercicios con soluciones."
+subtitle: "Para factorizar un trinomio de segundo grado basta con encontrar dos números cuya suma y cuyo producto coincidan con sus coeficientes."
 date: 2025-03-03T11:00:00-06:00
+last_modified_at: 2026-12-01T12:00:00-06:00
 author: edalorzo
-image: '/images/59.png'
+image: '/images/145.png'
 tags: [precálculo, factorización]
-keywords: [factorización por inspección, trinomios, ecuaciones cuadráticas, álgebra, ejemplos resueltos, polinomios]
+keywords: [factorización por inspección, trinomio de segundo grado, método ac, suma y producto, factorización por agrupación, ejercicios resueltos]
 commissions: [cofoma]
 archive: true
+toc: true
 ---
 
-## ¿Qué es la factorización por inspección?
+Para factorizar $$x^2 + 5x + 6$$ basta con encontrar dos números que multiplicados den 6 y sumados den 5. Son 2 y 3, así que $$x^2 + 5x + 6 = (x + 2)(x + 3)$$. En eso consiste factorizar por inspección: reconocer, a partir de los coeficientes de un trinomio de segundo grado, los binomios que lo producen {% cite precalc2019 --file factoring %}. Con práctica, en muchos casos los números se ven casi de inmediato; cuando no, el método ofrece un procedimiento ordenado para encontrarlos. Después de extraer el [factor común](/articulos/factorizacion-por-factor-comun), es el método más usado para factorizar trinomios.
 
-Imagina que tienes que factorizar $$x^2 + 5x + 6$$. En lugar de usar fórmulas complejas, puedes **"ver"** rápidamente que:
+## Por qué funciona
 
-- Necesitas dos números que multiplicados den 6
-- Y que sumados den 5
-- ¡Son 2 y 3! Porque $$2 \times 3 = 6$$ y $$2 + 3 = 5$$
+Al multiplicar dos binomios de la forma $$(x + m)(x + n)$$ se obtiene
 
-Entonces: $$x^2 + 5x + 6 = (x + 2)(x + 3)$$
+$$
+\begin{aligned}
+&(x + m)(x + n) \\
+&= x^2 + nx + mx + mn \\
+&= x^2 + (m + n)x + mn
+\end{aligned}
+$$
 
-La factorización por inspección es exactamente esto: **desarrollar la habilidad de "ver" los factores directamente**, sin procedimientos largos.
+El coeficiente de $$x$$ es la **suma** $$m + n$$ y el término independiente es el **producto** $$mn$$. Por lo tanto, para factorizar un trinomio $$x^2 + bx + c$$ buscamos dos números $$m$$ y $$n$$ tales que
 
-## ¿Cuándo usar este método?
+$$m + n = b \qquad m \cdot n = c$$
 
-La inspección es tu **primera opción** cuando:
+y entonces $$x^2 + bx + c = (x + m)(x + n)$$.
 
-🔍 **Los números son pequeños**: Coeficientes como 1, 2, 3, 6, etc.
+## Trinomios de la forma x² + bx + c
 
-⚡ **Quieres ser rápido**: Es el método más veloz cuando funciona
+Factoricemos $$x^2 + 7x + 12$$. Buscamos dos números cuyo producto sea 12 y cuya suma sea 7. En lugar de adivinar, conviene recorrer en orden las parejas de factores de 12 y calcular su suma:
 
-🎯 **Ves patrones obvios**: Productos notables o estructuras familiares
+| Números | Suma |
+| :---: | :---: |
+| 1 y 12 | 13 |
+| 2 y 6 | 8 |
+| 3 y 4 | 7 |
 
-⚠️ **Otros métodos parecen complicados**: Antes de usar fórmulas, intenta inspección
+Los números son 3 y 4, así que
 
-## Desarrollando tu "visión" matemática
+$$x^2 + 7x + 12 = (x + 3)(x + 4)$$
 
-La inspección **no es magia** – es una habilidad que se desarrolla con práctica. Aquí está cómo entrenar tu mente:
+Si existe una pareja con la suma y el producto buscados, es única; por eso, en cuanto aparece, la búsqueda termina. Y siempre se puede comprobar el resultado multiplicando:
 
-## Caso 1: Trinomios simples ($$x^2 + bx + c$$)
+$$
+\begin{aligned}
+&(x + 3)(x + 4) \\
+&= x^2 + 4x + 3x + 12 \\
+&= x^2 + 7x + 12
+\end{aligned}
+$$
 
-### La estrategia básica
+### La regla de los signos
 
-Para $$x^2 + bx + c$$, buscamos dos números $$m$$ y $$n$$ tales que:
-- $$m \times n = c$$ (producto = término constante)
-- $$m + n = b$$ (suma = coeficiente de $$x$$)
+Antes de listar parejas conviene decidir sus signos, lo que reduce la búsqueda a la mitad:
 
-Entonces: $$x^2 + bx + c = (x + m)(x + n)$$
+* **Si el producto $$c$$ es positivo**, los dos números tienen el mismo signo, y es el signo de la suma $$b$$.
+* **Si el producto $$c$$ es negativo**, los números tienen signos opuestos, y el de mayor valor absoluto tiene el signo de la suma $$b$$.
 
-### Ejemplo 1A: Caso positivo simple
+Por ejemplo, en $$x^2 - 7x + 10$$ el producto es positivo y la suma negativa, así que ambos números son negativos. Las parejas son $$-1$$ y $$-10$$, cuya suma es $$-11$$, y $$-2$$ y $$-5$$, cuya suma es $$-7$$. Por lo tanto,
 
-Factorizar: $$x^2 + 7x + 12$$
+$$x^2 - 7x + 10 = (x - 2)(x - 5)$$
 
-#### Paso 1: Identificar qué buscamos
-- Producto: $$m \times n = 12$$
-- Suma: $$m + n = 7$$
+En $$x^2 - 7x - 18$$, en cambio, el producto es negativo: los números tienen signos opuestos y, como la suma es negativa, el mayor en valor absoluto es el negativo.
 
-#### Paso 2: Listar factores de 12
-$$12 = 1 \times 12, \quad 2 \times 6, \quad 3 \times 4$$
+| Números | Suma |
+| :---: | :---: |
+| 1 y −18 | −17 |
+| 2 y −9 | −7 |
+| 3 y −6 | −3 |
 
-#### Paso 3: Probar las sumas
-- $$1 + 12 = 13$$ ❌
-- $$2 + 6 = 8$$ ❌  
-- $$3 + 4 = 7$$ ✅
+Los números son 2 y −9, así que
 
-¡Encontramos! $$m = 3, n = 4$$
+$$x^2 - 7x - 18 = (x + 2)(x - 9)$$
 
-**Resultado**: $$x^2 + 7x + 12 = (x + 3)(x + 4)$$
+## Primero, el factor común
 
-#### Verificación:
-$$(x + 3)(x + 4) = x^2 + 4x + 3x + 12 = x^2 + 7x + 12$$ ✅
+Antes de buscar números conviene extraer el factor común, si lo hay: los coeficientes quedan más pequeños y la factorización queda completa. Por ejemplo, en $$3x^2 - 3x - 36$$ todos los coeficientes son múltiplos de 3:
 
-### Ejemplo 1B: Caso con signo negativo
+$$3x^2 - 3x - 36 = 3(x^2 - x - 12)$$
 
-Factorizar: $$x^2 - 7x - 18$$
+Para el trinomio del paréntesis buscamos dos números con producto $$-12$$ y suma $$-1$$: son 3 y $$-4$$. Entonces
 
-#### Paso 1: Identificar qué buscamos
-- Producto: $$m \times n = -18$$ (negativo)
-- Suma: $$m + n = -7$$ (negativo)
+$$3x^2 - 3x - 36 = 3(x + 3)(x - 4)$$
 
-Como el producto es negativo, **uno de los números debe ser positivo y el otro negativo**.
+Si el coeficiente principal es negativo, conviene extraer $$-1$$, de modo que el trinomio del paréntesis empiece con $$x^2$$:
 
-#### Paso 2: Listar factores de -18
-$$-18 = (-1) \times 18, \quad (-2) \times 9, \quad (-3) \times 6, \quad (-6) \times 3, \quad (-9) \times 2, \quad (-18) \times 1$$
+$$
+\begin{aligned}
+&-x^2 + 5x - 6 \\
+&= -(x^2 - 5x + 6) \\
+&= -(x - 2)(x - 3)
+\end{aligned}
+$$
 
-#### Paso 3: Probar las sumas
-- $$(-1) + 18 = 17$$ ❌
-- $$(-2) + 9 = 7$$ ❌ (signo incorrecto)
-- $$(-3) + 6 = 3$$ ❌
-- $$(-6) + 3 = -3$$ ❌
-- $$(-9) + 2 = -7$$ ✅
+## Trinomios de la forma ax² + bx + c
 
-¡Encontramos! $$m = -9, n = 2$$
+Cuando el coeficiente principal $$a$$ no es 1 (y no hay factor común que extraer), los números se buscan a partir del producto $$ac$$. Es el llamado **método ac**:
 
-**Resultado**: $$x^2 - 7x - 18 = (x - 9)(x + 2)$$
+1. Calcular el producto $$ac$$ del coeficiente principal por el término independiente.
+2. Buscar dos números $$r$$ y $$s$$ cuyo producto sea $$ac$$ y cuya suma sea $$b$$.
+3. Reescribir el término central como $$rx + sx$$ y factorizar por [agrupación](/articulos/factorizacion-por-factor-comun#factorización-por-agrupación).
 
-#### Verificación:
-$$(x - 9)(x + 2) = x^2 + 2x - 9x - 18 = x^2 - 7x - 18$$ ✅
+Factoricemos $$2x^2 + 7x + 3$$. El producto es $$ac = 2 \cdot 3 = 6$$, y los números con producto 6 y suma 7 son 1 y 6. Entonces
 
-## Caso 2: Trinomios con coeficiente principal ($$ax^2 + bx + c$$)
-
-Cuando el coeficiente de $$x^2$$ no es 1, el proceso es un poco más complejo pero sigue el mismo principio.
-
-### La estrategia del producto $$ac$$
-
-Para $$ax^2 + bx + c$$:
-1. Calcula $$ac$$ (producto del primer y último coeficiente)
-2. Busca dos números $$m$$ y $$n$$ tales que:
-
-* Producto: $$m \times n = ac$$
-* Suma: $$m + n = b$$
-
-3. Reescribe el término medio y factoriza por agrupación
-
-### Ejemplo 2A: Caso básico
-
-Factorizar: $$2x^2 + 7x + 3$$
-
-#### Paso 1: Calcular $$ac$$
-$$a = 2, c = 3 \Rightarrow ac = 2 \times 3 = 6$$
-
-#### Paso 2: Buscar factores de 6 que sumen 7
-$$6 = 1 \times 6, \quad 2 \times 3$$
-- $$1 + 6 = 7$$ ✅
-- $$2 + 3 = 5$$ ❌
-
-¡Encontramos! $$m = 1, n = 6$$
-
-#### Paso 3: Reescribir y agrupar
-$$\begin{aligned}
-2x^2 + 7x + 3 &= 2x^2 + 1x + 6x + 3 \\
-&= (2x^2 + 1x) + (6x + 3) \\
+$$
+\begin{aligned}
+2x^2 + 7x + 3 &= 2x^2 + x + 6x + 3 \\
+&= (2x^2 + x) + (6x + 3) \\
 &= x(2x + 1) + 3(2x + 1) \\
 &= (2x + 1)(x + 3)
-\end{aligned}$$
+\end{aligned}
+$$
 
-**Resultado**: $$2x^2 + 7x + 3 = (2x + 1)(x + 3)$$
+En $$6x^2 - 7x - 3$$, el producto es $$ac = 6 \cdot (-3) = -18$$ y buscamos dos números con ese producto y suma $$-7$$: como en el ejemplo de la sección anterior, son 2 y $$-9$$. Al agrupar, en el segundo grupo extraemos el factor con signo negativo para que quede el mismo binomio:
 
-#### Verificación:
-$$(2x + 1)(x + 3) = 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3$$ ✅
+$$
+\begin{aligned}
+6x^2 - 7x - 3 &= 6x^2 + 2x - 9x - 3 \\
+&= (6x^2 + 2x) + (-9x - 3) \\
+&= 2x(3x + 1) - 3(3x + 1) \\
+&= (3x + 1)(2x - 3)
+\end{aligned}
+$$
 
-### Ejemplo 2B: Caso con signos negativos
+¿Por qué funciona? Si $$ax^2 + bx + c = (px + m)(qx + n)$$, al multiplicar se obtiene $$a = pq$$, $$b = pn + qm$$ y $$c = mn$$. Los números $$pn$$ y $$qm$$ suman $$b$$ y su producto es $$pn \cdot qm = pq \cdot mn = ac$$: son exactamente los que el método busca, y al agrupar reaparecen los dos binomios.
 
-Factorizar: $$6x^2 - 7x - 3$$
+### Un atajo: probar combinaciones
 
-#### Paso 1: Calcular $$ac$$
-$$a = 6, c = -3 \Rightarrow ac = 6 \times (-3) = -18$$
+Cuando los coeficientes son pequeños, a veces es más rápido probar directamente los binomios posibles y comprobar solo el término central. Para $$2x^2 + 7x + 3$$, los primeros términos deben ser $$2x$$ y $$x$$, y los últimos, 1 y 3:
 
-#### Paso 2: Buscar factores de -18 que sumen -7
-$$-18 = (-1) \times 18, \quad (-2) \times 9, \quad (-3) \times 6, \quad (-6) \times 3, \quad (-9) \times 2$$
+* $$(2x + 1)(x + 3)$$ produce el término central $$6x + x = 7x$$, que es el buscado.
+* $$(2x + 3)(x + 1)$$ produce $$2x + 3x = 5x$$, que no lo es.
 
-Probando sumas:
-$$(-9) + 2 = -7$$ ✅
+El método ac, en cambio, funciona siempre, sin necesidad de adivinar.
 
-¡Encontramos! $$m = -9, n = 2$$
+## Trinomios con dos variables
 
-#### Paso 3: Reescribir y agrupar
-$$\begin{aligned}
-6x^2 - 7x - 3 &= 6x^2 - 9x + 2x - 3 \\
-&= (6x^2 - 9x) + (2x - 3) \\
-&= 3x(2x - 3) + 1(2x - 3) \\
-&= (2x - 3)(3x + 1)
-\end{aligned}$$
+El mismo razonamiento sirve cuando aparece una segunda variable, si se la trata como si fuera un número. En $$x^2 + 5xy + 6y^2$$ buscamos dos números con producto 6 y suma 5, que son 2 y 3; cada uno va acompañado de $$y$$:
 
-**Resultado**: $$6x^2 - 7x - 3 = (2x - 3)(3x + 1)$$
+$$x^2 + 5xy + 6y^2 = (x + 2y)(x + 3y)$$
 
-#### Verificación:
-$$(2x - 3)(3x + 1) = 6x^2 + 2x - 9x - 3 = 6x^2 - 7x - 3$$ ✅
+## Cuándo no se puede
 
-## Estrategias para desarrollar tu habilidad
+No todos los trinomios se pueden factorizar con coeficientes enteros. En $$x^2 + x + 1$$ buscamos dos números con producto 1 y suma 1, pero las únicas parejas posibles son 1 y 1, que suman 2, y $$-1$$ y $$-1$$, que suman $$-2$$. No hay factorización.
 
-### 1. Memoriza factores comunes
+Para saberlo sin probar parejas hay un criterio: una vez extraído el factor común, el trinomio $$ax^2 + bx + c$$ se puede factorizar con coeficientes enteros si y solo si su **discriminante** $$b^2 - 4ac$$ es un cuadrado perfecto (0, 1, 4, 9, 16…). Por ejemplo:
 
-Practica hasta reconocer automáticamente:
-- **Factores de 6**: 1×6, 2×3
-- **Factores de 8**: 1×8, 2×4
-- **Factores de 12**: 1×12, 2×6, 3×4
-- **Factores de 15**: 1×15, 3×5
-- **Factores de 18**: 1×18, 2×9, 3×6
+* En $$x^2 + 7x + 12$$, $$b^2 - 4ac = 49 - 48 = 1$$, que es un cuadrado perfecto: se puede factorizar.
+* En $$x^2 + x + 1$$, $$b^2 - 4ac = 1 - 4 = -3$$: no se puede.
+* En $$x^2 + 4x + 1$$, $$b^2 - 4ac = 16 - 4 = 12$$, que no es un cuadrado perfecto: no se puede.
 
-### 2. Presta atención a los signos
+## Errores comunes
 
-🟢 **Si $$c > 0$$**: Los dos factores tienen el mismo signo que $$b$$
-- $$x^2 + 5x + 6 = (x + 2)(x + 3)$$ (ambos positivos)
-- $$x^2 - 5x + 6 = (x - 2)(x - 3)$$ (ambos negativos)
+**Equivocarse con los signos.** En $$x^2 - 5x + 6$$, el producto es positivo y la suma negativa, así que ambos números son negativos: $$x^2 - 5x + 6 = (x - 2)(x - 3)$$, y no $$(x + 2)(x + 3)$$.
 
-🔴 **Si $$c < 0$$**: Los factores tienen signos opuestos
-- $$x^2 + x - 6 = (x + 3)(x - 2)$$ (uno positivo, uno negativo)
+**Elegir una pareja que cumple solo una condición.** En $$x^2 + 8x + 12$$, los números 3 y 4 tienen producto 12, pero suman 7: $$(x + 3)(x + 4) = x^2 + 7x + 12$$. Los números correctos son 2 y 6. Comprobar multiplicando evita este error.
 
-### 3. Usa el "método de prueba rápida"
+**Buscar el producto $$c$$ en lugar de $$ac$$.** En $$2x^2 + 7x + 3$$ no hay dos factores de 3 que sumen 7; los números deben tener producto $$ac = 6$$.
 
-Antes de hacer toda la factorización por agrupación, prueba combinaciones directas:
+**Olvidar el factor común.** $$2x^2 + 10x + 12 = (2x + 4)(x + 3)$$ es cierto, pero la factorización no está completa, porque $$2x + 4 = 2(x + 2)$$. Lo completo es $$2(x + 2)(x + 3)$$.
 
-Para $$2x^2 + 7x + 3$$, intenta:
-- $$(2x + 1)(x + 3)$$ ?
-- $$(2x + 3)(x + 1)$$ ?
+## Ejercicios
 
-Expande mentalmente solo el término medio: $$6x + x = 7x$$ ✅
+Factoriza completamente cada expresión, o explica por qué no se puede.
 
-## Errores comunes a evitar
-
-### 1. Olvidar verificar la respuesta
-**Error**: Dejar $$(x + 2)(x + 4) = x^2 + 7x + 12$$ sin comprobar
-
-**Correcto**: Siempre expandir para verificar: $$(x + 2)(x + 4) = x^2 + 4x + 2x + 8 = x^2 + 6x + 8$$ ❌
-
-La respuesta correcta sería $$(x + 3)(x + 4)$$
-
-### 2. Confundirse con los signos
-**Error**: Para $$x^2 - 5x + 6$$, usar $$(x + 2)(x + 3)$$
-
-**Correcto**: Si $$c > 0$$ y $$b < 0$$, ambos factores son negativos: $$(x - 2)(x - 3)$$
-
-### 3. No intentar todas las combinaciones
-**Error**: Rendirse después de la primera combinación que no funciona
-
-**Correcto**: Lista sistemáticamente todos los factores y prueba cada combinación
-
-### 4. Usar inspección cuando no es apropiada
-**Error**: Intentar inspección en $$7x^2 + 23x + 6$$ (números grandes)
-
-**Correcto**: Para coeficientes grandes, usar otros métodos como la fórmula cuadrática
-
-## Ejercicios de práctica
-
-**Nivel Básico ($$x^2 + bx + c$$):**
 1. $$x^2 + 8x + 15$$
-2. $$x^2 - 6x + 8$$  
+2. $$x^2 - 6x + 8$$
 3. $$x^2 + 2x - 15$$
 4. $$x^2 - x - 12$$
-
-**Nivel Intermedio ($$ax^2 + bx + c$$):**
 5. $$2x^2 + 9x + 4$$
 6. $$3x^2 - 7x + 2$$
 7. $$2x^2 - x - 3$$
 8. $$3x^2 + 2x - 8$$
-
-**Nivel Avanzado:**
 9. $$6x^2 + 19x + 10$$
-10. $$4x^2 - 12x + 9$$
+10. $$2x^2 - 2x - 24$$
+11. $$x^2 - 2xy - 15y^2$$
+12. $$x^2 + 3x + 5$$
 
-## Resumen y conclusión
+<details class="post-references" markdown="1">
+<summary class="post-references__toggle">Ver las soluciones</summary>
 
-La factorización por inspección es una habilidad fundamental que:
+1. Números 3 y 5: $$(x + 3)(x + 5)$$
+2. Números $$-2$$ y $$-4$$: $$(x - 2)(x - 4)$$
+3. Números $$-3$$ y 5: $$(x - 3)(x + 5)$$
+4. Números 3 y $$-4$$: $$(x + 3)(x - 4)$$
+5. $$ac = 8$$, números 1 y 8:
 
-✓ **Es el método más rápido** cuando los números son pequeños
-✓ **Se desarrolla con práctica** sistemática y memorizar factores comunes
-✓ **Funciona mejor** con coeficientes enteros pequeños
-✓ **Requiere verificación** siempre para evitar errores
+   $$\begin{aligned} &2x^2 + 9x + 4 \\ &= 2x^2 + x + 8x + 4 \\ &= x(2x + 1) + 4(2x + 1) \\ &= (2x + 1)(x + 4) \end{aligned}$$
 
-**Cómo mejorar tu habilidad:**
-1. **Memoriza factores** de números del 1 al 20
-2. **Practica reconocimiento de signos** sistemáticamente  
-3. **Desarrolla intuición** con ejercicios graduales
-4. **Verifica todas las respuestas** expandiendo
+6. $$ac = 6$$, números $$-1$$ y $$-6$$:
 
-**Cuándo NO usar inspección:**
-- Coeficientes muy grandes
-- Factores no enteros
-- Casos donde otros métodos son más directos
+   $$\begin{aligned} &3x^2 - 7x + 2 \\ &= 3x^2 - x - 6x + 2 \\ &= x(3x - 1) - 2(3x - 1) \\ &= (3x - 1)(x - 2) \end{aligned}$$
 
-Con práctica constante, la inspección se vuelve una herramienta poderosa que te permitirá factorizar rápidamente la mayoría de trinomios que encuentres en álgebra.
+7. $$ac = -6$$, números 2 y $$-3$$:
+
+   $$\begin{aligned} &2x^2 - x - 3 \\ &= 2x^2 + 2x - 3x - 3 \\ &= 2x(x + 1) - 3(x + 1) \\ &= (x + 1)(2x - 3) \end{aligned}$$
+
+8. $$ac = -24$$, números $$-4$$ y 6:
+
+   $$\begin{aligned} &3x^2 + 2x - 8 \\ &= 3x^2 - 4x + 6x - 8 \\ &= x(3x - 4) + 2(3x - 4) \\ &= (3x - 4)(x + 2) \end{aligned}$$
+
+9. $$ac = 60$$, números 4 y 15:
+
+   $$\begin{aligned} &6x^2 + 19x + 10 \\ &= 6x^2 + 4x + 15x + 10 \\ &= 2x(3x + 2) + 5(3x + 2) \\ &= (3x + 2)(2x + 5) \end{aligned}$$
+
+10. Primero el factor común:
+
+    $$\begin{aligned} &2x^2 - 2x - 24 \\ &= 2(x^2 - x - 12) \\ &= 2(x + 3)(x - 4) \end{aligned}$$
+
+11. Números 3 y $$-5$$: $$(x + 3y)(x - 5y)$$
+12. No se puede factorizar con coeficientes enteros: $$b^2 - 4ac = 9 - 20 = -11$$ no es un cuadrado perfecto.
+
+</details>
+
+¿Quieres más práctica? En nuestro [generador de ejercicios de factorización](/recursos/practica-factorizacion/#inspeccion) puedes resolver trinomios de inspección generados al azar, en varios niveles de dificultad, con su solución paso a paso.
 
 ## Bibliografía consultada
 
-{% bibliography --file factoring%}
-
-
-[1]: https://es.wikipedia.org/wiki/Teorema_del_resto
-[2]: https://es.wikipedia.org/wiki/Teorema_del_factor
-[3]: https://es.wikipedia.org/wiki/Regla_de_Ruffini
+{% bibliography --file factoring --cited %}

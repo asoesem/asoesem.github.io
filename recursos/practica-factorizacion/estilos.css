@@ -1,0 +1,198 @@
+/* Practica la factorización por factor común: en el estilo del sitio. */
+:root {
+  --fondo: #ffffff;
+  --fondo-alt: #f4f1ea;
+  --texto: #1a1a1a;
+  --suave: #5c6370;
+  --linea: #e4e6eb;
+  --rojo: #d7191f;
+  --boton: #f8ce5f;
+  --boton-hover: #edc352;
+  --boton-texto: #320101;
+}
+
+:root[dark] {
+  --fondo: #181818;
+  --fondo-alt: #222326;
+  --texto: #e2e2e2;
+  --suave: #a3a3a3;
+  --linea: #333;
+  --rojo: #ff6b63;
+  --boton: #fbdab1;
+  --boton-hover: #d3b795;
+  --boton-texto: #2a2b2d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--rojo); }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; border-radius: 2px; }
+
+.practica {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+
+.practica__seccion {
+  margin: 0 0 8px;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rojo);
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.practica__intro { margin: 0 0 28px; color: var(--suave); }
+
+/* Pestañas de métodos: se desplazan de lado en pantallas angostas. */
+.practica__metodos {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-top: 2px solid var(--texto);
+  scrollbar-width: thin;
+}
+
+.practica__metodos[hidden] { display: none; }
+
+.pestana {
+  flex: none;
+  padding: 12px 10px 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--suave);
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pestana:hover { color: var(--texto); }
+.pestana[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--rojo); }
+.pestana:focus-visible { outline-offset: -3px; }
+
+/* Con pestañas, la línea superior gruesa la llevan ellas. */
+.practica__metodos:not([hidden]) + .practica__panel .practica__controles { border-top-width: 1px; border-top-color: var(--linea); }
+
+.practica__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 16px 0;
+  border-top: 2px solid var(--texto);
+  border-bottom: 1px solid var(--linea);
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+}
+
+.practica__controles label { font-weight: 600; }
+
+select {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 9px 10px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.boton {
+  padding: 10px 16px;
+  border: 1px solid var(--texto);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--texto);
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:hover { background: var(--fondo-alt); }
+
+.boton--principal {
+  border-color: var(--boton);
+  background: var(--boton);
+  color: var(--boton-texto);
+}
+
+.boton--principal:hover { background: var(--boton-hover); border-color: var(--boton-hover); }
+
+.practica__ejercicio { padding: 28px 0 8px; }
+
+h2 {
+  margin: 0;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.practica__nivel {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fondo-alt);
+  color: var(--suave);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.practica__formula {
+  margin: 18px 0 24px;
+  padding: 24px 12px;
+  background: var(--fondo-alt);
+  font-size: 22px;
+  overflow-x: auto;
+}
+
+.practica__formula:focus { outline: none; }
+
+.practica__solucion {
+  margin-top: 16px;
+  border-top: 1px solid var(--linea);
+}
+
+.practica__pasos { margin: 0; padding: 16px 0 0 24px; }
+
+.practica__pasos li { padding: 6px 0 10px; }
+.practica__pasos li::marker { font-family: "Libre Franklin", sans-serif; font-weight: 600; color: var(--rojo); }
+.practica__pasos p { margin: 0; }
+
+.paso-formula { overflow-x: auto; overflow-y: hidden; }
+.paso-formula .katex-display { margin: 10px 0 0; text-align: left; }
+.paso-formula .katex-display > .katex { text-align: left; }
+
+@media (max-width: 576px) {
+  body { font-size: 17px; }
+  .practica { padding-top: 28px; }
+  .practica__formula { font-size: 18px; }
+  .paso-formula .katex-display > .katex { font-size: 1.05em; }
+}
+
+/* Pantallas muy angostas (360 px): el enunciado completo en una línea. */
+@media (max-width: 380px) {
+  .practica__formula { font-size: 16px; padding: 20px 8px; }
+}

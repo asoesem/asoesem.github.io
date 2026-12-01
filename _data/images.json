@@ -79,14 +79,6 @@
     "small": "/images/optimized/116-png-480.webp",
     "large": "/images/optimized/116-png-1080.webp"
   },
-  "/images/117.png": {
-    "sha1": "96f536c3b808d73d7457b053aec582ec80d088fe",
-    "width": 1080,
-    "height": 810,
-    "srcset": "/images/optimized/117-png-480.webp 480w, /images/optimized/117-png-720.webp 720w, /images/optimized/117-png-960.webp 960w, /images/optimized/117-png-1080.webp 1080w",
-    "small": "/images/optimized/117-png-480.webp",
-    "large": "/images/optimized/117-png-1080.webp"
-  },
   "/images/119.png": {
     "sha1": "e6cee65f6d1e9f39a9f8845da299b994d072c3eb",
     "width": 1366,
@@ -175,14 +167,6 @@
     "small": "/images/optimized/137-png-480.webp",
     "large": "/images/optimized/137-png-1200.webp"
   },
-  "/images/140.png": {
-    "sha1": "99d83bf4c6a71d74a6c21e84809b77dcf3a2e400",
-    "width": 1080,
-    "height": 810,
-    "srcset": "/images/optimized/140-png-480.webp 480w, /images/optimized/140-png-720.webp 720w, /images/optimized/140-png-960.webp 960w, /images/optimized/140-png-1080.webp 1080w",
-    "small": "/images/optimized/140-png-480.webp",
-    "large": "/images/optimized/140-png-1080.webp"
-  },
   "/images/141.jpg": {
     "sha1": "da2358123601bb877ea0a424e7d25b3e5967e6b7",
     "width": 1200,
@@ -206,6 +190,46 @@
     "srcset": "/images/optimized/143-png-480.webp 480w, /images/optimized/143-png-720.webp 720w, /images/optimized/143-png-960.webp 960w, /images/optimized/143-png-1200.webp 1200w",
     "small": "/images/optimized/143-png-480.webp",
     "large": "/images/optimized/143-png-1200.webp"
+  },
+  "/images/144.png": {
+    "sha1": "53303848e6007e49ba67e3d1812b79906537d794",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/144-png-480.webp 480w, /images/optimized/144-png-720.webp 720w, /images/optimized/144-png-960.webp 960w, /images/optimized/144-png-1200.webp 1200w",
+    "small": "/images/optimized/144-png-480.webp",
+    "large": "/images/optimized/144-png-1200.webp"
+  },
+  "/images/145.png": {
+    "sha1": "2079143d9bd4760a61c8aa9476e5fe68f5e0889e",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/145-png-480.webp 480w, /images/optimized/145-png-720.webp 720w, /images/optimized/145-png-960.webp 960w, /images/optimized/145-png-1200.webp 1200w",
+    "small": "/images/optimized/145-png-480.webp",
+    "large": "/images/optimized/145-png-1200.webp"
+  },
+  "/images/146.png": {
+    "sha1": "f1f83ae2bfcfe5c65a51d57103763394d107101e",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/146-png-480.webp 480w, /images/optimized/146-png-720.webp 720w, /images/optimized/146-png-960.webp 960w, /images/optimized/146-png-1200.webp 1200w",
+    "small": "/images/optimized/146-png-480.webp",
+    "large": "/images/optimized/146-png-1200.webp"
+  },
+  "/images/147.png": {
+    "sha1": "4890d65c8044ccd3ba2238974dc529e55da9a091",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/147-png-480.webp 480w, /images/optimized/147-png-720.webp 720w, /images/optimized/147-png-960.webp 960w, /images/optimized/147-png-1200.webp 1200w",
+    "small": "/images/optimized/147-png-480.webp",
+    "large": "/images/optimized/147-png-1200.webp"
+  },
+  "/images/148.png": {
+    "sha1": "4963e5a2c5a03286d50fc05f2a5c4f6dda7669d5",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/148-png-480.webp 480w, /images/optimized/148-png-720.webp 720w, /images/optimized/148-png-960.webp 960w, /images/optimized/148-png-1200.webp 1200w",
+    "small": "/images/optimized/148-png-480.webp",
+    "large": "/images/optimized/148-png-1200.webp"
   },
   "/images/36.jpg": {
     "sha1": "a7cb612a6d9dfdff9be96139757327b75a780812",
@@ -310,38 +334,6 @@
     "srcset": "/images/optimized/55-png-480.webp 480w, /images/optimized/55-png-720.webp 720w, /images/optimized/55-png-960.webp 960w, /images/optimized/55-png-1024.webp 1024w",
     "small": "/images/optimized/55-png-480.webp",
     "large": "/images/optimized/55-png-1024.webp"
-  },
-  "/images/56.png": {
-    "sha1": "f539bc2eae8c842f2dc9c0596befa5ccd6288157",
-    "width": 1024,
-    "height": 768,
-    "srcset": "/images/optimized/56-png-480.webp 480w, /images/optimized/56-png-720.webp 720w, /images/optimized/56-png-960.webp 960w, /images/optimized/56-png-1024.webp 1024w",
-    "small": "/images/optimized/56-png-480.webp",
-    "large": "/images/optimized/56-png-1024.webp"
-  },
-  "/images/57.png": {
-    "sha1": "af0cd39999b371c850d488d49ed826d46c22153a",
-    "width": 1024,
-    "height": 768,
-    "srcset": "/images/optimized/57-png-480.webp 480w, /images/optimized/57-png-720.webp 720w, /images/optimized/57-png-960.webp 960w, /images/optimized/57-png-1024.webp 1024w",
-    "small": "/images/optimized/57-png-480.webp",
-    "large": "/images/optimized/57-png-1024.webp"
-  },
-  "/images/58.png": {
-    "sha1": "3d16d3a43320970fd234ed31b059b7dab3604cdf",
-    "width": 1024,
-    "height": 768,
-    "srcset": "/images/optimized/58-png-480.webp 480w, /images/optimized/58-png-720.webp 720w, /images/optimized/58-png-960.webp 960w, /images/optimized/58-png-1024.webp 1024w",
-    "small": "/images/optimized/58-png-480.webp",
-    "large": "/images/optimized/58-png-1024.webp"
-  },
-  "/images/59.png": {
-    "sha1": "737d4290c29ffae52dfa4a4433c5c08c226ea6e3",
-    "width": 1024,
-    "height": 768,
-    "srcset": "/images/optimized/59-png-480.webp 480w, /images/optimized/59-png-720.webp 720w, /images/optimized/59-png-960.webp 960w, /images/optimized/59-png-1024.webp 1024w",
-    "small": "/images/optimized/59-png-480.webp",
-    "large": "/images/optimized/59-png-1024.webp"
   },
   "/images/60.png": {
     "sha1": "a9a656223631f762359456a0c944da0d5871d6e5",
@@ -1150,6 +1142,14 @@
     "srcset": "/images/optimized/recursos/planificador-png-480.webp 480w, /images/optimized/recursos/planificador-png-720.webp 720w, /images/optimized/recursos/planificador-png-960.webp 960w, /images/optimized/recursos/planificador-png-1200.webp 1200w",
     "small": "/images/optimized/recursos/planificador-png-480.webp",
     "large": "/images/optimized/recursos/planificador-png-1200.webp"
+  },
+  "/images/recursos/practica-factorizacion.png": {
+    "sha1": "95767b17319e15fe86522db69601fcf7738126b1",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/recursos/practica-factorizacion-png-480.webp 480w, /images/optimized/recursos/practica-factorizacion-png-720.webp 720w, /images/optimized/recursos/practica-factorizacion-png-960.webp 960w, /images/optimized/recursos/practica-factorizacion-png-1200.webp 1200w",
+    "small": "/images/optimized/recursos/practica-factorizacion-png-480.webp",
+    "large": "/images/optimized/recursos/practica-factorizacion-png-1200.webp"
   },
   "/images/recursos/taxonomia-bloom.png": {
     "sha1": "a2f3754657f353cf776fe390c4dc5379a38db6a0",

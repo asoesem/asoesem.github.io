@@ -1,319 +1,203 @@
 ---
 layout: post
 title: "Factorización por cambio de variable"
-description: Guía de cómo factorizar expresiones algebraicas usando cambio de variable.
+description: "Cómo factorizar por cambio de variable: sustituir por u la expresión que se repite, factorizar el trinomio en u, regresar a la variable original y seguir factorizando. Expresiones bicuadradas, binomios y trinomios que se repiten, coeficiente principal distinto de 1, errores comunes y ejercicios con soluciones."
+subtitle: "Cuando una expresión se repite, llamarla u convierte un polinomio de aspecto difícil en un trinomio de segundo grado que ya sabemos factorizar."
 date: 2025-03-07T20:00:00-06:00
+last_modified_at: 2026-12-01T12:00:00-06:00
 author: edalorzo
-image: '/images/57.png'
+image: '/images/147.png'
 tags: [precálculo, factorización]
-keywords: [cambio de variable, sustitución, factorización de polinomios, polinomios bicuadrados, álgebra, ejemplos resueltos]
+keywords: [cambio de variable, sustitución, polinomios bicuadrados, factorización de polinomios, diferencia de cuadrados, ejercicios resueltos]
 commissions: [cofoma]
 archive: true
+toc: true
 ---
 
-## ¿Por qué cambiar variables?
+A primera vista, $$x^4 - 5x^2 + 4$$ no se parece a nada conocido: es de cuarto grado, y los métodos que hemos visto en esta serie trabajan con trinomios de segundo grado. Pero si observamos que $$x^4 = (x^2)^2$$, la expresión es $$(x^2)^2 - 5(x^2) + 4$$: un trinomio de segundo grado en el que el papel de la variable lo juega $$x^2$$. El cambio de variable consiste en hacer explícita esa observación, llamando $$u$$ a la expresión que se repite, para factorizar con los métodos que ya conocemos {% cite precalc2019 --file factoring %}.
 
-Imagina que tienes que factorizar $$x^4 - 5x^2 + 4$$. A primera vista parece complicado, pero si observas bien, puedes verlo como:
+## El procedimiento
 
-$$(\text{algo})^2 - 5(\text{algo}) + 4$$
+1. **Identificar la expresión que se repite** y llamarla $$u$$. Las señales más comunes son un término cuyo exponente es el doble del de otro ($$x^4$$ y $$x^2$$, $$x^8$$ y $$x^4$$) y un binomio o trinomio que aparece varias veces.
 
-donde "algo" = $$x^2$$. ¡Esto se convierte en un trinomio cuadrático simple que sabemos factorizar!
+   El nombre $$u$$ es solo una costumbre: sirve cualquier letra, siempre que no aparezca ya en la expresión ni se preste a confusión con otra (por ejemplo, $$a$$, $$b$$ y $$c$$ suelen reservarse para los coeficientes). En este artículo usamos $$u$$.
+2. **Factorizar el trinomio en $$u$$** por [inspección](/articulos/fact-inspeccion): buscando dos números con la suma y el producto adecuados o, si el coeficiente principal no es 1, con el [método ac](/articulos/fact-inspeccion#trinomios-de-la-forma-ax--bx--c) que se explica en ese mismo artículo.
+3. **Regresar a la variable original**, sustituyendo $$u$$ por la expresión que representa.
+4. **Seguir factorizando**: los factores que resultan a menudo son diferencias de cuadrados o trinomios que se pueden factorizar a su vez.
 
-La factorización por cambio de variable es exactamente esta estrategia: **simplificar expresiones complejas sustituyendo partes repetitivas con una variable más simple**.
+## Expresiones bicuadradas
 
-## ¿Cuándo es útil este método?
+Una expresión de la forma $$x^4 + bx^2 + c$$ se llama bicuadrada. Factoricemos $$x^4 - 5x^2 + 4$$. Con $$u = x^2$$, se convierte en $$u^2 - 5u + 4$$. Buscamos dos números con producto 4 y suma $$-5$$: son $$-1$$ y $$-4$$, así que
 
-Este método es especialmente valioso cuando:
+$$u^2 - 5u + 4 = (u - 1)(u - 4)$$
 
-* **Otros métodos no funcionan**: Factor común, agrupación, diferencia de cuadrados no aplican
-* **Hay patrones repetitivos**: La misma expresión aparece varias veces
-* **Queremos simplificar**: Convertir algo complejo en algo familiar
+Al regresar a $$x$$ obtenemos $$(x^2 - 1)(x^2 - 4)$$. La factorización todavía no está completa: los dos factores son [diferencias de cuadrados](/articulos/fact-completar-cuadrados#dos-productos-notables). Por lo tanto,
 
-## La idea central del método
+$$
+\begin{aligned}
+&x^4 - 5x^2 + 4 \\
+&= (x - 1)(x + 1)(x - 2)(x + 2)
+\end{aligned}
+$$
 
-El proceso es sorprendentemente simple:
+No siempre todos los factores siguen factorizándose. En $$x^4 + x^2 - 2$$, con $$u = x^2$$:
 
-1. 🔍 **Buscar patrones**: ¿Hay expresiones que se repiten?
-2. 🔄 **Simplificar**: Llamar a esa expresión "$$u$$"  
-3. ⚙️ **Factorizar**: El problema se vuelve más fácil
-4. ↩️ **Regresar**: Sustituir "$$u$$" por la expresión original
-5. ✅ **Verificar**: ¡Siempre confirma tu respuesta!
+$$
+\begin{aligned}
+&x^4 + x^2 - 2 \\
+&= u^2 + u - 2 \\
+&= (u + 2)(u - 1) \\
+&= (x^2 + 2)(x^2 - 1) \\
+&= (x^2 + 2)(x - 1)(x + 1)
+\end{aligned}
+$$
 
-## Cuándo aplicar este método
+El factor $$x^2 + 2$$ es una suma: no se puede factorizar con números reales.
 
-Busca estas señales que indican que el cambio de variable puede ayudar:
+El mismo razonamiento sirve con otros exponentes. En $$x^8 - 17x^4 + 16$$, con $$u = x^4$$, el trinomio $$u^2 - 17u + 16 = (u - 1)(u - 16)$$ da $$(x^4 - 1)(x^4 - 16)$$, y cada factor es una diferencia de cuadrados que produce otra:
 
-* 🔢 **Exponentes dobles**: $$x^4, x^6, x^8$$ (pueden convertirse en cuadráticas)
-* 🔄 **Expresiones repetidas**: $$(x+1)^2, (x+1), (2x-3)^4, (2x-3)^2$$
-* 🎯 **Patrones familiares ocultos**: Algo que "casi" parece un trinomio cuadrático
-* ⚠️ **Cuando otros métodos fallan**: Si factor común y agrupación no funcionan
+$$
+\begin{aligned}
+&x^8 - 17x^4 + 16 \\
+&= (x^4 - 1)(x^4 - 16) \\
+&= (x^2 + 1)(x^2 - 1)(x^2 + 4)(x^2 - 4) \\
+&= (x^2 + 1)(x - 1)(x + 1) \\
+&\phantom{=} \cdot (x^2 + 4)(x - 2)(x + 2)
+\end{aligned}
+$$
 
-## Ejemplos paso a paso
+### Con coeficiente principal distinto de 1
 
-### Ejemplo 1: Polinomio con exponentes dobles (básico)
+Si el coeficiente de $$x^4$$ no es 1, el trinomio en $$u$$ se factoriza con el [método ac](/articulos/fact-inspeccion#trinomios-de-la-forma-ax--bx--c) del artículo de inspección. En $$4x^4 - 5x^2 + 1$$, con $$u = x^2$$, el trinomio $$4u^2 - 5u + 1$$ tiene $$ac = 4$$; los números con producto 4 y suma $$-5$$ son $$-4$$ y $$-1$$:
 
-Factorizar: $$x^4 - 5x^2 + 4$$
+$$
+\begin{aligned}
+4u^2 - 5u + 1 &= 4u^2 - 4u - u + 1 \\
+&= 4u(u - 1) - (u - 1) \\
+&= (u - 1)(4u - 1)
+\end{aligned}
+$$
 
-#### Paso 1: Buscar el patrón
+Al regresar, $$(x^2 - 1)(4x^2 - 1)$$, y como $$4x^2 - 1 = (2x)^2 - 1^2$$:
 
-¿Notaste que podemos escribir esto como?
+$$
+\begin{aligned}
+&4x^4 - 5x^2 + 1 \\
+&= (x - 1)(x + 1)(2x - 1)(2x + 1)
+\end{aligned}
+$$
 
-$$(x^2)^2 - 5(x^2) + 4$$
+## Un binomio que se repite
 
-Aquí vemos que $$x^2$$ aparece dos veces. ¡Este es nuestro patrón!
+En $$(x + 1)^2 - 5(x + 1) + 6$$ se repite el binomio $$x + 1$$. Con $$u = x + 1$$, la expresión es $$u^2 - 5u + 6 = (u - 2)(u - 3)$$. Al regresar hay que simplificar cada paréntesis:
 
-#### Paso 2: Hacer el cambio de variable
+$$
+\begin{aligned}
+&(x + 1)^2 - 5(x + 1) + 6 \\
+&= (x + 1 - 2)(x + 1 - 3) \\
+&= (x - 1)(x - 2)
+\end{aligned}
+$$
 
-Llamemos $$u = x^2$$
+Sin el cambio de variable habría que desarrollar el cuadrado, reducir términos semejantes y factorizar $$x^2 - 3x + 2$$; con él, el trabajo se hace directamente sobre la estructura de la expresión.
 
-Entonces $$u^2 = (x^2)^2 = x^4$$
+A veces, al simplificar, uno de los factores se reduce a un monomio. En $$(x^2 + 1)^2 - 3(x^2 + 1) + 2$$, con $$u = x^2 + 1$$:
 
-Nuestro polinomio se convierte en:
-$$u^2 - 5u + 4$$
+$$
+\begin{aligned}
+&(x^2 + 1)^2 - 3(x^2 + 1) + 2 \\
+&= (u - 1)(u - 2) \\
+&= (x^2 + 1 - 1)(x^2 + 1 - 2) \\
+&= x^2(x^2 - 1) \\
+&= x^2(x - 1)(x + 1)
+\end{aligned}
+$$
 
-¡Esto es un trinomio cuadrático simple que sabemos factorizar!
+## Un trinomio que se repite
 
-#### Paso 3: Factorizar el trinomio cuadrático
+Cuando lo que se repite es un trinomio, el cambio de variable produce factores que suelen factorizarse otra vez por inspección. En $$(x^2 - 2x)^2 - 11(x^2 - 2x) + 24$$, con $$u = x^2 - 2x$$, el trinomio $$u^2 - 11u + 24 = (u - 3)(u - 8)$$ da
 
-Buscamos dos números que multiplicados den 4 y sumados den -5:
-$$-4 \times (-1) = 4$$ y $$-4 + (-1) = -5$$ ✓
+$$
+\begin{aligned}
+&(x^2 - 2x - 3)(x^2 - 2x - 8) \\
+&= (x + 1)(x - 3)(x + 2)(x - 4)
+\end{aligned}
+$$
 
-$$u^2 - 5u + 4 = (u - 4)(u - 1)$$
+porque $$x^2 - 2x - 3 = (x + 1)(x - 3)$$ y $$x^2 - 2x - 8 = (x + 2)(x - 4)$$.
 
-#### Paso 4: Regresar a la variable original
+## Errores comunes
 
-Sustituimos $$u = x^2$$:
+**Olvidar regresar a la variable original.** $$(u - 1)(u - 4)$$ no es la factorización de $$x^4 - 5x^2 + 4$$: hay que sustituir $$u$$ de nuevo.
 
-$$(u - 4)(u - 1) = (x^2 - 4)(x^2 - 1)$$
+**Detenerse demasiado pronto.** $$(x^2 - 1)(x^2 - 4)$$ todavía se puede factorizar; la respuesta completa es $$(x - 1)(x + 1)(x - 2)(x + 2)$$.
 
-#### Paso 5: Factorizar completamente
+**Sustituir mal las potencias.** Si $$u = x^2$$, entonces $$x^4 = u^2$$, no $$u^4$$; y si $$u = x^4$$, entonces $$x^8 = u^2$$.
 
-Ambos términos son diferencias de cuadrados:
+**No simplificar al regresar.** $$(x + 1 - 2)(x + 1 - 3)$$ es correcto, pero la respuesta debe escribirse como $$(x - 1)(x - 2)$$.
 
-$$x^2 - 4 = x^2 - 2^2 = (x - 2)(x + 2)$$
+## Ejercicios
 
-$$x^2 - 1 = x^2 - 1^2 = (x - 1)(x + 1)$$
+Factoriza completamente cada expresión.
 
-**Resultado final**: $$(x - 2)(x + 2)(x - 1)(x + 1)$$
-
-#### Verificación:
-Expandiendo: $$(x^2 - 4)(x^2 - 1) = x^4 - x^2 - 4x^2 + 4 = x^4 - 5x^2 + 4$$ ✓
-
-### Ejemplo 2: Expresión con binomio (intermedio)
-
-Factorizar: $$(x+1)^2 - 5(x+1) + 6$$
-
-#### Paso 1: Identificar el patrón
-
-¿Ves que $$(x+1)$$ aparece dos veces? ¡Ese es nuestro patrón!
-
-#### Paso 2: Hacer el cambio de variable
-
-Llamemos $$u = x + 1$$
-
-La expresión se convierte en:
-$$u^2 - 5u + 6$$
-
-#### Paso 3: Factorizar el trinomio
-
-Buscamos dos números que multiplicados den 6 y sumados den -5:
-$$-3 \times (-2) = 6$$ y $$-3 + (-2) = -5$$ ✓
-
-$$u^2 - 5u + 6 = (u - 3)(u - 2)$$
-
-#### Paso 4: Regresar a la variable original
-
-Sustituimos $$u = x + 1$$:
-
-$$(u - 3)(u - 2) = (x + 1 - 3)(x + 1 - 2) = (x - 2)(x - 1)$$
-
-**Resultado final**: $$(x - 2)(x - 1)$$
-
-#### Verificación:
-Expandiendo: $$(x - 2)(x - 1) = x^2 - x - 2x + 2 = x^2 - 3x + 2$$
-
-Substituyendo $$x + 1 = u$$, entonces $$x = u - 1$$:
-
-$$(u - 1)^2 - 3(u - 1) + 2 = u^2 - 2u + 1 - 3u + 3 + 2 = u^2 - 5u + 6$$
-
-Y finalmente: $$(x + 1)^2 - 5(x + 1) + 6$$ ✓
-
-
-### Ejemplo 3: Polinomio de grado superior (intermedio-avanzado)
-
-Factorizar: $$x^4 + x^2 - 2$$
-
-#### Paso 1: Identificar el patrón
-
-Podemos escribir esto como:
-$$(x^2)^2 + (x^2) - 2$$
-
-Aquí $$x^2$$ es nuestro patrón repetitivo.
-
-#### Paso 2: Hacer el cambio de variable
-
-Llamemos $$u = x^2$$
-
-La expresión se convierte en:
-$$u^2 + u - 2$$
-
-#### Paso 3: Factorizar el trinomio
-
-Buscamos dos números que multiplicados den -2 y sumados den 1:
-$$2 \times (-1) = -2$$ y $$2 + (-1) = 1$$ ✓
-
-$$u^2 + u - 2 = (u + 2)(u - 1)$$
-
-#### Paso 4: Regresar a la variable original
-
-Sustituimos $$u = x^2$$:
-
-$$(u + 2)(u - 1) = (x^2 + 2)(x^2 - 1)$$
-
-#### Paso 5: Factorizar completamente
-
-$$x^2 - 1$$ es una diferencia de cuadrados:
-$$x^2 - 1 = (x - 1)(x + 1)$$
-
-$$x^2 + 2$$ no se puede factorizar más sobre los reales.
-
-**Resultado final**: $$(x^2 + 2)(x - 1)(x + 1)$$
-
-#### Verificación:
-Expandiendo: $$(x^2 + 2)(x^2 - 1) = x^4 - x^2 + 2x^2 - 2 = x^4 + x^2 - 2$$ ✓
-
-### Ejemplo 4: Expresión con trinomio en el cambio (avanzado)
-
-Factorizar: $$(x^2 + 1)^2 - 3(x^2 + 1) + 2$$
-
-#### Paso 1: Identificar el patrón
-
-¿Ves que $$(x^2 + 1)$$ aparece dos veces? ¡Ese es nuestro patrón!
-
-#### Paso 2: Hacer el cambio de variable
-
-Llamemos $$u = x^2 + 1$$
-
-La expresión se convierte en:
-$$u^2 - 3u + 2$$
-
-#### Paso 3: Factorizar el trinomio
-
-Buscamos dos números que multiplicados den 2 y sumados den -3:
-$$-2 \times (-1) = 2$$ y $$-2 + (-1) = -3$$ ✓
-
-$$u^2 - 3u + 2 = (u - 2)(u - 1)$$
-
-#### Paso 4: Regresar a la variable original
-
-Sustituimos $$u = x^2 + 1$$:
-
-$$(u - 2)(u - 1) = (x^2 + 1 - 2)(x^2 + 1 - 1) = (x^2 - 1)(x^2)$$
-
-#### Paso 5: Factorizar completamente
-
-$$x^2 - 1$$ es una diferencia de cuadrados:
-$$x^2 - 1 = (x - 1)(x + 1)$$
-
-**Resultado final**: $$x^2(x - 1)(x + 1)$$
-
-#### Verificación:
-Expandiendo: $$x^2(x^2 - 1) = x^4 - x^2$$
-
-Sustituyendo $$u = x^2 + 1$$:
-
-$$(x^2 + 1)^2 - 3(x^2 + 1) + 2 = u^2 - 3u + 2 = (u-2)(u-1)$$
-
-$$=(x^2 + 1 - 2)(x^2 + 1 - 1) = (x^2 - 1)(x^2) = x^4 - x^2$$ ✓
-
-## Casos avanzados y aplicaciones especiales
-
-Una vez que domines los casos básicos, el cambio de variable se extiende a contextos más avanzados:
-
-### Aplicación en trigonometría
-
-Factorizar: $$\sin^4 x - 2\sin^2 x + 1$$
-
-Con $$u = \sin^2 x$$: 
-
-$$u^2 - 2u + 1 = (u - 1)^2 = (\sin^2 x - 1)^2$$
-
-### Aplicación en ecuaciones exponenciales
-
-Resolver: $$2^x + 4^x = 72$$
-
-Con $$u = 2^x$$: 
-
-$$u + u^2 = 72 \Rightarrow u^2 + u - 72 = 0$$
-
-Factorizando: $$(u - 8)(u + 9) = 0$$, entonces $$u = 8$$ (ya que $$u = 2^x > 0$$)
-
-Por tanto: $$2^x = 8 = 2^3$$, así $$x = 3$$
-
-### Aplicación en expresiones radicales
-
-Simplificar: $$\frac{\sqrt{x+9} - 3}{x}$$
-
-Con $$u = \sqrt{x+9}$$, entonces $$x = u^2 - 9$$:
-
-$$\frac{u - 3}{u^2 - 9} = \frac{u - 3}{(u-3)(u+3)} = \frac{1}{u + 3} = \frac{1}{\sqrt{x+9} + 3}$$
-
-## Errores comunes a evitar
-
-### 1. Olvidar regresar a la variable original
-**Error**: Dejar la respuesta como $$(u - 4)(u - 1)$$
-
-**Correcto**: Sustituir de vuelta: $$(x^2 - 4)(x^2 - 1)$$
-
-### 2. No factorizar completamente
-**Error**: Dejar $$(x^2 - 4)(x^2 - 1)$$ como respuesta final
-
-**Correcto**: Continuar factorizando diferencias de cuadrados: $$(x - 2)(x + 2)(x - 1)(x + 1)$$
-
-### 3. No verificar la respuesta
-**Error**: No comprobar que la factorización es correcta
-
-**Correcto**: Siempre expandir la respuesta final para verificar
-
-### 4. Usar cambio de variable innecesario
-**Error**: Intentar cambio de variable en $$x^2 + 3x + 2$$
-
-**Correcto**: Este se factoriza directamente como $$(x + 1)(x + 2)$$
-
-## Ejercicios de práctica
-
-**Nivel Básico:**
 1. $$x^4 - 10x^2 + 9$$
-2. $$x^4 + 2x^2 - 8$$
+2. $$x^4 + 3x^2 - 4$$
 3. $$(x - 1)^2 - 4(x - 1) + 3$$
-
-**Nivel Intermedio:**
-4. $$x^4 - 6x^2 + 5$$
+4. $$x^4 - 13x^2 + 36$$
 5. $$(2x + 3)^2 - 7(2x + 3) + 12$$
-6. $$x^6 - 9x^3 + 8$$
+6. $$4x^4 - 17x^2 + 4$$
+7. $$x^4 + 5x^2 + 4$$
+8. $$(x^2 + x)^2 - 8(x^2 + x) + 12$$
+9. $$x^8 - 82x^4 + 81$$
+10. $$(x^2 - 2x)^2 - 2(x^2 - 2x) - 3$$
 
-**Nivel Avanzado:**
-7. $$(x^2 - 2x)^2 - 5(x^2 - 2x) + 6$$
-8. $$x^8 - 17x^4 + 16$$
+<details class="post-references" markdown="1">
+<summary class="post-references__toggle">Ver las soluciones</summary>
 
-## Resumen y conclusión
+1. Con $$u = x^2$$:
 
-El cambio de variable es una técnica fundamental que:
+   $$\begin{aligned} &x^4 - 10x^2 + 9 \\ &= (u - 1)(u - 9) \\ &= (x^2 - 1)(x^2 - 9) \\ &= (x - 1)(x + 1)(x - 3)(x + 3) \end{aligned}$$
 
-* ✓ **Simplifica expresiones complejas** convirtiéndolas en formas conocidas
-* ✓ **Funciona especialmente bien** con patrones repetitivos
-* ✓ **Se aplica progresivamente**: desde polinomios simples hasta casos avanzados
-* ✓ **Requiere práctica** para reconocer cuándo usarlo
-* ✓ **Siempre debe verificarse** el resultado final
+2. Con $$u = x^2$$:
 
-**Progreso sugerido de aprendizaje:**
-1. Domina polinomios con exponentes dobles ($$x^4$$, $$x^6$$)
-2. Practica con binomios elevados ($$(x+1)^2$$, $$(2x-3)^2$$)
-3. Aborda expresiones más complejas progresivamente
-4. Explora aplicaciones avanzadas cuando tengas confianza
+   $$\begin{aligned} &x^4 + 3x^2 - 4 \\ &= (u + 4)(u - 1) \\ &= (x^2 + 4)(x^2 - 1) \\ &= (x^2 + 4)(x - 1)(x + 1) \end{aligned}$$
 
-Con la práctica, identificarás rápidamente cuándo un cambio de variable puede transformar un problema complejo en uno simple y familiar.
+3. Con $$u = x - 1$$:
+
+   $$\begin{aligned} &(x - 1)^2 - 4(x - 1) + 3 \\ &= (u - 1)(u - 3) \\ &= (x - 1 - 1)(x - 1 - 3) \\ &= (x - 2)(x - 4) \end{aligned}$$
+
+4. Con $$u = x^2$$:
+
+   $$\begin{aligned} &x^4 - 13x^2 + 36 \\ &= (u - 4)(u - 9) \\ &= (x^2 - 4)(x^2 - 9) \\ &= (x - 2)(x + 2)(x - 3)(x + 3) \end{aligned}$$
+
+5. Con $$u = 2x + 3$$:
+
+   $$\begin{aligned} &(2x + 3)^2 - 7(2x + 3) + 12 \\ &= (u - 3)(u - 4) \\ &= (2x + 3 - 3)(2x + 3 - 4) \\ &= 2x(2x - 1) \end{aligned}$$
+
+6. Con $$u = x^2$$ y el método ac ($$ac = 16$$, números $$-16$$ y $$-1$$):
+
+   $$\begin{aligned} &4x^4 - 17x^2 + 4 \\ &= (4u - 1)(u - 4) \\ &= (4x^2 - 1)(x^2 - 4) \\ &= (2x - 1)(2x + 1)(x - 2)(x + 2) \end{aligned}$$
+
+7. Con $$u = x^2$$. Ambos factores son sumas, así que no se pueden factorizar más con números reales:
+
+   $$\begin{aligned} &x^4 + 5x^2 + 4 \\ &= (u + 1)(u + 4) \\ &= (x^2 + 1)(x^2 + 4) \end{aligned}$$
+
+8. Con $$u = x^2 + x$$:
+
+   $$\begin{aligned} &(x^2 + x)^2 - 8(x^2 + x) + 12 \\ &= (u - 2)(u - 6) \\ &= (x^2 + x - 2)(x^2 + x - 6) \\ &= (x + 2)(x - 1)(x + 3)(x - 2) \end{aligned}$$
+
+9. Con $$u = x^4$$:
+
+   $$\begin{aligned} &x^8 - 82x^4 + 81 \\ &= (u - 1)(u - 81) \\ &= (x^4 - 1)(x^4 - 81) \\ &= (x^2 + 1)(x - 1)(x + 1) \\ &\phantom{=} \cdot (x^2 + 9)(x - 3)(x + 3) \end{aligned}$$
+
+10. Con $$u = x^2 - 2x$$:
+
+    $$\begin{aligned} &(x^2 - 2x)^2 - 2(x^2 - 2x) - 3 \\ &= (u - 3)(u + 1) \\ &= (x^2 - 2x - 3)(x^2 - 2x + 1) \\ &= (x + 1)(x - 3)(x - 1)^2 \end{aligned}$$
+
+</details>
+
+¿Quieres más práctica? En nuestro [generador de ejercicios de factorización](/recursos/practica-factorizacion/#cambio-de-variable) puedes resolver ejercicios de cambio de variable generados al azar, en varios niveles de dificultad, con su solución paso a paso.
 
 ## Bibliografía consultada
 
-{% bibliography --file factoring%}
+{% bibliography --file factoring --cited %}
