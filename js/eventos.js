@@ -16,6 +16,9 @@
  *   ver_referencias     {}
  *   search              {search_term}       (evento recomendado de GA4)
  *   busqueda_resultado  {destino}
+ *   para_ti_abrir       {nuevos}            (clic en «Para ti» de la cabecera)
+ *   para_ti_visita      {temas, nuevos, pestana}
+ *   para_ti_articulo    {origen: siguiendo | guardados, nuevo: si | no}
  */
 (function () {
   "use strict";
@@ -63,6 +66,18 @@
     if (!enlace) return;
     var destino = ruta(enlace.getAttribute("href"));
 
+    if (enlace.closest(".for-you-link")) {
+      var badge = enlace.querySelector(".for-you-link__badge");
+      evento("para_ti_abrir", { nuevos: badge && !badge.hidden ? parseInt(badge.textContent, 10) || 0 : 0 });
+    }
+    var tarjeta = enlace.closest(".for-you__card");
+    if (tarjeta) {
+      var marca = tarjeta.querySelector(".new-badge");
+      evento("para_ti_articulo", { origen: "siguiendo", nuevo: marca && !marca.hidden ? "si" : "no" });
+    } else if (enlace.closest(".saved-item")) {
+      evento("para_ti_articulo", { origen: "guardados", nuevo: "no" });
+    }
+
     if (enlace.closest(".series-box")) {
       evento("serie_navegar", { tipo: enlace.closest(".series-box__next") ? "siguiente" : "parte", destino: destino });
     } else if (enlace.closest(".more-from")) {
@@ -85,6 +100,22 @@
     if (/soluci/i.test(texto)) evento("ver_soluciones", {});
     else if (/referencia/i.test(texto)) evento("ver_referencias", {});
   }, true);
+
+  // Visita a /para-ti/: cuántos temas sigue y cuántos artículos nuevos hay.
+  // Se lee después de que js/common.js pinta la página.
+  if (document.getElementById("panel-siguiendo")) {
+    var medirVisita = function () {
+      setTimeout(function () {
+        var temas = document.querySelectorAll("#panel-siguiendo .for-you__topic:not([hidden])");
+        var nuevos = 0;
+        temas.forEach(function (t) { nuevos += t.querySelectorAll(".new-badge:not([hidden])").length; });
+        var activa = document.querySelector(".for-you__tab[aria-selected='true']");
+        evento("para_ti_visita", { temas: temas.length, nuevos: nuevos, pestana: activa ? activa.id.slice(4) : "todos" });
+      }, 0);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", medirVisita);
+    else medirVisita();
+  }
 
   // Búsqueda: el término, cuando el lector deja de escribir.
   var input = document.getElementById("js-search-input"), espera = null, ultimo = "";
