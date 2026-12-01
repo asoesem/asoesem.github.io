@@ -1,290 +1,165 @@
 ---
 layout: post
 title: "Factorización por completado de cuadrados"
-description: Guía de cómo factorizar expresiones algebraicas usando completado de cuadrados.
+description: "Cómo factorizar completando el cuadrado: sumar y restar el término que forma un trinomio cuadrado perfecto para obtener una diferencia de cuadrados. Trinomios de segundo grado, factores irracionales, expresiones que no se pueden factorizar, el caso de x⁴ + 4, errores comunes y ejercicios con soluciones."
+subtitle: "Sumar y restar el término adecuado convierte la expresión en una diferencia de cuadrados, que siempre se sabe factorizar."
 date: 2025-03-10T08:00:00-06:00
+last_modified_at: 2026-12-01T12:00:00-06:00
 author: edalorzo
 image: '/images/146.png'
 tags: [precálculo, factorización]
-keywords: [completar cuadrados, trinomio cuadrado perfecto, diferencia de cuadrados, factorización de polinomios, álgebra, errores comunes]
+keywords: [completar cuadrados, trinomio cuadrado perfecto, diferencia de cuadrados, factores irracionales, factorización de polinomios, ejercicios resueltos]
 commissions: [cofoma]
 archive: true
+toc: true
 ---
 
-## ¿Cuándo y por qué usar el completado de cuadrados?
+Completar el cuadrado consiste en sumar y restar un mismo término para que una parte de la expresión se convierta en un trinomio cuadrado perfecto. Sumar y restar lo mismo no cambia el valor de la expresión, pero sí su forma: lo que queda suele ser una **diferencia de cuadrados**, que siempre se sabe factorizar {% cite precalc2019 --file factoring %}. El método sirve para cualquier trinomio de segundo grado, incluso cuando la [inspección](/articulos/fact-inspeccion) no encuentra números enteros, y para algunas expresiones de cuarto grado que ningún otro método resuelve.
 
-El método de factorización por completado de cuadrados es útil cuando otros métodos más directos (como factor común, diferencia de cuadrados, o factorización por agrupación) no funcionan. Es especialmente valioso para:
+## Dos productos notables
 
-* **Trinomios cuadráticos** que no se factorizan fácilmente por inspección
-* **Expresiones con términos de grado alto** que contienen patrones cuadráticos ocultos
-* **Preparar expresiones** para aplicar otros métodos como diferencia de cuadrados
+El método se apoya en dos productos notables. El primero es el **trinomio cuadrado perfecto**, el cuadrado de un binomio:
 
-Este método nos permite "construir" un cuadrado perfecto agregando y quitando el mismo término, manteniendo la expresión igual pero revelando una estructura factorizable.
+$$(a + b)^2 = a^2 + 2ab + b^2 \qquad (a - b)^2 = a^2 - 2ab + b^2$$
 
-## Conceptos previos necesarios
+Un trinomio es cuadrado perfecto cuando sus extremos son cuadrados y el término central es el doble del producto de sus raíces. Por ejemplo, $$x^2 + 10x + 25 = (x + 5)^2$$, porque $$25 = 5^2$$ y $$10x = 2 \cdot x \cdot 5$$; y $$4x^2 - 12x + 9 = (2x - 3)^2$$, porque $$4x^2 = (2x)^2$$, $$9 = 3^2$$ y $$12x = 2 \cdot 2x \cdot 3$$.
 
-Antes de comenzar, es importante recordar algunos conceptos clave:
+El segundo es la **diferencia de cuadrados**:
 
-**Cuadrado perfecto**: Una expresión que resulta de elevar otra al cuadrado: 
+$$a^2 - b^2 = (a + b)(a - b)$$
 
-$$\begin{aligned}x^2& \\9y^2 &= (3y)^2 \\25x^4 &= (5x^2)^2\end{aligned}$$
+Por ejemplo, $$x^2 - 9 = (x + 3)(x - 3)$$ y $$4x^2 - 25 = (2x + 5)(2x - 5)$$.
 
-**Trinomio cuadrático perfecto**: El resultado de elevar un binomio al cuadrado:
+## Completar el cuadrado en un trinomio
 
-$$a^2 \pm 2ab + b^2 = (a \pm b)^2$$
+En $$x^2 + bx + c$$, los dos primeros términos son el comienzo del cuadrado de $$x + \frac{b}{2}$$, porque $$\left(x + \frac{b}{2}\right)^2 = x^2 + bx + \left(\frac{b}{2}\right)^2$$. Para completarlo, se suma y se resta el cuadrado de la mitad del coeficiente de $$x$$.
 
-**La idea central**: Si tenemos una expresión que "casi" es un trinomio cuadrático perfecto, podemos completarla agregando y restando el término faltante.
+Factoricemos $$x^2 + 6x + 5$$. La mitad de 6 es 3 y su cuadrado es 9; lo sumamos y lo restamos:
 
-## Los tres casos principales
-
-Organizaremos los casos de más simple a más complejo:
-
-* [Caso 1: Trinomio cuadrático simple](#caso-1-trinomio-cuadrático-simple)
-* [Caso 2: Binomio con dos cuadrados perfectos](#caso-2-binomio-con-dos-cuadrados-perfectos)  
-* [Caso 3: Trinomio con dos cuadrados perfectos](#caso-3-trinomio-con-dos-cuadrados-perfectos)
-
-### Caso 1: Trinomio cuadrático simple
-
-Este es el caso más común y útil para estudiantes. Se aplica a trinomios de la forma $$ax^2 + bx + c$$ donde el primer término ya es un cuadrado perfecto (o se puede convertir en uno).
-
-**La estrategia**: 
-
-1. Identificar el primer término como un cuadrado: $$(px)^2$$
-2. Usar el segundo término para determinar qué debería ser el tercer término en un trinomio cuadrático perfecto
-3. Agregar y restar ese "término faltante"
-4. Factorizar como $$(px + q)^2 - r$$ y continuar si es posible
-
-#### Ejemplo 1A (simple): 
-
-Factorizar: $$x^2 + 6x + 5$$
-
-##### Paso 1: Reconocer el primer término como cuadrado
-$$(x)^2 + 6x + 5$$
-
-Aquí $$p = 1$$, entonces el trinomio cuadrático perfecto sería $$(x + q)^2 = x^2 + 2qx + q^2$$
-
-##### Paso 2: Determinar qué debiera ser $$q$$
-Comparando los dos segundos términos $$6x = 2qx$$, obtenemos $$q = 3$$
-
-Entonces el trinomio cuadrático perfecto sería: $$x^2 + 6x + 9 = (x + 3)^2$$
-
-##### Paso 3: Completar el cuadrado
-
-Seguidamente, sumamos y restamos el tercer término para mantener el mismo valor polinomial original:
-
-$$\begin{aligned}
+$$
+\begin{aligned}
 x^2 + 6x + 5 &= x^2 + 6x + 9 - 9 + 5 \\
-&= (x^2 + 6x + 9) - 4 \\
 &= (x + 3)^2 - 4
-\end{aligned}$$
+\end{aligned}
+$$
 
-##### Paso 4: Factorizar como diferencia de cuadrados
-$$\begin{aligned}
-(x + 3)^2 - 4 &= (x + 3)^2 - 2^2 \\
-&= [(x + 3) + 2][(x + 3) - 2] \\
+Como $$4 = 2^2$$, es una diferencia de cuadrados con $$a = x + 3$$ y $$b = 2$$:
+
+$$
+\begin{aligned}
+(x + 3)^2 - 2^2 &= \big[(x + 3) + 2\big]\big[(x + 3) - 2\big] \\
 &= (x + 5)(x + 1)
-\end{aligned}$$
+\end{aligned}
+$$
 
-##### Verificación:
-$$(x + 5)(x + 1) = x^2 + x + 5x + 5 = x^2 + 6x + 5$$ ✓
+Si el primer término es un cuadrado como $$4x^2 = (2x)^2$$, se completa el cuadrado de $$2x + q$$, cuyo término central es $$4qx$$. En $$4x^2 + 4x - 15$$, el término central $$4x$$ indica que $$q = 1$$:
 
-#### Ejemplo 1B (más complejo): 
-
-Factorizar: $$4x^2 + 4x - 15$$
-
-##### Paso 1: Reconocer el primer término como cuadrado
-$$4x^2 = (2x)^2$$, entonces tenemos $$(2x)^2 + 4x - 15$$
-
-##### Paso 2: Determinar el término faltante
-Para $$(2x + q)^2 = 4x^2 + 4qx + q^2$$
-
-Comparando $$4x = 4qx$$, obtenemos $$q = 1$$
-
-El trinomio perfecto sería: $$4x^2 + 4x + 1 = (2x + 1)^2$$
-
-##### Paso 3: Completar el cuadrado
-$$\begin{aligned}
+$$
+\begin{aligned}
 4x^2 + 4x - 15 &= 4x^2 + 4x + 1 - 1 - 15 \\
-&= (4x^2 + 4x + 1) - 16 \\
-&= (2x + 1)^2 - 16
-\end{aligned}$$
-
-##### Paso 4: Factorizar como diferencia de cuadrados
-$$\begin{aligned}
-(2x + 1)^2 - 16 &= (2x + 1)^2 - 4^2 \\
-&= [(2x + 1) + 4][(2x + 1) - 4] \\
+&= (2x + 1)^2 - 4^2 \\
 &= (2x + 5)(2x - 3)
-\end{aligned}$$
+\end{aligned}
+$$
 
-##### Verificación:
-$$(2x + 5)(2x - 3) = 4x^2 - 6x + 10x - 15 = 4x^2 + 4x - 15$$ ✓
+Cuando el coeficiente de $$x$$ es impar aparecen fracciones, pero el procedimiento es el mismo. En $$x^2 + 3x + 2$$, la mitad de 3 es $$\frac{3}{2}$$:
 
-### Caso 2: Binomio con dos cuadrados perfectos
+$$
+\begin{aligned}
+x^2 + 3x + 2 &= \left(x + \tfrac{3}{2}\right)^2 - \tfrac{9}{4} + 2 = \left(x + \tfrac{3}{2}\right)^2 - \left(\tfrac{1}{2}\right)^2 \\
+&= \left(x + \tfrac{3}{2} + \tfrac{1}{2}\right)\left(x + \tfrac{3}{2} - \tfrac{1}{2}\right) = (x + 2)(x + 1)
+\end{aligned}
+$$
 
-Este caso aparece cuando tenemos solo dos términos que son cuadrados perfectos, como $$a^2 + b^2$$. Para factorizar, necesitamos "crear" el término medio de un trinomio cuadrático perfecto.
+### Factores irracionales
 
-**La estrategia**: 
-1. Identificar los dos cuadrados perfectos: $$a^2$$ y $$b^2$$
-2. Calcular el término medio que necesitaríamos: $$2ab$$
-3. Sumar y restar ese término: $$a^2 + b^2 + 2ab - 2ab$$
-4. Reorganizar: $$(a^2 + 2ab + b^2) - 2ab = (a + b)^2 - 2ab$$
-5. Factorizar si es posible (frecuentemente como diferencia de cuadrados)
+El término que queda no siempre es el cuadrado de un entero. En $$x^2 + 4x + 1$$:
 
-#### Ejemplo 2A (simple): 
+$$x^2 + 4x + 1 = x^2 + 4x + 4 - 4 + 1 = (x + 2)^2 - 3$$
 
-Factorizar: $$x^2 + 1$$
+El 3 no es un cuadrado perfecto, pero es el cuadrado de $$\sqrt{3}$$, así que la diferencia de cuadrados sigue funcionando:
 
-##### Paso 1: Identificar los cuadrados perfectos
-$$x^2 + 1^2$$, donde $$a = x$$ y $$b = 1$$
+$$x^2 + 4x + 1 = (x + 2)^2 - \left(\sqrt{3}\right)^2 = \left(x + 2 + \sqrt{3}\right)\left(x + 2 - \sqrt{3}\right)$$
 
-##### Paso 2: Calcular el término medio necesario
-Para $$(x + 1)^2$$, necesitaríamos: $$2(x)(1) = 2x$$
+Este trinomio no se puede factorizar con números enteros, como explica el artículo de [inspección](/articulos/fact-inspeccion#cuándo-no-se-puede), pero sí con números reales.
 
-##### Paso 3: Sumar y restar el término medio
-$$\begin{aligned}
-x^2 + 1 &= x^2 + 1 + 2x - 2x \\
-&= (x^2 + 2x + 1) - 2x \\
-&= (x + 1)^2 - 2x
-\end{aligned}$$
+### Cuando queda una suma
 
-**Nota**: En este ejemplo, $$(x + 1)^2 - 2x$$ no se puede factorizar más sobre los reales, pero el método nos da una forma alternativa de escribir la expresión.
+Si al completar el cuadrado queda una suma, la expresión no se puede factorizar con números reales. En $$x^2 + 6x + 13$$:
 
-#### Ejemplo 2B (más complejo): 
+$$x^2 + 6x + 13 = x^2 + 6x + 9 - 9 + 13 = (x + 3)^2 + 4$$
 
-Factorizar: $$x^4 + 4$$
+Como un cuadrado nunca es negativo, $$(x + 3)^2 + 4$$ vale al menos 4: nunca es cero, así que no tiene factores de primer grado con coeficientes reales.
 
-##### Paso 1: Identificar los cuadrados perfectos
-$$(x^2)^2 + 2^2$$
+Completar el cuadrado funciona con cualquier trinomio de segundo grado; de hecho, es el razonamiento con el que se deduce la fórmula general de la ecuación cuadrática.
 
-##### Paso 2: Calcular el término medio necesario
-Para $$(x^2 + 2)^2$$, necesitaríamos: $$2(x^2)(2) = 4x^2$$
+## Sumar y restar el término central
 
-##### Paso 3: Sumar y restar el término medio
-$$\begin{aligned}
-x^4 + 4 &= x^4 + 4 + 4x^2 - 4x^2 \\
-&= (x^4 + 4x^2 + 4) - 4x^2 \\
-&= (x^2 + 2)^2 - (2x)^2
-\end{aligned}$$
+En algunas expresiones de cuarto grado, los extremos son cuadrados pero falta el término central. Es el caso de $$x^4 + 4$$, que no tiene factor común ni se puede factorizar por inspección. Sus extremos son $$x^4 = (x^2)^2$$ y $$4 = 2^2$$, y el trinomio cuadrado perfecto con esos extremos es $$(x^2 + 2)^2 = x^4 + 4x^2 + 4$$. Sumamos y restamos el término que falta, $$4x^2$$, que es el cuadrado de $$2x$$:
 
-##### Paso 4: Factorizar como diferencia de cuadrados
-$$\begin{aligned}
-(x^2 + 2)^2 - (2x)^2 &= [(x^2 + 2) + 2x][(x^2 + 2) - 2x] \\
+$$
+\begin{aligned}
+x^4 + 4 &= x^4 + 4x^2 + 4 - 4x^2 \\
+&= (x^2 + 2)^2 - (2x)^2 \\
 &= (x^2 + 2x + 2)(x^2 - 2x + 2)
-\end{aligned}$$
+\end{aligned}
+$$
 
-##### Verificación:
-$$(x^2 + 2x + 2)(x^2 - 2x + 2) = x^4 + 4$$ ✓
+Lo mismo ocurre cuando el término central existe pero no es el que el cuadrado necesita. En $$x^4 + x^2y^2 + y^4$$, el cuadrado $$(x^2 + y^2)^2$$ tiene término central $$2x^2y^2$$: falta $$x^2y^2$$, que es el cuadrado de $$xy$$.
 
-(Al expandir: $$x^4 - 2x^3 + 2x^2 + 2x^3 - 4x^2 + 4x + 2x^2 - 4x + 4 = x^4 + 4$$)
-
-### Caso 3: Trinomio con dos cuadrados perfectos
-
-Este caso aparece cuando tenemos un trinomio donde el primer y tercer términos son cuadrados perfectos, pero el segundo término no coincide con lo que necesitaríamos para un trinomio cuadrático perfecto.
-
-**La estrategia**: 
-1. Identificar los dos cuadrados perfectos: $$a^2$$ y $$b^2$$
-2. Calcular qué término medio necesitaríamos para $$(a \pm b)^2$$: $$2ab$$
-3. Sumar y restar ese término para completar el cuadrado
-4. Reorganizar como $$(a \pm b)^2 \pm \text{término restante}$$
-5. Factorizar la expresión resultante si es posible
-
-#### Ejemplo 3A (simple): 
-
-Factorizar: $$x^2 + xy + y^2$$
-
-##### Paso 1: Identificar los cuadrados perfectos
-$$x^2$$ y $$y^2$$ son cuadrados perfectos
-
-##### Paso 2: Determinar el término medio para un trinomio perfecto
-Para $$(x + y)^2 = x^2 + 2xy + y^2$$, necesitaríamos $$2xy$$ como término medio
-
-Pero tenemos $$xy$$, así que nos falta $$xy$$ adicional
-
-##### Paso 3: Sumar y restar el término faltante
-$$\begin{aligned}
-x^2 + xy + y^2 &= x^2 + xy + y^2 + xy - xy \\
-&= x^2 + 2xy + y^2 - xy \\
-&= (x + y)^2 - xy
-\end{aligned}$$
-
-**Nota**: Esta expresión generalmente no se puede factorizar más sobre los reales, pero el método nos da una forma útil de reescribirla.
-
-#### Ejemplo 3B (más complejo): 
-
-Factorizar: $$x^4 + x^2y^2 + y^4$$
-
-##### Paso 1: Identificar los cuadrados perfectos
-$$(x^2)^2$$ y $$(y^2)^2$$ son cuadrados perfectos
-
-##### Paso 2: Determinar el término medio necesario
-Para $$(x^2 + y^2)^2 = x^4 + 2x^2y^2 + y^4$$, necesitaríamos $$2x^2y^2$$
-
-Tenemos $$x^2y^2$$, así que nos falta $$x^2y^2$$ adicional
-
-##### Paso 3: Sumar y restar el término faltante
-$$\begin{aligned}
-x^4 + x^2y^2 + y^4 &= x^4 + x^2y^2 + y^4 + x^2y^2 - x^2y^2 \\
-&= x^4 + 2x^2y^2 + y^4 - x^2y^2 \\
-&= (x^2 + y^2)^2 - x^2y^2 \\
-&= (x^2 + y^2)^2 - (xy)^2
-\end{aligned}$$
-
-##### Paso 4: Factorizar como diferencia de cuadrados
-$$\begin{aligned}
-(x^2 + y^2)^2 - (xy)^2 &= [(x^2 + y^2) + xy][(x^2 + y^2) - xy] \\
+$$
+\begin{aligned}
+x^4 + x^2y^2 + y^4 &= x^4 + 2x^2y^2 + y^4 - x^2y^2 \\
+&= (x^2 + y^2)^2 - (xy)^2 \\
 &= (x^2 + xy + y^2)(x^2 - xy + y^2)
-\end{aligned}$$
+\end{aligned}
+$$
 
-##### Verificación:
-$$(x^2 + xy + y^2)(x^2 - xy + y^2) = x^4 + x^2y^2 + y^4$$ ✓
+La clave es que el término que se suma y se resta sea un cuadrado perfecto; si no lo es, como en $$x^4 + 1 = (x^2 + 1)^2 - 2x^2$$, la diferencia de cuadrados produce coeficientes irracionales. Los factores obtenidos ya no se pueden factorizar con números reales: como trinomios en $$x$$, su discriminante es negativo.
 
-## Errores comunes a evitar
+## Errores comunes
 
-### 1. Olvidar restar el término que se suma
-**Error**: $$x^2 + 1 = x^2 + 2x + 1 = (x + 1)^2$$
+**Olvidar restar lo que se suma.** $$x^2 + 6x + 5$$ no es igual a $$x^2 + 6x + 9 = (x + 3)^2$$: hay que restar el 9 que se agregó, $$x^2 + 6x + 5 = (x + 3)^2 - 4$$.
 
-**Correcto**: $$x^2 + 1 = x^2 + 2x + 1 - 2x = (x + 1)^2 - 2x$$
+**Usar el coeficiente en lugar de su mitad.** Para completar $$x^2 + 6x$$ se suma $$\left(\frac{6}{2}\right)^2 = 9$$, no $$6^2 = 36$$.
 
-### 2. Errores en el cálculo del término medio
-**Error**: Para completar $$(2x)^2 + 4x$$, usar $$2(2x)(1) = 4x$$ como término medio
+**Equivocarse con el signo.** En $$x^2 - 8x$$ se completa $$(x - 4)^2 = x^2 - 8x + 16$$, no $$(x + 4)^2$$.
 
-**Correcto**: El término medio de $$(2x + q)^2$$ es $$2(2x)(q) = 4qx$$. Si tenemos $$4x$$, entonces $$q = 1$$
+**Confundir una suma de cuadrados con una diferencia.** $$x^2 - 9 = (x + 3)(x - 3)$$, pero $$x^2 + 9$$ no se puede factorizar con números reales.
 
-### 3. No verificar la respuesta final
-Siempre expande el resultado final para verificar que coincida con la expresión original.
+## Ejercicios
 
-## Ejercicios de práctica
+Factoriza completamente cada expresión, o explica por qué no se puede con números reales.
 
-**Nivel Básico:**
-1. $$x^2 + 4x + 1$$
-2. $$x^2 + 8x + 7$$
-3. $$x^2 + 9$$
+1. $$x^2 + 8x + 7$$
+2. $$x^2 - 10x + 16$$
+3. $$x^2 + 2x - 24$$
+4. $$9x^2 + 6x - 8$$
+5. $$4x^2 - 12x + 5$$
+6. $$x^2 - 6x + 4$$
+7. $$x^2 + 2x + 5$$
+8. $$x^4 + 64$$
+9. $$x^4 + 3x^2 + 4$$
+10. $$4x^4 + 1$$
 
-**Nivel Intermedio:**
-4. $$4x^2 + 8x + 1$$
-5. $$x^2 + 2xy + 2y^2$$
-6. $$9x^2 + 6x - 8$$
+<details class="post-references" markdown="1">
+<summary class="post-references__toggle">Ver las soluciones</summary>
 
-**Nivel Avanzado:**
-7. $$x^4 + 2x^2 + 5$$
-8. $$x^4 + x^2y^2 + 4y^4$$
+1. $$\begin{aligned} &x^2 + 8x + 7 \\ &= (x + 4)^2 - 9 \\ &= (x + 7)(x + 1) \end{aligned}$$
+2. $$\begin{aligned} &x^2 - 10x + 16 \\ &= (x - 5)^2 - 9 \\ &= (x - 2)(x - 8) \end{aligned}$$
+3. $$\begin{aligned} &x^2 + 2x - 24 \\ &= (x + 1)^2 - 25 \\ &= (x + 6)(x - 4) \end{aligned}$$
+4. $$\begin{aligned} &9x^2 + 6x - 8 \\ &= (3x + 1)^2 - 9 \\ &= (3x + 4)(3x - 2) \end{aligned}$$
+5. $$\begin{aligned} &4x^2 - 12x + 5 \\ &= (2x - 3)^2 - 4 \\ &= (2x - 1)(2x - 5) \end{aligned}$$
+6. $$\begin{aligned} &x^2 - 6x + 4 \\ &= (x - 3)^2 - 5 \\ &= \left(x - 3 + \sqrt{5}\right)\left(x - 3 - \sqrt{5}\right) \end{aligned}$$
+7. $$x^2 + 2x + 5 = (x + 1)^2 + 4$$ es una suma: no se puede factorizar con números reales.
+8. $$\begin{aligned} &x^4 + 64 \\ &= (x^2 + 8)^2 - (4x)^2 \\ &= (x^2 + 4x + 8)(x^2 - 4x + 8) \end{aligned}$$
+9. $$\begin{aligned} &x^4 + 3x^2 + 4 \\ &= (x^2 + 2)^2 - x^2 \\ &= (x^2 + x + 2)(x^2 - x + 2) \end{aligned}$$
+10. $$\begin{aligned} &4x^4 + 1 \\ &= (2x^2 + 1)^2 - (2x)^2 \\ &= (2x^2 + 2x + 1)(2x^2 - 2x + 1) \end{aligned}$$
 
-## Resumen y conclusión
+</details>
 
-El completado de cuadrados es una técnica fundamental que:
-
-* ✓ **Funciona cuando otros métodos fallan**
-* ✓ **Se aplica en tres casos principales**: trinomios cuadráticos simples, binomios con cuadrados perfectos, y trinomios con dos cuadrados perfectos
-* ✓ **Requiere práctica** para dominar el cálculo de términos medios
-* ✓ **Siempre debe verificarse** expandiendo el resultado
-
-**Progreso sugerido de aprendizaje:**
-1. Domina el [Caso 1](#caso-1-trinomio-cuadrático-simple) con trinomios cuadráticos simples
-2. Practica el [Caso 2](#caso-2-binomio-con-dos-cuadrados-perfectos) con binomios
-3. Aborda el [Caso 3](#caso-3-trinomio-con-dos-cuadrados-perfectos) con trinomios complejos
-
-Con la práctica, esta técnica se vuelve invaluable no solo para factorización, sino también para resolver ecuaciones cuadráticas y problemas de cálculo.
+¿Quieres más práctica? En nuestro [generador de ejercicios de factorización](/recursos/practica-factorizacion/#completar-cuadrados) puedes completar cuadrados en ejercicios generados al azar, en varios niveles de dificultad, con su solución paso a paso.
 
 ## Bibliografía consultada
 
-{% bibliography --file factoring%}
+{% bibliography --file factoring --cited %}

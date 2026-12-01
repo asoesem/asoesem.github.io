@@ -13,7 +13,8 @@
   var A = global.Algebra;
   var mono = A.mono, texPoli = A.texPoli, paren = A.paren;
 
-  function letra() { return A.elegir(["x", "x", "x", "x", "a", "m", "t", "y"]); }
+  // Sin "a", "b" ni "c", que el método ac usa para los coeficientes.
+  function letra() { return A.elegir(["x", "x", "x", "x", "m", "n", "t", "y"]); }
 
   // Binomio px + m.
   function bin(p, x, m) { return [A.termino(p, x, 1), mono(m)]; }
