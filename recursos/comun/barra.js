@@ -74,12 +74,13 @@
   var ICONO_VOLVER = '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg>';
 
   var ESTILOS = [
-    ":host { display: block; position: relative; z-index: 1000; }",
+    // Sin z-index: las ventanas y capas fijas del recurso deben cubrirla.
+    ":host { display: block; }",
     ":host([hidden]) { display: none; }",
     "* { box-sizing: border-box; }",
     ".barra {",
     "  --fondo: #fff; --texto: #1a1a1a; --suave: #5c6370; --linea: #e4e6eb; --rojo: #d7191f; --foco: #d7191f;",
-    "  display: flex; align-items: center; gap: 12px;",
+    "  position: relative; display: flex; align-items: center; gap: 12px;",
     "  min-height: 48px; padding: 0 16px;",
     "  background: var(--fondo); color: var(--texto);",
     "  border-top: 4px solid var(--rojo); border-bottom: 1px solid var(--linea);",

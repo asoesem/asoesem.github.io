@@ -1,0 +1,850 @@
+/*
+ * Estilos que esta página heredaba del sitio de la ASOESEM cuando era una
+ * página de Jekyll (copiados de su hoja de estilos, solo las reglas que la
+ * afectaban), para que se vea igual que antes. Modo oscuro: :root[dark],
+ * que marca recursos/comun/barra.js. Los estilos propios de la página
+ * siguen después y tienen prioridad.
+ */
+:root { --primary-color: #f8ce5f; --accent-color: #d7191f; --white: #fff; --light-gray: #f0f0f0; --lighten-blue: #eaecef; --light-blue: #e4e6eb; --blue-gray: #697177; --gray: #9e9e9e; --dark: #111; --dark-blue: #1e2943; --background-color: var(--white); --background-alt-color: var(--lighten-blue); --background-alt-color-2: var(--light-blue); --text-color: #1a1a1a; --text-alt-color: var(--blue-gray); --heading-font-color: var(--dark); --link-color: var(--dark); --link-color-hover: var(--dark); --button-color: #320101; --button-background-color: var(--primary-color); --button-background-hover: #edc352; --border-color: var(--light-blue); --border-alt-color: var(--white); --th-color: var(--light-gray); --tr-color: var(--light-gray); --syntax-highlighting-background: var(--light-gray); --card-background: #add8e6; --card-preview-bg: #e0f7fa; --course-approved: #009E73; --course-available: #0173B2; --course-blocked: #D55E00; --course-elective: #E69F00; }
+:root[dark] { --primary-color: #fbdab1; --accent-color: #ff6b63; --white: #fff; --light-gray: #f5f5f5; --gray: #9a9a9a; --dark: #2a2b2d; --dark-blue: #181818; --background-color: var(--dark-blue); --background-alt-color: var(--dark); --background-alt-color-2: #262729; --text-color: #d4d4d4; --text-alt-color: #a3a3a3; --heading-font-color: #f0f0f0; --link-color: var(--light-gray); --link-color-hover: var(--light-gray); --button-color: var(--dark); --button-background-color: var(--primary-color); --button-background-hover: #d3b795; --border-color: #333; --border-alt-color: #333; --th-color: var(--dark); --tr-color: var(--dark); --syntax-highlighting-background: var(--dark); --card-background: #2a2b2d; --card-preview-bg: #3a3b3d; --course-approved: #4ECDC4; --course-available: #56B4E9; --course-blocked: #FF8C69; --course-elective: #FFB347; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: rgba(0, 0, 0, 0); }
+button, input, select { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+button, input { overflow: visible; }
+button, select { text-transform: none; }
+button { appearance: button; }
+[type="checkbox"] { box-sizing: border-box; padding: 0px; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+body, h1, h2, h3, p { margin: 0px; padding: 0px; }
+h1, h2, h3, p { margin-bottom: 32px; }
+*, ::after, ::before { box-sizing: border-box; }
+body { font-family: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: hidden; color: var(--text-color); background-color: var(--background-color); -webkit-font-smoothing: antialiased; }
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+}
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.3; letter-spacing: normal; color: var(--heading-font-color); }
+h1 { font-size: 36px; }
+h2 { font-size: 28px; }
+h3 { font-size: 24px; }
+a { text-decoration: none; color: var(--link-color); }
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; border-radius: 2px; }
+.content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html { scroll-padding-top: 84px; }
+:root { --math-block-margin: 20px 0; --math-block-border-radius: 8px; --math-block-border-width: 2px; --math-block-font-family: 'Source Serif 4', Georgia, serif; --math-title-padding: 8px 12px; --math-body-padding: 12px; --math-body-text-color-default: #000000; --original-theorem-bg: #e6f7ff; --original-theorem-border: #91d5ff; --original-theorem-text: #0050b3; --original-postulate-bg: #fffbe6; --original-postulate-border: #ffe58f; --original-postulate-text: #ad8b00; --original-corollary-bg: #f6ffed; --original-corollary-border: #b7eb8f; --original-corollary-text: #389e0d; --original-lemma-bg: #fff0f6; --original-lemma-border: #ffadd2; --original-lemma-text: #c41d7f; --original-axiom-bg: #f0f5ff; --original-axiom-border: #adc6ff; --original-axiom-text: #1d39c4; --original-definition-bg: #e6fffb; --original-definition-border: #87e8de; --original-definition-text: #006d75; --original-proof-bg: #e8f5e9; --original-proof-border: #81c784; --original-proof-text: #2e7d32; --original-proof-qed-color: #2e7d32; --math-body-text-color-default-dark: #cccccc; --original-theorem-bg-dark: #3E5263; --original-theorem-text-dark: #A8B8C5; --original-theorem-border-dark: #587083; --original-postulate-bg-dark: #5A523E; --original-postulate-text-dark: #C2BBA7; --original-postulate-border-dark: #786F57; --original-corollary-bg-dark: #3E5A4C; --original-corollary-text-dark: #A7C2B3; --original-corollary-border-dark: #577867; --original-lemma-bg-dark: #634A5F; --original-lemma-text-dark: #C5AEC0; --original-lemma-border-dark: #83687E; --original-axiom-bg-dark: #4A4A6A; --original-axiom-text-dark: #AEAFC9; --original-axiom-border-dark: #68688B; --original-definition-bg-dark: #3E5A5A; --original-definition-text-dark: #A7C2C2; --original-definition-border-dark: #577878; --original-proof-bg-dark: #4F5A4E; --original-proof-text-dark: #B8C2B7; --original-proof-border-dark: #6A7869; --original-proof-qed-color-dark: var(--original-proof-text-dark); --theorem-title-bg: var(--original-theorem-text); --theorem-title-text: var(--original-theorem-bg); --theorem-body-bg: var(--original-theorem-bg); --theorem-outer-border: var(--original-theorem-border); --postulate-title-bg: var(--original-postulate-text); --postulate-title-text: var(--original-postulate-bg); --postulate-body-bg: var(--original-postulate-bg); --postulate-outer-border: var(--original-postulate-border); --corollary-title-bg: var(--original-corollary-text); --corollary-title-text: var(--original-corollary-bg); --corollary-body-bg: var(--original-corollary-bg); --corollary-outer-border: var(--original-corollary-border); --lemma-title-bg: var(--original-lemma-text); --lemma-title-text: var(--original-lemma-bg); --lemma-body-bg: var(--original-lemma-bg); --lemma-outer-border: var(--original-lemma-border); --axiom-title-bg: var(--original-axiom-text); --axiom-title-text: var(--original-axiom-bg); --axiom-body-bg: var(--original-axiom-bg); --axiom-outer-border: var(--original-axiom-border); --definition-title-bg: var(--original-definition-text); --definition-title-text: var(--original-definition-bg); --definition-body-bg: var(--original-definition-bg); --definition-outer-border: var(--original-definition-border); --proof-title-bg: var(--original-proof-text); --proof-title-text: var(--original-proof-bg); --proof-body-bg: var(--original-proof-bg); --proof-outer-border: var(--original-proof-border); --proof-qed-color: var(--original-proof-qed-color); }
+:root[dark] { --math-body-text-color-default: var(--math-body-text-color-default-dark); --theorem-title-bg: var(--original-theorem-text-dark); --theorem-title-text: var(--original-theorem-bg-dark); --theorem-body-bg: var(--original-theorem-bg-dark); --theorem-outer-border: var(--original-theorem-border-dark); --postulate-title-bg: var(--original-postulate-text-dark); --postulate-title-text: var(--original-postulate-bg-dark); --postulate-body-bg: var(--original-postulate-bg-dark); --postulate-outer-border: var(--original-postulate-border-dark); --corollary-title-bg: var(--original-corollary-text-dark); --corollary-title-text: var(--original-corollary-bg-dark); --corollary-body-bg: var(--original-corollary-bg-dark); --corollary-outer-border: var(--original-corollary-border-dark); --lemma-title-bg: var(--original-lemma-text-dark); --lemma-title-text: var(--original-lemma-bg-dark); --lemma-body-bg: var(--original-lemma-bg-dark); --lemma-outer-border: var(--original-lemma-border-dark); --axiom-title-bg: var(--original-axiom-text-dark); --axiom-title-text: var(--original-axiom-bg-dark); --axiom-body-bg: var(--original-axiom-bg-dark); --axiom-outer-border: var(--original-axiom-border-dark); --definition-title-bg: var(--original-definition-text-dark); --definition-title-text: var(--original-definition-bg-dark); --definition-body-bg: var(--original-definition-bg-dark); --definition-outer-border: var(--original-definition-border-dark); --proof-title-bg: var(--original-proof-text-dark); --proof-title-text: var(--original-proof-bg-dark); --proof-body-bg: var(--original-proof-bg-dark); --proof-outer-border: var(--original-proof-border-dark); --proof-qed-color: var(--original-proof-qed-color-dark); }
+@media print {
+  :root, :root[dark] { --background-color: #fff; --background-alt-color: #f2f2f2; --text-color: #000; --text-alt-color: #444; --heading-font-color: #000; --link-color: #000; --border-color: #bbb; --accent-color: #b3141a; color-scheme: light; }
+  html, body { color: rgb(0, 0, 0); background: rgb(255, 255, 255) !important; }
+  a { color: inherit !important; }
+}
+
+/* ─── Estilos propios ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds — reference site color scheme */
+  --bg: var(--background-alt-color);          /* light: #eaecef */
+  --card-bg: #FFFFFF;
+
+  /* Text — reference site color scheme */
+  --ink: var(--heading-font-color);           /* light: #111 */
+  --ink-light: var(--text-alt-color);         /* light: #697177 */
+  --ink-faint: var(--gray);                   /* light: #9e9e9e */
+
+  /* Accent — use site primary (golden yellow) */
+  --accent: var(--primary-color);             /* light: #f8ce5f */
+  --accent-hover: var(--button-background-hover); /* light: #edc352 */
+  --accent-soft: #fef9e7;
+  --accent-text: #8a6200;                     /* dark amber — readable on light bg */
+
+  /* Button text on accent background */
+  --btn-primary-text: var(--button-color);    /* light: #320101 */
+
+  /* Card header — always distinct from card body */
+  --card-header-bg: #1A1A1A;
+  --card-header-text: #FFFFFF;
+
+  /* Presentation mode */
+  --presentation-border: var(--card-header-bg);
+  --presentation-btn-bg: var(--card-header-bg);
+  --presentation-btn-text: var(--card-header-text);
+
+  /* Semantic colors — reuse site's color-blind-safe palette */
+  --color-green: var(--course-approved);      /* light: #009E73 */
+  --color-blue: var(--course-available);      /* light: #0173B2 */
+  --color-rose: var(--course-blocked);        /* light: #D55E00 */
+  --color-violet: #7c60b8;
+
+  /* Borders, shadows, shape */
+  --border: var(--border-color);              /* light: #e4e6eb */
+  --shadow: rgba(0,0,0,0.06);
+  --radius: 10px;
+  --radius-sm: 8px;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-math: 'JetBrains Mono', monospace;
+}
+
+:root[dark] {
+  /* Backgrounds */
+  --bg: var(--background-color);              /* dark: #181818 */
+  --card-bg: var(--background-alt-color);     /* dark: #2a2b2d */
+
+  /* Text */
+  --ink-faint: #5a5a5a;
+
+  /* Accent */
+  --accent-soft: #3d2e1a;
+  --accent-text: var(--primary-color);        /* peach/gold — readable on dark bg */
+
+  /* Card header */
+  --card-header-bg: #3d4150;
+  --card-header-text: var(--heading-font-color); /* dark: #f5f5f5 */
+
+  /* Presentation mode */
+  --presentation-btn-bg: var(--primary-color);
+  --presentation-btn-text: var(--button-color);
+  --presentation-border: var(--primary-color);
+
+  --color-violet: #9b7ad4;
+  --shadow: rgba(0,0,0,0.25);
+}
+
+/* ── Presentation mode – dark mode high-contrast overrides ── */
+:root[dark] .pres-close {
+  background: var(--presentation-btn-bg);
+  color: var(--presentation-btn-text);
+  border-color: var(--presentation-btn-bg);
+}
+
+:root[dark] .pres-bottom button {
+  background: var(--presentation-btn-bg);
+  color: var(--presentation-btn-text);
+  border-color: var(--presentation-btn-bg);
+}
+
+:root[dark] .pres-bottom button:hover {
+  background: #e8c99a;
+  color: var(--presentation-btn-text);
+}
+
+:root[dark] .pres-bottom button:disabled {
+  background: #4b5563;
+  color: #9ca3af;
+  opacity: 0.55;
+}
+
+:root[dark] .pres-action-btn.active {
+  background: var(--color-green);
+  color: #fff;
+}
+
+:root[dark] .pres-action-btn.active:hover {
+  background: #e8c99a;
+  color: var(--presentation-btn-text);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+.app-header {
+  padding: 2rem 2rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-top {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.app-header h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-text);
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-top: 0.25rem;
+  max-width: 640px;
+}
+
+/* ── Layout ── */
+.app-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── Controls Panel ── */
+.controls-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  position: sticky;
+  top: 1.5rem;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.control-section {
+  margin-bottom: 1.5rem;
+}
+
+.control-section:last-child { margin-bottom: 0; }
+
+.control-section h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 0.75rem;
+}
+
+.control-group {
+  margin-bottom: 1rem;
+}
+
+.control-group:last-child { margin-bottom: 0; }
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-light);
+  margin-bottom: 0.35rem;
+}
+
+select, input[type="number"] {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color 0.2s;
+  appearance: auto;
+}
+
+select:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.checkbox-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.checkbox-row label {
+  margin-bottom: 0;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.25rem 0;
+}
+
+/* ── Strategy Tags ── */
+.strategy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.strategy-tag {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.strategy-tag.green  { background: rgba(0,158,115,0.12);  color: var(--color-green); }
+.strategy-tag.blue   { background: rgba(1,115,178,0.12);   color: var(--color-blue); }
+.strategy-tag.rose   { background: rgba(213,94,0,0.12);    color: var(--color-rose); }
+.strategy-tag.violet { background: rgba(124,96,184,0.12);  color: var(--color-violet); }
+.strategy-tag.amber  { background: var(--accent-soft);     color: var(--accent-text); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+.btn-secondary:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+/* ── Cards Area ── */
+.cards-area {
+  min-height: 400px;
+}
+
+.cards-area-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.cards-area-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.card-count {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Number Talk Card ── */
+.nt-card-wrapper {
+  animation: cardIn 0.45s ease-out both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nt-card {
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.nt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: var(--card-header-bg);
+  color: var(--card-header-text);
+}
+
+.nt-card-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.nt-card-level {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nt-card-body {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.nt-expression {
+  font-family: var(--font-math);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.nt-expression .operator {
+  color: var(--accent-text);
+  margin: 0 0.15em;
+}
+
+.nt-expression .equals {
+  color: var(--ink-faint);
+}
+
+.nt-expression .question-mark {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.nt-sequence-label {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+.nt-card-footer {
+  padding: 0.65rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nt-card-footer .strategy-hint {
+  font-style: italic;
+  flex: 1;
+}
+
+.nt-card-footer .answer-reveal {
+  font-family: var(--font-math);
+  font-size: 0.78rem;
+  color: var(--card-header-text);
+  background: var(--card-header-bg);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.nt-card-footer .answer-reveal:hover {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+.nt-card-footer .answer-reveal.revealed {
+  background: transparent;
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+/* ── Sequence Connector ── */
+.sequence-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0;
+  color: var(--ink-faint);
+  font-size: 1.2rem;
+  opacity: 0.4;
+}
+
+/* ── Presentation Mode ── */
+.pres-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--card-bg);
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pres-overlay.active { display: flex; }
+
+.pres-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--card-header-bg);
+  color: var(--card-header-text);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  z-index: 2;
+}
+
+.pres-close:hover {
+  transform: scale(1.1);
+}
+
+.pres-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.pres-expression {
+  font-family: var(--font-math);
+  font-size: 5rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  transition: opacity 0.5s ease;
+}
+
+.pres-expression .operator { color: var(--accent-text); }
+.pres-expression .equals { color: var(--ink-faint); }
+.pres-expression .question-mark { color: var(--accent-text); }
+
+.pres-question {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-light);
+  margin-bottom: 2.5rem;
+}
+
+.pres-timer {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+
+.pres-timer.visible { opacity: 1; }
+
+.pres-bottom {
+  position: absolute;
+  bottom: 1.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.pres-action-btn {
+  background: var(--card-header-bg);
+  color: var(--card-header-text);
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pres-action-btn:hover {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+.pres-action-btn.active {
+  background: var(--color-green);
+  color: #fff;
+}
+
+.pres-action-btn.active:hover {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+.pres-bottom button {
+  background: var(--card-header-bg);
+  color: var(--card-header-text);
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pres-bottom button:hover {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+.pres-bottom button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: var(--card-header-bg);
+  color: var(--card-header-text);
+}
+
+.pres-counter {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink-light);
+}
+
+.pres-expression.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pres-expression .question-mark.answer-shown {
+  color: var(--color-green);
+  display: inline-block;
+  animation: answerReveal 0.35s ease-out;
+}
+
+@keyframes answerReveal {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.pres-action-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink-light);
+  margin-bottom: 0.35rem;
+}
+
+.empty-state p {
+  font-size: 0.85rem;
+  max-width: 300px;
+}
+
+/* ── Strategy Info Card ── */
+.strategy-info {
+  margin-top: 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.strategy-info-desc {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.strategy-info-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.strategy-info-example {
+  font-family: var(--font-math);
+  font-size: 0.78rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.strategy-info-example .example-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-right: 0.4em;
+}
+
+.strategy-info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .controls-panel {
+    position: static;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header { padding: 1.25rem 1rem 1rem; }
+  .app-header h1 { font-size: 1.5rem; }
+  .app-layout { padding: 0 1rem 2rem; gap: 1.25rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .pres-expression { font-size: 3rem; }
+}
+
+/* ── Slideshow bottom bar — responsive ── */
+@media (max-width: 640px) {
+  .pres-bottom {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    bottom: 1rem;
+    width: 100%;
+  }
+  .pres-bottom button,
+  .pres-action-btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.78rem;
+  }
+  /* Nav trio stays on first row */
+  #presPrevBtn   { order: 1; }
+  #presCounter   { order: 1; }
+  #presNextBtn   { order: 1; }
+  /* Action buttons wrap to second row, share the full width */
+  #presToggleExprBtn { order: 2; flex: 1 1 auto; }
+  #presToggleAnsBtn  { order: 2; flex: 1 1 auto; }
+}
+
+/* ── Print Styles ── */
+@media print {
+  body { background: white; }
+  .controls-panel, .app-header, .cards-area-header { display: none; }
+  .app-layout { grid-template-columns: 1fr; padding: 0; }
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .nt-card-wrapper { break-inside: avoid; }
+  .nt-card { box-shadow: none; }
+  .sequence-connector { display: none; }
+}

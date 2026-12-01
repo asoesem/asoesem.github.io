@@ -46,7 +46,7 @@ Por ejemplo, la siguiente imagen muestra la técnica de sumar para restar, que c
 
 Sé que diseñar problemas que realmente provoquen diferentes estrategias puede ser un reto cuando estamos planeando la lección. Por eso, hemos desarrollado una herramienta para facilitarles este proceso.
 
-Les invito a utilizar nuestro **[Generador de Charlas Numéricas]({{site.baseurl}}/generador-charla-numerica)**. Está diseñado para ofrecerles secuencias de problemas que fomentan estrategias específicas, como "hacer dieces" o "usar números amigables", permitiendo que se enfoquen en lo más importante: la conversación con sus estudiantes. La herramienta es muy útil, y contiene múltiples ténicas de cálculo numérico para probar y discutir en el aula.
+Les invito a utilizar nuestro **[Generador de Charlas Numéricas]({{site.baseurl}}/recursos/charlas-numericas/)**. Está diseñado para ofrecerles secuencias de problemas que fomentan estrategias específicas, como "hacer dieces" o "usar números amigables", permitiendo que se enfoquen en lo más importante: la conversación con sus estudiantes. La herramienta es muy útil, y contiene múltiples ténicas de cálculo numérico para probar y discutir en el aula.
 
 ¡Probemos a cambiar el "así se hace" por el "¿cómo lo pensaste?" y veamos cómo se transforma la confianza de nuestros niños en sus propias capacidades matemáticas!
 
