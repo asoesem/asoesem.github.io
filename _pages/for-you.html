@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Para ti
-description: Los temas que sigues, en un solo lugar. Se guardan únicamente en este navegador, sin cuentas ni registros.
+description: Los temas que sigues y los artículos que guardas, en un solo lugar. Se guardan únicamente en este navegador, sin cuentas ni registros.
 permalink: /para-ti/
 sitemap: false
 ---
@@ -21,6 +21,7 @@ sitemap: false
 
   <div class="for-you__tabs" role="tablist" aria-label="Temas">
     <button type="button" class="for-you__tab" role="tab" id="tab-siguiendo" aria-controls="panel-siguiendo" aria-selected="false" hidden>Siguiendo</button>
+    <button type="button" class="for-you__tab" role="tab" id="tab-guardados" aria-controls="panel-guardados" aria-selected="false" hidden>Guardados</button>
     <button type="button" class="for-you__tab" role="tab" id="tab-todos" aria-controls="panel-todos" aria-selected="true" hidden>Todos los temas</button>
   </div>
 
@@ -56,7 +57,22 @@ sitemap: false
     {% endfor %}
   </section>
 
+  <section class="for-you__panel" id="panel-guardados" role="tabpanel" aria-labelledby="tab-guardados" hidden>
+    <p class="for-you__intro">Tus artículos guardados, listos para leer cuando quieras. Se guardan solo en este navegador: lo que guardes en otro dispositivo no aparece aquí.</p>
+    <p class="for-you__saved-empty" hidden>Todavía no has guardado ningún artículo. Usa el botón «Guardar», bajo el título de cualquier artículo, y aparecerá aquí.</p>
+    <div class="for-you__saved">
+      {% for post in site.posts %}
+      <div class="saved-item" data-url="{{ post.url }}" hidden>
+        {% include home-story.html post=post variant="saved" sizes="auto, (max-width: 576px) 40vw, 260px" %}
+        {% include article-actions.html url=post.url title=post.title compact=true %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
   <section class="for-you__panel" id="panel-todos" role="tabpanel" aria-labelledby="tab-todos">
     {% include topic-index.html %}
   </section>
 </div>
+
+{% include share-dialog.html %}

@@ -35,7 +35,7 @@
               {% for item in site.data.settings.menu_settings.menu_items %}
               {% if item.submenu %}
               <li class="nav__item dropdown">
-                <button type="button" class="nav__link dropdown-toggle" aria-expanded="false" aria-controls="submenu-{{ forloop.index }}">{{ item.title }} <i class="ion ion-ios-arrow-down arrow-down" aria-hidden="true"></i></button>
+                <button type="button" class="nav__link dropdown-toggle" aria-expanded="false" aria-controls="submenu-{{ forloop.index }}">{{ item.title }} <span class="arrow-down">{% include icon.html name="chevron-down-outline" %}</span></button>
                 <div class="dropdown-menu" id="submenu-{{ forloop.index }}">
                 {% for submenu-item in item.submenu %}
                   <a href="{{ submenu-item.url | prepend: site.baseurl}}" class="nav__link{% if page.url == submenu-item.url %} active-link{% endif %}">{{submenu-item.title}}</a>
@@ -53,10 +53,11 @@
           </div>
 
           <div class="nav-button">
-            <a href="{{ '/para-ti/' | relative_url }}" class="for-you-link">Para ti<span class="for-you-link__badge" hidden></span></a>
-            <button type="button" class="search-button" aria-haspopup="dialog">
-              <i class="search-button__icon ion ion-md-search" aria-hidden="true"></i>
-              <span class="search-button__text">Buscar</span>
+            <a href="{{ '/para-ti/' | relative_url }}" class="nav-action for-you-link">
+              {% include icon.html name="sparkles-outline" %}<span class="nav-action__text">Para ti</span><span class="for-you-link__badge" hidden></span>
+            </a>
+            <button type="button" class="nav-action search-button" aria-haspopup="dialog">
+              {% include icon.html name="search-outline" %}<span class="nav-action__text search-button__text">Buscar</span>
             </button>
             {% if site.data.settings.cta_button.enable == true %}
             <a href="{% if site.data.settings.cta_button.cta_button_link %}{{ site.data.settings.cta_button.cta_button_link | prepend: site.baseurl }}{% else %}#{% endif %}" class="button cta-button">{{ site.data.settings.cta_button.cta_button_text }}</a>

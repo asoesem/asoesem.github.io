@@ -172,7 +172,13 @@
       }
 
       .arrow-down {
+        display: inline-flex;
         vertical-align: middle;
+
+        .icon {
+          width: 14px;
+          height: 14px;
+        }
       }
 
       .dropdown-toggle {
@@ -291,32 +297,6 @@
   align-items: center;
   margin-left: auto;
 
-  .search-button {
-    display: flex;
-    align-items: center;
-    color: var(--link-color);
-    cursor: pointer;
-
-    &:hover {
-      .search-button__text {
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-      }
-    }
-
-    .search-button__icon {
-      font-size: 20px;
-    }
-
-    .search-button__text {
-      margin-left: 8px;
-      font-size: 16px;
-      line-height: 1;
-      font-weight: 500;
-    }
-  }
-
   .cta-button {
     margin-left: 24px;
   }
@@ -324,15 +304,6 @@
   @media (max-width: $desktop) {
     flex-direction: column;
     align-items: end;
-
-    .search-button {
-      padding-top: 7px;
-
-      .search-button__text {
-        margin-left: 4px;
-        font-size: 16px;
-      }
-    }
 
     .cta-button {
       padding: 6px 12px;
@@ -515,25 +486,37 @@ html {
   scroll-padding-top: 84px;
 }
 
-/* "Para ti" link with a badge for new articles in followed topics */
-.for-you-link {
-  position: relative;
+/* "Para ti" and "Buscar": same look, icon + text. "Para ti" carries a
+   badge for new articles in followed topics. */
+.nav-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   margin-right: 24px;
+  padding: 0;
+  font-family: inherit;
   font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
   color: var(--link-color);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
 
-  &:hover {
-    text-decoration-color: var(--link-color);
+  .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  &:hover .nav-action__text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: $desktop) {
-    margin: 0 0 12px;
+    margin: 10px 0 4px;
   }
 }
 

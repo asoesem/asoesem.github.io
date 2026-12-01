@@ -41,6 +41,8 @@ layout: default
           </span>
         </div>
       </div>
+
+      {% include article-actions.html url=page.url title=page.title %}
     </header>
 
     {% if page.video_embed %}
@@ -97,14 +99,13 @@ layout: default
       </div>
       {% endif %}
 
-      {% if page.share %}
-        {% include share-buttons.html %}
-      {% endif %}
     </footer>
 
   </article>
 </div>
 <!-- end post -->
+
+{% include share-dialog.html %}
 
 {% include more-from-topic.html %}
 

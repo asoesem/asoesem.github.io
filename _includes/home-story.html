@@ -2,7 +2,7 @@
   Un artículo en la portada.
   Parámetros:
     post     el artículo
-    variant  lead | side | row | recent | archive | compact
+    variant  lead | side | row | recent | archive | compact | saved
     sizes    atributo sizes de la imagen
     eager    true para la imagen principal (carga inmediata)
     no_desc  true para omitir la descripción
@@ -24,7 +24,7 @@
 {%- endcapture -%}
 <article class="story story--{{ _v }}">
   <a class="story__link" href="{{ _s.url | relative_url }}">
-    {% if _v == "lead" or _v == "row" %}{{ _img }}{% endif %}
+    {% if _v == "lead" or _v == "row" or _v == "saved" %}{{ _img }}{% endif %}
     <div class="story__text">
       {% if _s.tags[0] %}<span class="story__category">{{ _s.tags[0] | topic_name }}</span>{% endif %}
       {% if _v == "lead" %}<h2 class="story__title">{{ _s.title }}</h2>{% else %}<h3 class="story__title">{{ _s.title }}</h3>{% endif %}
@@ -40,7 +40,7 @@
         {%- if _v == "lead" or _v == "side" or _v == "recent" -%}
         Por <b>{{ _author.name }}</b> ·
         {%- endif -%}
-        {%- if _v == "recent" -%}
+        {%- if _v == "recent" or _v == "saved" -%}
         {%- assign _m = _s.date | date: "%-m" | minus: 1 %} {{ _s.date | date: "%-d" }} {{ site.data.settings.months[_m] | downcase }} {{ _s.date | date: "%Y" }} ·
         {%- endif %} {% include reading-time.html post=_s %}
       </span>

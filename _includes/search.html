@@ -5,8 +5,8 @@
       <div class="col col-12">
         <div class="search__box">
           <div class="search__group">
-            <i class="search-input-icon ion ion-ios-search" aria-hidden="true"></i>
-            <button type="button" class="icon__search__close" aria-label="Cerrar búsqueda"><i class="ion ion-md-close" aria-hidden="true"></i></button>
+            <span class="search-input-icon">{% include icon.html name="search-outline" %}</span>
+            <button type="button" class="icon__search__close" aria-label="Cerrar búsqueda">{% include icon.html name="close-outline" %}</button>
             <label for="js-search-input" class="screen-reader-text">Buscar en el blog</label>
             <input type="text" id="js-search-input" class="search__text" autocomplete="off" placeholder="Escribe para buscar...">
           </div>

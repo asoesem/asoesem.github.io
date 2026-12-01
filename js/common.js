@@ -204,7 +204,8 @@ document.addEventListener("DOMContentLoaded", function() {
   // Otra pestaña cambió los temas seguidos
   window.addEventListener("storage", (e) => { if (e.key === TOPICS_KEY) renderFollowing(); });
 
-  // Pestañas de /para-ti/: "Siguiendo" (predeterminada) y "Todos los temas" (#todos)
+  // Pestañas de /para-ti/: "Siguiendo" (predeterminada), "Guardados"
+  // (#guardados) y "Todos los temas" (#todos)
   const tabs = Array.from(document.querySelectorAll(".for-you__tab"));
   if (tabs.length) {
     const select = (tab, focus) => {
@@ -220,7 +221,7 @@ document.addEventListener("DOMContentLoaded", function() {
       tab.hidden = false;
       tab.addEventListener("click", () => {
         select(tab);
-        history.replaceState(null, "", tab.id === "tab-todos" ? "#todos" : location.pathname);
+        history.replaceState(null, "", tab.id === "tab-siguiendo" ? location.pathname : "#" + tab.id.slice(4));
       });
       tab.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -228,10 +229,148 @@ document.addEventListener("DOMContentLoaded", function() {
         }
       });
     });
-    select(location.hash === "#todos" ? tabs[1] : tabs[0]);
+    select(tabs.find((t) => "#" + t.id.slice(4) === location.hash) || tabs[0]);
   }
 
   renderFollowing();
+
+
+  /* =======================
+  // Artículos guardados
+  // Lista de URL, la más reciente primero, solo en este navegador.
+  ======================= */
+  const SAVED_KEY = "asoesem.guardados";
+  const savedPosts = () => store.get(SAVED_KEY, []);
+
+  function renderSaveButtons() {
+    const saved = new Set(savedPosts());
+    document.querySelectorAll(".save-button").forEach((button) => {
+      const on = saved.has(button.dataset.url);
+      button.hidden = false;
+      button.setAttribute("aria-pressed", on);
+      button.classList.toggle("is-saved", on);
+      button.querySelector(".save-button__label").textContent = on ? "Guardado" : "Guardar";
+    });
+  }
+
+  // Pestaña "Guardados": se ordena al cargar la página (y si otra pestaña
+  // cambia la lista). Al quitar un artículo aquí no desaparece de inmediato,
+  // para poder deshacerlo y no perder el foco.
+  function renderSavedPanel() {
+    const list = document.querySelector(".for-you__saved");
+    if (!list) return;
+    const items = new Map(Array.from(list.querySelectorAll(".saved-item")).map((item) => [item.dataset.url, item]));
+    items.forEach((item) => { item.hidden = true; });
+    let shown = 0;
+    savedPosts().forEach((url) => {
+      const item = items.get(url);
+      if (!item) return;
+      item.hidden = false;
+      list.appendChild(item);
+      shown++;
+    });
+    document.querySelector(".for-you__saved-empty").hidden = shown > 0;
+  }
+
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".save-button");
+    if (!button) return;
+    const url = button.dataset.url;
+    const saved = savedPosts().filter((u) => u !== url);
+    if (button.getAttribute("aria-pressed") !== "true") saved.unshift(url);
+    store.set(SAVED_KEY, saved);
+    renderSaveButtons();
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === SAVED_KEY) { renderSaveButtons(); renderSavedPanel(); }
+  });
+
+  renderSaveButtons();
+  renderSavedPanel();
+
+
+  /* =======================
+  // Compartir
+  // En pantallas táctiles, el menú nativo del sistema; si no, un cuadro con
+  // enlaces simples a las redes (sin scripts de terceros).
+  ======================= */
+  const shareDialog = document.getElementById("share-dialog");
+  const canShareNatively = typeof navigator.share === "function";
+  let shareData = null;
+  let shareOpener = null;
+
+  function nativeShare(data) {
+    return navigator.share(data).catch(() => {});
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      shareDialog.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      ok ? resolve() : reject();
+    });
+  }
+
+  document.querySelectorAll(".share-button").forEach((button) => { button.hidden = !shareDialog && !canShareNatively; });
+
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".share-button");
+    if (!button) return;
+    shareData = { title: button.dataset.title, url: button.dataset.url };
+    if (canShareNatively && (!shareDialog || window.matchMedia("(pointer: coarse)").matches)) {
+      nativeShare(shareData);
+      return;
+    }
+    const url = encodeURIComponent(shareData.url);
+    const title = encodeURIComponent(shareData.title);
+    const links = {
+      whatsapp: `https://wa.me/?text=${title}%20${url}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      x: `https://x.com/intent/post?text=${title}&url=${url}`,
+      email: `mailto:?subject=${title}&body=${title}%0A%0A${url}`
+    };
+    Object.keys(links).forEach((key) => { shareDialog.querySelector(`[data-share="${key}"]`).href = links[key]; });
+    shareDialog.querySelector("[data-share-title]").textContent = shareData.title;
+    shareDialog.querySelector("[data-share-native]").hidden = !canShareNatively;
+    shareDialog.querySelector(".share-dialog__status").textContent = "";
+    shareOpener = button;
+    shareDialog.showModal();
+  });
+
+  if (shareDialog) {
+    shareDialog.addEventListener("click", (e) => {
+      // Clic fuera del cuadro (en el fondo) o en "Cerrar"
+      if (e.target === shareDialog || e.target.closest("[data-share-close]")) return shareDialog.close();
+      const action = e.target.closest("[data-share]");
+      if (!action) return;
+      const kind = action.dataset.share;
+      if (kind === "copy") {
+        const status = shareDialog.querySelector(".share-dialog__status");
+        copyText(shareData.url)
+          .then(() => { status.textContent = "Enlace copiado."; })
+          .catch(() => { status.textContent = "No se pudo copiar. El enlace es: " + shareData.url; });
+      } else if (kind === "native") {
+        shareDialog.close();
+        nativeShare(shareData);
+      } else {
+        setTimeout(() => shareDialog.close(), 0);
+      }
+    });
+    shareDialog.addEventListener("close", () => {
+      if (shareOpener) shareOpener.focus();
+      shareOpener = null;
+    });
+  }
 
 
   /* =======================
