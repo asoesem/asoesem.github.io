@@ -26,9 +26,28 @@
  *   "Saltar al contenido" para quienes navegan con teclado.
  * - Emite el evento "asoesem:tema" en document ({ detail: { oscuro } })
  *   cada vez que cambia el tema.
+ * - Carga Google Analytics (la misma propiedad que el sitio), solo en
+ *   asoesem.org, y ofrece window.asoesemEvento(nombre, parametros) para que
+ *   el recurso registre sus propios eventos.
  */
 (function () {
   "use strict";
+
+  // Google Analytics: la propiedad del sitio, solo en producción.
+  var ANALYTICS = "G-X8T5QZ0TD4";
+  if (/(^|\.)asoesem\.org$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ANALYTICS);
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ANALYTICS;
+    document.head.appendChild(ga);
+  }
+  window.asoesemEvento = function (nombre, parametros) {
+    if (typeof window.gtag === "function") window.gtag("event", nombre, parametros || {});
+  };
 
   var html = document.documentElement;
   var CLAVE = "theme";
