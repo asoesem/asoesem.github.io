@@ -11,5 +11,5 @@ keywords: [números imaginarios, números complejos, ecuaciones cúbicas, Cardan
 archive: true
 ---
 
-Magínifico video de Veritasimum sobre la interesante historia de la invención de los números imaginarios.
+Magnífico video de Veritasium sobre la interesante historia de la invención de los números imaginarios.
 

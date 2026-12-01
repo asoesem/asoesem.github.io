@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Cómo usar LaTeX en los foros de consulta
-description: Guía de como escribir expresiones de LaTeX en los foros de consultas de los entornos virtuales de la UNED.
+description: Guía de cómo escribir expresiones de LaTeX en los foros de consultas de los entornos virtuales de la UNED.
 date: 2023-12-06T18:00:00-06:00
 author: edalorzo
 image: '/images/42.jpg'
@@ -18,7 +18,7 @@ Algunos recurren a subir imágenes con fotografías de sus libros o de cosas que
 
 En el foro de consultas es posible escribir expresiones en $$\LaTeX$$, el cual soporta los dos modos tradicionales de expresiones matemáticas: en línea y el modo display.
 
-### Modo en Línea
+### Modo en línea
 
 El modo en línea se suele usar para escribir fórmulas matemáticas que son parte del mismo párrafo, mientras que el modo display se usa para escribir fórmulas matemáticas que deberían ir en su propio párrafo aparte.
 
@@ -30,7 +30,7 @@ Algunos podrían estar familiarizados con herramientas de $$\LaTeX$$ que permite
 
 [Regresar la índice](#toc)
 
-### Modo Display
+### Modo display
 
 Por otro lado, si la expresión que queremos escribir debe ocupar su propio párrafo separado, podemos colocar nuestro código $$\LaTeX$$ entre un par de paréntesis cuadrados, ambos precedidos de una barra inclinada: `\[ \]`.
 
@@ -175,7 +175,7 @@ A continuación se detallan algunos de los comandos de LaTeX más útiles con un
 
 [Regresar la índice](#toc)
 
-#### Cancelación de Expresiones
+#### Cancelación de expresiones
 
 En algunos casos puede resultar util representar expresiones que se cancelan entre sí. Para lograr esto se debe incluir al inicio de tu entrada la siguiente macro:
 
@@ -260,7 +260,7 @@ Que crear una caja con 10 pixeles en sus márgenes, con una línea sólida de do
 
 [Regresar la índice](#toc)
 
-#### Operaciones Multilíneas
+#### Operaciones multilíneas
 
 En ciertas ocasiones puede ser útil desarrollar una ecuación que ocupa múltiples lineas, como el ejemplo siguiente:
 
@@ -289,7 +289,7 @@ $$\begin{aligned} 1 + S(n) &= S(1 + n) \;& \text{[Def. 1, (b)]} \\ &= S(n + 1) \
 
 [Regresar la índice](#toc)
 
-### Otras Herramientas Útiles
+### Otras herramientas útiles
 
 A menudo, al escribir código $$\LaTeX$$ en el foro, uno no está muy seguro de si lo ha hecho bien hasta que se publica la entrada en el foro. Con frecuencia, uno descubre que se equivocó en algún comando, y ya en este punto no queda más remedio que editar la entrada en el foro para corregir el problema. Una forma de evitar este tipo de errores es por medio de escribir el código $$\LaTeX$$ en alguna otra herramienta. Una que me gusta por su sencillez es [CodeCogs][1]. Se Puede escribir el código $$\LaTeX$$ ahí y luego nada más se pasa al foro entre los paréntesis descritos en esta publicación.
 
@@ -297,7 +297,7 @@ Otra alternativa es utilizar algún otro editor popular como [Overleaf][2] o [Te
 
 [Regresar la índice](#toc)
 
-### Lectura Adicional
+### Lectura adicional
 
 Si quieres aprender más, puedes consultar innumerables recursos en Internet, pero acá abajo dejo algunos de mis favoritos.
 

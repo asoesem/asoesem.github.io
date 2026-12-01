@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Charlas numéricas: desarrollando el sentido numérico mediante el cálculo mental"
-description: "Describe una divertida actividad para desarollar el sentido numérico de tus estudiantes de primaria y secundaria: las charlas numéricas (number talks)."
+description: "Describe una divertida actividad para desarrollar el sentido numérico de tus estudiantes de primaria y secundaria: las charlas numéricas (number talks)."
 date: 2026-03-07T18:00:00-06:00
 author: edalorzo
 image: '/images/70.png'
@@ -15,7 +15,7 @@ En mi artículo anterior exploramos las [Charlas de Puntos]({{site.baseurl}}/art
 
 A menudo, como docentes y padres, nos enfocamos en que los niños memoricen pasos: "pongo este número aquí, llevo uno, sumo allá". Pero, como bien cuestionan Humphreys y Parker (2015), ¿qué sentido tiene seguir un procedimiento si no se comprende la lógica detrás de él?. Una Charla Numérica no es una práctica de cálculo mental tradicional; es un espacio de 15 minutos diseñado para desmontar el mito de que en matemáticas solo hay un camino correcto.
 
-## ¿Qué diferencia a una Charla Numérica?
+## ¿Qué diferencia a una charla numérica?
 
 A diferencia de un "dictado de operaciones", la Charla Numérica busca tres objetivos fundamentales: **exactitud, eficiencia y flexibilidad**.
 
@@ -51,7 +51,7 @@ Les invito a utilizar nuestro **[Generador de Charlas Numéricas]({{site.baseurl
 ¡Probemos a cambiar el "así se hace" por el "¿cómo lo pensaste?" y veamos cómo se transforma la confianza de nuestros niños en sus propias capacidades matemáticas!
 
 
-## Referencias Bibliográficas
+## Referencias bibliográficas
 
 * Chapin, S. H., O'Connor, C., & Anderson, N. C. (2009). *Classroom discussions: Using math talk to help students learn, grades K-6*. Math Solutions. 
 * Humphreys, C., & Parker, R. (2015). *Making Number Talks Matter: Developing Mathematical Practices and Deepening Understanding, Grades 4-10*. Stenhouse Publishers. 

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Botones "Guardar" y "Compartir" de un artículo (js/common.js).
+  Parámetros: url (relativa), title, compact=true (solo íconos).
+  Ocultos hasta que carga JavaScript, porque sin él no funcionan.
+{%- endcomment -%}
+{%- assign _label_class = "article-action__label" -%}
+{%- if include.compact -%}{%- assign _label_class = "article-action__label screen-reader-text" -%}{%- endif -%}
+<div class="article-actions{% if include.compact %} article-actions--compact{% endif %}">
+  <button type="button" class="article-action save-button" data-url="{{ include.url }}" aria-pressed="false" hidden>
+    <span class="save-button__off">{% include icon.html name="bookmark-outline" %}</span><span class="save-button__on">{% include icon.html name="bookmark" %}</span>
+    <span class="{{ _label_class }} save-button__label">Guardar</span>{% if include.compact %}<span class="screen-reader-text"> «{{ include.title | strip_html }}»</span>{% endif %}
+  </button>
+  <button type="button" class="article-action share-button" data-url="{{ include.url | absolute_url }}" data-title="{{ include.title | strip_html | escape }}" hidden>
+    {% include icon.html name="share-outline" %}
+    <span class="{{ _label_class }}">Compartir</span>{% if include.compact %}<span class="screen-reader-text"> «{{ include.title | strip_html }}»</span>{% endif %}
+  </button>
+</div>

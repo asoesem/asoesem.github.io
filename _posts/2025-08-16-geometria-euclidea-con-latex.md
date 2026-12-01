@@ -54,7 +54,7 @@ y se mostrarán ejemplos relevantes con su respectivo código LaTeX. Si quieres 
 ## Como utilizar el código LaTeX
 Cada ejemplo tiene un botón "Ver código LaTeX" que abre un popup con el código correspondiente. Puedes copiar el código al portapapeles usando el botón "Copiar".  Luego, puedes pegar el código en tu editor LaTeX favorito, como Overleaf, TeXShop, TeXworks, etc, y compilarlo para ver el diagrama, el cual debe corresponderse con la vista previa que puedes ver en los resultados de la búsqueda. 
 
-## Documentos Adicionales
+## Documentos adicionales
 
 * [Ejemplos de Geometría Euclídea con LaTex][1] 
 * [Lista de Comandos de tkz-euclide][2]

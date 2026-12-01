@@ -1,0 +1,7 @@
+{%- comment -%}
+  Ícono SVG en línea desde _includes/icons/ (Ionicons 7, licencia MIT,
+  https://ionic.io/ionicons). Uso: {% include icon.html name="share-outline" %}
+  Toma el color del texto (currentColor) y se oculta a los lectores de pantalla.
+{%- endcomment -%}
+{%- capture _svg -%}{% include icons/{{ include.name }}.svg %}{%- endcapture -%}
+{{- _svg | replace_first: '<svg ', '<svg class="icon" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false" ' -}}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Cuadro "Compartir este artículo" (js/common.js lo llena y lo abre).
+  Los enlaces a redes son direcciones simples: no se carga ningún script de
+  terceros. En pantallas táctiles se usa el menú nativo del sistema.
+{%- endcomment -%}
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-heading">
+  <div class="share-dialog__head">
+    <h2 class="share-dialog__heading" id="share-dialog-heading">{% include icon.html name="share-outline" %} Compartir este artículo</h2>
+    <button type="button" class="share-dialog__close" data-share-close aria-label="Cerrar">{% include icon.html name="close-outline" %}</button>
+  </div>
+  <p class="share-dialog__title" data-share-title></p>
+  <ul class="share-dialog__list">
+    <li><button type="button" class="share-dialog__item" data-share="copy"><span class="share-dialog__icon">{% include icon.html name="link-outline" %}</span>Copiar enlace</button></li>
+    <li><a class="share-dialog__item" data-share="whatsapp" target="_blank" rel="noopener"><span class="share-dialog__icon">{% include icon.html name="logo-whatsapp" %}</span>WhatsApp</a></li>
+    <li><a class="share-dialog__item" data-share="facebook" target="_blank" rel="noopener"><span class="share-dialog__icon">{% include icon.html name="logo-facebook" %}</span>Facebook</a></li>
+    <li><a class="share-dialog__item" data-share="linkedin" target="_blank" rel="noopener"><span class="share-dialog__icon">{% include icon.html name="logo-linkedin" %}</span>LinkedIn</a></li>
+    <li><a class="share-dialog__item" data-share="x" target="_blank" rel="noopener"><span class="share-dialog__icon">{% include icon.html name="logo-x" %}</span>X</a></li>
+    <li><a class="share-dialog__item" data-share="email"><span class="share-dialog__icon">{% include icon.html name="mail-outline" %}</span>Correo electrónico</a></li>
+    <li data-share-native hidden><button type="button" class="share-dialog__item" data-share="native"><span class="share-dialog__icon">{% include icon.html name="share-social-outline" %}</span>Más opciones…</button></li>
+  </ul>
+  <p class="share-dialog__status" role="status" aria-live="polite"></p>
+</dialog>

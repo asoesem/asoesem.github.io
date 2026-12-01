@@ -17,13 +17,13 @@ featured: true
 
 ## Definición
 
-Sea $$f$$ una función. Se dice que el límite de $$f$$ cuando $$x$$ tiene a un valor $$a$$ es $$L$$ si para "acercar" el valor de $$f(x)$$ a $$L$$ tanto como se quiera basta con "acercar suficientemente" $$x$$ al valor $$a$$ y se denota como:
+Sea $$f$$ una función. Se dice que el límite de $$f$$ cuando $$x$$ tiende a un valor $$a$$ es $$L$$ si para "acercar" el valor de $$f(x)$$ a $$L$$ tanto como se quiera basta con "acercar suficientemente" $$x$$ al valor $$a$$ y se denota como:
 
 $$\begin{equation} \label{eq:limit0}
 \lim_{x \to a} f(x) = L
 \end{equation}$$
 
-## Un Juego de Límites
+## Un juego de límites
 
 Vamos a jugar un juego que nos ayudará a comprender este concepto un poco mejor. El juego funciona de la siguiete manera. Tu movida consiste en escoger un intervalo en el eje $$y$$ con $$L$$ en el centro. Puedes dibujar rectas paralelas al eje $$x$$ que pasan por los extremos de tu intervalo. A continuación un ejemplo de como podría lucir tu movida.
 
@@ -61,7 +61,7 @@ Es fundamental que mi movida ocurra después de la tuya, pues mi elección de un
 
 [Regresar al índice](#toc)
 
-## Exploración Alegórica Alternativa
+## Exploración alegórica alternativa
 
 Supongamos que queremos que $$f(x)$$ se aproxime a $$L$$ lo más cerca posible dentro de un margen de error o tolerancia $$\varepsilon >0$$. Entonces decimos que:
 
@@ -124,7 +124,7 @@ Continuando con la analogía del arquero:
 
 [Regresar al índice](#toc)
 
-### Repaso de Propiedades
+### Repaso de propiedades
 
 Al analizar los siguientes ejemplos de demostraciones, ten presentes las siguientes propiedades:
 
@@ -147,7 +147,7 @@ $$\begin{equation} \label{lim:ej01}
 \lim_{x \to -3} (2x-4) = -10
 \end{equation}$$
 
-#### Definición del Enunciado
+#### Definición del enunciado
 
 Para todo $$\varepsilon>0$$ existe un $$\delta>0$$ tal que
 
@@ -161,7 +161,7 @@ $$\begin{equation} \label{lim:def1}
 \boxed{0< |x + 3| < \delta \implies |2x+6| < \varepsilon}
 \end{equation}$$
 
-#### Simplificar la Tesis
+#### Simplificar la tesis
 
 $$\begin{align} \begin{split}
 |2x+6| < \varepsilon \\
@@ -182,7 +182,7 @@ $$\begin{equation} \label{lim:delta01}
 \boxed{0 < \lvert x + 3 \rvert < \delta \leq \frac{\varepsilon}{2}}
 \end{equation}$$
 
-#### Demostración Sintético-Constructiva
+#### Demostración sintético-constructiva
 
 Sea $$\varepsilon>0$$, tomando $$\delta = \frac{\varepsilon}{2}$$ y suponiendo que $$0< \lvert x + 3 \rvert < \delta$$.
 
@@ -198,7 +198,7 @@ Por lo tanto, para todo $$\varepsilon > 0$$ existe un $$\delta > 0$$, tal que $$
 
 Luego, el límite $$\eqref{lim:ej01}$$ queda demostrado.
 
-#### Demostración Analítico-Transitiva
+#### Demostración analítico-transitiva
 
 Existen un segundo estilo de hacer la demostración:
 
@@ -231,7 +231,7 @@ $$\begin{equation} \label{lim:ej02}
 \lim_{x \to a} mx + b = ma +b
 \end{equation}$$
 
-#### Definición del Enunciado
+#### Definición del enunciado
 
 El enunciado dice que, dado un $$\varepsilon > 0$$, existe un $$\delta>0$$, tal que:
 
@@ -239,7 +239,7 @@ $$\begin{equation} \label{lim:def2}
 0< |x-a| < \delta \implies |mx+b-(ma+b)|< \varepsilon
 \end{equation}$$
 
-#### Simplificar Tesis
+#### Simplificar tesis
 
 $$\begin{align} \begin{split}
 |mx+b-(ma+b)|< \varepsilon \\
@@ -283,7 +283,7 @@ $$\begin{equation} \label{lim:ej03}
 \lim_{x \to 2} f(x) = 4
 \end{equation}$$
 
-#### Definición del Enunciado
+#### Definición del enunciado
 
 El enunciado dice que, dado un $$\varepsilon > 0$$, existe un $$\delta>0$$, tal que:
 
@@ -299,7 +299,7 @@ $$\begin{align} \begin{split}
 |x+2|\,|x-2|< \varepsilon &\quad 
 \end{split} \end{align}$$
 
-#### Encontrar el Valor $$\delta$$:
+#### Encontrar el valor $$\delta$$:
 
 Por **hipótesis** $$\eqref{lim:def3}$$, sabemos que $$0 < \lvert x-2 \rvert < \delta$$. Como $$x \to 2$$ es claro que la diferencia de $$\lvert x-2 \rvert$$ será arbitrariamente pequeña, entonces podemos acotar $$\lvert x-2 \rvert$$ superiormente asumiendo que $$d \leq 1$$: 
 
@@ -356,7 +356,7 @@ $$\begin{equation} \label{lim:mdelta3}
 \boxed{0 < \delta \leq min\Biggl\{1,\frac{\varepsilon}{5}\Biggr\}}
 \end{equation}$$
 
-#### Demostración Sintético-Constructiva
+#### Demostración sintético-constructiva
 
 Sea $$\varepsilon > 0$$, tomando $$\delta = min\Bigl\{1, \dfrac{\varepsilon}{5}\Bigr\}$$, y supongamos que $$0 < \lvert x-2 \rvert < \delta$$ entonces:
 
@@ -386,7 +386,7 @@ Por lo tanto, para todo $$\varepsilon > 0$$, existe un $$\delta > 0$$ tal que, $
 
 Luego, por definición, el límite $$\eqref{lim:ej03}$$ queda demostrado.
 
-#### Demostración Analítico-Transitiva
+#### Demostración analítico-transitiva
 
 Sea $$\varepsilon > 0$$, tomando $$\delta = min\Bigl\{\dfrac{\varepsilon}{5}, 1\Bigr\}$$, y supongamos que $$0 < \lvert x-2 \rvert < \delta$$ entonces:
 
@@ -417,7 +417,7 @@ $$\begin{equation} \label{lim:ej04}
 \lim_{x \to 1} \frac{4}{x+2}=\frac{4}{3}
 \end{equation}$$
 
-#### Definición del Enunciado
+#### Definición del enunciado
 
 El enunciado dice que, para todo $$\varepsilon > 0$$, existe un $$\delta>0$$, tal que:
 
@@ -443,7 +443,7 @@ $$\begin{equation} \label{lim:def4}
 \boxed{0 < |x-1| < \delta \implies \frac{4}{3} \cdot \frac{1}{|x+2|} \cdot |x-1| < \varepsilon}
 \end{equation}$$
 
-#### Encontrar el Valor $$\delta$$:
+#### Encontrar el valor $$\delta$$:
 
 Por **hipótesis** $$\eqref{lim:def4}$$, sabemos que $$0 < \lvert x-1 \rvert < \delta$$. Como $$x \to 1$$ es claro que la diferencia de $$\lvert x-1 \rvert$$ será arbitrariamente pequeña, entonces podemos acotar $$\lvert x-1 \rvert$$ superiormente asumiendo que $$d \leq 1$$: 
 
@@ -517,7 +517,7 @@ $$\begin{equation} \label{lim:mdelta4}
 \boxed{0 < \delta \leq min\Biggl\{1,\frac{3\varepsilon}{2}\Biggr\}}
 \end{equation}$$
 
-#### Demostración Analítico-Transitiva
+#### Demostración analítico-transitiva
 
 Sea $$\varepsilon > 0$$, tomando $$\delta = min\Bigl\{\dfrac{3\varepsilon}{2}, 1\Bigr\}$$, y suponiendo que $$0 < \lvert x-1 \rvert < \delta$$ entonces:
 
@@ -537,7 +537,7 @@ Por lo tanto, para todo $$\varepsilon > 0$$, existe un $$\delta > 0$$ tal que, $
 Luego, por definición, el límite $$\eqref{lim:def4}$$ queda demostrado.
 
 
-#### Demostración Sintético-Constructiva
+#### Demostración sintético-constructiva
 
 Sea $$\varepsilon > 0$$, tomando $$\delta = min\Bigl\{\dfrac{3\varepsilon}{2}, 1\Bigr\}$$, y suponiendo que $$0 < \lvert x-1 \rvert < \delta$$ entonces:
 
@@ -564,7 +564,7 @@ $$\begin{equation} \label{lim:ej05}
 \lim_{x \to 1} \frac{\sqrt{x+1}}{x} = \sqrt{2}
 \end{equation}$$
 
-#### Definición del Enunciado
+#### Definición del enunciado
 
 El enunciado dice que, para todo $$\varepsilon > 0$$, existe un $$\delta>0$$, tal que:
 
@@ -587,7 +587,7 @@ $$\begin{equation} \label{lim:def5}
 \end{equation}$$
 
 
-#### Encontrar el Valor $$\delta$$:
+#### Encontrar el valor $$\delta$$:
 
 Por **hipótesis** $$\eqref{lim:def5}$$, sabemos que $$0 < \lvert x-1 \rvert < \delta$$. Como $$x \to 1$$ es claro que la diferencia de $$\lvert x-1 \rvert$$ será arbitrariamente pequeña, entonces podemos acotar $$\lvert x-1 \rvert$$ superiormente asumiendo que $$d \leq \frac{1}{2}$$: 
 
@@ -691,7 +691,7 @@ $$\begin{equation} \label{lim:mdelta5}
 \end{equation}$$
 
 
-#### Demostración Analítico-Transitiva
+#### Demostración analítico-transitiva
 
 Sea $$\varepsilon > 0$$, tomando $$\delta = min\left\{\frac{1}{2},\frac{\varepsilon}{4(\sqrt{6}-\sqrt{2})}\right\}$$, y suponiendo que $$0 < \lvert x-1 \rvert < \delta$$ entonces:
 
@@ -710,6 +710,6 @@ Luego, por definición, el límite $$\eqref{lim:def5}$$ queda demostrado.
 
 [Regresar al índice](#toc)
 
-# Bibliografía Consultada
+# Bibliografía consultada
 
 {% bibliography --file limits-demo %}

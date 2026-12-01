@@ -41,6 +41,8 @@ layout: default
           </span>
         </div>
       </div>
+
+      {% include article-actions.html url=page.url title=page.title %}
     </header>
 
     {% if page.video_embed %}
@@ -68,11 +70,18 @@ layout: default
 
     <footer class="post-footer">
       {% if page.tags.size >= 1 %}
-      <div class="post-footer__tags">
-        {% for tag in page.tags %}
-        <a href="{{ tag | topic_url }}" class="post__tag">{{ tag | topic_name }}</a>
-        {% endfor %}
-      </div>
+      <section class="explore-more" aria-labelledby="explore-more-title">
+        <h2 class="explore-more__title" id="explore-more-title">Explorar más</h2>
+        <ul class="explore-more__list">
+          {% for tag in page.tags %}
+          <li class="explore-more__item">
+            <a class="explore-more__topic" href="{{ tag | topic_url }}">{{ tag | topic_name }}</a>
+            {% include follow-button.html topic=tag %}
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="explore-more__feed" href="{{ '/para-ti/' | relative_url }}">Ver lo último de los temas que sigues</a>
+      </section>
       {% endif %}
 
       {% if author %}
@@ -90,18 +99,16 @@ layout: default
       </div>
       {% endif %}
 
-      {% if page.share %}
-        {% include share-buttons.html %}
-      {% endif %}
     </footer>
 
   </article>
 </div>
 <!-- end post -->
 
-{% include post-navigation.html %}
+{% include share-dialog.html %}
 
-{% include related-posts.html %}
+{% include more-from-topic.html %}
+
 
 {% if site.data.settings.disqus_identifier and page.comments %}
   {% include disqus-comments.html %}

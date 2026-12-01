@@ -1,37 +1,5 @@
 /* Post + Page */
-.page__title {
-  margin-bottom: 24px;
-  font-size: 60px;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-
-  @media (max-width: $desktop) {
-    margin-bottom: 20px;
-    font-size: 48px;
-  }
-
-  @media (max-width: $tablet) {
-    font-size: 35px;
-  }
-
-  @media (max-width: $mobile) {
-    margin-bottom: 16px;
-    font-size: 32px;
-  }
-}
-
-.page__description {
-  margin-bottom: 0;
-  font-size: 18px;
-  color: var(--text-alt-color);
-
-  @media (max-width: $mobile) {
-    font-size: 16px;
-  }
-}
-
-.post-image,
-.page-image {
+.post-image {
   position: relative;
   transform: translate(0);
   aspect-ratio: 4/3;
@@ -59,16 +27,14 @@
   }
 }
 
-.post-video,
-.page-video {
+.post-video {
   margin-bottom: 32px;
   border-radius: 22px;
   overflow: hidden;
   transform: translate(0);
   background-color: var(--background-alt-color);
 
-  .post-video__wrap,
-  .page-video__wrap {
+  .post-video__wrap {
     position: relative;
     width: 100%;
     height: 0;
@@ -88,8 +54,7 @@
   }
 }
 
-.post,
-.page {
+.post {
   color: var(--text-color);
 
   a {
@@ -128,292 +93,6 @@
   }
 }
 
-// Page
-.page {
-  max-width: 780px;
-  margin: 48px auto 64px;
-
-  .page__description {
-    margin-bottom: 32px;
-  }
-
-  img[src$='#wide'] {
-    display: block;
-    width: 100vw;
-    max-width: none;
-    margin-left: 50%;
-    transform: translateX(-50%);
-    border-radius: 0;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  @media (max-width: $mobile) {
-    margin: 48px auto;
-  }
-}
-
-// Post Share
-.post__share {
-  margin-top: 48px;
-
-  .share__list {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: -3px 0;
-  }
-
-  .share__item {
-    margin: 3px;
-    text-align: center;
-  }
-
-  .share__link {
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-    padding: 15px 20px;
-    line-height: 1;
-    font-weight: 500;
-    border-radius: 60px;
-    text-decoration: none;
-    color: var(--heading-font-color);
-    background-color: var(--background-alt-color);
-    transition: $global-transition;
-
-    &:hover {
-      background-color: var(--background-alt-color-2);
-    }
-
-    .share-name {
-      &::before {
-        content: "";
-        position: relative;
-        top: 0;
-        display: inline-block;
-        margin: 0 8px;
-        width: 1px;
-        height: 10px;
-        opacity: 0.2;
-        background-color: var(--heading-font-color);
-      }
-    }
-  }
-
-  @media (max-width: $tablet) {
-    margin-top: 0;
-
-    .share__link {
-      font-size: 13px;
-    }
-  }
-
-  @media (max-width: $mobile) {
-    .share__link {
-      font-size: 16px;
-      padding: 10px 25px;
-
-      .share-name {
-        display: none;
-      }
-    }
-  }
-}
-
-/* Navigation */
-.post__navigation {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 64px;
-  padding: 48px 0;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-
-  .post__prev,
-  .post__next {
-    display: flex;
-    align-items: center;
-    width: 48%;
-    border: none;
-  }
-
-  .prev__image,
-  .next__image {
-    position: relative;
-    transform: translate(0);
-    display: block;
-    min-width: 260px;
-    aspect-ratio: 4/3;
-    border-radius: 22px;
-    overflow: hidden;
-    background-color: var(--background-alt-color);
-    transition: transform .3s ease;
-
-    @supports not (aspect-ratio: 4/3) {
-      padding-top: 31%;
-    }
-
-    &:hover {
-      transform: translateY(-3px);
-
-      .video-icon {
-        transform: translate(-50%, -50%) scale(1.1);
-      }
-    }
-
-    img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .video-icon {
-      width: 60px;
-      height: 60px;
-      will-change: transform;
-    }
-  }
-
-  .prev__box {
-    margin-left: 20px;
-  }
-
-  .next__box {
-    margin-right: 20px
-  }
-
-  .post__nav {
-    display: inline-block;
-    margin-bottom: 4px;
-    font-size: 14px;
-    line-height: 1;
-    font-weight: 500;
-    color: var(--text-alt-color);
-  }
-
-  .post__nav__title {
-    margin-bottom: 0;
-    font-size: 24px;
-
-    a {
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-
-      &:hover {
-        text-decoration-color: var(--link-color-hover);
-      }
-    }
-  }
-
-  .post__next {
-    text-align: right;
-    margin-left: auto;
-  }
-
-  @media (max-width: $wide) {
-    .prev__image,
-    .next__image {
-      min-width: 240px;
-
-      @supports not (aspect-ratio: 4/3) {
-        padding-top: 40%;
-      }
-    }
-
-    .post__nav__title {
-      font-size: 22px;
-    }
-  }
-
-  @media (max-width: $desktop) {
-    padding: 0 0 48px;
-    border-top: none;
-    border-bottom: 1px solid var(--border-color);
-
-    .post__prev,
-    .post__next {
-      align-items: normal;
-      flex-direction: column;
-    }
-
-    .prev__image,
-    .next__image {
-      margin-bottom: 12px;
-
-      @supports not (aspect-ratio: 4/3) {
-        padding-top: 75%;
-      }
-    }
-
-    .prev__box,
-    .next__box {
-      order: 1;
-      margin: 0;
-    }
-
-  }
-
-  @media (max-width: $mobile) {
-    flex-wrap: wrap;
-    margin-top: 48px;
-
-    .post__prev,
-    .post__next {
-      width: 100%;
-    }
-
-    .prev__image,
-    .next__image {
-      border-radius: 16px;
-
-      .video-icon {
-        width: 68px;
-        height: 68px;
-        will-change: transform;
-      }
-    }
-
-    .post__prev {
-      margin-bottom: 32px;
-    }
-
-    .post__next {
-      margin-left: 0;
-    }
-  }
-}
-
-/* Related posts */
-.related-posts {
-  display: none;
-  margin: 64px auto 0;
-
-  &.is-related {
-    display: block;
-  }
-
-  @media (max-width: $wide) {
-    .article__meta,
-    .article__info {
-      display: none;
-    }
-
-    .article__title {
-      font-size: 18px;
-    }
-  }
-
-  @media (max-width: $mobile) {
-     margin: 48px auto 0;
-  }
-}
-
 /* Disqus */
 .show-comments {
   text-align: center;
@@ -442,26 +121,6 @@
   }
 }
 
-/* 404 */
-.error {
-  text-align: center;
-
-  .error__title {
-    margin-bottom: 24px;
-    font-size: 140px;
-    line-height: 1;
-  }
-
-  .error__text {
-    color: var(--text-alt-color);
-  }
-  
-  @media (max-width: $mobile) {
-    .error__title {
-      font-size: 100px;
-    }
-  }
-}
 /* ---------------------------------------------------------------
    Article reading typography (inspired by The Economist)
    Serif body text in a narrow column, sans-serif subheadings,
@@ -783,32 +442,9 @@
   }
 }
 
-/* Article footer: tags and author */
+/* Article footer: "Explorar más" (see _listing.scss) and author */
 .post-footer {
-  margin-top: 48px;
-
-  .post-footer__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 32px;
-  }
-
-  .post__tag {
-    padding: 6px 16px;
-    font-family: $article-sans-font-family;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 60px;
-    color: var(--heading-font-color);
-    background-color: var(--background-alt-color);
-    transition: $global-transition;
-
-    &:hover {
-      background-color: var(--background-alt-color-2);
-    }
-  }
+  margin: 48px 0 56px;
 }
 
 .post-author {
@@ -866,4 +502,267 @@
     line-height: 1.5;
     color: var(--text-alt-color);
   }
+}
+
+/* Text pages (_layouts/page.html) and the 404 page */
+.page-article__header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 32px;
+}
+
+.not-found__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: $article-sans-font-family;
+
+  li {
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Forms inside text pages (Contacto) use the interface font, not the reading serif
+.page__content {
+  .form__input,
+  .button {
+    font-family: $article-sans-font-family;
+  }
+}
+
+/* Drop cap and small-caps lead-in on the first paragraph of each post
+   (see _plugins/dropcap.rb), in the style of The Economist. */
+.post__content .has-dropcap {
+  &::first-letter {
+    float: left;
+    margin: 0.08em 0.1em 0 0;
+    font-family: $heading-font-family;
+    font-size: 3.55em;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--heading-font-color);
+  }
+
+  // Browsers that support it align the letter exactly to three lines
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    &::first-letter {
+      float: none;
+      margin: 0 0.12em 0 0;
+      font-size: inherit;
+      line-height: inherit;
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+    }
+  }
+
+  .lead-in {
+    font-size: 0.86em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+}
+
+/* "Guardar" and "Compartir" (_includes/article-actions.html) */
+.icon {
+  flex-shrink: 0;
+}
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.article-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color .15s ease;
+
+  &:hover {
+    border-color: var(--heading-font-color);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.save-button__off,
+.save-button__on {
+  display: inline-flex;
+}
+
+.save-button__on {
+  color: var(--accent-color);
+}
+
+.save-button:not(.is-saved) .save-button__on,
+.save-button.is-saved .save-button__off {
+  display: none;
+}
+
+.article-actions--compact {
+  margin-top: 12px;
+  gap: 8px;
+
+  .article-action {
+    padding: 6px;
+  }
+}
+
+/* Share dialog (_includes/share-dialog.html) */
+.share-dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 20px 22px 16px;
+  font-family: $article-sans-font-family;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .45);
+  }
+}
+
+.share-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--heading-font-color);
+}
+
+.share-dialog__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: $article-sans-font-family;
+  font-size: 20px;
+  font-weight: 700;
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.share-dialog__close {
+  display: flex;
+  padding: 4px;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--border-color);
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.share-dialog__title {
+  margin: 12px 0 4px;
+  font-family: $article-font-family;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--heading-font-color);
+}
+
+.share-dialog__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+
+    & + li {
+      border-top: 1px solid var(--border-color);
+    }
+  }
+}
+
+.share-dialog__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  font-family: $article-sans-font-family;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--heading-font-color);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.share-dialog__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--background-color);
+  background-color: var(--heading-font-color);
+  border-radius: 50%;
+
+  .icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.share-dialog__status {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-color);
 }

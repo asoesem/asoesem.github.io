@@ -4,7 +4,8 @@ layout: null
 {%- comment -%}
   Índice de la búsqueda del sitio (Simple Jekyll Search, js/common.js).
   La búsqueda compara la consulta con todos los campos: título, descripción,
-  temas y palabras clave (keywords del front matter).
+  temas y palabras clave (keywords del front matter). "tags" y "timestamp"
+  los usa además el indicador de artículos nuevos de "Para ti".
 {%- endcomment -%}
 [
   {%- for post in site.posts %}
@@ -19,7 +20,9 @@ layout: null
     "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ post.image | relative_url | jsonify }}{% endif %},
     "description": {{ post.description | strip_html | strip_newlines | jsonify }},
     "topics": {{ topics | jsonify }},
-    "keywords": {{ post.keywords | join: ", " | jsonify }}
+    "keywords": {{ post.keywords | join: ", " | jsonify }},
+    "tags": {{ post.tags | join: "|" | jsonify }},
+    "timestamp": {{ post.date | date: "%s" | jsonify }}
   }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
 ]

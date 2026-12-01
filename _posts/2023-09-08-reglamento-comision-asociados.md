@@ -1,13 +1,14 @@
 ---
 layout: post
 title: Reglamento de la Comisión de Asociados
-description: Reglamento Oficial de la Comisión de Asociados de la Asociación de Estudiantes de la Carrera de Enseñanza de la Matemática de la UNED.
+description: Reglamento oficial de la Comisión de Asociados de la Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED.
 date: 2023-09-08 10:00:00
 author: axell
 image: '/images/51.jpg'
 tags: [reglamentos]
 keywords: [Comisión de Asociados, reglamento, ASOESEM, conformación, requisitos, funciones, UNED]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
 ### Artículo primero: De la creación de la Comisión de Asociados
@@ -46,7 +47,7 @@ ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Artículo Quinto: Organización
+### Artículo quinto: Organización
 
 La organización deberá realizarse de la siguiente forma: 
 
@@ -70,7 +71,7 @@ general.
 
 [Regresar al índice](#toc)
 
-### Artículo Séptimo: Pérdida de la condición de miembro de la Comisión.
+### Artículo séptimo: Pérdida de la condición de miembro de la Comisión.
 
 Las siguientes son causales para perder la condición de miembro
 ante la Comisión de Asociados de la ASOESEM: 
@@ -81,7 +82,7 @@ ante la Comisión de Asociados de la ASOESEM:
 
 [Regresar al índice](#toc)
 
-### Artículo Octavo: De las faltas y sanciones
+### Artículo octavo: De las faltas y sanciones
 
 Las faltas o sanciones de los miembros de la comisión de asociados de la ASOESEM serán las establecidos en el [Estatuto de la ASOESEM][1]. 
 

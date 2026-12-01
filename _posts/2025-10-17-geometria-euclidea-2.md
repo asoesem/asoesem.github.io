@@ -1,7 +1,7 @@
 ---
 layout: post
 title: ¿Cómo es llevar Geometría Euclídea 2?
-description: Describe la experiencia de llevar el curso de Geometría Euclídea II (03422) de la UNED
+description: Describe la experiencia de llevar el curso de Geometría Euclídea II (03422) de la UNED.
 date: 2024-10-18T10:00:00-06:00
 author: edalorzo
 image: '/images/66.png'
@@ -14,7 +14,7 @@ archive: true
 
 Esta es una reseña sobre el curso Geometría Euclídea II (03422) de la carrera de Enseñanza de la Matemática de la UNED.
 
-## Descripción General del Curso
+## Descripción general del curso
 
 La finalidad principal de este curso es que los estudiantes estudien las propiedades y relaciones de las figuras de tres dimensiones para su aplicación en problemas específicos. Además, se abordan demostraciones de proposiciones y teoremas sencillas relativas a conceptos geométricos tridimensionales, de manera que los estudiantes comprendan la importancia de esta disciplina en el desarrollo de la Matemática como sistema axiomático.
 
@@ -32,7 +32,7 @@ La asignatura se encuentra distribuida en cuatro unidades temáticas de aprendiz
 * **Tema 3**: Propiedades de las rectas y planos perpendiculares.
 * **Tema 4**: Poliedros y sólidos de revolución.
 
-## Libro del Curso
+## Libro del curso
 
 La Unidad Didáctica Modular (UDM) es el libro [Geometría Euclídea II][1] de Allan Gen Palma. A diferencia de otros cursos, este libro está disponible de forma gratuita en línea a través de los recursos digitales de la universidad en eBooks UNED, lo cual facilita significativamente el acceso al material de estudio.
 
@@ -68,14 +68,14 @@ Haz clic en los enlaces proporcionados para ver solucionarios y ejemplos de los 
 * **Los talleres** consisten en escribir el plan de una lección para estudiantes de secundaria, aplicando alguno de los conceptos estudiados en los módulos bajo estudio y siguiendo la metodología de aprendizaje basado en problemas.
 * **Las tareas comprensivas** son exámenes cronometrados que usualmente contienen cinco problemas del material correspondiente a una unidad de estudio y que se realizan en un día y hora específicos. Los problemas requieren aplicar conceptos de geometría tridimensional y pueden incluir cálculos de volúmenes, áreas superficiales, y demostraciones geométricas en el espacio.
 
-## Prerrequisitos y Nivel de Dificultad
+## Prerrequisitos y nivel de dificultad
 
 De acuerdo con el [plan de estudios][14] de la carrera de Enseñanza de la Matemática, este curso tiene como prerrequisito haber aprobado el curso de Geometría Euclídea I (03420).
 El curso tiene un valor de 4 créditos, entonces se supone que el curso demanda al menos 12 horas de trabajo semanal.
 
 Dada la longitud del temario, la numerosa cantidad de evaluaciones, y el nivel de complejidad de los problemas y asignaciones, el curso es demandante, y de un nivel de dificultad medio. En general es más sencillo que el curso de Geometría Euclídea 1 ya que solo la primera unidad requiere la escritura de demostraciones, y las otras dos unidades consisten en resolución de problemas que requieren la comprensión de los teoremas aprendidos, pero no exigen la escritura de demostraciones.
 
-## Desafíos y Dificultades
+## Desafíos y dificultades
 
 Los siguientes son algunos aspectos retadores del curso:
 
@@ -85,7 +85,7 @@ Los siguientes son algunos aspectos retadores del curso:
 * **Cálculos de volumen y área superficial**: los problemas que involucran el cálculo de volúmenes y áreas superficiales de sólidos complejos pueden requerir la aplicación de múltiples fórmulas y la descomposición de figuras en partes más simples. Esto demanda una comprensión sólida de las propiedades geométricas y habilidades algebraicas.
 * **Herramientas de apoyo**: aunque herramientas como GeoGebra pueden ser un gran aliado para manipular las figuras geométricas tridimensionales desde diferentes puntos de vista, aprender a utilizarlas efectivamente también requiere tiempo y práctica adicional.
 
-## Consejos para el Éxito
+## Consejos para el éxito
 
 Los siguientes consejos pueden ayudar a obtener buenos resultados:
 
@@ -97,13 +97,13 @@ Los siguientes consejos pueden ayudar a obtener buenos resultados:
 * **Desarrollar visualización espacial**: dedicar tiempo extra a desarrollar la capacidad de visualización tridimensional mediante ejercicios específicos y el uso de herramientas digitales puede marcar una diferencia significativa en la comprensión de los problemas.
 * **Mantenerse al día con el cronograma**: dado que el curso es más manejable que Geometría Euclídea I, es importante aprovechar esta ventaja manteniéndose al día con las lecturas y no permitir que se acumulen las tareas.
 
-## Otros Libros Recomendados
+## Otros libros recomendados
 
 * [Introducción a la Geometría Euclídea][15] de Teodora Tsijli Angelaki y Manuel Murillo Tsijli.
 En español, es una de las mejores alternativas a la UDM.  Este libro se puede comprar, tanto físico como en formato digital, en la página de la Editorial del Tecnológico de Costa Rica. Si lo compras físico, la editorial se encarga de enviarlo a la puerta de la casa.
 Este libro cubre todo el mismo material que la UDM y, en muchos aspectos, es superior a la UDM. Así que vale la pena tenerlo disponible, incluso si solo es para referencia o como obra de consulta adicional.
 
-## Otros Solucionarios
+## Otros solucionarios
 
 A continuación algunos solucionarios adicionales de ediciones anteriores del curso.
 
@@ -116,14 +116,14 @@ A continuación algunos solucionarios adicionales de ediciones anteriores del cu
 | [Tarea Plataforma 2][30]   | 2023-III |
 | [Tarea Plataforma 3][31]   | 2023-III |
 
-## Otras Herramientas
+## Otras herramientas
 
 Las siguientes herramientas tecnológicas pueden resultar útiles:
 
 * [GeoGebra 3D][16]: es la herramienta principal para visualizar y manipular figuras tridimensionales. Permite rotar objetos, ver desde diferentes ángulos, y construir sólidos complejos. Su interfaz intuitiva facilita la comprensión de relaciones espaciales y la verificación de construcciones geométricas. Además, incluye un CAS (Sistema de Álgebra Computacional) que puede ser útil para cálculos simbólicos.
 * **Sistemas de Álgebra Computacional (CAS)**: al trabajar con problemas geométricos que requieren muchos pasos, y sobre todo problemas cuyo resultado es algebraico (no aritmético), resulta muy útil trabajar con alguna herramienta que tenga un CAS. Esto permite realizar operaciones con matemática simbólica cuyos resultados sean acumulativos. Para estos efectos, el CAS de GeoGebra puede servir, pero también se pueden utilizar herramientas más especializadas como [Wolfram Mathematica][17], [SageMath][18], [GNU Octave][22], o incluso calculadoras en línea como [WolframAlpha][19].
 
-## Si Deseo Llevar el Curso
+## Si deseo llevar el curso
 
 Si ya has aprobado Geometría Euclídea I (03420) y deseas llevar el curso de Geometría Euclídea II (03422), te recomiendo que visites los siguientes enlaces:
 

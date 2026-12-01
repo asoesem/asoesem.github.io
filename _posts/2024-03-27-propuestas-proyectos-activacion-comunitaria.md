@@ -15,7 +15,7 @@ La siguiente es una lista de potenciales proyectos de activación comunitaria pa
 
 ## 1. Iniciativa de columnas de blog de ASOESEM
 
-### Objetivo del Proyecto:
+### Objetivo del proyecto:
 
 El objetivo de este proyecto es mejorar el contenido del blog de ASOESEM invitando a los miembros a contribuir con artículos sobre diferentes temas matemáticos, fomentando así un sentido de participación comunitaria e intercambio de conocimientos dentro de la asociación.
 
@@ -42,14 +42,14 @@ El proyecto implicará solicitar voluntarios entre los miembros de ASOESEM para 
 - **Columnistas voluntarios**: escriba y envíe artículos para sus columnas asignadas según el cronograma y las pautas acordados.
 - **Editor(es) de blogs**: revise los artículos enviados para determinar su calidad, relevancia y cumplimiento de los estándares editoriales. Programe y publique columnas aprobadas en la plataforma de blogs de la asociación.
 
-### Plan de gestión de Riesgos:
+### Plan de gestión de riesgos:
 
 - **Riesgo**: Participación insuficiente de los voluntarios.
    + **Mitigación**: aumentar los esfuerzos de divulgación para alentar a más miembros a participar. Proporcione incentivos como reconocimiento o certificados de agradecimiento, o premios a los contribuyentes voluntarios.
 - **Riesgo**: Retrasos en el envío de artículos o en el calendario de publicación.
    + **Mitigación**: Establecer plazos claros y canales de comunicación para la coordinación entre voluntarios y editores de blogs. Implementar un margen en el calendario de publicaciones para dar cabida a cualquier retraso imprevisto.
 
-### Evaluación y Monitoreo:
+### Evaluación y monitoreo:
 
 - Supervisar periódicamente la cantidad y calidad de los envíos de columnas.
 - Solicitar comentarios de los lectores del blog sobre la relevancia y el nivel de interés de las columnas publicadas.
@@ -61,15 +61,15 @@ El proyecto implicará solicitar voluntarios entre los miembros de ASOESEM para 
 - Mejora de la diversidad y calidad del contenido en el blog de la asociación.
 - Mejora de la visibilidad y reputación de ASOESEM como centro para el discurso matemático y el intercambio de conocimientos dentro de la comunidad universitaria.
 
-### Conclusión y Recomendaciones:
+### Conclusión y recomendaciones:
 
 La Iniciativa de Columnas de Blog de ASOESEM presenta una oportunidad emocionante para aprovechar la experiencia y el entusiasmo de nuestros miembros para enriquecer el contenido del blog de nuestra asociación. Al implementar este plan de proyecto, nuestro objetivo es crear una plataforma dinámica y vibrante para mostrar los diversos intereses y talentos dentro de nuestra comunidad matemática.
 
 
 
-## 2. Concurso de Pósteres Matemáticos de ASOESEM
+## 2. Concurso de pósteres matemáticos de ASOESEM
 
-### Objetivo del Proyecto:
+### Objetivo del proyecto:
 
 El objetivo del Concurso de Pósteres de Matemáticas de ASOESEM es fomentar la creatividad y la difusión del conocimiento entre los miembros de ASOESEM invitándolos a crear posters o ficheros atractivos e informativos sobre temas matemáticos. Además, el concurso tiene como objetivo fomentar la participación y la colaboración de la comunidad y al mismo tiempo reconocer y recompensar las contribuciones destacadas.
 
@@ -91,7 +91,7 @@ El proyecto implicará solicitar inscripciones de miembros de ASOESEM para la cr
 - **Semana 9**: Período de votación de la comunidad donde los miembros de ASOESEM pueden votar por sus entradas favoritas.
 - **Semana 10**: Anuncio de ganadores y distribución de premios.
 
-### Reglas del Concurso:
+### Reglas del concurso:
 
 1. Los participantes deberán ser socios vigentes de ASOESEM.
 2. Las participaciones deben ser creaciones originales y centrarse en un tema matemático específico.
@@ -109,14 +109,14 @@ El proyecto implicará solicitar inscripciones de miembros de ASOESEM para la cr
 4. Determinación del ganador: Los ganadores se determinarán en función de una combinación de las puntuaciones de los jueces y los votos de la comunidad, y las entradas con la puntuación más alta recibirán los máximos honores.
 5. Premios: Se otorgarán premios a los tres primeros trabajos, con premios que van desde libros de matemáticas, tarjetas de regalo u otros artículos relacionados con las matemáticas.
 
-### Plan de gestión de Riesgos:
+### Plan de gestión de riesgos:
 
 - **Riesgo**: Baja tasa de participación.
    + **Mitigación**: aumentar los esfuerzos de promoción a través de múltiples canales, incluidas las redes sociales, boletines informativos por correo electrónico y anuncios en persona. Ofrecer incentivos atractivos para fomentar la participación.
 - **Riesgo**: Problemas técnicos con las plataformas de envío o votación.
    + **Mitigación**: realizar pruebas exhaustivas de las plataformas en línea antes del lanzamiento del concurso. Proporcione instrucciones claras y soporte para la resolución de problemas a los participantes que encuentren dificultades técnicas.
 
-### Evaluación y Monitoreo:
+### Evaluación y monitoreo:
 
 - Supervisar periódicamente el número de envíos recibidos y los niveles de participación durante todo el período del concurso.
 - Recoger comentarios de los participantes sobre su experiencia con el proceso del concurso y áreas de mejora.
@@ -127,35 +127,35 @@ El proyecto implicará solicitar inscripciones de miembros de ASOESEM para la cr
 - Creación de un repositorio de recursos educativos de alta calidad en forma de carteles matemáticos u hojas de trucos.
 - Reconocimiento y celebración del talento creativo dentro de la comunidad ASOESEM.
 
-### Conclusión y Recomendaciones:
+### Conclusión y recomendaciones:
 
 El Concurso de Pósteres de Matemáticas de ASOESEM presenta una oportunidad única para mostrar la creatividad y la experiencia de nuestros miembros y al mismo tiempo promover el aprendizaje colaborativo y el intercambio de conocimientos. Al implementar este plan de proyecto, nuestro objetivo es inspirar la innovación, fomentar la participación de la comunidad y reconocer la excelencia en la comunicación matemática dentro de nuestra asociación.
 
 
-## 3. Concurso del Mejor Plan de Lección en Educación Matemática
+## 3. Concurso del mejor plan de lección en educación matemática
 
-### Objetivo del Proyecto:
+### Objetivo del proyecto:
 
 El objetivo del Concurso de Mejor Plan de Lección en Educación Matemática es promover la innovación y la excelencia en la enseñanza de las matemáticas, alentando a los participantes a diseñar planes de lección efectivos utilizando diversas técnicas pedagógicas. El concurso busca reconocer y premiar la creatividad y el compromiso con la mejora continua en la educación matemática.
 
-### Alcance del Proyecto:
+### Alcance del proyecto:
 
 El proyecto implicará la convocatoria de participantes para presentar planes de lección centrados en la enseñanza de las matemáticas utilizando una técnica específica de educación, como constructivismo, aprendizaje basado en problemas, aprendizaje colaborativo, entre otras. Los participantes tendrán la libertad de seleccionar la técnica pedagógica de su preferencia para la elaboración de su plan de lección.
 
-### Recursos Requeridos:
+### Recursos requeridos:
 
 - **Recursos Humanos**: Coordinadores del concurso para la gestión y coordinación del proceso, jueces para evaluar los planes de lección.
 - **Recursos Materiales**: Acceso a plataformas en línea para la presentación de los planos de lección, premios para los ganadores.
 - **Recursos Logísticos**: Herramientas de comunicación para promocionar el concurso y coordinar con los participantes y jueces.
 
-### Cronograma del Proyecto:
+### Cronograma del proyecto:
 
 - **Semana 1-2**: Anunciar el Concurso de Mejor Plan de Lección en Educación Matemática y difundir las pautas, reglas y detalles de participación.
 - **Semana 3-6**: Período de presentación de planos de lección por parte de los participantes.
 - **Semana 7-8**: Período de evaluación, donde los jueces revisarán y calificarán los planos de lección presentados.
 - **Semana 9**: Anuncio de los ganadores y entrega de premios.
 
-### Reglas del Concurso:
+### Reglas del concurso:
 
 1. Los participantes deben ser miembros activos de ASOESEM.
 2. Los planes de lección deben centrarse en la enseñanza de las matemáticas y utilizar una técnica pedagógica específica, como constructivismo, aprendizaje basado en problemas, aprendizaje colaborativo, entre otros.
@@ -164,58 +164,58 @@ El proyecto implicará la convocatoria de participantes para presentar planes de
 5. Se descalificará cualquier plan de lección que incumpla con los estándares éticos o de propiedad intelectual.
 6. Al enviar un plan de lección, los participantes otorgan a ASOESEM el derecho de utilizar y publicar su trabajo con fines promocionales.
 
-### Selección de Ganadores:
+### Selección de ganadores:
 
 1. **Criterios de Evaluación**: Los planes de lección serán evaluados en función de la claridad de los objetivos de aprendizaje, la efectividad de la técnica pedagógica utilizada, la originalidad y la creatividad en el diseño del plan de lección, y la coherencia con los principios. de enseñanza-aprendizaje.
 2. **Panel de Jueces**: Un panel de jueces compuesto por educadores y expertos en educación matemática revisará y calificará los planes de lección presentados.
 3. **Premios**: Se otorgarán premios a los tres mejores planes de lección, que pueden incluir textos matemáticos, calculadoras científicas, cuentas premium de plataformas educativas como Brilliant o software especializado como Wolfram Alpha, Symbolab, Wolfram Mathematica, Mathworks, entre otros.
 
-### Plan de Gestión de Riesgos:
+### Plan de gestión de riesgos:
 
 - **Riesgo**: Baja participación de los miembros.
    + **Mitigación**: Implementar estrategias de promoción efectivas para aumentar la participación, como campañas de correo electrónico, publicaciones en redes sociales y anuncios en eventos de ASOESEM.
 - **Riesgo**: Problemas técnicos durante el período de presentación o evaluación.
    + **Mitigación**: Realizar pruebas exhaustivas de las plataformas en línea antes del inicio del concurso. Proporcionar asistencia técnica y orientación clara a los participantes y jueces en caso de problemas.
 
-### Evaluación y Seguimiento:
+### Evaluación y seguimiento:
 
 - Supervisar regularmente el número de planes de lección recibidos y la participación de los miembros.
 - Obtener retroalimentación de los participantes sobre su experiencia en el proceso del concurso y posibles áreas de mejora.
 
-### Resultados Anticipados y Beneficios:
+### Resultados anticipados y beneficios:
 
 - Promoción de la excelencia en la enseñanza de las matemáticas y la aplicación de diversas técnicas pedagógicas.
 - Reconocimiento y celebración del talento creativo en la comunidad de ASOESEM.
 - Creación de una biblioteca de recursos educativos de alta calidad para el beneficio de los miembros de ASOESEM y la comunidad en general.
 
-### Conclusión y Recomendaciones
+### Conclusión y recomendaciones
 
 El Concurso de Mejor Plan de Lección en Educación Matemática representa una valiosa oportunidad para promover la innovación y la excelencia en la enseñanza de las matemáticas dentro de nuestra comunidad de ASOESEM. Al seguir este plan de proyecto, esperamos inspirar a nuestros miembros a desarrollar planes de lección efectivos y y creativos que beneficien a los estudiantes y promuevan el aprendizaje significativo en matemáticas.
 
-## 4. Grupo de Estudio de Geometría Euclídea
+## 4. Grupo de estudio de Geometría Euclídea
 
-### Objetivo del Proyecto:
+### Objetivo del proyecto:
 
 El objetivo del Grupo de Estudio de Geometría Euclídea es proporcionar un entorno colaborativo donde los estudiantes puedan trabajar juntos para resolver problemas de geometría euclídea, consolidar conceptos y mejorar sus habilidades en esta área de estudio.
 
-### Alcance del Proyecto:
+### Alcance del proyecto:
 
 El proyecto consistirá en organizar sesiones regulares de estudio en las que los estudiantes participantes trabajarán en la resolución de problemas de geometría euclídea. Las sesiones serán supervisadas por uno o más estudiantes facilitadores que hayan aprobado el curso de geometría euclídea y tengan afinidad con el tema. Los problemas a resolver se seleccionarán de ediciones previas del curso y se adaptarán según el nivel de los participantes.
 
-### Recursos Necesarios:
+### Recursos necesarios:
 
 - **Facilitadores**: Estudiantes que hayan aprobado el curso de geometría euclídea y estén dispuestos a supervisar las sesiones de estudio.
 - **Material de Estudio**: Problemas de geometría euclídea seleccionados de ediciones previas del curso.
 - **Espacio Físico o Virtual**: Se requerirá un lugar adecuado para llevar a cabo las sesiones de estudio, ya sea en persona o a través de plataformas en línea.
 - **Comunicación**: Herramientas de comunicación para coordinar las sesiones y mantener la interacción entre los participantes.
 
-### Cronograma del Proyecto:
+### Cronograma del proyecto:
 
 - **Semana 1**: Convocatoria para la inscripción de estudiantes interesados en participar en el Grupo de Estudio de Geometría Euclídea.
 - **Semanas 2-3**: Selección de facilitadores entre los estudiantes con experiencia en geometría euclídea.
 - **Semana 4 en adelante**: Inicio de las sesiones de estudio programadas con una periodicidad acordada, donde los participantes resolverán problemas de geometría euclídea bajo la supervisión de los facilitadores.
 
-### Reglas de Participación:
+### Reglas de participación:
 
 1. Los participantes deben ser estudiantes activos de la universidad y estar interesados en mejorar sus habilidades en geometría euclídea.
 2. Los participantes deben comprometerse a asistir regularmente a las sesiones de estudio programadas.
@@ -224,17 +224,17 @@ El proyecto consistirá en organizar sesiones regulares de estudio en las que lo
 
 Nota: para evitar el plagio académico se puede enforzar que los participantes no sean estudiantes activos del curso de Geometría Euclídea.
 
-### Premios y Reconocimientos:
+### Premios y reconocimientos:
 
 - Los facilitadores recibirán reconocimiento por su compromiso y dedicación para mantener el grupo de estudio activo.
 - Se podrán otorgar reconocimientos adicionales a los participantes destacados que demuestren un progreso significativo en la resolución de problemas y una participación activa en las sesiones de estudio.
 
-### Evaluación y Seguimiento:
+### Evaluación y seguimiento:
 
 - Se realizarán encuestas periódicas a los participantes para evaluar su nivel de satisfacción y recopilar comentarios para mejorar el funcionamiento del grupo de estudio.
 - Los facilitadores realizarán un seguimiento del progreso de los participantes y proporcionarán retroalimentación constructiva para ayudar en su desarrollo académico en geometría euclídea.
 
-### Conclusiones y Recomendaciones:
+### Conclusiones y recomendaciones:
 
 El Grupo de Estudio de Geometría Euclídea ofrece una oportunidad invaluable para que los estudiantes mejoren sus habilidades en esta área crucial de las matemáticas a través de la colaboración y el apoyo mutuo. Al seguir este plan de proyecto, esperamos crear un ambiente enriquecedor donde los participantes puedan alcanzar su máximo potencial en geometría euclídea y fomentar una cultura de aprendizaje continuo dentro de la comunidad estudiantil.
 
@@ -291,19 +291,19 @@ El objetivo de la Noche de Trivia Matemática es proporcionar una experiencia di
 - Asegurar una comunicación clara de las instrucciones y reglas del juego a todos los participantes antes de comenzar el juego.
 
 
-## 6. Desafío Matemático: Resuelve los Acertijos
+## 6. Desafío matemático: Resuelve los acertijos
 
 ### Objetivo:
 
 El objetivo del Desafío Matemático es ofrecer a los participantes una experiencia divertida y desafiante en la resolución de acertijos matemáticos a lo largo de varias semanas. Los participantes acumularán puntos por respuestas correctas y tendrán la oportunidad de competir por premios de naturaleza matemática.
 
-### Detalles del Evento:
+### Detalles del evento:
 
 - **Duración del Evento:** Varías semanas (por ejemplo, 4-6 semanas)
 - **Plataforma de Comunicación:** Correo electrónico, y página web.
 - **Premios:** Premios matemáticos para los tres participantes con más puntos al final del concurso.
 
-### Desarrollo del Evento:
+### Desarrollo del evento:
 
 1. **Preparación (Semana 1):**
    - Diseñar una serie de acertijos matemáticos de diferentes niveles de dificultad, asegurándose de que sean desafiantes pero accesibles para los participantes.

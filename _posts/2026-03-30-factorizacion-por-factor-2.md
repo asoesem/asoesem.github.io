@@ -11,7 +11,7 @@ commissions: [cofoma]
 toc: true
 ---
 
-# Factorización por Factor Común (Nivel Avanzado)
+# Factorización por factor común (nivel avanzado)
 ---
 
 ## 1. ¿Qué significa “factorizar”?
@@ -36,7 +36,7 @@ Esto es útil porque nos permite simplificar cálculos, cancelar factores en fra
 
 ## 2. Definición formal de factor común
 
-### Definición (Factor común)
+### Definición (factor común)
 
 Sea una suma algebraica:
 
@@ -60,7 +60,7 @@ $$
 
 ## 3. Teorema clave: propiedad distributiva inversa
 
-### Teorema (Distribución)
+### Teorema (distribución)
 
 La propiedad distributiva establece que:
 
@@ -433,7 +433,7 @@ $$
 
 ## 13. Factor común como paso previo a resolver ecuaciones
 
-### Teorema (Producto nulo)
+### Teorema (producto nulo)
 
 Si:
 

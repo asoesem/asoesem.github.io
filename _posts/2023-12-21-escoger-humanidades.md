@@ -34,7 +34,7 @@ Para Licenciatura, los estudiantes debemos aprobar 6 créditos adicionales de ma
 
 Consulta la [oferta anual de asignaturas][4] para determinar si la materia que te interesa se oferta en el cuatrimestre que deseas llevarla, e invierte unos minutos en hojear las [orientaciones académicas][3] de ediciones anteriores de la materia para hacerte una idea de qué se trata.
 
-## Material Adicional
+## Material adicional
 
 * [Programa de Humanidades][1]
 * [¿Qué es el Programa de Humanidades de la UNED?][5]

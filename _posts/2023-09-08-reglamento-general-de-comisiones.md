@@ -1,18 +1,19 @@
 ---
 layout: post
 title: "Reglamento general de comisiones"
-description: Reglamento Oficial de las Comisiones de la Asociación de Estudiantes de la Carrera de Enseñanza de la Matemática de la UNED.
+description: Reglamento oficial de las comisiones de la Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED.
 date: 2023-09-08 11:00:00
 author: axell
 image: '/images/45.jpg'
 tags: [reglamentos]
 keywords: [comisiones, reglamento, ASOESEM, elección de integrantes, votaciones, Junta Directiva, trabajo colaborativo]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
-## TÍTULO I
+## Título I
 
-### Capítulo I. DISPOSICIONES GENERALES
+### Capítulo I. Disposiciones generales
 
 **Artículo 1.** Las Comisiones estarán adscritas a la Junta Directiva de la Asociación de Estudiantes de la carrera de la Enseñanza de las Matemáticas  (En adelante ASOESEM) de la UNED. Son órganos no autónomos, encargadas de  fomentar la participación y generación de nuevos liderazgos en la comunidad  estudiantil mediante espacios de acción con finalidades específicas. Estas  podrán ser permanentes o temporales.
 
@@ -31,7 +32,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo II. SOBRE LAS PERSONAS INTEGRANTES
+### Capítulo II. Sobre las personas integrantes
 
 **Artículo 8.** La conformación de las comisiones solo será de estudiantes activos en la carrera de enseñanza de la matemática de la UNED, y estos deberán ser afiliados activos de la ASOESEM, y ninguno podrá ser funcionario de la UNED.
 
@@ -45,7 +46,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo III. SOBRE LA ORGANIZACIÓN DE LAS COMISIONES
+### Capítulo III. Sobre la organización de las comisiones
 
 **Artículo 13.** Las Comisiones deberán de contar con una persona Directora, una persona Subdirectora y una persona Asistente. 
 
@@ -71,7 +72,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo IV. SOBRE EL PROCESO DE ELECCIÓN
+### Capítulo IV. Sobre el proceso de elección
 
 **Artículo 19.** La organización y funcionamiento de las Comisiones deberá seguir las siguientes disposiciones:
 * a) La Junta Directiva de la ASOESEM acordará realizar una primera convocatoria para cada una de las Comisiones que se deseen conformar;
@@ -84,7 +85,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo V. SOBRE EL TRABAJO COLABORATIVO ENTRE LA JUNTA DIRECTIVA Y LAS COMISIONES
+### Capítulo V. Sobre el trabajo colaborativo entre la Junta Directiva y las comisiones
 
 **Artículo 22.** Dentro de cada comisión debe haber un integrante de la Junta Directiva de la ASOESEM para garantizar la comunicación directa entre el  órgano y la Junta Directiva.
 
@@ -102,7 +103,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo VI. SOBRE LOS PROCESOS DE VOTACIÓN
+### Capítulo VI. Sobre los procesos de votación
 
 **Artículo 29.** Para los procesos que requieran votación de la Junta Directiva de la ASOESEM en conjunto con la Comisión se tomará como acuerdo en firme el voto de la mitad más una de las personas presentes, exceptuando a la Fiscalia de la Asociación, que no posee voto. 
 
@@ -112,7 +113,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo VII. SOBRE EL PROCESO DE SALIDA Y PARTICIPACIÓN DE LA COMISIÓN
+### Capítulo VII. Sobre el proceso de salida y participación de la comisión
 
 **Artículo 32.** No habrá procedimiento extenso para la persona que desee abandonar la comisión, solamente se deberá comunicar a los miembros de esta y a Junta Directiva de la ASOESEM la decisión. Este comunicado deberá hacerse por escrito.
 
@@ -122,7 +123,7 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-### Capítulo VIII. PROHIBICIONES
+### Capítulo VIII. Prohibiciones
 
 **Artículo 35.** La persona directora de la comisión no podrá ser una persona perteneciente a la Junta Directiva de la ASOESEM.
 
@@ -132,9 +133,9 @@ junto con la Junta Directiva de la ASOESEM.
 
 [Regresar al índice](#toc)
 
-## TÍTULO II
+## Título II
 
-### CAPITULO I. Alcances, disolución y reformas de este reglamento
+### Capítulo I. Alcances, disolución y reformas de este reglamento
 
 **Articulo 38.** El presente reglamento no aplicará para las comisiones especiales. Dichas comisiones deberán expedir su propio reglamento. 
 

@@ -1,0 +1,22 @@
+{%- comment -%} Índice de todos los temas (en /temas/ y en la pestaña "Todos los temas" de /para-ti/). {%- endcomment -%}
+{%- comment -%} Orden alfabético sin tomar en cuenta las tildes. {%- endcomment -%}
+{%- capture topic_list -%}{% for tag in site.tags %}{{ tag[0] | slugify: "latin" }}#{{ tag[0] }}{% unless forloop.last %}^{% endunless %}{% endfor %}{%- endcapture -%}
+{%- assign topic_list = topic_list | split: "^" | sort -%}
+<div class="topic-index">
+  {% for item in topic_list %}
+  {%- assign topic = item | split: "#" | last -%}
+  {%- assign topic_posts = site.tags[topic] -%}
+  {%- assign topic_info = site.data.topics[topic] -%}
+  <section class="topic-index__item">
+    <h2 class="topic-index__title"><a href="{{ topic | topic_url }}">{{ topic | topic_name }}</a> <span>{{ topic_posts.size }}</span></h2>
+    {% include follow-button.html topic=topic %}
+    {% if topic_info.description %}<p class="topic-index__description">{{ topic_info.description }}</p>{% endif %}
+    <ul class="topic-index__posts">
+      {% for post in topic_posts limit: 3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% if topic_posts.size > 3 %}<a class="topic-index__more" href="{{ topic | topic_url }}">Ver los {{ topic_posts.size }} artículos →</a>{% endif %}
+  </section>
+  {% endfor %}
+</div>

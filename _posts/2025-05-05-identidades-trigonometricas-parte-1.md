@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Identidades trigonométricas (parte I)"
-description: Se analiza de donde se derivan algunas de las identidades trigonométricas más comunes.
+description: Se analiza de dónde se derivan algunas de las identidades trigonométricas más comunes.
 date: 2025-05-05T16:00:00-06:00
 author: edalorzo
 image: '/images/62.png'
@@ -14,7 +14,7 @@ featured: true
 
 En la enseñanza tradicional, las identidades trigonométricas suelen presentarse a los estudiantes como fórmulas a memorizar, sin detenerse en el razonamiento geométrico o histórico que las sustenta. Sin embargo, estas relaciones no surgieron de manera arbitraria: las identidades pitagóricas, de ángulo doble y de ángulo medio tienen un origen común en la interpretación de la circunferencia unitaria y en las demostraciones clásicas basadas en triángulos inscritos. Explorar el génesis de cada identidad —desde la ecuación fundamental $$sin^2 \vartheta + \cos^2 \vartheta =1$$, hasta las fórmulas para $$\sin 2\vartheta$$ y $$\cos 2\vartheta$$, y la deducción de las fórmulas de ángulo medio— no solo clarifica su sentido, sino que convierte el aprendizaje en un proceso lógico de derivación. De este modo, como estudiantes, y también como docentes, podremos generar identidades nuevas a partir de unas pocas relaciones elementales, reduciendo la dependencia de la memorización y fomentando una comprensión más profunda y flexible de su origen y su aplicación.
 
-## Círculo Unitario
+## Círculo unitario
 
 Consideremos un circulo unitario (radio $$r=1$$), tal como se muestra, parcialmente, en la siguiente figura.
 
@@ -35,7 +35,7 @@ $$
 
 Es decir, en el triángululo $$\mathrm{\triangle{OQP}}$$ que se forma dentro del círculo unitario, la longitud  del cateto horizontal ($$x$$) siempre será igual al coseno del ángulo que subtiende con la hipotenusa; y la longitud del cateto vertical ($$y$$) siempre será igual al seno del ángulo que subtiende con la hipotenusa.
 
-## Identidades Pitagóricas
+## Identidades pitagóricas
 
 Consideremos ahora el  Teorema de Pitágoras:
 
@@ -99,7 +99,7 @@ $$
 
 [Regresar al índice](#toc)
 
-## Identidades de Suma y Diferencia de Ángulos
+## Identidades de suma y diferencia de ángulos
 
 Las siguientes dos entidades trigonométricas se utilizan cuando tenemos un ángulo que se presenta como la suma o resta de otros dos. De momento dejaremos estas entidades sin demostración, pues hemos abordado su demostración en artículos separados cuyos enlaces aprecen al final de este artículo. 
 
@@ -127,11 +127,11 @@ $$
 
 [Regresar al índice](#toc)
 
-## Identidades de Ángulo Doble
+## Identidades de ángulo doble
 
 Otro caso común en trigonometría es cuando tenemos un ángulo que es el doble de otro. A partir de las identidades de suma de ángulos es posible derivar las identidades de ángulo doble. 
 
-### Seno de un Ángulo Doble
+### Seno de un ángulo doble
 
 Comencemos con el seno de un ángulo doble:
 
@@ -175,7 +175,7 @@ $$
 
 [Regresar al índice](#toc)
 
-### Coseno de un Ángulo Doble
+### Coseno de un ángulo doble
 
 Pasemos ahora a considerar el caso del coseno de un ángulo doble:
 
@@ -227,7 +227,7 @@ $$
 [Regresar al índice](#toc)
 
 
-### Tangente de un Ángulo Doble
+### Tangente de un ángulo doble
 
 Finalmente consideremos el caso de la tangente de ángulo doble:
 
@@ -242,11 +242,11 @@ $$\begin{align} \begin{split} \label{eq:tandoble}
 [Regresar al índice](#toc)
 
 
-## Identidades de Reducción de Potencia
+## Identidades de reducción de potencia
 
 Las identidades de reducción de potencia, son comunes en cálculo para integrar funciones trigonométricas pares, simplificar expresiones trigonométricas complejas y convertir potencias de funciones a ángulos dobles. 
 
-### Reducción del Cuadrado del Seno
+### Reducción del cuadrado del seno
 
 Despejando $$\sin^2 \vartheta$$ en $$\eqref{eq:cosdoble3}$$ obtenemos:
 
@@ -256,7 +256,7 @@ $$\begin{gather} \begin{split} \label{eq:reduxpsin}
 \boxed{\sin^2 \vartheta = \frac{1 - \cos(2\vartheta)}{2}}
 \end{split} \end{gather}$$
 
-### Reducción del Cuadrado de Coseno
+### Reducción del cuadrado de coseno
 
 Despejando $$\cos^2 \vartheta$$ en $$\eqref{eq:cosdoble2}$$ obtenemos:
 
@@ -267,7 +267,7 @@ $$\begin{gather} \begin{split} \label{eq:reduxpcos}
 \end{split} \end{gather}$$
 
 
-### Reducción del Cuadrado del Producto de Seno por Coseno
+### Reducción del cuadrado del producto de seno por coseno
 
 Primero, debemos recordar que segun $$\eqref{eq:senodoble}$$:
 
@@ -288,11 +288,11 @@ $$\begin{align}\begin{split}
 
 [Regresar al índice](#toc)
 
-## Identidades de Ángulo Medio
+## Identidades de ángulo medio
 
 En este caso, tenemos un ángulo que es la mitad de otro. Curiosamente, estas identidades se pueden derivar de las de ángulo doble, como se muestra a continuación.
 
-### Identidad del Ángulo Medio del Seno
+### Identidad del ángulo medio del seno
 
 Recordemos que la ecuacion $$\eqref{eq:cosdoble3}$$ nos dice que $$\cos(2 \vartheta) = 1-2\sin^2 \vartheta$$. Entonces, comencemos haciendo un [cambio de variable]({% post_url 2025-03-07-fact-cambio-de-variable %}) de la siguiente manera:
 
@@ -317,7 +317,7 @@ El signo ± depende del cuadrante en el que se encuentre el ángulo $$\frac{\var
 
 [Regresar al índice](#toc)
 
-### Identidad del Ángulo Medio del Coseno
+### Identidad del ángulo medio del coseno
 
 Recordemos que la ecuacion $$\eqref{eq:cosdoble2}$$ nos dice que $$2\cos^2 \vartheta-1$$. Entonces, comencemos haciendo un [cambio de variable]({% post_url 2025-03-07-fact-cambio-de-variable %}) de la siguiente manera:
 
@@ -340,7 +340,7 @@ $$
 
 El signo ± depende del cuadrante en el que se encuentre el ángulo $$\frac{\varphi}{2}$$.
 
-### Identidad del Ángulo Medio de la Tangente
+### Identidad del ángulo medio de la tangente
 
 Claramente, las identidades de tangente se puede derivar de las ecuaciones anteriores, siendo la más obvia la siguiente:
 
@@ -439,7 +439,7 @@ $$
 
 [Regresar al índice](#toc)
 
-## Resumen de Identidades
+## Resumen de identidades
 
 | Identidad                         | Fórmula                                                                                                                                                                        |
 |-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -459,7 +459,7 @@ $$
 
 [Regresar al índice](#toc)
 
-## Lecturas Relacionadas
+## Lecturas relacionadas
 
 * [Identidades Trigonométricas - Parte II]({% post_url 2025-05-05-identidades-trigonometricas-parte-2 %})
 

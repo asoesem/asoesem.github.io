@@ -1,7 +1,7 @@
 ---
 layout: post
 title: ¿Cómo es llevar Lógica y Teoría de Conjuntos?
-description: Describe la experiencia de llevar el curso de Lógica y Teoría de Conjuntos (03423) de la UNED
+description: Describe la experiencia de llevar el curso de Lógica y Teoría de Conjuntos (03423) de la UNED.
 date: 2023-12-23T12:00:00-06:00
 author: edalorzo
 image: '/images/49.jpg'
@@ -14,7 +14,7 @@ archive: true
 
 Esta es una reseña sobre el curso Lógica y Teoría de Conjuntos (03423) de la carrera de Enseñanza de la Matemática de la UNED.
 
-## Descripción General del Curso
+## Descripción general del curso
 
 El curso se divide en dos módulos, el primero de los cuales cubre temas de lógica, teoría de conjuntos, relaciones binarias, y demostraciones matemáticas. El segundo módulo es un estudio de las propiedades fundamentales de los conjuntos numéricos, desde los naturales hasta los complejos, además del concepto de inducción matemática. 
 
@@ -22,7 +22,7 @@ Durante todo el curso se pone gran énfasis en el desarrollo de habilidades fund
 
 A pesar de que muchos ya están familiarizados con las propiedades básicas de los conjuntos numéricos, como la asociatividad, conmutatividad y distributividad, así como con operaciones fundamentales como la suma, resta, multiplicación y división, el segundo módulo del curso desafía a explorar estos conceptos con un nivel de abstracción y formalismo mucho mayor. Aquí, no solo se repasan estas propiedades y operaciones, sino que también se aprende a demostrarlas matemáticamente, lo cual aporta una comprensión más profunda y rigurosa de los fundamentos matemáticos.
 
-## Libro del Curso
+## Libro del curso
 
 La siguiente tabla de contenidos es una muestra de lo que se cubre en el índice de la Unidad Didáctica Modular (UDM) del curso, el libro [Lógica y Teoría de Conjuntos][12] de Allan Gen Palma e Ismael Morales Garay. 
 
@@ -91,7 +91,7 @@ Haz clic en los enlaces proporcionados para ver solucionarios y ejemplos de los 
 * **Las comprensivas** son exámenes cronometrados que usualmente contienen cinco o seis problemas del material correspondiente a una unidad de estudio y que se realizan en un día específico (p. ej. domingo de 1 PM a 5 PM). Se sabe que las comprensivas no se deben tomar a la ligera porque algunos de los problemas suelen tener un nivel de dificultad alto. Siempre hay que prepararse a conciencia para las comprensivas o se corre el riesgo de perder valiosos puntos en uno de los instrumentos de mayor puntaje del cuatrimestre. Las comprensivas representan el 60% de la nota del curso.
 
 
-## Prerrequisitos y Nivel de Dificultad
+## Prerrequisitos y nivel de dificultad
 
 De acuerdo con el [plan de estudios][29] de la carrera de Enseñanza de la Matemática, este curso tiene como prerrequisito haber aprobado el curso de Álgebra y Funciones (03421).
 El curso tiene un valor de 3 créditos, entonces se supone que el curso demanda al menos 9 horas de trabajo semanal.
@@ -113,7 +113,7 @@ Aunque el material no es de un alto nivel de dificultad, sí se requieren muchas
 Probablemente, el principal desafío del curso es lograr un dominio sólido del material, lo que implica dedicar muchas horas de práctica. Aunque la UDM (Unidad Didáctica Modular) ofrece una buena base, es recomendable buscar recursos adicionales para ejercitarse con una mayor variedad de problemas, especialmente si se siente la necesidad de más práctica para reforzar su comprensión.
 
 
-## Desafíos y Dificultades
+## Desafíos y dificultades
 
 El libro del curso adolece de una escasez de ejercicios prácticos que obliga a recurrir a fuentes externas para una práctica efectiva. 
 La Unidad Didáctica Modular (UDM) presenta los conceptos de manera intensiva, pero no facilita el dominio práctico de los mismos. Los ejercicios de autoevaluación, al ser un compendio de varios temas, no permiten enfocarse en áreas específicas para reforzar el aprendizaje.
@@ -124,7 +124,7 @@ El libro del curso se siente como una larga letanía que recita un concepto tras
 
 La falta de ejercicios prácticos puede hacer que prepararse adecuadamente para las comprensivas sea otro reto a resolver. Una vez más, tener acceso a libros adicionales puede ayudar en este aspecto.
 
-## Consejos para el Éxito
+## Consejos para el éxito
 
 A continuación algunas estrategias que podrían resultar exitosas:
 
@@ -136,7 +136,7 @@ A continuación algunas estrategias que podrían resultar exitosas:
 * **Redacción de Notas de Estudio**: A medida que estudias el material didáctico, redacta tus propias notas de referencia que utilizarás luego para repasar puntos clave. Acá les dejo [mis anotaciones][38] para que las descarguen, por si de algo les sirven a otros que planean llevar el curso.
 * **Apoyo Tecnológico**: apoyarse en herramientas tecnológicas como [Wolfram Alpha][40], [HP Prime][44], [Geogebra][42] y [ChatGPT][43] puede ayudar mucho a comprender y dominar el material, comprobar respuestas, explorar soluciones alternativas, etc.
 
-## Vídeos de Soporte Adicional
+## Vídeos de soporte adicional
 
 Estos son los vídeos de las tutorías asíncronas proporcionados por la tutoría
 
@@ -165,7 +165,7 @@ Y estos son algunos vídeos adicionales de terceros compartidos por alumnos y pr
 * [Conectores y Tablas de Verdad][22]
 * [Tablas de Verdad][23]
 
-## Otros Solucionarios
+## Otros solucionarios
 
 Abajo les dejo algunos solucionarios de ediciones anteriores del curso que algunos compañeros compartieron y que pueden resultar clave en la preparación para las comprensivas.
 
@@ -184,7 +184,7 @@ Abajo les dejo algunos solucionarios de ediciones anteriores del curso que algun
 | [Comprensiva 2][58]  | 2022-I  |
 | [Comprensiva 3][59]  | 2022-I  |
 
-## Otros Libros Recomendados
+## Otros libros recomendados
 
 Para los que desean conseguir un libro adicional en español:
 
@@ -198,7 +198,7 @@ Los siguientes libros solo están en idioma inglés:
 
 Estos libros son extraordinariamente buenos. Cada uno de ellos cubre los temas del curso de una forma muchísimo más amplia y con una gran variedad de ejemplos y ejercicios de práctica. Los autores de estos libros son verdaderos maestros del tema y grandes educadores.
 
-## Otras Herrmientas
+## Otras herramientas
 
 Además de [Geogebra][42], con el que creo que a estas alturas todos estamos familiarizados, algunas otras herramientas son: 
 
@@ -207,7 +207,7 @@ Además de [Geogebra][42], con el que creo que a estas alturas todos estamos fam
 * [HP Prime][44]: la poderosa calculadora científica de HP se puede descargar de forma digital, gratuitamente, y la misma tiene soporte para una amplia variedad de operaciones, incluyendo cálculos de álgebra simbólica, lógica proposicional, números complejos, etc.
 * [ChatGPT][45]: el bot es increíblemente efectivo para discutir ejercicios de demostración. Se le puede solicitar que realice demostraciones matemáticas básicas usando diferentes estrategias y usualmente lo hace bien. Se requiere el dominio del tema por parte del estudiante porque ChatGPT a menudo ofrece respuestas incorrectas o con errores; sin embargo, suele ser de gran ayuda como herramienta exploratoria, o para obtener explicaciones de cosas que uno no entiende bien. ChatGPT entiende $$\LaTeX$$, entonces es posible expresar las preguntas usando ese formato. 
 
-## Si Deseo LLevar el Curso
+## Si deseo llevar el curso
 
 Si ya has aprobado Matemática Introductoria (03463) y deseas llevar el curso de Lógica y Teoría de Conjuntos, te recomiendo que visites los siguientes enlaces:
 

@@ -172,7 +172,13 @@
       }
 
       .arrow-down {
+        display: inline-flex;
         vertical-align: middle;
+
+        .icon {
+          width: 14px;
+          height: 14px;
+        }
       }
 
       .dropdown-toggle {
@@ -291,32 +297,6 @@
   align-items: center;
   margin-left: auto;
 
-  .search-button {
-    display: flex;
-    align-items: center;
-    color: var(--link-color);
-    cursor: pointer;
-
-    &:hover {
-      .search-button__text {
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-      }
-    }
-
-    .search-button__icon {
-      font-size: 20px;
-    }
-
-    .search-button__text {
-      margin-left: 8px;
-      font-size: 16px;
-      line-height: 1;
-      font-weight: 500;
-    }
-  }
-
   .cta-button {
     margin-left: 24px;
   }
@@ -324,15 +304,6 @@
   @media (max-width: $desktop) {
     flex-direction: column;
     align-items: end;
-
-    .search-button {
-      padding-top: 7px;
-
-      .search-button__text {
-        margin-left: 4px;
-        font-size: 16px;
-      }
-    }
 
     .cta-button {
       padding: 6px 12px;
@@ -461,4 +432,103 @@
   .theme-toggle {
     grid-area: toggle;
   }
+}
+
+/* ---------------------------------------------------------------
+   Sticky header: once the header scrolls out of view, js/common.js
+   adds .is-fixed and it comes back as a compact bar (logo, name,
+   "Para ti", search, contact and theme). .header-wrap keeps the
+   original height so the content does not jump.
+   --------------------------------------------------------------- */
+.header-wrap {
+  min-height: var(--header-height, auto);
+}
+
+.header {
+  background-color: var(--background-color);
+}
+
+.header.is-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  border-bottom: 1px solid var(--border-color);
+  animation: header-slide-in .2s ease-out;
+
+  @media (min-width: $desktop + 1) {
+    .main-nav__box {
+      display: none;
+    }
+
+    .logo {
+      padding: 10px 0;
+    }
+  }
+
+  @media (max-width: $desktop) {
+    .header__inner {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+  }
+}
+
+@keyframes header-slide-in {
+  from { transform: translateY(-100%); }
+  to { transform: none; }
+}
+
+// Anchor targets (index, citations, "Regresar al índice") are not hidden
+// under the fixed bar.
+html {
+  scroll-padding-top: 84px;
+}
+
+/* "Para ti" and "Buscar": same look, icon + text. "Para ti" carries a
+   badge for new articles in followed topics. */
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 24px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--link-color);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  &:hover .nav-action__text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: $desktop) {
+    margin: 10px 0 4px;
+  }
+}
+
+.for-you-link__badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: #fff;
+  background-color: var(--accent-color);
+  border-radius: 10px;
 }

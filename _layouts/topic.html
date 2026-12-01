@@ -5,6 +5,7 @@ layout: default
 {%- assign topic_posts = site.tags[page.topic] -%}
 <div class="container listing">
   {% include listing-header.html title=page.title description=page.description count=topic_posts.size %}
+  <div class="listing-actions">{% include follow-button.html topic=page.topic %}</div>
   {% include post-list.html posts=topic_posts %}
   <p class="listing-footer"><a class="home-more" href="{{ '/temas/' | relative_url }}">Todos los temas →</a></p>
 </div>

@@ -1,16 +1,17 @@
 ---
 layout: post
 title: Reglamento de la Junta Directiva
-description: Reglamento Oficial de la Junta Directiva de la Asociación de Estudiantes de la Carrera de Enseñanza de la Matemática de la UNED.
+description: Reglamento oficial de la Junta Directiva de la Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la UNED.
 date: 2023-12-23 21:17:00
 author: axell
 image: '/images/109.jpg'
 tags: [reglamentos]
 keywords: [Junta Directiva, reglamento, ASOESEM, sesiones, funciones, faltas y sanciones, UNED]
 toc: true
+dropcap: false # documento oficial: sin capitular
 ---
 
-### **CAPITULO I. DISPOSICIONES GENERALES**
+### **Capítulo I. Disposiciones generales**
 
 **ARTÍCULO PRIMERO.** El presente reglamento tiene por objeto regular las funciones de la Junta Directiva de la Asociación de Estudiantes de la Carrera de la Enseñanza de la Matemática de la UNED, establecidas en el Capítulo III de los estatutos.
 
@@ -19,7 +20,7 @@ toc: true
 * b.	ASOESEM: Asociación de Estudiantes de la Carrera de la Enseñanza de la Matemática de la UNED
 * c.	Junta Directiva: Órgano máximo de administración permanente sujeto a la Asamblea General y el responsable de la dirección general de la Asociación. 
 
-### **CAPITULO II. LA INTEGRACIÓN A LA JUNTA DIRECTIVA**
+### **Capítulo II. La integración a la Junta Directiva**
 
 **ARTÍCULO TERCERO.** La Junta Directiva estará integrada por: 
 * a.	Cinco miembros que serán: Presidente, Vicepresidente, Secretario/a, Tesorero/a y Vocal. 
@@ -36,7 +37,7 @@ La Junta Directiva ejercerá sus funciones una vez elegida, sin perjuicio del re
 
 **ARTÍCULO QUINTO.** La remoción de los miembros de la Junta Directiva corresponderá decretarla a ésta, previa comprobación de la causal invocada, salvo la señalada en el artículo cuarto, cuya decisión será exclusivamente competencia de la Asamblea General.
 
-### **CAPITULO III. DE LAS SESIONES**
+### **Capítulo III. De las sesiones**
 
 **ARTÍCULO SEXTO.** Las sesiones de Junta Directiva deberán realizarse de forma presencial en el domicilio que indiquen los estatutos de la Asociación, sin embargo; también podrán realizarse de forma virtual siempre y cuando sea un acuerdo de sus miembros. 
 
@@ -101,7 +102,7 @@ ARTÍCULO VIGÉSIMO TERCERO. Las Actas de las reuniones, que redactará el Secre
 * i.	Hora, día y año de clausura de la sesión
 * j.	Nombre y espacio para firma del Presidente y Secretario.
 
-## **CAPITULO IV. FUNCIONES, FACULTADES Y ATRIBUCIONES DE LOS MIEMBROS DE JUNTA DIRECTIVA**
+## **Capítulo IV. Funciones, facultades y atribuciones de los miembros de Junta Directiva**
 
 **ARTÍCULO VIGÉSIMO CUARTO.** Son funciones de la Junta Directiva:
 * a.	Lo establecido en el artículo vigésimo cuarto del estatuto de la ASOESEM.
@@ -179,7 +180,7 @@ Además, tendrá las siguientes atribuciones:
 * e.	Revisar que los registros y estados financieros se ajusten a los principios contables generalmente aceptados, revisar los libros y registros que deben llevar el Tesorero y la Secretaría.
 * f.	Presentar el informe de Fiscalia en la Asamblea General Ordinaria. 
 
-### **CAPITULO V. DISPOSICIONES FINALES**
+### **Capítulo V. Disposiciones finales**
 **ARTÍCULO TRIGÉSIMO SEGUNDO.** Cada miembro de la Junta Directiva está obligado a informar a la ASOESEM por escrito y en forma oportuna a través de la secretaria sobre cualquier cambio de residencia, de uso de vacaciones, de licencias, incapacidades o cualquier otra circunstancia que implique cambio de su ubicación regular particular o académico, en forma temporal o permanente, a fin de poder asegurar la posibilidad de comunicación para todos los efectos necesarios relacionados con las actividades de la Junta Directiva. Cuando contravengan hechos intempestivos o de fuerza mayor, que impidan anticipadamente la excusa o justificación; ésta deberá presentarse en la sesión siguiente para su consideración. 
 
 **ARTÍCULO TRIGÉSIMO TERCERO.** El miembro de la Junta Directiva que por cualquier motivo no pueda asistir a la reunión para la cual se le convoca, debe informar por escrito a la Junta Directiva ante el Secretario o en su defecto ante el Presidente con anterioridad mínimo de seis (6) horas a la reunión, indicando las razones o justificación, del caso de no hacerlo, la ausencia se entenderá como injustificada para efecto del control de asistencia y las consecuencias reglamentarias previstas. 
@@ -192,7 +193,7 @@ Además, tendrá las siguientes atribuciones:
 
 **ARTÍCULO TRIGÉSIMO SÉPTIMO.** Cualquier circunstancia o evento no contemplado en este reglamento debe ser elevado a la Junta Directiva para su análisis y aprobación o improbación. 
 
-### **CAPITULO VI. DE LAS FALTAS Y SANCIONES**
+### **Capítulo VI. De las faltas y sanciones**
 
 **ARTÍCULO TRIGÉSIMO OCTAVO.** Se considera una falta a toda acción y/u omisión en la que incurran quienes ejercen en la Junta Directiva, contrario a lo establecido por este Estatuto, acarreará una acción disciplinaria con celeridad, firmeza y estricto apego al debido proceso establecido en la Ley General de la Administración Pública.
 
@@ -242,7 +243,7 @@ Además, tendrá las siguientes atribuciones:
 * b.	Amonestación escrita publicada en los medios oficiales de la Asociación, cuando se trate de faltas graves.
 * c.	La destitución inmediata de su cargo, la publicación de esta en los medios oficiales de la Asociación y la inhabilitación para ocupar cargos en los órganos de la Asociación por dos años, cuando se trate de faltas muy graves.
 
-### **CAPITULO VII. TRANSITORIOS**
+### **Capítulo VII. Transitorios**
 **PRIMERO:** El presente reglamento podrá ser reformado por la propia Junta Directiva, por mayoría de votos. 
 **SEGUNDO:** El reglamento estará en vigor al dia siguiente de su aprobación por la Junta Directiva. 
 

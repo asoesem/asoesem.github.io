@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Organización
+description: Quiénes integran la Junta Directiva, la Fiscalía y las representaciones estudiantiles de la Asociación.
 permalink: /organizacion/
 image: '/images/36.jpg'
 ---
@@ -27,7 +28,7 @@ image: '/images/36.jpg'
 * [Axell José Paz Soza](mailto:axell.paz@uned.cr) <`axell.paz@uned.cr`>
 * [Allison Calderón Arias](mailto:atcalderon@uned.cr) <`atcalderon@uned.cr`>
 
-## Representantes estudiantes ante Asambleas Generales de la FEUNED
+## Representantes estudiantiles ante las Asambleas Generales de la FEUNED
 * **Titular I de la ASOESEM ante la FEUNED**: [Axell José Paz Soza](mailto:axell.paz@uned.cr) <`axell.paz@uned.cr`>
 * **Titular II de la ASOESEM ante la FEUNED**: [Allison Calderón Arias](mailto:atcalderon@uned.cr) <`atcalderon@uned.cr`>
 * **Titular III de la ASOESEM ante la FEUNED**: [Sebastián Morales Araya](mailto:jordy.morales@uned.cr) <`jordy.morales@uned.cr`>
@@ -37,4 +38,4 @@ image: '/images/36.jpg'
 
 ## Organigrama de la organización
 
-![Configuración del formato de la hoja](/images/125.png)
+![Organigrama de la ASOESEM](/images/125.png)

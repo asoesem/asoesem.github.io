@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Factorización por inspección"
-description: Guía de como factorizar expresiones algebraicas por inspección.
+description: Guía de cómo factorizar expresiones algebraicas por inspección.
 date: 2025-03-03T11:00:00-06:00
 author: edalorzo
 image: '/images/59.png'
@@ -263,14 +263,14 @@ La factorización por inspección es una habilidad fundamental que:
 
 Con práctica constante, la inspección se vuelve una herramienta poderosa que te permitirá factorizar rápidamente la mayoría de trinomios que encuentres en álgebra.
 
-## Otros Métodos de Factorización:
+## Otros métodos de factorización:
 
 * [Cambio de Variable]({% post_url 2025-03-07-fact-cambio-de-variable %}).
 * [Completar Cuadrados]({% post_url 2025-03-10-fact-completar-cuadrados %}).
 * [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
 * [Factor Común]({% post_url 2024-04-04-factorizacion-por-factor-comun %}).
 
-## Bibliografía Consultada
+## Bibliografía consultada
 
 {% bibliography --file factoring%}
 

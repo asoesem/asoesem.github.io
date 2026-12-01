@@ -1,0 +1,69 @@
+{%- comment -%}
+  "Más de <tema>" al final de cada artículo, al estilo de The Economist: el
+  artículo más reciente del mismo tema en grande, dos medianos y tres
+  compactos.
+
+  Se usan los artículos de la categoría del artículo (su primera etiqueta).
+  Si hay menos de 3, se completa con los de sus otros temas y luego con los
+  más recientes del sitio, y el título pasa a "Sigue leyendo".
+{%- endcomment -%}
+{%- assign mf_topic = page.tags[0] -%}
+{%- assign mf_picks = "" -%}
+{%- assign mf_count = 0 -%}
+{%- for post in site.tags[mf_topic] -%}
+  {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
+  {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- assign mf_picks = mf_picks | append: post.url | append: "|" -%}
+  {%- assign mf_count = mf_count | plus: 1 -%}
+{%- endfor -%}
+{%- assign mf_same_topic = true -%}
+{%- if mf_count < 3 -%}
+  {%- assign mf_same_topic = false -%}
+  {%- for tag in page.tags offset: 1 -%}
+    {%- for post in site.tags[tag] -%}
+      {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
+      {%- capture mf_key -%}{{ post.url }}|{%- endcapture -%}
+      {%- if post.url == page.url or mf_picks contains mf_key -%}{%- continue -%}{%- endif -%}
+      {%- assign mf_picks = mf_picks | append: mf_key -%}
+      {%- assign mf_count = mf_count | plus: 1 -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for post in site.posts -%}
+    {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
+    {%- capture mf_key -%}{{ post.url }}|{%- endcapture -%}
+    {%- if post.url == page.url or mf_picks contains mf_key -%}{%- continue -%}{%- endif -%}
+    {%- assign mf_picks = mf_picks | append: mf_key -%}
+    {%- assign mf_count = mf_count | plus: 1 -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign mf_urls = mf_picks | split: "|" -%}
+
+{% if mf_urls.size > 0 %}
+<section class="container more-from" aria-labelledby="more-from-title">
+  <h2 class="home-head" id="more-from-title">
+    {% if mf_same_topic %}<a href="{{ mf_topic | topic_url }}">Más de {{ mf_topic | topic_name }} →</a>{% else %}Sigue leyendo{% endif %}
+  </h2>
+  <div class="more-from__grid more-from__grid--{{ mf_urls.size | at_most: 6 }}">
+    <div class="more-from__lead">
+      {%- assign post = site.posts | where: "url", mf_urls[0] | first -%}
+      {% include home-story.html post=post variant="lead" sizes="(max-width: 860px) calc(100vw - 32px), 520px" %}
+    </div>
+    {% if mf_urls.size > 1 %}
+    <div class="more-from__side">
+      {% for url in mf_urls offset: 1 limit: 2 %}
+      {%- assign post = site.posts | where: "url", url | first -%}
+      {% include home-story.html post=post variant="side" sizes="auto, (max-width: 576px) 110px, 200px" %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if mf_urls.size > 3 %}
+    <div class="more-from__compact">
+      {% for url in mf_urls offset: 3 limit: 3 %}
+      {%- assign post = site.posts | where: "url", url | first -%}
+      {% include home-story.html post=post variant="compact" sizes="auto, 110px" %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

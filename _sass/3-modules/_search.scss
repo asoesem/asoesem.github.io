@@ -65,9 +65,13 @@
     left: 24px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 22px;
-    line-height: 1;
+    display: flex;
     color: var(--heading-font-color);
+
+    .icon {
+      width: 22px;
+      height: 22px;
+    }
   }
 
   .icon__search__close {
@@ -76,10 +80,16 @@
     top: 50%;
     transform: translateY(-50%);
     display: none;
-    font-size: 21px;
-    line-height: 1;
+    padding: 0;
     color: var(--heading-font-color);
+    background: none;
+    border: none;
     cursor: pointer;
+
+    .icon {
+      width: 24px;
+      height: 24px;
+    }
   }
 
   .search__text {
@@ -106,7 +116,7 @@
 
   @media (max-width: $mobile) {
     .icon__search__close {
-      display: block;
+      display: flex;
     }
   }
 }

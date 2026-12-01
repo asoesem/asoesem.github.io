@@ -1,0 +1,8 @@
+{%- comment -%}
+  Botón para seguir un tema (los temas seguidos se guardan en el navegador,
+  ver js/common.js). Empieza oculto: sin JavaScript no se muestra.
+  Parámetro: topic (la etiqueta)
+{%- endcomment -%}
+<button type="button" class="follow-button" data-topic="{{ include.topic }}" aria-pressed="false" hidden>
+  <span class="follow-button__icon" aria-hidden="true"></span><span class="follow-button__label">Seguir</span><span class="screen-reader-text"> el tema {{ include.topic | topic_name }}</span>
+</button>
