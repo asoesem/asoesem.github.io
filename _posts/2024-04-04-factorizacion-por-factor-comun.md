@@ -28,7 +28,12 @@ $$ab + ac = a(b + c)$$
 
 En general, si cada término de una suma $$A_1 + A_2 + \cdots + A_n$$ puede escribirse como el producto de un mismo factor $$F$$ por otra expresión, $$A_i = F \cdot B_i$$, entonces
 
-$$A_1 + A_2 + \cdots + A_n = F(B_1 + B_2 + \cdots + B_n)$$
+$$
+\begin{aligned}
+&A_1 + A_2 + \cdots + A_n \\
+&= F(B_1 + B_2 + \cdots + B_n)
+\end{aligned}
+$$
 
 y decimos que $$F$$ es un **factor común** de la expresión.
 
@@ -76,13 +81,23 @@ $$12x^4y^3 + 18x^2y^5 = 6x^2y^3(2x^2 + 3y^2)$$
 
 Con el mismo procedimiento:
 
-$$8x^6y^5z^7 + 16x^3y^7z^4 = 8x^3y^5z^4(x^3z^3 + 2y^2)$$
+$$
+\begin{aligned}
+&8x^6y^5z^7 + 16x^3y^7z^4 \\
+&= 8x^3y^5z^4(x^3z^3 + 2y^2)
+\end{aligned}
+$$
 
 ## Factor común negativo
 
 Cuando el primer término es negativo, suele convenir extraer el factor común con signo negativo, para que el polinomio dentro del paréntesis empiece con un término positivo. Al hacerlo, cambian los signos de todos los términos que quedan dentro:
 
-$$-5x^3 + 10x^2 - 15x = -5x(x^2 - 2x + 3)$$
+$$
+\begin{aligned}
+&-5x^3 + 10x^2 - 15x \\
+&= -5x(x^2 - 2x + 3)
+\end{aligned}
+$$
 
 Para comprobarlo, basta multiplicar: $$-5x \cdot x^2 = -5x^3$$, $$-5x \cdot (-2x) = 10x^2$$ y $$-5x \cdot 3 = -15x$$.
 
@@ -100,7 +115,13 @@ $$(x + 2)(x - 5) + 3(x + 2)$$
 
 ambos términos contienen el binomio $$(x + 2)$$, que podemos extraer como cualquier otro factor:
 
-$$(x + 2)(x - 5) + 3(x + 2) = (x + 2)\big[(x - 5) + 3\big] = (x + 2)(x - 2)$$
+$$
+\begin{aligned}
+&(x + 2)(x - 5) + 3(x + 2) \\
+&= (x + 2)\big[(x - 5) + 3\big] \\
+&= (x + 2)(x - 2)
+\end{aligned}
+$$
 
 ## Factorización por agrupación
 
@@ -108,7 +129,8 @@ Cuando no hay un factor común en todos los términos, a veces se pueden agrupar
 
 $$
 \begin{aligned}
-ax + ay + bx + by &= (ax + ay) + (bx + by) \\
+&ax + ay + bx + by \\
+&= (ax + ay) + (bx + by) \\
 &= a(x + y) + b(x + y) \\
 &= (x + y)(a + b)
 \end{aligned}
@@ -118,7 +140,8 @@ El mismo procedimiento funciona con coeficientes y exponentes:
 
 $$
 \begin{aligned}
-6x^2 - 9xy + 4x - 6y &= (6x^2 - 9xy) + (4x - 6y) \\
+&6x^2 - 9xy + 4x - 6y \\
+&= (6x^2 - 9xy) + (4x - 6y) \\
 &= 3x(2x - 3y) + 2(2x - 3y) \\
 &= (2x - 3y)(3x + 2)
 \end{aligned}
@@ -130,7 +153,14 @@ La clave está en agrupar los términos de modo que, después de factorizar cada
 
 Extraer el factor común suele ser el primer paso para resolver otros problemas. Por ejemplo, permite **simplificar fracciones algebraicas**:
 
-$$\frac{12x^2y - 18xy^2}{6xy} = \frac{6xy(2x - 3y)}{6xy} = 2x - 3y, \qquad x \neq 0,\ y \neq 0$$
+$$
+\begin{aligned}
+\frac{12x^2y - 18xy^2}{6xy} &= \frac{6xy(2x - 3y)}{6xy} \\
+&= 2x - 3y
+\end{aligned}
+$$
+
+siempre que $$x \neq 0$$ y $$y \neq 0$$.
 
 También permite **resolver ecuaciones**. Si un producto es cero, alguno de sus factores debe ser cero. Así, para resolver $$5x^3 - 10x^2 = 0$$ factorizamos:
 

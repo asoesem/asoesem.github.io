@@ -20,7 +20,13 @@ Para factorizar $$x^2 + 5x + 6$$ basta con encontrar dos números que multiplica
 
 Al multiplicar dos binomios de la forma $$(x + m)(x + n)$$ se obtiene
 
-$$(x + m)(x + n) = x^2 + nx + mx + mn = x^2 + (m + n)x + mn$$
+$$
+\begin{aligned}
+&(x + m)(x + n) \\
+&= x^2 + nx + mx + mn \\
+&= x^2 + (m + n)x + mn
+\end{aligned}
+$$
 
 El coeficiente de $$x$$ es la **suma** $$m + n$$ y el término independiente es el **producto** $$mn$$. Por lo tanto, para factorizar un trinomio $$x^2 + bx + c$$ buscamos dos números $$m$$ y $$n$$ tales que
 
@@ -44,7 +50,13 @@ $$x^2 + 7x + 12 = (x + 3)(x + 4)$$
 
 Si existe una pareja con la suma y el producto buscados, es única; por eso, en cuanto aparece, la búsqueda termina. Y siempre se puede comprobar el resultado multiplicando:
 
-$$(x + 3)(x + 4) = x^2 + 4x + 3x + 12 = x^2 + 7x + 12$$
+$$
+\begin{aligned}
+&(x + 3)(x + 4) \\
+&= x^2 + 4x + 3x + 12 \\
+&= x^2 + 7x + 12
+\end{aligned}
+$$
 
 ### La regla de los signos
 
@@ -81,7 +93,13 @@ $$3x^2 - 3x - 36 = 3(x + 3)(x - 4)$$
 
 Si el coeficiente principal es negativo, conviene extraer $$-1$$, de modo que el trinomio del paréntesis empiece con $$x^2$$:
 
-$$-x^2 + 5x - 6 = -(x^2 - 5x + 6) = -(x - 2)(x - 3)$$
+$$
+\begin{aligned}
+&-x^2 + 5x - 6 \\
+&= -(x^2 - 5x + 6) \\
+&= -(x - 2)(x - 3)
+\end{aligned}
+$$
 
 ## Trinomios de la forma ax² + bx + c
 
