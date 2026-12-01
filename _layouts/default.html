@@ -31,7 +31,10 @@
   <script src="{{ site.baseurl }}/js/scripts.js"></script>
   <script src="{{ site.baseurl }}/js/common.js"></script>
 
-  <!-- Soporte LaTeX con MathJax -->
+  <!-- Soporte LaTeX con MathJax: solo se carga si la página contiene notación
+       matemática o si la declara con `math: true` (p. ej. páginas que generan
+       fórmulas desde JavaScript). -->
+  {% if page.math == true or content contains '\(' or content contains '\[' or content contains '$$' or content contains '\begin{' %}
   <script>
     MathJax = {
       tex: {
@@ -43,6 +46,7 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  {% endif %}
 
   {% if site.data.settings.donate.enable == true %}    
   <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
