@@ -6,7 +6,7 @@
 {%- endcomment -%}
 <div class="story-columns post-list" data-page-size="12">
   {% for post in include.posts %}
-  {% include home-story.html post=post variant="recent" sizes="auto, (max-width: 576px) 110px, 150px" %}
+  {% include home-story.html post=post variant="recent" sizes="auto, (max-width: 576px) 110px, 240px" %}
   {% endfor %}
 </div>
 {% if include.posts.size > 12 %}

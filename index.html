@@ -97,7 +97,7 @@ image: '/images/logo-light.png'
         {%- if used contains key or post.video_embed -%}{%- continue -%}{%- endif -%}
         {%- assign shown = shown | plus: 1 -%}
         {%- assign used = used | append: key -%}
-      {% include home-story.html post=post variant="recent" sizes="auto, (max-width: 576px) 110px, 150px" %}
+      {% include home-story.html post=post variant="recent" no_desc=true sizes="auto, (max-width: 576px) 110px, 240px" %}
       {% endfor %}
     </div>
     <a class="home-more" href="{{ '/blog/' | relative_url }}">Ver todos los artículos →</a>

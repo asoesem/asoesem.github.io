@@ -5,6 +5,7 @@
     variant  lead | side | row | recent | archive
     sizes    atributo sizes de la imagen
     eager    true para la imagen principal (carga inmediata)
+    no_desc  true para omitir la descripción
 {%- endcomment -%}
 {%- assign _s = include.post -%}
 {%- if _s -%}
@@ -27,7 +28,10 @@
     <div class="story__text">
       {% if _s.tags[0] %}<span class="story__category">{{ _s.tags[0] | topic_name }}</span>{% endif %}
       {% if _v == "lead" %}<h2 class="story__title">{{ _s.title }}</h2>{% else %}<h3 class="story__title">{{ _s.title }}</h3>{% endif %}
-      {%- if _v == "lead" or _v == "side" or _v == "recent" -%}
+      {%- assign _show_desc = false -%}
+      {%- if _v == "lead" or _v == "side" or _v == "recent" -%}{%- assign _show_desc = true -%}{%- endif -%}
+      {%- if include.no_desc == true -%}{%- assign _show_desc = false -%}{%- endif -%}
+      {%- if _show_desc -%}
       {%- assign _desc = _s.subtitle | default: _s.description -%}
       {%- if _v == "lead" %}{% assign _len = 200 %}{% elsif _v == "side" %}{% assign _len = 110 %}{% else %}{% assign _len = 130 %}{% endif -%}
       {% if _desc %}<span class="story__desc">{{ _desc | strip_html | truncate: _len }}</span>{% endif %}
