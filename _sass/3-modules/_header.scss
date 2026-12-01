@@ -385,3 +385,75 @@
     order: 2;
   }
 }
+
+/* ---------------------------------------------------------------
+   Desktop header in two rows, as on The Economist:
+   row 1: logo + tagline | search, contact and theme
+   row 2: the menu across the whole container, between rules.
+   On tablets and phones the header keeps its hamburger layout.
+   --------------------------------------------------------------- */
+.logo__tagline {
+  display: none;
+}
+
+@media (min-width: $desktop + 1) {
+  .header .header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "logo actions toggle"
+      "nav  nav     nav";
+    align-items: center;
+    // Keep the .col side padding so the logo aligns with the content.
+    padding: 0 $base-spacing-unit;
+  }
+
+  .header .logo {
+    grid-area: logo;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  .logo__tagline {
+    display: block;
+    padding-left: 18px;
+    border-left: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-alt-color);
+  }
+
+  // The <nav> lets its two children take their own grid cells.
+  .main-nav {
+    display: contents;
+  }
+
+  .main-nav__box {
+    grid-area: nav;
+    margin-left: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav__list .nav__item {
+    margin-right: 28px;
+
+    .nav__link {
+      font-size: 15px;
+    }
+  }
+
+  .nav-button {
+    grid-area: actions;
+  }
+
+  .theme-toggle {
+    grid-area: toggle;
+  }
+}

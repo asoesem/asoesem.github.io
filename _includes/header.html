@@ -1,6 +1,6 @@
 <!-- begin header -->
 <header class="header">
-  <div class="container-big">
+  <div class="container">
     <div class="row">
       <div class="header__inner col col-12">
 
@@ -13,6 +13,9 @@
             {{ site.data.settings.title }}
           {% endif %}
           </a>
+          {% if site.data.settings.tagline %}
+          <span class="logo__tagline">{{ site.data.settings.tagline }}</span>
+          {% endif %}
         </div>
 
         <div class="hamburger">

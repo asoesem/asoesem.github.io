@@ -29,27 +29,17 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
   }
 }
 
+// Fluid container shared by the header, the content and the footer, so all
+// of them align to the same edges (as on The Economist). It no longer steps
+// down to fixed widths (1000/740/560px), which wasted space on laptops.
 .container {
   margin: 0 auto;
-
-  @media (max-width: $wide) {
-    max-width: 1000px;
-    padding-left: $container-offset;
-    padding-right: $container-offset;
-  }
-
-  @media (max-width: $desktop) {
-    max-width: 740px;
-  }
-
-  @media (max-width: $tablet) {
-    max-width: 560px;
-  }
+  padding-left: 24px;
+  padding-right: 24px;
 
   @media (max-width: $mobile) {
-    max-width: 480px;
-    padding-left: calc(#{$container-offset} + 4px);
-    padding-right: calc(#{$container-offset} + 4px);
+    padding-left: $container-offset;
+    padding-right: $container-offset;
   }
 }
 
