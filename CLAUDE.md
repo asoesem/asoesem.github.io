@@ -49,6 +49,7 @@ The script first standardizes cover images (the `image:` front matter of posts a
 - **`featured: true`**: keep only a handful (~8). The home page shows the most recent featured post of each distinct category: 1 large, 2 beside it and 4 below; a category repeats only if there are not enough.
 - **`archive: true`**: evergreen posts for the "Del archivo" section; 4 are picked at random on each build, preferring distinct categories.
 - **`subtitle`** (optional): a short lead for the article header; falls back to `description`.
+- **`keywords`**: 5–8 specific search terms per post (e.g. `[límites, definición épsilon-delta, demostraciones]`), different from the tags: tags are a small, fixed set of topics, keywords describe the post itself. They feed the JSON-LD `keywords`, `<meta name="keywords">` and the site search index (`search.json`, which also indexes the description and topics).
 - **Titles** follow Spanish capitalization: only the first word and proper nouns (course names, LaTeX, APA, UNED, IA...) are capitalized.
 
 ### Videos
@@ -81,7 +82,7 @@ The site includes a custom Jekyll plugin (`_plugins/math_block_tags.rb`) that pr
 - **Print** (`_sass/2-base/_print.scss`, imported last): printing or saving a post as PDF shows only the article, black on white, with external URLs in parentheses.
 
 ### SEO and references
-- `_includes/structured-data.html` emits JSON-LD (`BlogPosting` for posts, `WebSite` on the home page); posts also get `og:type=article`.
+- `_includes/structured-data.html` emits JSON-LD (`BlogPosting` for posts, with `articleSection` from the first tag and `keywords` from the `keywords` front matter; `WebSite` on the home page); posts also get `og:type=article`.
 - `_plugins/bibliography_links.rb` turns the plain-text URLs that jekyll-scholar outputs into links (showing the full URL, as APA requires) and wraps each bibliography in a collapsible `<details>` ("Ver las N referencias"); `js/common.js` opens it when a citation is followed and when printing.
 
 ### Content Structure

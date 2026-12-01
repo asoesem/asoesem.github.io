@@ -6,6 +6,7 @@ date: 2023-09-08 11:00:00
 author: axell
 image: '/images/45.jpg'
 tags: [reglamentos]
+keywords: [comisiones, reglamento, ASOESEM, elección de integrantes, votaciones, Junta Directiva, trabajo colaborativo]
 toc: true
 ---
 

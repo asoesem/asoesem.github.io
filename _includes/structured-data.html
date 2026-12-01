@@ -27,8 +27,8 @@
   "publisher": {{ publisher }},
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
   "inLanguage": "es",
-  {% if page.tags.size > 0 %}"articleSection": {{ page.tags[0] | topic_name | jsonify }},
-  "keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+  {% if page.tags.size > 0 %}"articleSection": {{ page.tags[0] | topic_name | jsonify }},{% endif %}
+  {% if page.keywords %}"keywords": {{ page.keywords | join: ", " | jsonify }},{% endif %}
   "url": {{ page.url | absolute_url | jsonify }}
 }
 </script>

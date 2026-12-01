@@ -6,6 +6,7 @@ date: 2024-01-03T10:00:00-00:00
 author: axell
 image: '/images/110.jpg'
 tags: [noticias]
+keywords: [ASOESEM, plan de trabajo, modelo de competencias, innovación, I semestre 2024, UNED]
 commissions: [cocodi]
 ---
 

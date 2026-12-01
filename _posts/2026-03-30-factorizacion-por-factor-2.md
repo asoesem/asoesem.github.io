@@ -6,6 +6,7 @@ date: 2026-03-30T18:00:00-06:00
 author: axell
 image: '/images/140.png'
 tags: [precálculo, factorización]
+keywords: [factor común, agrupación, factorización de polinomios, propiedad distributiva, álgebra, ejercicios resueltos]
 commissions: [cofoma]
 toc: true
 ---

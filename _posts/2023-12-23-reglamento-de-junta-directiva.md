@@ -6,6 +6,7 @@ date: 2023-12-23 21:17:00
 author: axell
 image: '/images/109.jpg'
 tags: [reglamentos]
+keywords: [Junta Directiva, reglamento, ASOESEM, sesiones, funciones, faltas y sanciones, UNED]
 toc: true
 ---
 

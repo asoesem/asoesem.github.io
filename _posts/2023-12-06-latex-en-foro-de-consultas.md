@@ -6,6 +6,7 @@ date: 2023-12-06T18:00:00-06:00
 author: edalorzo
 image: '/images/42.jpg'
 tags: [latex]
+keywords: [LaTeX, foros de consulta, entornos virtuales, modo en línea, modo display, comandos de LaTeX, notación matemática, UNED]
 commissions: [cofoma]
 toc: true
 archive: true

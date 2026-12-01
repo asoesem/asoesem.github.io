@@ -7,6 +7,7 @@ author: edalorzo
 image: '/images/53.jpg'
 video_embed: https://www.youtube.com/embed/Cri1-Wwe2p8?si=tg4_ny-ojwzTK7Pj
 tags: [matrícula]
+keywords: [humanidades, matrícula, plan de estudios, cursos de humanidades, UNED, consejos]
 ---
 
 Todos los estudiantes de la carrera de Enseñanza de la Matemática de la UNED debemos llevar un conjunto materias del [Programa de Humanidades][1].

@@ -6,6 +6,7 @@ date: 2026-03-07T18:00:00-06:00
 author: edalorzo
 image: '/images/70.png'
 tags: [primaria, secundaria]
+keywords: [charlas numéricas, number talks, sentido numérico, cálculo mental, estrategias, primaria, secundaria]
 commissions: [cofoma]
 toc: true
 ---

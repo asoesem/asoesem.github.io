@@ -7,6 +7,7 @@ author: edalorzo
 image: '/images/137.png'
 video_embed: https://www.youtube.com/embed/sLewKS72RCQ?si=pMwHJHC-uHb7xsxe
 tags: [inteligencia artificial]
+keywords: [inteligencia artificial, docencia universitaria, IA en educación, IA generativa, taller, video]
 ---
 
 Segunda parte del vídeo taller que explora el uso de la Inteligencia Artificial (IA) en la educación, centrándose en herramientas como:

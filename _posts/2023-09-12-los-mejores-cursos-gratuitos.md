@@ -6,6 +6,7 @@ date: 2023-12-06T11:00:00-06:00
 author: edalorzo
 image: '/images/39.jpg'
 tags: [didáctica]
+keywords: [cursos gratuitos, cursos en línea, MOOC, formación docente, matemática, pedagogía, universidades, Coursera]
 commissions: [cofoma]
 archive: true
 ---

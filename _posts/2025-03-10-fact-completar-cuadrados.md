@@ -6,6 +6,7 @@ date: 2025-03-10T08:00:00-06:00
 author: edalorzo
 image: '/images/58.png'
 tags: [precálculo, factorización]
+keywords: [completar cuadrados, trinomio cuadrado perfecto, diferencia de cuadrados, factorización de polinomios, álgebra, errores comunes]
 commissions: [cofoma]
 archive: true
 ---

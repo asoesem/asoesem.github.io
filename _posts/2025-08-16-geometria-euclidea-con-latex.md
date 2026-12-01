@@ -6,6 +6,7 @@ date: 2025-08-16T18:57:00-06:00
 author: edalorzo
 image: '/images/64.jpeg'
 tags: [latex, geometría]
+keywords: [tkz-euclide, TikZ, LaTeX, geometría euclídea, figuras geométricas, construcciones geométricas, ejemplos de código]
 commissions: [cofoma]
 toc: false
 featured: true

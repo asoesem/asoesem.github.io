@@ -6,6 +6,7 @@ date: 2023-12-23T12:00:00-06:00
 author: edalorzo
 image: '/images/49.jpg'
 tags: [cursos]
+keywords: [lógica, teoría de conjuntos, 03423, curso UNED, evaluación, consejos, solucionarios, libros recomendados]
 commissions: [cofoma]
 toc: true
 archive: true

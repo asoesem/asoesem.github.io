@@ -6,6 +6,7 @@ date: 2025-03-07T20:00:00-06:00
 author: edalorzo
 image: '/images/57.png'
 tags: [precálculo, factorización]
+keywords: [cambio de variable, sustitución, factorización de polinomios, polinomios bicuadrados, álgebra, ejemplos resueltos]
 commissions: [cofoma]
 archive: true
 ---

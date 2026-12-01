@@ -7,6 +7,7 @@ author: edalorzo
 image: '/images/65.png'
 video_embed: https://www.youtube.com/embed/VN7nipynE0c?si=j_Tn4kxkrySPJeZH
 tags: [historia]
+keywords: [números imaginarios, números complejos, ecuaciones cúbicas, Cardano, historia de la matemática, Veritasium, video]
 archive: true
 ---
 
