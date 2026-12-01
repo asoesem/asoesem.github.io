@@ -616,6 +616,22 @@
   }
 }
 
+// "Practicar": the way into the practice tab of the article's method.
+.article-actions a.article-action--practice {
+  color: var(--accent-color);
+  border-color: currentColor;
+  text-decoration: none;
+
+  span {
+    text-decoration: none;
+  }
+
+  &:hover {
+    color: var(--accent-color);
+    background: var(--background-alt-color);
+  }
+}
+
 .save-button__off,
 .save-button__on {
   display: inline-flex;

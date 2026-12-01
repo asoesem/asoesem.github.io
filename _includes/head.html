@@ -3,8 +3,14 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.data.settings.description | escape }}{% endif %}">
+  {%- comment -%}
+    seo_title y seo_description (opcionales): el título y la descripción que
+    ve Google, cuando conviene que difieran del título del artículo (p. ej.,
+    para responder la búsqueda «qué es el factor común»).
+  {%- endcomment %}
+  <title>{% if page.seo_title %}{{ page.seo_title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
+  {%- assign _desc = page.seo_description | default: page.description %}
+  <meta name="description" content="{% if _desc %}{{ _desc | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.data.settings.description | escape }}{% endif %}">
 
   {% if page.keywords -%}
   <meta name="keywords" content="{{ page.keywords | join: ', ' | escape }}">

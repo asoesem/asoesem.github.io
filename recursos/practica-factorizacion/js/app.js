@@ -14,6 +14,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var metodo = null, actual = null;
 
+  // Analytics (window.asoesemEvento lo define la barra común).
+  function evento(nombre, parametros) {
+    if (typeof window.asoesemEvento === "function") window.asoesemEvento(nombre, parametros);
+  }
+
   function dibujar(el, tex, display) {
     if (window.katex) window.katex.render(tex, el, { displayMode: !!display, throwOnError: false });
     else el.textContent = tex;
@@ -44,11 +49,14 @@
     var id = $("nivel").value;
     var nivel = metodo.niveles.filter(function (n) { return n.id === id; })[0] ||
       metodo.niveles[Math.floor(Math.random() * metodo.niveles.length)];
-    return nivel.generar();
+    var e = nivel.generar();
+    e.nivelId = nivel.id;
+    return e;
   }
 
-  function nuevo() {
+  function nuevo(registrar) {
     actual = generar();
+    if (registrar) evento("practica_ejercicio", { metodo: metodo.id, nivel: actual.nivelId });
     $("nivel-actual").textContent = actual.nivel;
     $("instruccion").textContent = actual.instruccion || "Factoriza completamente";
     dibujar($("ejercicio"), actual.enunciado, true);
@@ -68,6 +76,27 @@
       lista.appendChild(li);
     });
     mostrarSolucion(false);
+  }
+
+  // Recorrido: el artículo del método y el siguiente método de la serie.
+  function pintarSiguiente() {
+    var i = metodos.indexOf(metodo), sig = metodos[i + 1];
+    var caja = $("siguiente");
+    caja.textContent = "";
+    var leer = document.createElement("a");
+    leer.href = metodo.articulo;
+    leer.textContent = "Repasa el artículo de " + metodo.nombre.toLowerCase();
+    caja.appendChild(leer);
+    if (sig) {
+      caja.appendChild(document.createTextNode(" o sigue con el siguiente método: "));
+      var a = document.createElement("a");
+      a.href = "#" + sig.id;
+      a.className = "practica__siguiente-metodo";
+      a.textContent = sig.nombre + " →";
+      caja.appendChild(a);
+    } else {
+      caja.appendChild(document.createTextNode(". Completaste los métodos de la serie."));
+    }
   }
 
   function seleccionar(id, enfocar) {
@@ -91,7 +120,8 @@
     enlace.href = metodo.articulo;
     enlace.textContent = metodo.nombre.toLowerCase();
     if (location.hash !== "#" + metodo.id && history.replaceState) history.replaceState(null, "", "#" + metodo.id);
-    nuevo();
+    pintarSiguiente();
+    nuevo(false);
   }
 
   function crearPestanas() {
@@ -105,7 +135,7 @@
       tab.setAttribute("aria-controls", "panel");
       tab.dataset.metodo = m.id;
       tab.textContent = m.nombre;
-      tab.addEventListener("click", function () { seleccionar(m.id); });
+      tab.addEventListener("click", function () { seleccionar(m.id); evento("practica_metodo", { metodo: m.id }); });
       lista.appendChild(tab);
     });
     // Teclado: flechas, Inicio y Fin recorren las pestañas.
@@ -125,9 +155,13 @@
 
   function iniciar() {
     crearPestanas();
-    $("nuevo").addEventListener("click", function () { nuevo(); $("ejercicio").focus(); });
-    $("nivel").addEventListener("change", nuevo);
-    $("ver-solucion").addEventListener("click", function () { mostrarSolucion($("solucion").hidden); });
+    $("nuevo").addEventListener("click", function () { nuevo(true); $("ejercicio").focus(); });
+    $("nivel").addEventListener("change", function () { nuevo(true); });
+    $("ver-solucion").addEventListener("click", function () {
+      var abrir = $("solucion").hidden;
+      mostrarSolucion(abrir);
+      if (abrir) evento("practica_solucion", { metodo: metodo.id, nivel: actual.nivelId });
+    });
     window.addEventListener("hashchange", function () {
       var id = location.hash.slice(1);
       if (!metodo || id !== metodo.id) seleccionar(id);

@@ -175,6 +175,17 @@ h2 {
   border-top: 1px solid var(--linea);
 }
 
+.practica__siguiente {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  color: var(--suave);
+}
+
+.practica__siguiente-metodo { font-weight: 600; color: var(--texto); }
+
 .practica__pasos { margin: 0; padding: 16px 0 0 24px; }
 
 .practica__pasos li { padding: 6px 0 10px; }

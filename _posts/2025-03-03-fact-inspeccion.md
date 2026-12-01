@@ -12,6 +12,7 @@ keywords: [factorización por inspección, trinomio de segundo grado, método ac
 commissions: [cofoma]
 archive: true
 toc: true
+practice: /recursos/practica-factorizacion/#inspeccion
 ---
 
 Para factorizar $$x^2 + 5x + 6$$ basta con encontrar dos números que multiplicados den 6 y sumados den 5. Son 2 y 3, así que $$x^2 + 5x + 6 = (x + 2)(x + 3)$$. En eso consiste factorizar por inspección: reconocer, a partir de los coeficientes de un trinomio de segundo grado, los binomios que lo producen {% cite precalc2019 --file factoring %}. Con práctica, en muchos casos los números se ven casi de inmediato; cuando no, el método ofrece un procedimiento ordenado para encontrarlos. Después de extraer el [factor común](/articulos/factorizacion-por-factor-comun), es el método más usado para factorizar trinomios.

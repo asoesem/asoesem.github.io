@@ -3,6 +3,8 @@ layout: post
 title: "Factorización por factor común"
 description: "Cómo factorizar por factor común: la propiedad distributiva al revés, el máximo común divisor y el menor exponente, factores negativos, fraccionarios y polinómicos, factorización por agrupación, errores comunes y ejercicios con soluciones."
 subtitle: "El primer método que conviene intentar al factorizar: reconocer lo que todos los términos tienen en común y extraerlo."
+seo_title: "Factor común: qué es y cómo factorizar, con ejercicios resueltos"
+seo_description: "Qué es el factor común y cómo factorizar un polinomio extrayéndolo: máximo común divisor, menor exponente, agrupación y ejercicios resueltos."
 date: 2024-04-04T11:00:00-06:00
 last_modified_at: 2026-12-01T12:00:00-06:00
 author: axell
@@ -12,9 +14,11 @@ keywords: [factor común, factorización de polinomios, máximo común divisor, 
 commissions: [cofoma]
 archive: true
 toc: true
+practice: /recursos/practica-factorizacion/#factor-comun
+featured: true
 ---
 
-Factorizar es reescribir una expresión algebraica como un producto. Así como el número 12 puede escribirse como $$4 \cdot 3$$, el polinomio $$6x + 12$$ puede escribirse como $$6(x + 2)$$. El objetivo es representar un polinomio como el producto de otros más simples {% cite precalc2019 --file factoring %}, lo que permite simplificar fracciones algebraicas, resolver ecuaciones y descubrir la estructura que una expresión esconde. De todos los métodos de factorización, el del factor común es el más sencillo y el primero que conviene intentar siempre.
+El **factor común** de una expresión algebraica es un número, una variable o una expresión que divide a todos sus términos, y factorizar por factor común consiste en extraerlo: en $$6x + 12$$, el 6 es un factor común, y $$6x + 12 = 6(x + 2)$$. En general, factorizar es reescribir una expresión como un producto, así como el número 12 puede escribirse como $$4 \cdot 3$$. El objetivo es representar un polinomio como el producto de otros más simples {% cite precalc2019 --file factoring %}, lo que permite simplificar fracciones algebraicas, resolver ecuaciones y descubrir la estructura que una expresión esconde. De todos los métodos de factorización, el del factor común es el más sencillo y el primero que conviene intentar siempre.
 
 ## La propiedad distributiva al revés
 

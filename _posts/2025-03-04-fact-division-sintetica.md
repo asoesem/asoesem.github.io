@@ -3,6 +3,8 @@ layout: post
 title: "Factorización por división sintética"
 description: "Cómo factorizar polinomios de grado 3 o mayor con división sintética: el teorema del residuo, el teorema del factor, dónde buscar las raíces (teorema de las raíces racionales), la tabla de la división sintética y cómo repetirla hasta factorizar completamente. Errores comunes y ejercicios con soluciones."
 subtitle: "Encontrar una raíz del polinomio revela uno de sus factores; la división sintética da el otro, y repetir el proceso lo factoriza completamente."
+seo_title: "División sintética (regla de Ruffini): cómo factorizar polinomios"
+seo_description: "Cómo usar la división sintética o regla de Ruffini para factorizar polinomios de grado 3 o mayor: teorema del factor, raíces racionales y ejercicios resueltos."
 date: 2025-03-04T10:00:00-06:00
 last_modified_at: 2026-12-01T12:00:00-06:00
 author: edalorzo
@@ -11,6 +13,7 @@ tags: [precálculo, factorización]
 keywords: [división sintética, regla de Ruffini, teorema del residuo, teorema del factor, teorema de las raíces racionales, factorización de polinomios]
 commissions: [cofoma]
 toc: true
+practice: /recursos/practica-factorizacion/#division-sintetica
 archive: true
 ---
 
