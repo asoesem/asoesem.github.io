@@ -176,6 +176,16 @@ hr {
   }
 }
 
+// Display math wider than the column (long proofs, arguments) scrolls on
+// its own instead of being cut off on phones. Numbered equations come with
+// an inline min-width as wide as the formula, which would defeat this.
+mjx-container[display="true"] {
+  max-width: 100%;
+  min-width: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 // Global table styles: kept for the tool pages (Bloom, MEP...). Tables
 // inside posts and pages use _sass/3-modules/_tables.scss.
 .table-container {
