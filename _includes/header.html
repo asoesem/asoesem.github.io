@@ -18,19 +18,19 @@
           {% endif %}
         </div>
 
-        <div class="hamburger">
-          <div></div>
-        </div>
+        <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+        </button>
 
-        <nav class="main-nav" aria-label="Main menu">
+        <nav class="main-nav" id="main-nav" aria-label="Menú principal">
           <div class="main-nav__box">
             <ul class="nav__list list-reset">
 
               {% for item in site.data.settings.menu_settings.menu_items %}
               {% if item.submenu %}
               <li class="nav__item dropdown">
-                <span class="nav__link dropdown-toggle">{{ item.title }} <i class="ion ion-ios-arrow-down arrow-down"></i></span>
-                <div class="dropdown-menu">
+                <button type="button" class="nav__link dropdown-toggle" aria-expanded="false" aria-controls="submenu-{{ forloop.index }}">{{ item.title }} <i class="ion ion-ios-arrow-down arrow-down" aria-hidden="true"></i></button>
+                <div class="dropdown-menu" id="submenu-{{ forloop.index }}">
                 {% for submenu-item in item.submenu %}
                   <a href="{{ submenu-item.url | prepend: site.baseurl}}" class="nav__link{% if page.url == submenu-item.url %} active-link{% endif %}">{{submenu-item.title}}</a>
                 {% endfor %}
@@ -47,10 +47,10 @@
           </div>
 
           <div class="nav-button">
-            <div class="search-button">
-              <i class="search-button__icon ion ion-md-search"></i>
+            <button type="button" class="search-button" aria-haspopup="dialog">
+              <i class="search-button__icon ion ion-md-search" aria-hidden="true"></i>
               <span class="search-button__text">Buscar</span>
-            </div>
+            </button>
             {% if site.data.settings.cta_button.enable == true %}
             <a href="{% if site.data.settings.cta_button.cta_button_link %}{{ site.data.settings.cta_button.cta_button_link | prepend: site.baseurl }}{% else %}#{% endif %}" class="button cta-button">{{ site.data.settings.cta_button.cta_button_text }}</a>
             {% endif %}            

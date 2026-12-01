@@ -77,6 +77,12 @@ The site includes a custom Jekyll plugin (`_plugins/math_block_tags.rb`) that pr
 - SCSS files organized in `_sass/` with modular structure
 - Custom theorem styling in `_sass/5-theorems/theorems.scss`
 - Responsive design with grid system
+- **Accessibility** (`_sass/2-base/_accessibility.scss`): never remove focus outlines (`outline: none`); keyboard focus is shown with `:focus-visible`. Interactive controls must be real `<button>`/`<a>` elements, not `<div>`s. Animations are disabled under `prefers-reduced-motion`. The layout has a "Saltar al contenido" skip link to `#main-content`.
+- **Print** (`_sass/2-base/_print.scss`, imported last): printing or saving a post as PDF shows only the article, black on white, with external URLs in parentheses.
+
+### SEO and references
+- `_includes/structured-data.html` emits JSON-LD (`BlogPosting` for posts, `WebSite` on the home page); posts also get `og:type=article`.
+- `_plugins/bibliography_links.rb` turns the plain-text URLs that jekyll-scholar outputs into links (showing the full URL, as APA requires) and wraps each bibliography in a collapsible `<details>` ("Ver las N referencias"); `js/common.js` opens it when a citation is followed and when printing.
 
 ### Content Structure
 - Mathematical content uses LaTeX notation

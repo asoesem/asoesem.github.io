@@ -1,0 +1,64 @@
+/* ---------------------------------------------------------------
+   Accessibility
+   --------------------------------------------------------------- */
+
+// Visible focus for keyboard users only (:focus-visible does not show it
+// for mouse clicks). Nothing in the site may remove it with outline: none.
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Header and footer controls are real <button>s so they work with the
+// keyboard; reset the browser's default button look.
+.hamburger,
+.dropdown-toggle,
+.search-button,
+.icon__search__close,
+.top {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+// "Saltar al contenido": hidden until it receives keyboard focus.
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--background-color);
+  background-color: var(--heading-font-color);
+  border-radius: 4px;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// The main element receives focus from the skip link; no outline needed there.
+.content:focus {
+  outline: none;
+}
+
+// Respect the system setting to reduce motion.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -160,7 +160,10 @@
     &.dropdown {
       position: relative;
 
-      &:hover {
+      // Open on hover or when its toggle button opened it (click, Enter or
+      // Space); js/common.js closes it on Escape, Tab out or click outside.
+      &:hover,
+      &.is-open {
         .dropdown-menu {
           opacity: 1;
           visibility: visible;
@@ -200,6 +203,7 @@
         position: relative;
         display: block;
         padding: 8px 16px;
+        white-space: nowrap;
         font-size: 16px;
         line-height: 1;
         will-change: transform;
@@ -245,9 +249,10 @@
   }
 }
 
-.hamburger div,
-.hamburger div:after,
-.hamburger div:before {
+.hamburger span,
+.hamburger span:after,
+.hamburger span:before {
+  display: block;
   width: 28px;
   height: 4px;
   border-radius: 10px;
@@ -255,29 +260,29 @@
   background-color: var(--heading-font-color);
 }
 
-.hamburger div:before,
-.hamburger div:after {
+.hamburger span:before,
+.hamburger span:after {
   content: "";
   position: absolute;
 }
 
-.hamburger div:before {
+.hamburger span:before {
   transform: translateY(-200%);
 }
 
-.hamburger div:after {
+.hamburger span:after {
   transform: translateY(200%);
 }
 
-.hamburger.is-open div {
+.hamburger.is-open span {
   background: transparent;
 }
 
-.hamburger.is-open div:before {
+.hamburger.is-open span:before {
   transform: rotate(45deg);
 }
 
-.hamburger.is-open div:after {
+.hamburger.is-open span:after {
   transform: rotate(-45deg);
 }
 

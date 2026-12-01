@@ -1,0 +1,47 @@
+{%- comment -%}
+  Datos estructurados (JSON-LD, schema.org) para buscadores: autor, fechas,
+  imagen y editor de cada artículo, y el sitio en la portada.
+{%- endcomment -%}
+{%- capture publisher -%}
+{
+    "@type": "Organization",
+    "name": {{ site.data.settings.title | jsonify }},
+    "alternateName": {{ site.data.settings.tagline | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: "/" | jsonify }},
+    "logo": { "@type": "ImageObject", "url": {{ site.data.settings.logo | absolute_url | jsonify }} }
+  }
+{%- endcapture -%}
+{%- if page.collection == "posts" -%}
+{%- assign sd_author = site.authors | where: 'username', page.author | first -%}
+{%- assign sd_description = page.description | default: page.excerpt | strip_html | strip_newlines -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | strip_html | jsonify }},
+  "description": {{ sd_description | jsonify }},
+  {% if page.image %}"image": [{{ page.image | absolute_url | jsonify }}],{% endif %}
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  {% if sd_author %}"author": { "@type": "Person", "name": {{ sd_author.name | jsonify }}, "url": {{ sd_author.url | absolute_url | jsonify }} },{% endif %}
+  "publisher": {{ publisher }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": "es",
+  {% if page.tags.size > 0 %}"articleSection": {{ page.tags[0] | topic_name | jsonify }},
+  "keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+  "url": {{ page.url | absolute_url | jsonify }}
+}
+</script>
+{%- elsif page.url == "/" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.data.settings.title | jsonify }},
+  "description": {{ site.data.settings.description | jsonify }},
+  "url": {{ site.url | append: site.baseurl | append: "/" | jsonify }},
+  "inLanguage": "es",
+  "publisher": {{ publisher }}
+}
+</script>
+{%- endif -%}

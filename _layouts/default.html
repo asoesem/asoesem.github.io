@@ -9,13 +9,15 @@
     {% include google-analytics.html %}
   {% endif %}
 
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
   <!-- begin global wrap -->
   <div class="global-wrap">
   
     {% include header.html %}
   
     <!-- begin content -->
-    <main class="content" aria-label="Content">
+    <main class="content" id="main-content" tabindex="-1">
       {{ content }}
     </main>
     <!-- end content -->

@@ -37,8 +37,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // Menu
   function menu() {
-    menuToggle.classList.toggle("is-open");
-    menuList.classList.toggle("is-visible");
+    const open = !menuToggle.classList.contains("is-open");
+    menuToggle.classList.toggle("is-open", open);
+    menuList.classList.toggle("is-visible", open);
+    menuToggle.setAttribute("aria-expanded", open);
+    menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
   }
 
 
@@ -49,15 +52,19 @@ document.addEventListener("DOMContentLoaded", function() {
     globalWrap.classList.add("is-active");
     menuToggle.classList.remove("is-open");
     menuList.classList.remove("is-visible");
+    menuToggle.setAttribute("aria-expanded", false);
+    menuToggle.setAttribute("aria-label", "Abrir menú");
     setTimeout(function () {
       searchInput.focus();
     }, 250);
   }
 
   function searchClose() {
+    const wasOpen = search.classList.contains("is-visible");
     search.classList.remove("is-visible");
     body.classList.remove("search-is-visible");
     globalWrap.classList.remove("is-active");
+    if (wasOpen) searchOpenButton.focus();
   }
 
   document.addEventListener('keydown', function(e){
@@ -103,6 +110,41 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
   }
+
+
+  /* =======================
+  // Submenús del menú principal: se abren con el botón (clic, Enter o
+  // Espacio) y se cierran con Escape, al salir con Tab o al hacer clic fuera.
+  ======================= */
+  const dropdowns = Array.from(document.querySelectorAll(".nav__item.dropdown"));
+
+  function setDropdown(item, open) {
+    item.classList.toggle("is-open", open);
+    item.querySelector(".dropdown-toggle").setAttribute("aria-expanded", open);
+  }
+
+  dropdowns.forEach((item) => {
+    const toggle = item.querySelector(".dropdown-toggle");
+    toggle.addEventListener("click", () => {
+      const open = !item.classList.contains("is-open");
+      dropdowns.forEach((other) => { if (other !== item) setDropdown(other, false); });
+      setDropdown(item, open);
+    });
+    item.addEventListener("focusout", (e) => {
+      if (!item.contains(e.relatedTarget)) setDropdown(item, false);
+    });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && item.classList.contains("is-open")) {
+        e.stopPropagation();
+        setDropdown(item, false);
+        toggle.focus();
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    dropdowns.forEach((item) => { if (!item.contains(e.target)) setDropdown(item, false); });
+  });
 
 
   /* ================================================================
@@ -211,15 +253,48 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
+  // Referencias plegables: se abren al seguir una cita del texto
+  // (#id-de-la-referencia) y al imprimir.
+  ======================= */
+  function openReferencesFor(hash) {
+    if (!hash || hash.length < 2) return;
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {}
+    const details = target && target.closest("details.post-references");
+    if (details && !details.open) details.open = true;
+    if (details) target.scrollIntoView();
+  }
+  if (document.querySelector("details.post-references")) {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (link) openReferencesFor(link.getAttribute("href"));
+    });
+    window.addEventListener("hashchange", () => openReferencesFor(location.hash));
+    openReferencesFor(location.hash);
+
+    let reopened = [];
+    window.addEventListener("beforeprint", () => {
+      reopened = Array.from(document.querySelectorAll("details.post-references:not([open])"));
+      reopened.forEach((d) => { d.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      reopened.forEach((d) => { d.open = false; });
+    });
+  }
+
+
+  /* =======================
   // Scroll Top Button
   ======================= */
   btnScrollToTop.addEventListener("click", function () {
     if (window.scrollY != 0) {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: "smooth"
-      })
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      document.getElementById("main-content").focus({ preventScroll: true });
     }
   });
 
