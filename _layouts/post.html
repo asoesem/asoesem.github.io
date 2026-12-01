@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign author = site.authors | where: 'username', page.author | first -%}
 {%- assign month = page.date | date: "%-m" | minus: 1 -%}
+{%- include series-find.html url=page.url -%}
 
 <!-- begin post -->
 <div class="container">
@@ -13,6 +14,10 @@ layout: default
       <div class="post-header__kicker">
         {% for tag in page.tags %}<a href="{{ tag | topic_url }}">{{ tag | topic_name }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
       </div>
+      {% endif %}
+
+      {% if series %}
+      <p class="post-header__series"><a href="#serie">Serie: {{ series.title }} · Parte {{ series_index }} de {{ series_size }}</a></p>
       {% endif %}
 
       {% if page.title %}
@@ -67,6 +72,8 @@ layout: default
     <div class="post__content">
       {{ content }}
     </div>
+
+    {% include series-box.html %}
 
     <footer class="post-footer">
       {% if page.tags.size >= 1 %}

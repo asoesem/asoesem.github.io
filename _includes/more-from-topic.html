@@ -6,13 +6,16 @@
   Se usan los artículos de la categoría del artículo (su primera etiqueta).
   Si hay menos de 3, se completa con los de sus otros temas y luego con los
   más recientes del sitio, y el título pasa a "Sigue leyendo".
+  Se omiten las otras partes de la serie del artículo: ya están en el
+  recuadro "En esta serie".
 {%- endcomment -%}
 {%- assign mf_topic = page.tags[0] -%}
 {%- assign mf_picks = "" -%}
 {%- assign mf_count = 0 -%}
 {%- for post in site.tags[mf_topic] -%}
   {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
-  {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- capture mf_key -%}|{{ post.url }}|{%- endcapture -%}
+  {%- if post.url == page.url or series_key contains mf_key -%}{%- continue -%}{%- endif -%}
   {%- assign mf_picks = mf_picks | append: post.url | append: "|" -%}
   {%- assign mf_count = mf_count | plus: 1 -%}
 {%- endfor -%}
@@ -23,7 +26,8 @@
     {%- for post in site.tags[tag] -%}
       {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
       {%- capture mf_key -%}{{ post.url }}|{%- endcapture -%}
-      {%- if post.url == page.url or mf_picks contains mf_key -%}{%- continue -%}{%- endif -%}
+      {%- capture mf_skey -%}|{{ post.url }}|{%- endcapture -%}
+      {%- if post.url == page.url or mf_picks contains mf_key or series_key contains mf_skey -%}{%- continue -%}{%- endif -%}
       {%- assign mf_picks = mf_picks | append: mf_key -%}
       {%- assign mf_count = mf_count | plus: 1 -%}
     {%- endfor -%}
@@ -31,7 +35,8 @@
   {%- for post in site.posts -%}
     {%- if mf_count >= 6 -%}{%- break -%}{%- endif -%}
     {%- capture mf_key -%}{{ post.url }}|{%- endcapture -%}
-    {%- if post.url == page.url or mf_picks contains mf_key -%}{%- continue -%}{%- endif -%}
+    {%- capture mf_skey -%}|{{ post.url }}|{%- endcapture -%}
+    {%- if post.url == page.url or mf_picks contains mf_key or series_key contains mf_skey -%}{%- continue -%}{%- endif -%}
     {%- assign mf_picks = mf_picks | append: mf_key -%}
     {%- assign mf_count = mf_count | plus: 1 -%}
   {%- endfor -%}

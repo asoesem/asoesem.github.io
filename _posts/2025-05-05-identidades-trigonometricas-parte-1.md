@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Identidades trigonométricas (parte I)"
+title: "Identidades trigonométricas (parte 1)"
 description: Se analiza de dónde se derivan algunas de las identidades trigonométricas más comunes.
 date: 2025-05-05T16:00:00-06:00
 author: edalorzo

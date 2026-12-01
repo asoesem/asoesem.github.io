@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Identidades trigonométricas (parte II)"
+title: "Identidades trigonométricas (parte 2)"
 description: Se analiza de dónde se derivan las identidades trigonométricas de suma y diferencia de ángulos.
 date: 2025-05-05T16:00:00-06:00
 author: edalorzo
