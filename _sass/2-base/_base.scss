@@ -226,3 +226,67 @@ table td {
     right: auto;
   }
 }
+/* YouTube preview (see _plugins/youtube_facade.rb): a thumbnail and a play
+   button; the real player is only loaded when the reader clicks. */
+.video-facade {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.1em;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #000;
+
+  .video-facade__thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .video-facade__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    svg {
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35));
+      opacity: .9;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    &:hover svg,
+    &:focus-visible svg {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+// In the layouts the wrapper already reserves the 16:9 space.
+.post-video__wrap > .video-facade,
+.page-video__wrap > .video-facade {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}

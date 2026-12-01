@@ -142,6 +142,26 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
+  // YouTube: vista previa liviana (ver _plugins/youtube_facade.rb)
+  ======================= */
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".video-facade__play");
+    if (!button) return;
+    const facade = button.closest(".video-facade");
+    const src = facade.dataset.embed;
+    const iframe = document.createElement("iframe");
+    iframe.src = src + (src.includes("?") ? "&" : "?") + "autoplay=1";
+    iframe.title = facade.dataset.title || "Video de YouTube";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    facade.replaceChildren(iframe);
+    facade.classList.add("is-playing");
+    iframe.focus();
+  });
+
+
+  /* =======================
   // Responsive Videos
   ======================= */
   reframe(".post__content iframe:not(.reframe-off), .page__content iframe:not(.reframe-off)");
