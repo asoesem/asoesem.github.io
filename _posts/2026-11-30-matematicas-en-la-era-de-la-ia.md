@@ -6,7 +6,7 @@ subtitle: "Desde los terremotos recientes en la frontera de la investigación ma
 date: 2026-11-30T08:00:00-06:00
 author: edalorzo
 image: '/images/111.jpg'
-tags: [opinión,educación,tecnología]
+tags: [opinión, inteligencia artificial]
 toc: true
 featured: true
 ---

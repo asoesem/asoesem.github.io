@@ -6,7 +6,7 @@ date: 2026-11-30T09:00:00-06:00
 author: edalorzo
 image: '/images/141.jpg'
 video_embed: https://www.youtube.com/embed/18uhGgxFDVo?si=HiJrd0qjRG4Y76Yu
-tags: [historia,números primos]
+tags: [historia, teoría de números]
 featured: true
 ---
 

@@ -70,10 +70,10 @@ image: '/images/logo-light.png'
       <ul>
         {% for item in tag_list limit: 10 %}
         {%- assign parts = item | split: "#" -%}
-        <li><a href="{{ site.baseurl }}/tags/?tag={{ parts[3] | downcase | url_encode }}"><span>{%- assign topic = parts[3] -%}{% include tag-name.html tag=topic %}</span><span>{{ parts[2] }}</span></a></li>
+        <li><a href="{{ parts[3] | topic_url }}"><span>{{ parts[3] | topic_name }}</span><span>{{ parts[2] }}</span></a></li>
         {% endfor %}
       </ul>
-      <a class="home-more" href="{{ '/tags/' | relative_url }}">Todas las etiquetas →</a>
+      <a class="home-more" href="{{ '/temas/' | relative_url }}">Todos los temas →</a>
     </aside>
   </section>
 
@@ -89,7 +89,7 @@ image: '/images/logo-light.png'
 
   <section class="home-section home-recent" aria-labelledby="home-recent-title">
     <h2 class="home-head" id="home-recent-title">Lo más reciente</h2>
-    <div class="home-recent__list">
+    <div class="story-columns">
       {%- assign shown = 0 -%}
       {% for post in site.posts %}
         {%- if shown >= 6 -%}{%- break -%}{%- endif -%}
@@ -118,7 +118,7 @@ image: '/images/logo-light.png'
       <a class="home-video" href="{{ post.url | relative_url }}">
         <span class="home-video__image">{% include responsive-image.html src=post.image alt="" sizes="auto, (max-width: 576px) 72vw, 300px" %}</span>
         <span class="home-video__body">
-          {% if post.tags[0] %}<span class="story__category">{%- assign video_category = post.tags[0] -%}{% include tag-name.html tag=video_category %}</span>{% endif %}
+          {% if post.tags[0] %}<span class="story__category">{{ post.tags[0] | topic_name }}</span>{% endif %}
           <span class="home-video__title">{{ post.title }}</span>
           <span class="home-video__play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver video</span>
         </span>

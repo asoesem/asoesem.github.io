@@ -1,0 +1,16 @@
+{%- comment -%}
+  Lista de artículos en dos columnas (texto a la izquierda, miniatura a la
+  derecha), con "Cargar más": se muestran los primeros 12 y el botón revela
+  12 más cada vez (js/common.js). Sin JavaScript se ven todos.
+  Parámetros: posts
+{%- endcomment -%}
+<div class="story-columns post-list" data-page-size="12">
+  {% for post in include.posts %}
+  {% include home-story.html post=post variant="recent" sizes="auto, (max-width: 576px) 110px, 150px" %}
+  {% endfor %}
+</div>
+{% if include.posts.size > 12 %}
+<div class="post-list__more">
+  <button type="button" class="post-list__button" hidden>Cargar más</button>
+</div>
+{% endif %}

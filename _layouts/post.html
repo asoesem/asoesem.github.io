@@ -11,7 +11,7 @@ layout: default
     <header class="post-header">
       {% if page.tags.size >= 1 %}
       <div class="post-header__kicker">
-        {% for tag in page.tags %}<a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}">{% include tag-name.html tag=tag %}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
+        {% for tag in page.tags %}<a href="{{ tag | topic_url }}">{{ tag | topic_name }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
       </div>
       {% endif %}
 
@@ -70,7 +70,7 @@ layout: default
       {% if page.tags.size >= 1 %}
       <div class="post-footer__tags">
         {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="post__tag">{% include tag-name.html tag=tag %}</a>
+        <a href="{{ tag | topic_url }}" class="post__tag">{{ tag | topic_name }}</a>
         {% endfor %}
       </div>
       {% endif %}

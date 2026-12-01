@@ -1,0 +1,9 @@
+{%- comment -%}
+  Encabezado de una página de listado (tema, blog, destacados, videos...).
+  Parámetros: title, description (opcional), count (opcional)
+{%- endcomment -%}
+<header class="listing-header">
+  <h1 class="listing-header__title">{{ include.title }}</h1>
+  {% if include.description %}<p class="listing-header__description">{{ include.description }}</p>{% endif %}
+  {% if include.count %}<p class="listing-header__count">{{ include.count }} {% if include.count == 1 %}artículo{% else %}artículos{% endif %}</p>{% endif %}
+</header>

@@ -5,7 +5,7 @@ description: "Aprende factorización por factor común a nivel avanzado con teor
 date: 2026-03-30T18:00:00-06:00
 author: axell
 image: '/images/140.png'
-tags: [precálculo, álgebra, factorización]
+tags: [precálculo, factorización]
 commissions: [cofoma]
 toc: true
 ---

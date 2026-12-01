@@ -6,7 +6,7 @@ date: 2025-09-09T21:00:00-06:00
 author: edalorzo
 image: '/images/137.png'
 video_embed: https://www.youtube.com/embed/sLewKS72RCQ?si=pMwHJHC-uHb7xsxe
-tags: [tecnología,educación]
+tags: [inteligencia artificial]
 ---
 
 Segunda parte del vídeo taller que explora el uso de la Inteligencia Artificial (IA) en la educación, centrándose en herramientas como:

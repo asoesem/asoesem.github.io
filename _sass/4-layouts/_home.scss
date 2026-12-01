@@ -283,7 +283,7 @@
 }
 
 /* Latest stories in two columns */
-.home-recent__list {
+.story-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
 
@@ -430,7 +430,7 @@
 
 @media (max-width: 860px) {
   .home-front,
-  .home-recent__list,
+  .story-columns,
   .home-archive {
     grid-template-columns: 1fr;
   }
@@ -451,7 +451,7 @@
     }
   }
 
-  .home-recent__list .story:nth-child(n),
+  .story-columns .story:nth-child(n),
   .home-archive .story:nth-child(n) {
     padding-left: 0;
     padding-right: 0;

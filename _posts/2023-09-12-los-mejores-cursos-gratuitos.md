@@ -5,7 +5,7 @@ description: Un listado de algunos de los mejores cursos gratuitos ofrecidos por
 date: 2023-12-06T11:00:00-06:00
 author: edalorzo
 image: '/images/39.jpg'
-tags: [pedagogía, matemáticas]
+tags: [didáctica]
 commissions: [cofoma]
 archive: true
 ---

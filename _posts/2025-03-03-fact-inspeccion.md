@@ -5,7 +5,7 @@ description: Guía de como factorizar expresiones algebraicas por inspección.
 date: 2025-03-03T11:00:00-06:00
 author: edalorzo
 image: '/images/59.png'
-tags: [precálculo,álgebra,factorización]
+tags: [precálculo, factorización]
 commissions: [cofoma]
 archive: true
 ---

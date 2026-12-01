@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- comment -%} Página de un tema, generada por _plugins/topic_pages.rb {%- endcomment -%}
+{%- assign topic_posts = site.tags[page.topic] -%}
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description count=topic_posts.size %}
+  {% include post-list.html posts=topic_posts %}
+  <p class="listing-footer"><a class="home-more" href="{{ '/temas/' | relative_url }}">Todos los temas →</a></p>
+</div>

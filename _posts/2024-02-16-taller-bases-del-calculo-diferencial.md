@@ -4,7 +4,7 @@ title: Bases del Cálculo Diferencial
 date: 2024-02-16T15:00:00-06:00
 author: axell
 image: '/images/115.png'
-tags: [cálculo,talleres]
+tags: [cálculo]
 video_embed: https://www.youtube.com/embed/1uJhC0QmWIk?si=jOoyjrKtyMQNYt30
 ---
 

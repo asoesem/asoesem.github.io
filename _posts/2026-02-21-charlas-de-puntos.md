@@ -5,7 +5,7 @@ description: "Describe una divertida actividad para desarollar el sentido numér
 date: 2026-02-21T10:00:00-06:00
 author: edalorzo
 image: '/images/69.png'
-tags: [primaria, matemáticas, didáctica]
+tags: [primaria, didáctica]
 commissions: [cofoma]
 toc: true
 ---

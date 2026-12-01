@@ -1,29 +1,9 @@
 ---
 layout: default
 title: Blog
-description: Noticiales, artículos recientes y novedades de la Asociación de Estudiantes de Enseñanza de las Matemáticas de la UNED.
+description: Todos los artículos de la Asociación de Estudiantes de la Enseñanza de la Matemática de la UNED, del más reciente al más antiguo.
 ---
-
-<!-- begin hero -->
-<section class="hero hero--left">
-  <div class="container">
-    {% if page.title %}
-    <h1 class="hero__title">{{ page.title }}</h1>
-    {% endif %}
-  </div>
-</section>
-<!-- end hero -->
-
-<section class="section">
-  <div class="container">
-    <div class="row grid">
-      {% if site.posts.size > 0 %}
-        {% for post in paginator.posts offset:0 %}
-          {% include article.html class="col col-4 col-d-6 col-t-12 animate grid__post" %}
-        {% endfor %}
-      {% endif %}
-    </div>
-  </div>
-
-  {% include pagination.html %}
-</section>
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description count=site.posts.size %}
+  {% include post-list.html posts=site.posts %}
+</div>

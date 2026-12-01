@@ -1,30 +1,11 @@
 ---
 layout: default
 title: Destacados
-description: Listado de los artículos más destacados e interesantes.
+description: Una selección de los artículos más importantes e interesantes del sitio.
 permalink: /destacados/
 ---
-
-<!-- begin hero -->
-<section class="hero hero--left">
-  <div class="container">
-    {% if page.title %}
-    <h1 class="hero__title">{{ page.title }}</h1>
-    {% endif %}
-  </div>
-</section>
-<!-- end hero -->
-
-<section class="section animate">
-  <div class="container">
-    <div class="row">
-      {% for post in site.posts %}
-      {% if post.featured == true %}
-      <div class="col col-4 col-d-6 col-t-12">
-        {% include article.html %}
-      </div>
-      {% endif %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
+{%- assign featured_posts = site.posts | where: "featured", true -%}
+<div class="container listing">
+  {% include listing-header.html title=page.title description=page.description count=featured_posts.size %}
+  {% include post-list.html posts=featured_posts %}
+</div>

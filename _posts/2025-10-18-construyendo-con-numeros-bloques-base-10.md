@@ -5,7 +5,7 @@ description: Una guía completa para enseñar conceptos matemáticos fundamental
 date: 2025-10-17T14:00:00-06:00
 author: edalorzo
 image: '/images/base-10-blocks-0.jpg'
-tags: [primaria, matemáticas]
+tags: [primaria]
 commissions: [cofoma]
 toc: true
 featured: true

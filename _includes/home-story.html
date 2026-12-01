@@ -25,7 +25,7 @@
   <a class="story__link" href="{{ _s.url | relative_url }}">
     {% if _v == "lead" or _v == "row" %}{{ _img }}{% endif %}
     <div class="story__text">
-      {% if _s.tags[0] %}<span class="story__category">{%- assign _cat = _s.tags[0] -%}{% include tag-name.html tag=_cat %}</span>{% endif %}
+      {% if _s.tags[0] %}<span class="story__category">{{ _s.tags[0] | topic_name }}</span>{% endif %}
       {% if _v == "lead" %}<h2 class="story__title">{{ _s.title }}</h2>{% else %}<h3 class="story__title">{{ _s.title }}</h3>{% endif %}
       {%- if _v == "lead" or _v == "side" or _v == "recent" -%}
       {%- assign _desc = _s.subtitle | default: _s.description -%}

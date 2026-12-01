@@ -20,7 +20,7 @@
     <div class="article__content">
 
       {% if post.tags[0] %}
-      <a class="story__category article__category" href="{{ site.baseurl }}/tags/?tag={{ post.tags[0] | downcase | url_encode }}">{%- assign card_category = post.tags[0] -%}{% include tag-name.html tag=card_category %}</a>
+      <a class="story__category article__category" href="{{ post.tags[0] | topic_url }}">{{ post.tags[0] | topic_name }}</a>
       {% endif %}
 
       <h2 class="article__title">

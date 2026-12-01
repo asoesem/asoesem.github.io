@@ -5,7 +5,7 @@ description: Guía de como factorizar expresiones algebraicas usando cambio de v
 date: 2025-03-07T20:00:00-06:00
 author: edalorzo
 image: '/images/57.png'
-tags: [precálculo,álgebra,factorización]
+tags: [precálculo, factorización]
 commissions: [cofoma]
 archive: true
 ---
