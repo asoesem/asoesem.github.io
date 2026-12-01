@@ -9,7 +9,7 @@ layout: default
     {% assign post_count = site.posts | where: 'author', page.username %}
 
     <div class="author__content">
-      <div class="author__image"><img src="{{ page.image | prepend: site.baseurl }}" alt="{{ page.name }}" loading="lazy"></div>
+      <div class="author__image">{% include responsive-image.html src=page.image alt=page.name sizes="auto, 128px" %}</div>
       <h1 class="author__name">{{ page.name }}</h1>
 
       <div class="author__info">

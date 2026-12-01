@@ -1,0 +1,1157 @@
+{
+  "/images/104.jpg": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/104-jpg-400.webp 400w",
+    "small": "/images/optimized/104-jpg-400.webp",
+    "large": "/images/optimized/104-jpg-400.webp"
+  },
+  "/images/105.jpg": {
+    "width": 2576,
+    "height": 1932,
+    "srcset": "/images/optimized/105-jpg-480.webp 480w, /images/optimized/105-jpg-960.webp 960w, /images/optimized/105-jpg-1600.webp 1600w",
+    "small": "/images/optimized/105-jpg-480.webp",
+    "large": "/images/optimized/105-jpg-1600.webp"
+  },
+  "/images/106.jpg": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/106-jpg-400.webp 400w",
+    "small": "/images/optimized/106-jpg-400.webp",
+    "large": "/images/optimized/106-jpg-400.webp"
+  },
+  "/images/107.jpg": {
+    "width": 1300,
+    "height": 800,
+    "srcset": "/images/optimized/107-jpg-480.webp 480w, /images/optimized/107-jpg-960.webp 960w, /images/optimized/107-jpg-1300.webp 1300w",
+    "small": "/images/optimized/107-jpg-480.webp",
+    "large": "/images/optimized/107-jpg-1300.webp"
+  },
+  "/images/108.jpg": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/108-jpg-480.webp 480w, /images/optimized/108-jpg-960.webp 960w, /images/optimized/108-jpg-1400.webp 1400w",
+    "small": "/images/optimized/108-jpg-480.webp",
+    "large": "/images/optimized/108-jpg-1400.webp"
+  },
+  "/images/109.jpg": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/109-jpg-480.webp 480w, /images/optimized/109-jpg-960.webp 960w, /images/optimized/109-jpg-1400.webp 1400w",
+    "small": "/images/optimized/109-jpg-480.webp",
+    "large": "/images/optimized/109-jpg-1400.webp"
+  },
+  "/images/110.jpg": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/110-jpg-480.webp 480w, /images/optimized/110-jpg-960.webp 960w, /images/optimized/110-jpg-1400.webp 1400w",
+    "small": "/images/optimized/110-jpg-480.webp",
+    "large": "/images/optimized/110-jpg-1400.webp"
+  },
+  "/images/110.png": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/110-png-480.webp 480w, /images/optimized/110-png-960.webp 960w, /images/optimized/110-png-1400.webp 1400w",
+    "small": "/images/optimized/110-png-480.webp",
+    "large": "/images/optimized/110-png-1400.webp"
+  },
+  "/images/111.jpg": {
+    "width": 2752,
+    "height": 1536,
+    "srcset": "/images/optimized/111-jpg-480.webp 480w, /images/optimized/111-jpg-960.webp 960w, /images/optimized/111-jpg-1600.webp 1600w",
+    "small": "/images/optimized/111-jpg-480.webp",
+    "large": "/images/optimized/111-jpg-1600.webp"
+  },
+  "/images/111.png": {
+    "width": 1002,
+    "height": 706,
+    "srcset": "/images/optimized/111-png-480.webp 480w, /images/optimized/111-png-960.webp 960w, /images/optimized/111-png-1002.webp 1002w",
+    "small": "/images/optimized/111-png-480.webp",
+    "large": "/images/optimized/111-png-1002.webp"
+  },
+  "/images/112.jpg": {
+    "width": 2752,
+    "height": 1536,
+    "srcset": "/images/optimized/112-jpg-480.webp 480w, /images/optimized/112-jpg-960.webp 960w, /images/optimized/112-jpg-1600.webp 1600w",
+    "small": "/images/optimized/112-jpg-480.webp",
+    "large": "/images/optimized/112-jpg-1600.webp"
+  },
+  "/images/112.png": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/112-png-480.webp 480w, /images/optimized/112-png-960.webp 960w, /images/optimized/112-png-1400.webp 1400w",
+    "small": "/images/optimized/112-png-480.webp",
+    "large": "/images/optimized/112-png-1400.webp"
+  },
+  "/images/113.png": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/113-png-480.webp 480w, /images/optimized/113-png-960.webp 960w, /images/optimized/113-png-1400.webp 1400w",
+    "small": "/images/optimized/113-png-480.webp",
+    "large": "/images/optimized/113-png-1400.webp"
+  },
+  "/images/114.png": {
+    "width": 1400,
+    "height": 1000,
+    "srcset": "/images/optimized/114-png-480.webp 480w, /images/optimized/114-png-960.webp 960w, /images/optimized/114-png-1400.webp 1400w",
+    "small": "/images/optimized/114-png-480.webp",
+    "large": "/images/optimized/114-png-1400.webp"
+  },
+  "/images/115.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/115-png-480.webp 480w, /images/optimized/115-png-960.webp 960w, /images/optimized/115-png-1080.webp 1080w",
+    "small": "/images/optimized/115-png-480.webp",
+    "large": "/images/optimized/115-png-1080.webp"
+  },
+  "/images/116.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/116-png-480.webp 480w, /images/optimized/116-png-960.webp 960w, /images/optimized/116-png-1080.webp 1080w",
+    "small": "/images/optimized/116-png-480.webp",
+    "large": "/images/optimized/116-png-1080.webp"
+  },
+  "/images/117.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/117-png-480.webp 480w, /images/optimized/117-png-960.webp 960w, /images/optimized/117-png-1080.webp 1080w",
+    "small": "/images/optimized/117-png-480.webp",
+    "large": "/images/optimized/117-png-1080.webp"
+  },
+  "/images/118.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/118-png-480.webp 480w, /images/optimized/118-png-500.webp 500w",
+    "small": "/images/optimized/118-png-480.webp",
+    "large": "/images/optimized/118-png-500.webp"
+  },
+  "/images/119.png": {
+    "width": 1366,
+    "height": 714,
+    "srcset": "/images/optimized/119-png-480.webp 480w, /images/optimized/119-png-960.webp 960w, /images/optimized/119-png-1366.webp 1366w",
+    "small": "/images/optimized/119-png-480.webp",
+    "large": "/images/optimized/119-png-1366.webp"
+  },
+  "/images/120.png": {
+    "width": 1366,
+    "height": 711,
+    "srcset": "/images/optimized/120-png-480.webp 480w, /images/optimized/120-png-960.webp 960w, /images/optimized/120-png-1366.webp 1366w",
+    "small": "/images/optimized/120-png-480.webp",
+    "large": "/images/optimized/120-png-1366.webp"
+  },
+  "/images/121.png": {
+    "width": 1366,
+    "height": 711,
+    "srcset": "/images/optimized/121-png-480.webp 480w, /images/optimized/121-png-960.webp 960w, /images/optimized/121-png-1366.webp 1366w",
+    "small": "/images/optimized/121-png-480.webp",
+    "large": "/images/optimized/121-png-1366.webp"
+  },
+  "/images/122.jpg": {
+    "width": 2951,
+    "height": 1264,
+    "srcset": "/images/optimized/122-jpg-480.webp 480w, /images/optimized/122-jpg-960.webp 960w, /images/optimized/122-jpg-1600.webp 1600w",
+    "small": "/images/optimized/122-jpg-480.webp",
+    "large": "/images/optimized/122-jpg-1600.webp"
+  },
+  "/images/123.png": {
+    "width": 1366,
+    "height": 358,
+    "srcset": "/images/optimized/123-png-480.webp 480w, /images/optimized/123-png-960.webp 960w, /images/optimized/123-png-1366.webp 1366w",
+    "small": "/images/optimized/123-png-480.webp",
+    "large": "/images/optimized/123-png-1366.webp"
+  },
+  "/images/124.jpg": {
+    "width": 1920,
+    "height": 1247,
+    "srcset": "/images/optimized/124-jpg-480.webp 480w, /images/optimized/124-jpg-960.webp 960w, /images/optimized/124-jpg-1600.webp 1600w",
+    "small": "/images/optimized/124-jpg-480.webp",
+    "large": "/images/optimized/124-jpg-1600.webp"
+  },
+  "/images/125.png": {
+    "width": 1920,
+    "height": 1080,
+    "srcset": "/images/optimized/125-png-480.webp 480w, /images/optimized/125-png-960.webp 960w, /images/optimized/125-png-1600.webp 1600w",
+    "small": "/images/optimized/125-png-480.webp",
+    "large": "/images/optimized/125-png-1600.webp"
+  },
+  "/images/126.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/126-png-480.webp 480w, /images/optimized/126-png-960.webp 960w, /images/optimized/126-png-1080.webp 1080w",
+    "small": "/images/optimized/126-png-480.webp",
+    "large": "/images/optimized/126-png-1080.webp"
+  },
+  "/images/127.jpg": {
+    "width": 1414,
+    "height": 2000,
+    "srcset": "/images/optimized/127-jpg-480.webp 480w, /images/optimized/127-jpg-960.webp 960w, /images/optimized/127-jpg-1414.webp 1414w",
+    "small": "/images/optimized/127-jpg-480.webp",
+    "large": "/images/optimized/127-jpg-1414.webp"
+  },
+  "/images/128.jpg": {
+    "width": 1928,
+    "height": 1927,
+    "srcset": "/images/optimized/128-jpg-480.webp 480w, /images/optimized/128-jpg-960.webp 960w, /images/optimized/128-jpg-1600.webp 1600w",
+    "small": "/images/optimized/128-jpg-480.webp",
+    "large": "/images/optimized/128-jpg-1600.webp"
+  },
+  "/images/129.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/129-png-480.webp 480w, /images/optimized/129-png-960.webp 960w, /images/optimized/129-png-1080.webp 1080w",
+    "small": "/images/optimized/129-png-480.webp",
+    "large": "/images/optimized/129-png-1080.webp"
+  },
+  "/images/130.jpg": {
+    "width": 1968,
+    "height": 1200,
+    "srcset": "/images/optimized/130-jpg-480.webp 480w, /images/optimized/130-jpg-960.webp 960w, /images/optimized/130-jpg-1600.webp 1600w",
+    "small": "/images/optimized/130-jpg-480.webp",
+    "large": "/images/optimized/130-jpg-1600.webp"
+  },
+  "/images/130.png": {
+    "width": 800,
+    "height": 500,
+    "srcset": "/images/optimized/130-png-480.webp 480w, /images/optimized/130-png-800.webp 800w",
+    "small": "/images/optimized/130-png-480.webp",
+    "large": "/images/optimized/130-png-800.webp"
+  },
+  "/images/131.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/131-jpg-480.webp 480w, /images/optimized/131-jpg-960.webp 960w, /images/optimized/131-jpg-1080.webp 1080w",
+    "small": "/images/optimized/131-jpg-480.webp",
+    "large": "/images/optimized/131-jpg-1080.webp"
+  },
+  "/images/132.jpg": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/132-jpg-480.webp 480w, /images/optimized/132-jpg-500.webp 500w",
+    "small": "/images/optimized/132-jpg-480.webp",
+    "large": "/images/optimized/132-jpg-500.webp"
+  },
+  "/images/133.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/133-png-480.webp 480w, /images/optimized/133-png-500.webp 500w",
+    "small": "/images/optimized/133-png-480.webp",
+    "large": "/images/optimized/133-png-500.webp"
+  },
+  "/images/134.jpg": {
+    "width": 526,
+    "height": 526,
+    "srcset": "/images/optimized/134-jpg-480.webp 480w, /images/optimized/134-jpg-526.webp 526w",
+    "small": "/images/optimized/134-jpg-480.webp",
+    "large": "/images/optimized/134-jpg-526.webp"
+  },
+  "/images/135.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/135-jpg-480.webp 480w, /images/optimized/135-jpg-960.webp 960w, /images/optimized/135-jpg-1080.webp 1080w",
+    "small": "/images/optimized/135-jpg-480.webp",
+    "large": "/images/optimized/135-jpg-1080.webp"
+  },
+  "/images/136.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/136-jpg-480.webp 480w, /images/optimized/136-jpg-960.webp 960w, /images/optimized/136-jpg-1080.webp 1080w",
+    "small": "/images/optimized/136-jpg-480.webp",
+    "large": "/images/optimized/136-jpg-1080.webp"
+  },
+  "/images/137.png": {
+    "width": 1228,
+    "height": 936,
+    "srcset": "/images/optimized/137-png-480.webp 480w, /images/optimized/137-png-960.webp 960w, /images/optimized/137-png-1228.webp 1228w",
+    "small": "/images/optimized/137-png-480.webp",
+    "large": "/images/optimized/137-png-1228.webp"
+  },
+  "/images/140.png": {
+    "width": 1080,
+    "height": 1080,
+    "srcset": "/images/optimized/140-png-480.webp 480w, /images/optimized/140-png-960.webp 960w, /images/optimized/140-png-1080.webp 1080w",
+    "small": "/images/optimized/140-png-480.webp",
+    "large": "/images/optimized/140-png-1080.webp"
+  },
+  "/images/141.jpg": {
+    "width": 1280,
+    "height": 960,
+    "srcset": "/images/optimized/141-jpg-480.webp 480w, /images/optimized/141-jpg-960.webp 960w, /images/optimized/141-jpg-1280.webp 1280w",
+    "small": "/images/optimized/141-jpg-480.webp",
+    "large": "/images/optimized/141-jpg-1280.webp"
+  },
+  "/images/36.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/36-jpg-480.webp 480w, /images/optimized/36-jpg-960.webp 960w, /images/optimized/36-jpg-1400.webp 1400w",
+    "small": "/images/optimized/36-jpg-480.webp",
+    "large": "/images/optimized/36-jpg-1400.webp"
+  },
+  "/images/37.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/37-jpg-480.webp 480w, /images/optimized/37-jpg-960.webp 960w, /images/optimized/37-jpg-1400.webp 1400w",
+    "small": "/images/optimized/37-jpg-480.webp",
+    "large": "/images/optimized/37-jpg-1400.webp"
+  },
+  "/images/38.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/38-jpg-480.webp 480w, /images/optimized/38-jpg-960.webp 960w, /images/optimized/38-jpg-1400.webp 1400w",
+    "small": "/images/optimized/38-jpg-480.webp",
+    "large": "/images/optimized/38-jpg-1400.webp"
+  },
+  "/images/39.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/39-jpg-480.webp 480w, /images/optimized/39-jpg-960.webp 960w, /images/optimized/39-jpg-1400.webp 1400w",
+    "small": "/images/optimized/39-jpg-480.webp",
+    "large": "/images/optimized/39-jpg-1400.webp"
+  },
+  "/images/40.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/40-jpg-480.webp 480w, /images/optimized/40-jpg-960.webp 960w, /images/optimized/40-jpg-1400.webp 1400w",
+    "small": "/images/optimized/40-jpg-480.webp",
+    "large": "/images/optimized/40-jpg-1400.webp"
+  },
+  "/images/41.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/41-jpg-480.webp 480w, /images/optimized/41-jpg-960.webp 960w, /images/optimized/41-jpg-1400.webp 1400w",
+    "small": "/images/optimized/41-jpg-480.webp",
+    "large": "/images/optimized/41-jpg-1400.webp"
+  },
+  "/images/42.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/42-jpg-480.webp 480w, /images/optimized/42-jpg-960.webp 960w, /images/optimized/42-jpg-1400.webp 1400w",
+    "small": "/images/optimized/42-jpg-480.webp",
+    "large": "/images/optimized/42-jpg-1400.webp"
+  },
+  "/images/43.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/43-jpg-480.webp 480w, /images/optimized/43-jpg-960.webp 960w, /images/optimized/43-jpg-1400.webp 1400w",
+    "small": "/images/optimized/43-jpg-480.webp",
+    "large": "/images/optimized/43-jpg-1400.webp"
+  },
+  "/images/44.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/44-jpg-480.webp 480w, /images/optimized/44-jpg-960.webp 960w, /images/optimized/44-jpg-1400.webp 1400w",
+    "small": "/images/optimized/44-jpg-480.webp",
+    "large": "/images/optimized/44-jpg-1400.webp"
+  },
+  "/images/45.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/45-jpg-480.webp 480w, /images/optimized/45-jpg-960.webp 960w, /images/optimized/45-jpg-1400.webp 1400w",
+    "small": "/images/optimized/45-jpg-480.webp",
+    "large": "/images/optimized/45-jpg-1400.webp"
+  },
+  "/images/46.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/46-jpg-480.webp 480w, /images/optimized/46-jpg-960.webp 960w, /images/optimized/46-jpg-1400.webp 1400w",
+    "small": "/images/optimized/46-jpg-480.webp",
+    "large": "/images/optimized/46-jpg-1400.webp"
+  },
+  "/images/47.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/47-jpg-480.webp 480w, /images/optimized/47-jpg-960.webp 960w, /images/optimized/47-jpg-1400.webp 1400w",
+    "small": "/images/optimized/47-jpg-480.webp",
+    "large": "/images/optimized/47-jpg-1400.webp"
+  },
+  "/images/48.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/48-jpg-480.webp 480w, /images/optimized/48-jpg-960.webp 960w, /images/optimized/48-jpg-1400.webp 1400w",
+    "small": "/images/optimized/48-jpg-480.webp",
+    "large": "/images/optimized/48-jpg-1400.webp"
+  },
+  "/images/49.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/49-jpg-480.webp 480w, /images/optimized/49-jpg-960.webp 960w, /images/optimized/49-jpg-1400.webp 1400w",
+    "small": "/images/optimized/49-jpg-480.webp",
+    "large": "/images/optimized/49-jpg-1400.webp"
+  },
+  "/images/50.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/50-jpg-480.webp 480w, /images/optimized/50-jpg-960.webp 960w, /images/optimized/50-jpg-1400.webp 1400w",
+    "small": "/images/optimized/50-jpg-480.webp",
+    "large": "/images/optimized/50-jpg-1400.webp"
+  },
+  "/images/51.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/51-jpg-480.webp 480w, /images/optimized/51-jpg-960.webp 960w, /images/optimized/51-jpg-1400.webp 1400w",
+    "small": "/images/optimized/51-jpg-480.webp",
+    "large": "/images/optimized/51-jpg-1400.webp"
+  },
+  "/images/52.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/52-jpg-480.webp 480w, /images/optimized/52-jpg-960.webp 960w, /images/optimized/52-jpg-1400.webp 1400w",
+    "small": "/images/optimized/52-jpg-480.webp",
+    "large": "/images/optimized/52-jpg-1400.webp"
+  },
+  "/images/53.jpg": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/53-jpg-480.webp 480w, /images/optimized/53-jpg-960.webp 960w, /images/optimized/53-jpg-1400.webp 1400w",
+    "small": "/images/optimized/53-jpg-480.webp",
+    "large": "/images/optimized/53-jpg-1400.webp"
+  },
+  "/images/54.png": {
+    "width": 1400,
+    "height": 1400,
+    "srcset": "/images/optimized/54-png-480.webp 480w, /images/optimized/54-png-960.webp 960w, /images/optimized/54-png-1400.webp 1400w",
+    "small": "/images/optimized/54-png-480.webp",
+    "large": "/images/optimized/54-png-1400.webp"
+  },
+  "/images/55.png": {
+    "width": 1024,
+    "height": 849,
+    "srcset": "/images/optimized/55-png-480.webp 480w, /images/optimized/55-png-960.webp 960w, /images/optimized/55-png-1024.webp 1024w",
+    "small": "/images/optimized/55-png-480.webp",
+    "large": "/images/optimized/55-png-1024.webp"
+  },
+  "/images/56.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/56-png-480.webp 480w, /images/optimized/56-png-960.webp 960w, /images/optimized/56-png-1024.webp 1024w",
+    "small": "/images/optimized/56-png-480.webp",
+    "large": "/images/optimized/56-png-1024.webp"
+  },
+  "/images/57.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/57-png-480.webp 480w, /images/optimized/57-png-960.webp 960w, /images/optimized/57-png-1024.webp 1024w",
+    "small": "/images/optimized/57-png-480.webp",
+    "large": "/images/optimized/57-png-1024.webp"
+  },
+  "/images/58.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/58-png-480.webp 480w, /images/optimized/58-png-960.webp 960w, /images/optimized/58-png-1024.webp 1024w",
+    "small": "/images/optimized/58-png-480.webp",
+    "large": "/images/optimized/58-png-1024.webp"
+  },
+  "/images/59.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/59-png-480.webp 480w, /images/optimized/59-png-960.webp 960w, /images/optimized/59-png-1024.webp 1024w",
+    "small": "/images/optimized/59-png-480.webp",
+    "large": "/images/optimized/59-png-1024.webp"
+  },
+  "/images/60.png": {
+    "width": 800,
+    "height": 526,
+    "srcset": "/images/optimized/60-png-480.webp 480w, /images/optimized/60-png-800.webp 800w",
+    "small": "/images/optimized/60-png-480.webp",
+    "large": "/images/optimized/60-png-800.webp"
+  },
+  "/images/61.png": {
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/images/optimized/61-png-480.webp 480w, /images/optimized/61-png-960.webp 960w, /images/optimized/61-png-1536.webp 1536w",
+    "small": "/images/optimized/61-png-480.webp",
+    "large": "/images/optimized/61-png-1536.webp"
+  },
+  "/images/62.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/62-png-480.webp 480w, /images/optimized/62-png-960.webp 960w, /images/optimized/62-png-1024.webp 1024w",
+    "small": "/images/optimized/62-png-480.webp",
+    "large": "/images/optimized/62-png-1024.webp"
+  },
+  "/images/63.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/63-png-480.webp 480w, /images/optimized/63-png-960.webp 960w, /images/optimized/63-png-1024.webp 1024w",
+    "small": "/images/optimized/63-png-480.webp",
+    "large": "/images/optimized/63-png-1024.webp"
+  },
+  "/images/64.jpeg": {
+    "width": 800,
+    "height": 448,
+    "srcset": "/images/optimized/64-jpeg-480.webp 480w, /images/optimized/64-jpeg-800.webp 800w",
+    "small": "/images/optimized/64-jpeg-480.webp",
+    "large": "/images/optimized/64-jpeg-800.webp"
+  },
+  "/images/65.png": {
+    "width": 800,
+    "height": 526,
+    "srcset": "/images/optimized/65-png-480.webp 480w, /images/optimized/65-png-800.webp 800w",
+    "small": "/images/optimized/65-png-480.webp",
+    "large": "/images/optimized/65-png-800.webp"
+  },
+  "/images/66.png": {
+    "width": 1024,
+    "height": 1024,
+    "srcset": "/images/optimized/66-png-480.webp 480w, /images/optimized/66-png-960.webp 960w, /images/optimized/66-png-1024.webp 1024w",
+    "small": "/images/optimized/66-png-480.webp",
+    "large": "/images/optimized/66-png-1024.webp"
+  },
+  "/images/67.png": {
+    "width": 1024,
+    "height": 559,
+    "srcset": "/images/optimized/67-png-480.webp 480w, /images/optimized/67-png-960.webp 960w, /images/optimized/67-png-1024.webp 1024w",
+    "small": "/images/optimized/67-png-480.webp",
+    "large": "/images/optimized/67-png-1024.webp"
+  },
+  "/images/68.png": {
+    "width": 1024,
+    "height": 559,
+    "srcset": "/images/optimized/68-png-480.webp 480w, /images/optimized/68-png-960.webp 960w, /images/optimized/68-png-1024.webp 1024w",
+    "small": "/images/optimized/68-png-480.webp",
+    "large": "/images/optimized/68-png-1024.webp"
+  },
+  "/images/69.png": {
+    "width": 864,
+    "height": 1184,
+    "srcset": "/images/optimized/69-png-480.webp 480w, /images/optimized/69-png-864.webp 864w",
+    "small": "/images/optimized/69-png-480.webp",
+    "large": "/images/optimized/69-png-864.webp"
+  },
+  "/images/70.png": {
+    "width": 1024,
+    "height": 900,
+    "srcset": "/images/optimized/70-png-480.webp 480w, /images/optimized/70-png-960.webp 960w, /images/optimized/70-png-1024.webp 1024w",
+    "small": "/images/optimized/70-png-480.webp",
+    "large": "/images/optimized/70-png-1024.webp"
+  },
+  "/images/asoesem-logo.png": {
+    "width": 256,
+    "height": 256,
+    "srcset": "/images/optimized/asoesem-logo-png-256.webp 256w",
+    "small": "/images/optimized/asoesem-logo-png-256.webp",
+    "large": "/images/optimized/asoesem-logo-png-256.webp"
+  },
+  "/images/base-10-blocks-0.jpg": {
+    "width": 600,
+    "height": 600,
+    "srcset": "/images/optimized/base-10-blocks-0-jpg-480.webp 480w, /images/optimized/base-10-blocks-0-jpg-600.webp 600w",
+    "small": "/images/optimized/base-10-blocks-0-jpg-480.webp",
+    "large": "/images/optimized/base-10-blocks-0-jpg-600.webp"
+  },
+  "/images/base-10-blocks-1.png": {
+    "width": 2426,
+    "height": 482,
+    "srcset": "/images/optimized/base-10-blocks-1-png-480.webp 480w, /images/optimized/base-10-blocks-1-png-960.webp 960w, /images/optimized/base-10-blocks-1-png-1600.webp 1600w",
+    "small": "/images/optimized/base-10-blocks-1-png-480.webp",
+    "large": "/images/optimized/base-10-blocks-1-png-1600.webp"
+  },
+  "/images/base-10-blocks-2.png": {
+    "width": 774,
+    "height": 454,
+    "srcset": "/images/optimized/base-10-blocks-2-png-480.webp 480w, /images/optimized/base-10-blocks-2-png-774.webp 774w",
+    "small": "/images/optimized/base-10-blocks-2-png-480.webp",
+    "large": "/images/optimized/base-10-blocks-2-png-774.webp"
+  },
+  "/images/base-10-blocks-3.png": {
+    "width": 774,
+    "height": 454,
+    "srcset": "/images/optimized/base-10-blocks-3-png-480.webp 480w, /images/optimized/base-10-blocks-3-png-774.webp 774w",
+    "small": "/images/optimized/base-10-blocks-3-png-480.webp",
+    "large": "/images/optimized/base-10-blocks-3-png-774.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-01.png": {
+    "width": 600,
+    "height": 600,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-01-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-01-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-01-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-01-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-02.png": {
+    "width": 600,
+    "height": 173,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-02-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-02-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-02-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-02-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-03.png": {
+    "width": 600,
+    "height": 575,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-03-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-03-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-03-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-03-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-04.png": {
+    "width": 600,
+    "height": 575,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-04-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-04-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-04-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-04-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-05.png": {
+    "width": 600,
+    "height": 575,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-05-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-05-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-05-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-05-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-06.png": {
+    "width": 600,
+    "height": 575,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-06-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-06-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-06-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-06-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-07.png": {
+    "width": 564,
+    "height": 580,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-07-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-07-png-564.webp 564w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-07-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-07-png-564.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-08.png": {
+    "width": 600,
+    "height": 493,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-08-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-08-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-08-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-08-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-09.png": {
+    "width": 600,
+    "height": 736,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-09-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-09-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-09-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-09-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-10.png": {
+    "width": 600,
+    "height": 244,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-10-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-10-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-10-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-10-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-11.png": {
+    "width": 440,
+    "height": 590,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-11-png-440.webp 440w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-11-png-440.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-11-png-440.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-12.png": {
+    "width": 600,
+    "height": 460,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-12-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-12-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-12-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-12-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-13.png": {
+    "width": 600,
+    "height": 687,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-13-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-13-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-13-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-13-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-14.png": {
+    "width": 600,
+    "height": 687,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-14-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-14-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-14-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-14-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-15.png": {
+    "width": 600,
+    "height": 535,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-15-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-15-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-15-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-15-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-16.png": {
+    "width": 600,
+    "height": 470,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-16-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-16-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-16-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-16-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-17.png": {
+    "width": 600,
+    "height": 407,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-17-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-17-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-17-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-17-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-18.png": {
+    "width": 600,
+    "height": 702,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-18-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-18-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-18-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-18-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-19.png": {
+    "width": 600,
+    "height": 709,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-19-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-19-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-19-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-19-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-20.png": {
+    "width": 600,
+    "height": 485,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-20-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-20-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-20-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-20-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-21.png": {
+    "width": 600,
+    "height": 485,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-21-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-21-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-21-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-21-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-22.png": {
+    "width": 600,
+    "height": 742,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-22-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-22-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-22-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-22-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-23.png": {
+    "width": 600,
+    "height": 642,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-23-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-23-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-23-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-23-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-24.png": {
+    "width": 600,
+    "height": 402,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-24-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-24-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-24-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-24-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-25.png": {
+    "width": 600,
+    "height": 624,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-25-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-25-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-25-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-25-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-26.png": {
+    "width": 600,
+    "height": 462,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-26-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-26-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-26-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-26-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-27.png": {
+    "width": 600,
+    "height": 695,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-27-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-27-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-27-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-27-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-28.png": {
+    "width": 600,
+    "height": 695,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-28-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-28-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-28-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-28-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-29.png": {
+    "width": 600,
+    "height": 695,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-29-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-29-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-29-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-29-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-30.png": {
+    "width": 602,
+    "height": 732,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-30-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-30-png-602.webp 602w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-30-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-30-png-602.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-31.png": {
+    "width": 600,
+    "height": 589,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-31-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-31-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-31-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-31-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-32.png": {
+    "width": 600,
+    "height": 589,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-32-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-32-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-32-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-32-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-33.png": {
+    "width": 600,
+    "height": 708,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-33-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-33-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-33-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-33-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-34.png": {
+    "width": 600,
+    "height": 542,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-34-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-34-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-34-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-34-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-35.png": {
+    "width": 600,
+    "height": 446,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-35-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-35-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-35-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-35-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-36.png": {
+    "width": 600,
+    "height": 542,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-36-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-36-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-36-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-36-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-37.png": {
+    "width": 596,
+    "height": 596,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-37-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-37-png-596.webp 596w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-37-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-37-png-596.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-38.png": {
+    "width": 600,
+    "height": 523,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-38-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-38-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-38-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-38-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-39.png": {
+    "width": 600,
+    "height": 523,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-39-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-39-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-39-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-39-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-40.png": {
+    "width": 600,
+    "height": 494,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-40-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-40-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-40-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-40-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-41.png": {
+    "width": 600,
+    "height": 600,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-41-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-41-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-41-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-41-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-42.png": {
+    "width": 600,
+    "height": 573,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-42-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-42-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-42-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-42-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-43.png": {
+    "width": 600,
+    "height": 543,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-43-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-43-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-43-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-43-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-44.png": {
+    "width": 600,
+    "height": 574,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-44-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-44-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-44-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-44-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-45.png": {
+    "width": 600,
+    "height": 450,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-45-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-45-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-45-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-45-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-46.png": {
+    "width": 600,
+    "height": 531,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-46-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-46-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-46-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-46-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-47.png": {
+    "width": 572,
+    "height": 770,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-47-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-47-png-572.webp 572w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-47-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-47-png-572.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-48.png": {
+    "width": 600,
+    "height": 576,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-48-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-48-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-48-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-48-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-49.png": {
+    "width": 600,
+    "height": 992,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-49-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-49-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-49-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-49-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-50.png": {
+    "width": 600,
+    "height": 575,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-50-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-50-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-50-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-50-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-51.png": {
+    "width": 600,
+    "height": 614,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-51-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-51-png-600.webp 600w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-51-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-51-png-600.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-52.png": {
+    "width": 548,
+    "height": 540,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-52-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-52-png-548.webp 548w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-52-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-52-png-548.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-53.png": {
+    "width": 612,
+    "height": 540,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-53-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-53-png-612.webp 612w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-53-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-53-png-612.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-54.png": {
+    "width": 792,
+    "height": 540,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-54-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-54-png-792.webp 792w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-54-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-54-png-792.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-55.png": {
+    "width": 748,
+    "height": 634,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-55-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-55-png-748.webp 748w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-55-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-55-png-748.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-56.png": {
+    "width": 630,
+    "height": 590,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-56-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-56-png-630.webp 630w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-56-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-56-png-630.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-57.png": {
+    "width": 744,
+    "height": 602,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-57-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-57-png-744.webp 744w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-57-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-57-png-744.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-58.png": {
+    "width": 712,
+    "height": 686,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-58-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-58-png-712.webp 712w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-58-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-58-png-712.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-59.png": {
+    "width": 682,
+    "height": 696,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-59-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-59-png-682.webp 682w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-59-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-59-png-682.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-60.png": {
+    "width": 682,
+    "height": 654,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-60-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-60-png-682.webp 682w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-60-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-60-png-682.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-61.png": {
+    "width": 770,
+    "height": 738,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-61-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-61-png-770.webp 770w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-61-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-61-png-770.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-62.png": {
+    "width": 740,
+    "height": 720,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-62-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-62-png-740.webp 740w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-62-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-62-png-740.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-63.png": {
+    "width": 740,
+    "height": 742,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-63-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-63-png-740.webp 740w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-63-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-63-png-740.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-64.png": {
+    "width": 1024,
+    "height": 664,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-64-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-64-png-960.webp 960w, /images/optimized/cientec/tkz-euclide/ejemplo-64-png-1024.webp 1024w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-64-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-64-png-1024.webp"
+  },
+  "/images/cientec/tkz-euclide/ejemplo-65.png": {
+    "width": 1062,
+    "height": 548,
+    "srcset": "/images/optimized/cientec/tkz-euclide/ejemplo-65-png-480.webp 480w, /images/optimized/cientec/tkz-euclide/ejemplo-65-png-960.webp 960w, /images/optimized/cientec/tkz-euclide/ejemplo-65-png-1062.webp 1062w",
+    "small": "/images/optimized/cientec/tkz-euclide/ejemplo-65-png-480.webp",
+    "large": "/images/optimized/cientec/tkz-euclide/ejemplo-65-png-1062.webp"
+  },
+  "/images/dot-talks/dot-talks.png": {
+    "width": 400,
+    "height": 536,
+    "srcset": "/images/optimized/dot-talks/dot-talks-png-400.webp 400w",
+    "small": "/images/optimized/dot-talks/dot-talks-png-400.webp",
+    "large": "/images/optimized/dot-talks/dot-talks-png-400.webp"
+  },
+  "/images/dot-talks/subitizing-patterns.png": {
+    "width": 800,
+    "height": 352,
+    "srcset": "/images/optimized/dot-talks/subitizing-patterns-png-480.webp 480w, /images/optimized/dot-talks/subitizing-patterns-png-800.webp 800w",
+    "small": "/images/optimized/dot-talks/subitizing-patterns-png-480.webp",
+    "large": "/images/optimized/dot-talks/subitizing-patterns-png-800.webp"
+  },
+  "/images/fact-inspect-1.png": {
+    "width": 167,
+    "height": 109,
+    "srcset": "/images/optimized/fact-inspect-1-png-167.webp 167w",
+    "small": "/images/optimized/fact-inspect-1-png-167.webp",
+    "large": "/images/optimized/fact-inspect-1-png-167.webp"
+  },
+  "/images/fact-inspect-2.png": {
+    "width": 168,
+    "height": 109,
+    "srcset": "/images/optimized/fact-inspect-2-png-168.webp 168w",
+    "small": "/images/optimized/fact-inspect-2-png-168.webp",
+    "large": "/images/optimized/fact-inspect-2-png-168.webp"
+  },
+  "/images/insignias/mt-1.png": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/insignias/mt-1-png-400.webp 400w",
+    "small": "/images/optimized/insignias/mt-1-png-400.webp",
+    "large": "/images/optimized/insignias/mt-1-png-400.webp"
+  },
+  "/images/insignias/mt-2.png": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/insignias/mt-2-png-400.webp 400w",
+    "small": "/images/optimized/insignias/mt-2-png-400.webp",
+    "large": "/images/optimized/insignias/mt-2-png-400.webp"
+  },
+  "/images/insignias/mt-3.png": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/insignias/mt-3-png-400.webp 400w",
+    "small": "/images/optimized/insignias/mt-3-png-400.webp",
+    "large": "/images/optimized/insignias/mt-3-png-400.webp"
+  },
+  "/images/insignias/mt-4.png": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/insignias/mt-4-png-400.webp 400w",
+    "small": "/images/optimized/insignias/mt-4-png-400.webp",
+    "large": "/images/optimized/insignias/mt-4-png-400.webp"
+  },
+  "/images/insignias/mt-5.png": {
+    "width": 400,
+    "height": 400,
+    "srcset": "/images/optimized/insignias/mt-5-png-400.webp 400w",
+    "small": "/images/optimized/insignias/mt-5-png-400.webp",
+    "large": "/images/optimized/insignias/mt-5-png-400.webp"
+  },
+  "/images/limite-juego-01.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/limite-juego-01-png-480.webp 480w, /images/optimized/limite-juego-01-png-500.webp 500w",
+    "small": "/images/optimized/limite-juego-01-png-480.webp",
+    "large": "/images/optimized/limite-juego-01-png-500.webp"
+  },
+  "/images/limite-juego-02.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/limite-juego-02-png-480.webp 480w, /images/optimized/limite-juego-02-png-500.webp 500w",
+    "small": "/images/optimized/limite-juego-02-png-480.webp",
+    "large": "/images/optimized/limite-juego-02-png-500.webp"
+  },
+  "/images/limite-juego-03.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/limite-juego-03-png-480.webp 480w, /images/optimized/limite-juego-03-png-500.webp 500w",
+    "small": "/images/optimized/limite-juego-03-png-480.webp",
+    "large": "/images/optimized/limite-juego-03-png-500.webp"
+  },
+  "/images/limite-juego-04.png": {
+    "width": 500,
+    "height": 500,
+    "srcset": "/images/optimized/limite-juego-04-png-480.webp 480w, /images/optimized/limite-juego-04-png-500.webp 500w",
+    "small": "/images/optimized/limite-juego-04-png-480.webp",
+    "large": "/images/optimized/limite-juego-04-png-500.webp"
+  },
+  "/images/logo-dark.png": {
+    "width": 504,
+    "height": 179,
+    "srcset": "/images/optimized/logo-dark-png-480.webp 480w, /images/optimized/logo-dark-png-504.webp 504w",
+    "small": "/images/optimized/logo-dark-png-480.webp",
+    "large": "/images/optimized/logo-dark-png-504.webp"
+  },
+  "/images/logo-light.png": {
+    "width": 504,
+    "height": 179,
+    "srcset": "/images/optimized/logo-light-png-480.webp 480w, /images/optimized/logo-light-png-504.webp 504w",
+    "small": "/images/optimized/logo-light-png-480.webp",
+    "large": "/images/optimized/logo-light-png-504.webp"
+  },
+  "/images/num-talks/num-talks.png": {
+    "width": 614,
+    "height": 540,
+    "srcset": "/images/optimized/num-talks/num-talks-png-480.webp 480w, /images/optimized/num-talks/num-talks-png-614.webp 614w",
+    "small": "/images/optimized/num-talks/num-talks-png-480.webp",
+    "large": "/images/optimized/num-talks/num-talks-png-614.webp"
+  },
+  "/images/piramide-giza.jpg": {
+    "width": 1200,
+    "height": 672,
+    "srcset": "/images/optimized/piramide-giza-jpg-480.webp 480w, /images/optimized/piramide-giza-jpg-960.webp 960w, /images/optimized/piramide-giza-jpg-1200.webp 1200w",
+    "small": "/images/optimized/piramide-giza-jpg-480.webp",
+    "large": "/images/optimized/piramide-giza-jpg-1200.webp"
+  },
+  "/images/trig-dif-ident.png": {
+    "width": 548,
+    "height": 556,
+    "srcset": "/images/optimized/trig-dif-ident-png-480.webp 480w, /images/optimized/trig-dif-ident-png-548.webp 548w",
+    "small": "/images/optimized/trig-dif-ident-png-480.webp",
+    "large": "/images/optimized/trig-dif-ident-png-548.webp"
+  },
+  "/images/trig-sum-ident.png": {
+    "width": 548,
+    "height": 556,
+    "srcset": "/images/optimized/trig-sum-ident-png-480.webp 480w, /images/optimized/trig-sum-ident-png-548.webp 548w",
+    "small": "/images/optimized/trig-sum-ident-png-480.webp",
+    "large": "/images/optimized/trig-sum-ident-png-548.webp"
+  },
+  "/images/unit-circ.png": {
+    "width": 1798,
+    "height": 816,
+    "srcset": "/images/optimized/unit-circ-png-480.webp 480w, /images/optimized/unit-circ-png-960.webp 960w, /images/optimized/unit-circ-png-1600.webp 1600w",
+    "small": "/images/optimized/unit-circ-png-480.webp",
+    "large": "/images/optimized/unit-circ-png-1600.webp"
+  }
+}

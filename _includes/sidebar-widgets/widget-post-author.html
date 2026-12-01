@@ -5,7 +5,7 @@
   {% if author.image %}
   <div class="post-author-image">
     <a href="{{ site.baseurl }}{{ author.url }}" class="post__author__image">
-      <img src="{{ site.baseurl }}{{ author.image }}" alt="{{ author.name }}" loading="lazy">
+      {% include responsive-image.html src=author.image alt=author.name sizes="auto, 128px" %}
     </a>
   </div>
   {% endif %}

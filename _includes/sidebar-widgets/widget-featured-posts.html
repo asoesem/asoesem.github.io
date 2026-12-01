@@ -21,7 +21,7 @@
           </svg>
         </div>
         {% endif %}
-        <img src="{{ site.baseurl }}{{ fp.image }}" alt="{{ fp.title }}" loading="lazy">
+        {% include responsive-image.html src=fp.image alt=fp.title sizes="auto, 120px" %}
       </a>
       <h3 class="post-featured-title"><a href="{{ site.baseurl }}{{ fp.url }}">{{ fp.title }}</a></h3>
     </div>

@@ -10,7 +10,7 @@
           </svg>
         </div>
         {% endif %}
-        <img src="{{page.previous.image | prepend: site.baseurl}}" alt="{{ page.title }}" loading="lazy">
+        {% include responsive-image.html src=page.previous.image alt=page.title sizes="auto, (max-width: 576px) 90vw, 340px" %}
       </a>
       <div class="prev__box">
         <span class="post__nav post__nav__prev">Artículo anterior</span>
@@ -33,7 +33,7 @@
           </svg>
         </div>
         {% endif %}
-        <img src="{{page.next.image | prepend: site.baseurl}}" alt="{{ page.title }}" loading="lazy">
+        {% include responsive-image.html src=page.next.image alt=page.title sizes="auto, (max-width: 576px) 90vw, 340px" %}
       </a>
     </div>
     {% endif %}
