@@ -9,7 +9,6 @@ tags: [cursos]
 keywords: [cálculo diferencial, 03427, curso UNED, evaluación, consejos, derivadas, pósters]
 commissions: [cofoma]
 toc: true
-featured: true
 ---
 
 Esta es una reseña sobre el curso Cálculo Diferencial (03427) de la carrera de Enseñanza de la Matemática de la UNED.

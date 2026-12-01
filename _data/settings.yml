@@ -26,6 +26,8 @@ menu_settings:
     #   url: "/autores/"
     - title: "Recursos"
       url: "/recursos/"
+    - title: "Planificador"
+      url: "/recursos/planificador/"
     - title: "LaTeX"
       submenu:
       - url: "/comandos-latex"

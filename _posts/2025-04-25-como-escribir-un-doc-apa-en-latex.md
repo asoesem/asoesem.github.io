@@ -10,6 +10,7 @@ keywords: [LaTeX, APA 7, apa7, clase de documento, portada, documentos académic
 commissions: [cofoma]
 toc: true
 archive: true
+featured: true
 ---
 
 Como parte de las herramientas para facilitar su vida académica, te traemos esta guía sobre cómo utilizar LaTeX para formatear tus trabajos según las normas APA 7. Si bien la idea es complementar un taller que tendremos próximamente, este post les servirá como referencia rápida cuando necesiten escribir sus documentos.

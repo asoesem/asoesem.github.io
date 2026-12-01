@@ -9,6 +9,7 @@ image: '/images/142.png'
 tags: [opinión, didáctica]
 keywords: [formación docente, reforma curricular, aprendizaje basado en problemas, modelado matemático, taxonomía de Bloom, pensamiento de orden superior, conocimiento curricular, tecnología educativa]
 toc: true
+featured: true
 ---
 
 ## Introducción
