@@ -21,7 +21,7 @@
           </svg>
         </div>
         {% endif %}
-        <img class="lazy" data-src="{{ site.baseurl }}{{ fp.image }}" alt="{{ fp.title }}">
+        <img src="{{ site.baseurl }}{{ fp.image }}" alt="{{ fp.title }}" loading="lazy">
       </a>
       <h3 class="post-featured-title"><a href="{{ site.baseurl }}{{ fp.url }}">{{ fp.title }}</a></h3>
     </div>

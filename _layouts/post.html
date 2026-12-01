@@ -57,7 +57,7 @@ layout: default
 
         {%if page.image %}
         <div class="post-image">
-          <img class="lazy" data-src="{{page.image | prepend: site.baseurl}}" alt="{{page.title}}">
+          <img src="{{page.image | prepend: site.baseurl}}" alt="{{page.title}}" fetchpriority="high">
         </div>
         {%endif %}
 

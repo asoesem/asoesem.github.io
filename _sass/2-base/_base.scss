@@ -215,15 +215,6 @@ table td {
   border: 1px solid var(--background-alt-color);
 }
 
-.lazy {
-  opacity: 0;
-  transition: opacity .3s ease;
-}
-
-.lazy.loaded {
-  opacity: 1;
-}
-
 .lightense-backdrop {
   background-color: var(--background-color) !important;
 }
