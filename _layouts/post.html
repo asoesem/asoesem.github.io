@@ -1,87 +1,105 @@
 ---
 layout: default
 ---
-
-<div class="container">
-  <div class="row">
-    <div class="col col-10 col-w-12">
-      <div class="post__head">
-  
-        <div class="post__meta">
-          {% if page.tags.size >= 1 %}
-          <div class="post__tags">
-          {% for tag in page.tags %}
-            <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="post__tag">{{ tag }}</a>
-          {% endfor %}
-          </div>
-          {% endif %}
-          <span class="article__date">•<time datetime="{{ page.date | date_to_xmlschema }}">{% assign month = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%d" }} {{ site.data.settings.months[month] }} {{ page.date | date: "%Y" }}</time></span>
-        </div>
-  
-        {% if page.title %}
-        <h1 class="post__title">{{ page.title | escape }}</h1>
-        {% endif %}
-  
-        {% if page.description %}
-        <div class="post__description">{{ page.description }}</div>
-        {% endif %}
-      </div>
-
-    </div>
-  </div>
-</div>
+{%- assign author = site.authors | where: 'username', page.author | first -%}
+{%- assign month = page.date | date: "%-m" | minus: 1 -%}
+{%- comment -%} Tiempo de lectura: ~230 palabras por minuto, sin contar la bibliografía. {%- endcomment -%}
+{%- assign body = content | split: '<ol class="bibliography"' | first -%}
+{%- assign words = body | strip_html | number_of_words -%}
+{%- assign reading_minutes = words | plus: 229 | divided_by: 230 | at_least: 1 -%}
 
 <!-- begin post -->
 <div class="container">
+  <article class="post">
 
-  <div class="row">
-    <div class="sidebar-left col col-3 col-w-4 col-d-12">
-      <aside class="sidebar">
-        {% include sidebar-widgets/widget-post-author.html %}
-        {% include sidebar-widgets/widget-featured-posts.html %}
-        {% include sidebar-widgets/widget-tags.html %}
-      </aside>
+    <header class="post-header">
+      {% if page.tags.size >= 1 %}
+      <div class="post-header__kicker">
+        {% for tag in page.tags %}<a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}">{{ tag }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if page.title %}
+      <h1 class="post-header__title">{{ page.title | escape }}</h1>
+      {% endif %}
+
+      {%- assign lead = page.subtitle | default: page.description -%}
+      {% if lead %}
+      <p class="post-header__lead">{{ lead }}</p>
+      {% endif %}
+
+      <div class="post-byline">
+        {% if author.image %}
+        <a href="{{ site.baseurl }}{{ author.url }}" class="post-byline__avatar" tabindex="-1" aria-hidden="true">
+          {% include responsive-image.html src=author.image alt="" sizes="auto, 44px" %}
+        </a>
+        {% endif %}
+        <div class="post-byline__text">
+          {% if author %}
+          <span class="post-byline__author">Por <a href="{{ site.baseurl }}{{ author.url }}">{{ author.name }}</a></span>
+          {% endif %}
+          <span class="post-byline__meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} {{ site.data.settings.months[month] | downcase }} {{ page.date | date: "%Y" }}</time>
+            <span aria-hidden="true">·</span>
+            {% if page.video_embed %}Video{% else %}{{ reading_minutes }} min de lectura{% endif %}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    {% if page.video_embed %}
+    <div class="post-video">
+      <div class="post-video__wrap">
+        <iframe src="{{ page.video_embed }}" loading="lazy" width="640" height="360" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+      </div>
+    </div>
+    {% elsif page.image %}
+    <div class="post-image">
+      {% include responsive-image.html src=page.image alt=page.title loading="eager" fetchpriority="high" sizes="(max-width: 640px) calc(100vw - 32px), 600px" %}
+    </div>
+    {% endif %}
+
+    {% if page.toc %}
+    <details id="table-of-contents" class="post-toc" open>
+      <summary class="post-toc__title">En este artículo</summary>
+      {% toc %}
+    </details>
+    {% endif %}
+
+    <div class="post__content">
+      {{ content }}
     </div>
 
-    <div class="col col-9 col-w-8 col-d-12">
-      <article class="post">
-    
-        {% if page.video_embed %}
-        <div class="post-video">
-          <div class="post-video__wrap">
-            <iframe src="{{ page.video_embed }}" loading="lazy" width="640" height="360" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-          </div>
-        </div>
+    <footer class="post-footer">
+      {% if page.tags.size >= 1 %}
+      <div class="post-footer__tags">
+        {% for tag in page.tags %}
+        <a href="{{ site.baseurl }}/tags/?tag={{ tag | downcase | url_encode }}" class="post__tag">{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
 
-        {% else %}
-
-        {%if page.image %}
-        <div class="post-image">
-          {% include responsive-image.html src=page.image alt=page.title loading="eager" fetchpriority="high" sizes="(max-width: 576px) 90vw, (max-width: 1024px) 70vw, 970px" %}
-        </div>
-        {%endif %}
-
+      {% if author %}
+      <div class="post-author">
+        {% if author.image %}
+        <a href="{{ site.baseurl }}{{ author.url }}" class="post-author__image" tabindex="-1" aria-hidden="true">
+          {% include responsive-image.html src=author.image alt="" sizes="auto, 72px" %}
+        </a>
         {% endif %}
-
-        {% if page.toc %}
-        <div id="table-of-contents">
-          <h2 id=toc>Índice de Contenidos</h2>
-          {% toc %}
+        <div class="post-author__info">
+          <span class="post-author__label">Sobre el autor</span>
+          <a class="post-author__name" href="{{ site.baseurl }}{{ author.url }}">{{ author.name }}</a>
+          {% if author.content %}<div class="post-author__bio">{{ author.content | strip_html }}</div>{% endif %}
         </div>
-        {% endif %}
+      </div>
+      {% endif %}
 
-        <div class="post__content">
-          {{ content }}
-        </div>
+      {% if page.share %}
+        {% include share-buttons.html %}
+      {% endif %}
+    </footer>
 
-        {% if page.share %}
-          {% include share-buttons.html %}
-        {% endif %}
-
-      </article>
-    </div>
-
-  </div>
+  </article>
 </div>
 <!-- end post -->
 
