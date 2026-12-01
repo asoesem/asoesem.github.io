@@ -1,0 +1,1906 @@
+# Comandos de la referencia de LaTeX (/comandos-latex/).
+#
+# Cada comando aparece una sola vez. Campos:
+#   nombre    Nombre en español (el id del ancla se genera con slugify).
+#   codigo    Lo que se copia.
+#   ejemplo   Lo que se dibuja, si conviene mostrar el comando en contexto
+#             (por defecto, el código).
+#   simbolo   El carácter Unicode, para quien busca pegando el símbolo.
+#   alias     Otros nombres con que se busca (también en inglés).
+#   temas     Categorías de _data/latex/categorias.yml; la primera es la
+#             principal.
+#   paquete   Paquete que hace falta además de amsmath y amssymb, que la
+#             página supone cargados.
+#   nota      Aclaración breve (Markdown en una línea).
+#   popular   Posición en «Los más buscados» (de Search Console).
+#   mathjax   false si MathJax (foros, Moodle) no lo reconoce; el ejemplo
+#             debe dibujarse igual.
+#   uso       Un ejemplo de uso completo, para el panel de detalles.
+#   relacionados  Nombres de otros comandos, para el panel de detalles.
+#   bloque    true para entornos y ejemplos de varias líneas: se copian tal
+#             cual, sin delimitadores, y ocupan una tarjeta ancha.
+#
+# Las pruebas compilan cada comando con pdflatex (con amsmath, amssymb y su
+# paquete, y sin su paquete para comprobar que de verdad lo necesita) y lo
+# dibujan con MathJax.
+
+# ── Lógica ──────────────────────────────────────────────────────────────
+- nombre: Para todo
+  codigo: '\forall'
+  ejemplo: '\forall x \in A'
+  simbolo: ∀
+  alias: [cuantificador universal, for all, todos]
+  temas: [logica]
+  uso: '\forall \varepsilon > 0 \; \exists \delta > 0'
+  relacionados: ["Existe", "Existe un único", "No existe"]
+  popular: 1
+- nombre: Existe
+  codigo: '\exists'
+  ejemplo: '\exists x \in A'
+  simbolo: ∃
+  alias: [cuantificador existencial, exists, hay]
+  temas: [logica]
+  uso: '\exists x \in \mathbb{R} : x^2 = 2'
+  relacionados: ["Para todo", "Existe un único", "No existe"]
+  popular: 7
+- nombre: No existe
+  codigo: '\nexists'
+  ejemplo: '\nexists x \in A'
+  simbolo: ∄
+  alias: [not exists]
+  temas: [logica]
+  relacionados: ["Existe", "Para todo"]
+- nombre: Existe un único
+  codigo: '\exists!'
+  ejemplo: '\exists! x \in A'
+  simbolo: ∃!
+  alias: [existe uno solo, unicidad]
+  temas: [logica]
+  relacionados: ["Existe", "Para todo"]
+- nombre: Si y solo si
+  codigo: '\iff'
+  ejemplo: 'p \iff q'
+  simbolo: ⟺
+  alias: [bicondicional, equivalencia, sii, if and only if, iff, doble implicación]
+  temas: [logica, flechas]
+  uso: 'n \text{ es par} \iff n^2 \text{ es par}'
+  relacionados: ["Implica", "Bicondicional", "Equivalencia lógica", "Flecha doble en ambos sentidos"]
+  popular: 2
+  nota: 'En demostraciones se usa `\iff`. Para el conectivo de la lógica proposicional suele usarse `\leftrightarrow`.'
+- nombre: Implica
+  codigo: '\implies'
+  ejemplo: 'p \implies q'
+  simbolo: ⟹
+  alias: [implicación, entonces, implies, por lo que]
+  temas: [logica, flechas]
+  uso: 'x > 2 \implies x^2 > 4'
+  relacionados: ["Es implicado por", "Condicional", "Si y solo si", "Flecha doble a la derecha"]
+  popular: 8
+  nota: 'Para pasos de una demostración. Para el conectivo «si p, entonces q» de la lógica proposicional suele usarse `\to` o `\rightarrow`.'
+- nombre: Es implicado por
+  codigo: '\impliedby'
+  ejemplo: 'p \impliedby q'
+  simbolo: ⟸
+  alias: [si, recíproco, implied by]
+  temas: [logica, flechas]
+  relacionados: ["Implica", "Si y solo si"]
+  nota: '«p si q» significa q ⟹ p. Ojo: «p solo si q» significa p ⟹ q y se escribe con `\implies`.'
+- nombre: Condicional
+  codigo: '\to'
+  ejemplo: 'p \to q'
+  simbolo: →
+  alias: [implicación, si entonces, conectivo condicional, rightarrow, flecha]
+  temas: [logica, flechas, funciones]
+  uso: '(p \to q) \land p \to q'
+  relacionados: ["Implica", "Bicondicional", "Regla de asignación"]
+  nota: '`\to` y `\rightarrow` son el mismo símbolo.'
+- nombre: Bicondicional
+  codigo: '\leftrightarrow'
+  ejemplo: 'p \leftrightarrow q'
+  simbolo: ↔
+  alias: [si y solo si, conectivo bicondicional, equivalencia]
+  temas: [logica, flechas]
+  relacionados: ["Si y solo si", "Condicional"]
+- nombre: Negación
+  codigo: '\neg'
+  ejemplo: '\neg p'
+  simbolo: ¬
+  alias: [no, not, lnot, no lógico]
+  temas: [logica]
+  uso: '\neg (p \land q) \equiv \neg p \lor \neg q'
+  relacionados: ["Conjunción", "Disyunción"]
+  nota: 'También se escribe `\lnot`. Algunos textos usan `\sim p` para la negación.'
+- nombre: Conjunción
+  codigo: '\land'
+  ejemplo: 'p \land q'
+  simbolo: ∧
+  alias: [y, and, wedge, y lógico]
+  temas: [logica]
+  relacionados: ["Disyunción", "Negación", "Tabla de verdad"]
+  nota: '`\land` y `\wedge` son el mismo símbolo.'
+- nombre: Disyunción
+  codigo: '\lor'
+  ejemplo: 'p \lor q'
+  simbolo: ∨
+  alias: [o, or, vee, o lógico]
+  temas: [logica]
+  relacionados: ["Conjunción", "Disyunción exclusiva", "Negación"]
+  nota: '`\lor` y `\vee` son el mismo símbolo.'
+- nombre: Disyunción exclusiva
+  codigo: '\veebar'
+  ejemplo: 'p \veebar q'
+  simbolo: ⊻
+  alias: [o exclusivo, xor]
+  temas: [logica]
+  relacionados: ["Disyunción", "Más en un círculo"]
+  nota: 'Otros textos usan `\oplus` o `\underline{\lor}`.'
+- nombre: Equivalencia lógica
+  codigo: '\equiv'
+  ejemplo: 'p \to q \equiv \neg q \to \neg p'
+  simbolo: ≡
+  alias: [lógicamente equivalente, idéntico, equivalente, equivalencia]
+  temas: [logica, relaciones, numeros]
+  relacionados: ["Si y solo si", "Congruencia módulo n"]
+  popular: 22
+- nombre: Verdadero (tautología)
+  codigo: '\top'
+  simbolo: ⊤
+  alias: [verdadero, tautología, true, top]
+  temas: [logica]
+  relacionados: ["Falso (contradicción)"]
+- nombre: Falso (contradicción)
+  codigo: '\bot'
+  simbolo: ⊥
+  alias: [falso, contradicción, false, bottom]
+  temas: [logica]
+  relacionados: ["Verdadero (tautología)", "Perpendicular a"]
+- nombre: Se deduce
+  codigo: '\vdash'
+  ejemplo: '\Gamma \vdash p'
+  simbolo: ⊢
+  alias: [deducible, demostrable, turnstile]
+  temas: [logica]
+  relacionados: ["Consecuencia lógica"]
+  nota: 'Deducción sintáctica. La consecuencia semántica es `\models`.'
+- nombre: Consecuencia lógica
+  codigo: '\models'
+  ejemplo: '\Gamma \models p'
+  simbolo: ⊨
+  alias: [modela, satisface, consecuencia semántica]
+  temas: [logica]
+  relacionados: ["Se deduce"]
+- nombre: Por lo tanto
+  codigo: '\therefore'
+  simbolo: ∴
+  alias: [luego, entonces, therefore]
+  temas: [logica]
+  relacionados: ["Porque", "Fin de demostración"]
+- nombre: Porque
+  codigo: '\because'
+  simbolo: ∵
+  alias: [puesto que, because]
+  temas: [logica]
+  relacionados: ["Por lo tanto"]
+- nombre: Tabla de verdad
+  codigo: |-
+    \begin{array}{cc|c}
+      p & q & p \land q \\ \hline
+      V & V & V \\
+      V & F & F \\
+      F & V & F \\
+      F & F & F
+    \end{array}
+  alias: [tabla lógica, valores de verdad, array]
+  temas: [logica]
+  relacionados: ["Conjunción", "Disyunción", "Negación"]
+  bloque: true
+  nota: 'Las columnas se definen con `{cc|c}`: `c` centra y `|` dibuja la línea vertical; `\hline` dibuja la horizontal.'
+
+# ── Conjuntos ───────────────────────────────────────────────────────────
+- nombre: Pertenece a
+  codigo: '\in'
+  ejemplo: 'x \in A'
+  simbolo: ∈
+  alias: [pertenencia, elemento de, in, perteneciente]
+  temas: [conjuntos]
+  uso: '\sqrt{2} \in \mathbb{R}'
+  relacionados: ["No pertenece a", "Contiene como elemento", "Subconjunto"]
+  popular: 5
+- nombre: No pertenece a
+  codigo: '\notin'
+  ejemplo: 'x \notin A'
+  simbolo: ∉
+  alias: [no es elemento de, not in]
+  temas: [conjuntos]
+  uso: '\sqrt{2} \notin \mathbb{Q}'
+  relacionados: ["Pertenece a"]
+  popular: 6
+- nombre: Contiene como elemento
+  codigo: '\ni'
+  ejemplo: 'A \ni x'
+  simbolo: ∋
+  alias: [ni]
+  temas: [conjuntos]
+- nombre: Conjunto vacío
+  codigo: '\emptyset'
+  simbolo: ∅
+  alias: [vacío, empty set]
+  temas: [conjuntos, probabilidad]
+  relacionados: ["Conjunto vacío (variante)"]
+  nota: '`\varnothing` es la variante redonda, más común en los libros actuales.'
+- nombre: Conjunto vacío (variante)
+  codigo: '\varnothing'
+  simbolo: ∅
+  alias: [vacío, empty set]
+  temas: [conjuntos]
+  relacionados: ["Conjunto vacío"]
+- nombre: Subconjunto
+  codigo: '\subseteq'
+  ejemplo: 'A \subseteq B'
+  simbolo: ⊆
+  alias: [contenido en, incluido en, subconjunto o igual, subset]
+  temas: [conjuntos]
+  uso: '\mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}'
+  relacionados: ["Subconjunto propio", "Contenido en (⊂)", "No es subconjunto", "Pertenece a"]
+  popular: 11
+  nota: '`\subseteq` no excluye que A = B. Cuando importa, usa `\subsetneq` para subconjunto propio.'
+- nombre: Subconjunto propio
+  codigo: '\subsetneq'
+  ejemplo: 'A \subsetneq B'
+  simbolo: ⊊
+  alias: [contenido estrictamente, subconjunto estricto]
+  temas: [conjuntos]
+  relacionados: ["Subconjunto", "Contenido en (⊂)"]
+- nombre: Contenido en (⊂)
+  codigo: '\subset'
+  ejemplo: 'A \subset B'
+  simbolo: ⊂
+  alias: [subconjunto, contenido, subset]
+  temas: [conjuntos]
+  relacionados: ["Subconjunto", "Subconjunto propio", "No contenido en (⊄)"]
+  nota: 'Según el libro, `\subset` significa «subconjunto» o «subconjunto propio». Para no ser ambiguo, usa `\subseteq` o `\subsetneq`.'
+- nombre: No es subconjunto
+  codigo: '\nsubseteq'
+  ejemplo: 'A \nsubseteq B'
+  simbolo: ⊈
+  alias: [no contenido, not subset, notsubset]
+  temas: [conjuntos]
+  relacionados: ["Subconjunto", "No contenido en (⊄)"]
+- nombre: No contenido en (⊄)
+  codigo: '\not\subset'
+  ejemplo: 'A \not\subset B'
+  simbolo: ⊄
+  alias: [no subconjunto, notsubset]
+  temas: [conjuntos]
+- nombre: Superconjunto
+  codigo: '\supseteq'
+  ejemplo: 'B \supseteq A'
+  simbolo: ⊇
+  alias: [contiene a, supset]
+  temas: [conjuntos]
+  relacionados: ["Subconjunto", "Superconjunto propio"]
+- nombre: Superconjunto propio
+  codigo: '\supsetneq'
+  ejemplo: 'B \supsetneq A'
+  simbolo: ⊋
+  alias: [contiene estrictamente]
+  temas: [conjuntos]
+- nombre: Contiene a (⊃)
+  codigo: '\supset'
+  ejemplo: 'B \supset A'
+  simbolo: ⊃
+  alias: [superconjunto, supset]
+  temas: [conjuntos]
+- nombre: Unión
+  codigo: '\cup'
+  ejemplo: 'A \cup B'
+  simbolo: ∪
+  alias: [union, cup]
+  temas: [conjuntos, probabilidad]
+  uso: '(A \cup B)^{c} = A^{c} \cap B^{c}'
+  relacionados: ["Intersección", "Unión de una familia", "Diferencia de conjuntos"]
+  popular: 10
+- nombre: Intersección
+  codigo: '\cap'
+  ejemplo: 'A \cap B'
+  simbolo: ∩
+  alias: [interseccion, intersection, cap]
+  temas: [conjuntos, probabilidad]
+  uso: 'A \cap (B \cup C) = (A \cap B) \cup (A \cap C)'
+  relacionados: ["Unión", "Intersección de una familia"]
+  popular: 9
+- nombre: Diferencia de conjuntos
+  codigo: '\setminus'
+  ejemplo: 'A \setminus B'
+  simbolo: ∖
+  alias: [resta de conjuntos, menos, setminus]
+  temas: [conjuntos]
+  uso: 'A \setminus B = A \cap B^{c}'
+  relacionados: ["Diferencia simétrica", "Complemento"]
+  nota: 'También se escribe `A - B`.'
+- nombre: Diferencia simétrica
+  codigo: '\mathbin{\triangle}'
+  ejemplo: 'A \mathbin{\triangle} B'
+  simbolo: △
+  alias: [delta, triangle]
+  temas: [conjuntos]
+  uso: 'A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)'
+  relacionados: ["Diferencia de conjuntos"]
+  nota: '`\mathbin` le da el espaciado de una operación. Otros textos usan `\ominus`.'
+- nombre: Complemento
+  codigo: 'A^{c}'
+  alias: [complementario, conjunto complemento]
+  temas: [conjuntos, probabilidad]
+  relacionados: ["Diferencia de conjuntos", "Barra larga"]
+  nota: 'Otras notaciones habituales: `A''`, `\overline{A}` y `\complement A`.'
+- nombre: Unión de una familia
+  codigo: '\bigcup_{i=1}^{n} A_i'
+  simbolo: ⋃
+  alias: [unión generalizada, bigcup]
+  temas: [conjuntos]
+- nombre: Intersección de una familia
+  codigo: '\bigcap_{i=1}^{n} A_i'
+  simbolo: ⋂
+  alias: [intersección generalizada, bigcap]
+  temas: [conjuntos]
+- nombre: Producto cartesiano
+  codigo: 'A \times B'
+  simbolo: ×
+  alias: [cartesiano, por, times]
+  temas: [conjuntos]
+- nombre: Conjunto potencia
+  codigo: '\mathcal{P}(A)'
+  alias: [partes de un conjunto, conjunto de partes, power set]
+  temas: [conjuntos]
+- nombre: Cardinalidad
+  codigo: '\lvert A \rvert'
+  alias: [cardinal, número de elementos, tamaño]
+  temas: [conjuntos, estructuras]
+  uso: '\lvert \mathcal{P}(A) \rvert = 2^{\lvert A \rvert}'
+  relacionados: ["Conjunto potencia", "Valor absoluto"]
+  nota: 'También se escribe `\#A` o `n(A)`.'
+- nombre: Conjunto por extensión
+  codigo: '\{ 1, 2, 3, 4 \}'
+  alias: [llaves, enumerar elementos, listar]
+  temas: [conjuntos, delimitadores]
+  relacionados: ["Conjunto por comprensión", "Llaves"]
+  nota: 'Las llaves se escriben `\{` y `\}`: sin la barra invertida, LaTeX no las muestra.'
+- nombre: Conjunto por comprensión
+  codigo: '\{ x \in \mathbb{R} \mid x > 0 \}'
+  alias: [tal que, conjunto definido por una propiedad, set builder, llaves]
+  temas: [conjuntos]
+  relacionados: ["Conjunto por extensión", "Llaves", "Divide a"]
+  nota: 'Usa `\mid` para la barra «tal que»: deja el espacio correcto a cada lado. También se usan los dos puntos: `\{ x : x > 0 \}`.'
+- nombre: Par ordenado
+  codigo: '(a, b)'
+  alias: [pareja ordenada, tupla]
+  temas: [conjuntos]
+- nombre: Álef cero
+  codigo: '\aleph_0'
+  simbolo: ℵ₀
+  alias: [aleph, cardinal infinito, numerable]
+  temas: [conjuntos, letras]
+
+# ── Números y aritmética ─────────────────────────────────────────────────
+- nombre: Números naturales
+  codigo: '\mathbb{N}'
+  simbolo: ℕ
+  alias: [naturales, conjunto de los naturales, mathbb]
+  temas: [numeros, conjuntos]
+- nombre: Números enteros
+  codigo: '\mathbb{Z}'
+  simbolo: ℤ
+  alias: [enteros, mathbb]
+  temas: [numeros, conjuntos]
+- nombre: Números racionales
+  codigo: '\mathbb{Q}'
+  simbolo: ℚ
+  alias: [racionales, fracciones, mathbb]
+  temas: [numeros, conjuntos]
+- nombre: Números irracionales
+  codigo: '\mathbb{I}'
+  simbolo: 𝕀
+  alias: [irracionales, mathbb]
+  temas: [numeros, conjuntos]
+  relacionados: ["Números racionales", "Números reales"]
+  nota: 'Notación habitual en Latinoamérica. También se escribe `\mathbb{R} \setminus \mathbb{Q}` o `\mathbb{Q}''`.'
+- nombre: Números reales
+  codigo: '\mathbb{R}'
+  simbolo: ℝ
+  alias: [reales, mathbb, recta real]
+  temas: [numeros, conjuntos]
+  uso: 'f \colon \mathbb{R} \to \mathbb{R}'
+  relacionados: ["Pizarra (doble trazo)", "Números racionales", "Espacio de dimensión n"]
+  popular: 23
+- nombre: Números complejos
+  codigo: '\mathbb{C}'
+  simbolo: ℂ
+  alias: [complejos, mathbb]
+  temas: [numeros, conjuntos]
+- nombre: Reales positivos
+  codigo: '\mathbb{R}^{+}'
+  alias: [positivos, mathbb]
+  temas: [numeros]
+- nombre: Espacio de dimensión n
+  codigo: '\mathbb{R}^{n}'
+  alias: [espacio euclidiano, r n, vectores]
+  temas: [numeros, algebra-lineal]
+- nombre: Multiplicación (cruz)
+  codigo: '\times'
+  ejemplo: '3 \times 4'
+  simbolo: ×
+  alias: [por, producto, multiplicar, times]
+  temas: [numeros]
+  relacionados: ["Multiplicación (punto)", "Producto cruz"]
+- nombre: Multiplicación (punto)
+  codigo: '\cdot'
+  ejemplo: 'a \cdot b'
+  simbolo: ⋅
+  alias: [punto, producto, multiplicar, cdot]
+  temas: [numeros]
+  relacionados: ["Multiplicación (cruz)", "Producto punto"]
+- nombre: División
+  codigo: '\div'
+  ejemplo: 'a \div b'
+  simbolo: ÷
+  alias: [dividir, entre, div, obelus]
+  temas: [numeros]
+- nombre: Más menos
+  codigo: '\pm'
+  ejemplo: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+  simbolo: ±
+  alias: [más o menos, plus minus, fórmula general]
+  temas: [numeros]
+- nombre: Menos más
+  codigo: '\mp'
+  ejemplo: 'a \mp b'
+  simbolo: ∓
+  alias: [menos o más, minus plus]
+  temas: [numeros]
+- nombre: Fracción
+  codigo: '\frac{a}{b}'
+  alias: [cociente, división, frac, quebrado]
+  temas: [numeros]
+  uso: '\frac{x^2 - 1}{x - 1} = x + 1'
+  relacionados: ["Fracción grande", "Fracción continua", "División"]
+  popular: 13
+- nombre: Fracción grande
+  codigo: '\dfrac{a}{b}'
+  alias: [fracción en línea, dfrac, display]
+  temas: [numeros]
+  relacionados: ["Fracción"]
+  nota: 'Dibuja la fracción en tamaño completo aunque esté dentro de un párrafo; `\tfrac` hace lo contrario.'
+- nombre: Fracción continua
+  codigo: '\cfrac{1}{1 + \cfrac{1}{2}}'
+  alias: [fracciones anidadas, cfrac]
+  temas: [numeros]
+- nombre: Potencia
+  codigo: 'a^{n}'
+  alias: [exponente, elevado, superíndice, al cuadrado, cuadrado, cubo]
+  temas: [numeros, funciones]
+  uso: 'e^{i\pi} + 1 = 0'
+  relacionados: ["Subíndice", "Raíz cuadrada", "Exponencial"]
+  popular: 24
+  nota: 'Si el exponente tiene más de un carácter, ponlo entre llaves: `x^{10}`, no `x^10`.'
+- nombre: Subíndice
+  codigo: 'a_{n}'
+  alias: [índice, sucesión, término]
+  temas: [numeros]
+  uso: 'a_{n+1} = 2a_n'
+  relacionados: ["Potencia"]
+- nombre: Raíz cuadrada
+  codigo: '\sqrt{a}'
+  simbolo: √
+  alias: [raíz, radical, sqrt]
+  temas: [numeros, funciones]
+  relacionados: ["Raíz n-ésima", "Potencia"]
+- nombre: Raíz n-ésima
+  codigo: '\sqrt[n]{a}'
+  alias: [raíz enésima, raíz cúbica, radical, índice de la raíz]
+  temas: [numeros, funciones]
+  uso: '\sqrt[3]{8} = 2'
+  relacionados: ["Raíz cuadrada", "Potencia"]
+  popular: 14
+- nombre: Porcentaje
+  codigo: '25\%'
+  alias: [por ciento, porcentaje]
+  temas: [numeros, probabilidad]
+  nota: 'Sin la barra invertida, `%` inicia un comentario y LaTeX ignora el resto de la línea.'
+- nombre: Coma decimal
+  codigo: '3{,}14'
+  alias: [decimal, separador decimal]
+  temas: [numeros]
+  nota: 'Las llaves evitan el espacio que LaTeX pone después de una coma. Con punto decimal no hace falta: `3.14`.'
+- nombre: Decimal periódico
+  codigo: '0.\overline{3}'
+  alias: [período, periódico, barra sobre decimal]
+  temas: [numeros, decoraciones]
+- nombre: Divide a
+  codigo: '\mid'
+  ejemplo: 'a \mid b'
+  simbolo: ∣
+  alias: [divisor, divisibilidad, divide]
+  temas: [numeros, estructuras]
+  uso: '3 \mid 12'
+  relacionados: ["No divide a", "Congruencia módulo n", "Probabilidad condicional"]
+  nota: 'Usa `\mid` y no la barra `|`, que no deja el espacio correcto.'
+- nombre: No divide a
+  codigo: '\nmid'
+  ejemplo: 'a \nmid b'
+  simbolo: ∤
+  alias: [no es divisor]
+  temas: [numeros]
+  relacionados: ["Divide a"]
+- nombre: Congruencia módulo n
+  codigo: '\pmod{n}'
+  ejemplo: 'a \equiv b \pmod{n}'
+  alias: [módulo, modular, congruente, pmod, residuo]
+  temas: [numeros, estructuras]
+  uso: '17 \equiv 2 \pmod{5}'
+  relacionados: ["Operación módulo", "Enteros módulo n", "Equivalencia lógica"]
+  popular: 16
+- nombre: Operación módulo
+  codigo: '\bmod'
+  ejemplo: 'a \bmod n'
+  alias: [módulo, residuo, resto, bmod]
+  temas: [numeros]
+  uso: '17 \bmod 5 = 2'
+  relacionados: ["Congruencia módulo n"]
+  nota: '`\bmod` es la operación (el residuo); `\pmod` se usa en congruencias.'
+- nombre: Máximo común divisor
+  codigo: '\operatorname{mcd}(a, b)'
+  alias: [mcd, gcd, divisor común]
+  temas: [numeros]
+  relacionados: ["Mínimo común múltiplo", "Operador con nombre propio"]
+  nota: '`\gcd(a, b)` también existe, pero escribe «gcd», la abreviatura en inglés.'
+- nombre: Mínimo común múltiplo
+  codigo: '\operatorname{mcm}(a, b)'
+  alias: [mcm, lcm, múltiplo común]
+  temas: [numeros]
+  relacionados: ["Máximo común divisor"]
+- nombre: Piso
+  codigo: '\lfloor x \rfloor'
+  alias: [parte entera, función piso, floor, redondeo hacia abajo]
+  temas: [numeros, funciones, delimitadores]
+  uso: '\lfloor 3.7 \rfloor = 3'
+  relacionados: ["Techo"]
+  nota: 'Algunos libros escriben la parte entera como `[x]`.'
+- nombre: Techo
+  codigo: '\lceil x \rceil'
+  alias: [función techo, ceiling, redondeo hacia arriba]
+  temas: [numeros, funciones, delimitadores]
+  uso: '\lceil 3.2 \rceil = 4'
+  relacionados: ["Piso"]
+- nombre: Factorial
+  codigo: 'n!'
+  alias: [factorial]
+  temas: [numeros, probabilidad]
+  uso: '5! = 120'
+  relacionados: ["Combinaciones", "Permutaciones"]
+- nombre: Intervalo cerrado
+  codigo: '[a, b]'
+  alias: [intervalo, intervalos]
+  temas: [numeros]
+  uso: 'f \colon [0, 1] \to \mathbb{R}'
+  relacionados: ["Intervalo abierto", "Intervalo semiabierto", "Intervalo no acotado"]
+  popular: 18
+- nombre: Intervalo abierto
+  codigo: '(a, b)'
+  alias: [intervalo, intervalos]
+  temas: [numeros]
+  relacionados: ["Intervalo cerrado", "Intervalo semiabierto"]
+  nota: 'En muchos países se escribe `]a, b[`.'
+- nombre: Intervalo semiabierto
+  codigo: '[a, b)'
+  alias: [intervalo, intervalos, semicerrado]
+  temas: [numeros]
+  relacionados: ["Intervalo cerrado", "Intervalo abierto"]
+  nota: 'También se escribe `[a, b[`.'
+- nombre: Intervalo no acotado
+  codigo: '[a, +\infty)'
+  alias: [intervalo, intervalos, infinito]
+  temas: [numeros]
+  relacionados: ["Intervalo cerrado", "Infinito"]
+- nombre: Infinito
+  codigo: '\infty'
+  simbolo: ∞
+  alias: [infinity, inf]
+  temas: [numeros, calculo, simbolos]
+  relacionados: ["Límite al infinito", "Intervalo no acotado", "Serie"]
+
+# ── Relaciones ──────────────────────────────────────────────────────────
+- nombre: Diferente de
+  codigo: '\neq'
+  ejemplo: 'a \neq b'
+  simbolo: ≠
+  alias: [distinto, no igual, ne, desigual]
+  temas: [relaciones]
+  uso: 'x \neq 0'
+  relacionados: ["Aproximadamente igual", "No equivalente"]
+  popular: 21
+- nombre: Menor o igual que
+  codigo: '\leq'
+  ejemplo: 'a \leq b'
+  simbolo: ≤
+  alias: [menor igual, le, leq]
+  temas: [relaciones]
+  uso: '\lvert \sin x \rvert \leq 1'
+  relacionados: ["Mayor o igual que", "Menor o igual que (inclinado)", "No es menor o igual que"]
+  popular: 4
+- nombre: Mayor o igual que
+  codigo: '\geq'
+  ejemplo: 'a \geq b'
+  simbolo: ≥
+  alias: [mayor igual, ge, geq]
+  temas: [relaciones]
+  uso: 'x^2 \geq 0'
+  relacionados: ["Menor o igual que", "Mayor o igual que (inclinado)"]
+  popular: 12
+- nombre: Menor o igual que (inclinado)
+  codigo: '\leqslant'
+  ejemplo: 'a \leqslant b'
+  simbolo: ⩽
+  alias: [menor igual, leqslant]
+  temas: [relaciones]
+  relacionados: ["Menor o igual que"]
+  nota: 'La forma inclinada, común en libros de Europa y Latinoamérica.'
+- nombre: Mayor o igual que (inclinado)
+  codigo: '\geqslant'
+  ejemplo: 'a \geqslant b'
+  simbolo: ⩾
+  alias: [mayor igual, geqslant]
+  temas: [relaciones]
+  relacionados: ["Mayor o igual que"]
+- nombre: Mucho menor que
+  codigo: '\ll'
+  ejemplo: 'a \ll b'
+  simbolo: ≪
+  alias: [mucho menor]
+  temas: [relaciones]
+  relacionados: ["Mucho mayor que"]
+- nombre: Mucho mayor que
+  codigo: '\gg'
+  ejemplo: 'a \gg b'
+  simbolo: ≫
+  alias: [mucho mayor]
+  temas: [relaciones]
+  relacionados: ["Mucho menor que"]
+  popular: 27
+- nombre: No es menor que
+  codigo: '\nless'
+  ejemplo: 'a \nless b'
+  simbolo: ≮
+  temas: [relaciones]
+- nombre: No es mayor que
+  codigo: '\ngtr'
+  ejemplo: 'a \ngtr b'
+  simbolo: ≯
+  temas: [relaciones]
+- nombre: No es menor o igual que
+  codigo: '\nleq'
+  ejemplo: 'a \nleq b'
+  simbolo: ≰
+  temas: [relaciones]
+- nombre: No es mayor o igual que
+  codigo: '\ngeq'
+  ejemplo: 'a \ngeq b'
+  simbolo: ≱
+  temas: [relaciones]
+- nombre: Aproximadamente igual
+  codigo: '\approx'
+  ejemplo: '\pi \approx 3.14'
+  simbolo: ≈
+  alias: [aproximado, approx, casi igual]
+  temas: [relaciones, numeros]
+  relacionados: ["Asintóticamente igual", "Semejante", "Congruente"]
+  popular: 20
+- nombre: Semejante
+  codigo: '\sim'
+  ejemplo: '\triangle ABC \sim \triangle DEF'
+  simbolo: ∼
+  alias: [similar, tilde, sim, se distribuye como]
+  temas: [relaciones, geometria, probabilidad]
+  relacionados: ["Congruente", "Asintóticamente igual", "Se distribuye como"]
+- nombre: No semejante
+  codigo: '\nsim'
+  ejemplo: 'a \nsim b'
+  simbolo: ≁
+  temas: [relaciones, geometria]
+- nombre: Asintóticamente igual
+  codigo: '\simeq'
+  ejemplo: 'a \simeq b'
+  simbolo: ≃
+  alias: [simeq, aproximadamente igual]
+  temas: [relaciones]
+  relacionados: ["Aproximadamente igual", "Semejante"]
+- nombre: Congruente
+  codigo: '\cong'
+  ejemplo: '\triangle ABC \cong \triangle DEF'
+  simbolo: ≅
+  alias: [congruencia, isomorfo, cong]
+  temas: [relaciones, geometria, estructuras]
+  relacionados: ["Semejante", "Isomorfismo", "Equivalencia lógica"]
+  popular: 28
+- nombre: No congruente
+  codigo: '\ncong'
+  ejemplo: 'a \ncong b'
+  simbolo: ≇
+  temas: [relaciones, geometria]
+- nombre: No equivalente
+  codigo: '\not\equiv'
+  ejemplo: 'a \not\equiv b \pmod{n}'
+  simbolo: ≢
+  alias: [no congruente módulo]
+  temas: [relaciones, numeros]
+- nombre: Proporcional a
+  codigo: '\propto'
+  ejemplo: 'y \propto x'
+  simbolo: ∝
+  alias: [proporcionalidad, varía como]
+  temas: [relaciones]
+- nombre: Igual por definición
+  codigo: '\coloneqq'
+  ejemplo: 'f(x) := x^2'
+  simbolo: ≔
+  alias: [definición, se define como, dos puntos igual, ':=']
+  temas: [relaciones]
+  relacionados: ["Igual con texto encima"]
+  paquete: mathtools
+  mathjax: false
+  nota: 'Sin el paquete, o en un foro, escribe `:=`: funciona igual, aunque los dos puntos quedan algo más bajos.'
+- nombre: Igual con texto encima
+  codigo: '\overset{\text{def}}{=}'
+  alias: [definición, igual por definición, overset]
+  temas: [relaciones, decoraciones]
+  relacionados: ["Igual por definición", "Símbolo encima de otro"]
+- nombre: Precede a
+  codigo: '\prec'
+  ejemplo: 'a \prec b'
+  simbolo: ≺
+  alias: [orden, prec]
+  temas: [relaciones]
+- nombre: Sucede a
+  codigo: '\succ'
+  ejemplo: 'a \succ b'
+  simbolo: ≻
+  alias: [orden, succ]
+  temas: [relaciones]
+- nombre: Precede o es igual a
+  codigo: '\preceq'
+  ejemplo: 'a \preceq b'
+  simbolo: ⪯
+  alias: [orden parcial, preceq]
+  temas: [relaciones]
+- nombre: Sucede o es igual a
+  codigo: '\succeq'
+  ejemplo: 'a \succeq b'
+  simbolo: ⪰
+  alias: [orden parcial, succeq]
+  temas: [relaciones]
+
+# ── Funciones ───────────────────────────────────────────────────────────
+- nombre: Función de un conjunto en otro
+  codigo: 'f \colon A \to B'
+  alias: [dominio y codominio, aplicación, función, mapeo]
+  temas: [funciones]
+  uso: 'f \colon \mathbb{R} \to \mathbb{R}, \; x \mapsto x^2'
+  relacionados: ["Regla de asignación", "Composición de funciones", "Dominio"]
+  nota: '`\colon` deja el espacio correcto; con `:` sola, los dos puntos quedan demasiado separados de la f.'
+- nombre: Regla de asignación
+  codigo: 'x \mapsto x^2'
+  simbolo: ↦
+  alias: [mapsto, se asigna a, asociación]
+  temas: [funciones, flechas]
+  relacionados: ["Función de un conjunto en otro", "Condicional"]
+- nombre: Composición de funciones
+  codigo: '(f \circ g)(x)'
+  simbolo: ∘
+  alias: [compuesta, circ, función compuesta]
+  temas: [funciones, estructuras]
+  uso: '(f \circ g)(x) = f(g(x))'
+  relacionados: ["Función inversa", "Círculo pequeño"]
+- nombre: Función inversa
+  codigo: 'f^{-1}'
+  alias: [inversa]
+  temas: [funciones]
+  uso: 'f^{-1}(f(x)) = x'
+  relacionados: ["Composición de funciones", "Matriz inversa"]
+- nombre: Dominio
+  codigo: '\operatorname{Dom}(f)'
+  alias: [dominio de una función, dom]
+  temas: [funciones]
+  relacionados: ["Imagen o rango", "Función de un conjunto en otro"]
+- nombre: Imagen o rango
+  codigo: '\operatorname{Im}(f)'
+  alias: [recorrido, rango, ámbito, imagen]
+  temas: [funciones]
+  relacionados: ["Dominio", "Parte imaginaria"]
+  nota: 'Con `\operatorname` y no con `\Im`, que dibuja el símbolo de parte imaginaria.'
+- nombre: Restricción de una función
+  codigo: 'f\big|_{A}'
+  alias: [restringida]
+  temas: [funciones]
+- nombre: Logaritmo en base b
+  codigo: '\log_{b} x'
+  alias: [logaritmo, log]
+  temas: [funciones]
+  uso: '\log_{2} 8 = 3'
+  relacionados: ["Logaritmo natural", "Exponencial"]
+- nombre: Logaritmo natural
+  codigo: '\ln x'
+  alias: [logaritmo neperiano, ln]
+  temas: [funciones]
+  uso: '\ln e^{x} = x'
+  relacionados: ["Logaritmo en base b", "Exponencial"]
+  popular: 15
+  nota: 'Escribe `\ln` y no `ln`: sin la barra invertida, LaTeX lo dibuja en cursiva como si fueran dos variables.'
+- nombre: Exponencial
+  codigo: 'e^{x}'
+  alias: [exponencial, función exponencial, exp]
+  temas: [funciones]
+  relacionados: ["Logaritmo natural", "Potencia"]
+  nota: 'Con exponentes largos se lee mejor `\exp(x^2 + 1)`.'
+- nombre: Valor absoluto
+  codigo: '\lvert x \rvert'
+  alias: [módulo, absoluto, abs, barras]
+  temas: [funciones, numeros, delimitadores]
+  uso: '\lvert x - a \rvert < \delta'
+  relacionados: ["Norma", "Cardinalidad", "Paréntesis ajustados"]
+  popular: 19
+  nota: 'Con `|x|` también funciona, pero `\lvert` y `\rvert` dan el espaciado correcto en expresiones como `|-x|`.'
+- nombre: Función definida por partes
+  codigo: |-
+    f(x) =
+    \begin{cases}
+      x  & \text{si } x \geq 0 \\
+      -x & \text{si } x < 0
+    \end{cases}
+  alias: [función a trozos, por casos, cases, llave]
+  temas: [funciones, ecuaciones]
+  relacionados: ["Sistema de ecuaciones", "Texto normal en una fórmula"]
+  bloque: true
+- nombre: Máximo
+  codigo: '\max'
+  ejemplo: '\max \{ a, b \}'
+  alias: [max, mayor]
+  temas: [funciones, calculo]
+  relacionados: ["Mínimo", "Supremo"]
+- nombre: Mínimo
+  codigo: '\min'
+  ejemplo: '\min \{ a, b \}'
+  alias: [min, menor]
+  temas: [funciones, calculo]
+  relacionados: ["Máximo", "Ínfimo"]
+- nombre: Signo
+  codigo: '\operatorname{sgn}(x)'
+  alias: [función signo, sign]
+  temas: [funciones]
+- nombre: Operador con nombre propio
+  codigo: '\operatorname{nombre}(x)'
+  alias: [operatorname, función nueva, sen]
+  temas: [funciones, estilos]
+  relacionados: ["Seno (en español)", "Máximo común divisor", "Letra recta"]
+  nota: 'Escribe el nombre en letra recta y con el espaciado de una función, como `\sin` o `\log`.'
+
+# ── Cálculo ─────────────────────────────────────────────────────────────
+- nombre: Límite
+  codigo: '\lim_{x \to a} f(x)'
+  alias: [lim, límite de una función]
+  temas: [calculo]
+  uso: '\lim_{x \to 0} \frac{\sin x}{x} = 1'
+  relacionados: ["Límite por la derecha", "Límite al infinito", "Límite de una sucesión"]
+  popular: 26
+- nombre: Límite por la derecha
+  codigo: '\lim_{x \to a^{+}} f(x)'
+  alias: [límite lateral]
+  temas: [calculo]
+  relacionados: ["Límite por la izquierda", "Límite"]
+- nombre: Límite por la izquierda
+  codigo: '\lim_{x \to a^{-}} f(x)'
+  alias: [límite lateral]
+  temas: [calculo]
+  relacionados: ["Límite por la derecha", "Límite"]
+- nombre: Límite al infinito
+  codigo: '\lim_{x \to \infty} f(x)'
+  alias: [límite infinito]
+  temas: [calculo]
+  uso: '\lim_{x \to \infty} \frac{1}{x} = 0'
+  relacionados: ["Límite", "Infinito"]
+- nombre: Límite de una sucesión
+  codigo: '\lim_{n \to \infty} a_n'
+  alias: [sucesión, convergencia]
+  temas: [calculo]
+  uso: '\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^{n} = e'
+  relacionados: ["Límite", "Límite superior"]
+- nombre: Supremo
+  codigo: '\sup A'
+  alias: [sup, cota superior mínima]
+  temas: [calculo, conjuntos]
+  relacionados: ["Ínfimo", "Máximo"]
+- nombre: Ínfimo
+  codigo: '\inf A'
+  alias: [inf, cota inferior máxima]
+  temas: [calculo, conjuntos]
+  relacionados: ["Supremo", "Mínimo"]
+- nombre: Límite superior
+  codigo: '\limsup_{n \to \infty} a_n'
+  alias: [limsup]
+  temas: [calculo]
+- nombre: Límite inferior
+  codigo: '\liminf_{n \to \infty} a_n'
+  alias: [liminf]
+  temas: [calculo]
+- nombre: Definición épsilon-delta
+  codigo: |-
+    \forall \varepsilon > 0 \; \exists \delta > 0 :
+    0 < \lvert x - a \rvert < \delta \implies \lvert f(x) - L \rvert < \varepsilon
+  alias: [epsilon delta, definición de límite]
+  temas: [calculo, logica]
+  bloque: true
+- nombre: Derivada (Lagrange)
+  codigo: "f'(x)"
+  alias: [prima, derivada, f prima]
+  temas: [calculo]
+  uso: '(x^2)'' = 2x'
+  relacionados: ["Derivada (Leibniz)", "Derivada de orden n", "Prima"]
+  nota: "Segunda derivada: `f''(x)`."
+- nombre: Derivada de orden n
+  codigo: 'f^{(n)}(x)'
+  alias: [derivada enésima, derivadas sucesivas]
+  temas: [calculo]
+- nombre: Derivada (Leibniz)
+  codigo: '\frac{dy}{dx}'
+  alias: [derivada, dy dx, notación de Leibniz]
+  temas: [calculo]
+  uso: '\frac{d}{dx} \sin x = \cos x'
+  relacionados: ["Derivada (Lagrange)", "Derivada parcial", "Derivada evaluada en un punto"]
+  nota: 'Hay quien escribe la d recta: `\frac{\mathrm{d}y}{\mathrm{d}x}`.'
+- nombre: Segunda derivada (Leibniz)
+  codigo: '\frac{d^{2}y}{dx^{2}}'
+  alias: [derivada de orden dos]
+  temas: [calculo]
+- nombre: Derivada evaluada en un punto
+  codigo: '\left. \frac{dy}{dx} \right|_{x = a}'
+  alias: [evaluada en, barra de evaluación]
+  temas: [calculo, delimitadores]
+- nombre: Derivada respecto del tiempo
+  codigo: '\dot{x}'
+  alias: [punto, notación de Newton]
+  temas: [calculo, decoraciones]
+- nombre: Derivada parcial
+  codigo: '\frac{\partial f}{\partial x}'
+  simbolo: ∂
+  alias: [parcial, partial]
+  temas: [calculo]
+  uso: '\frac{\partial}{\partial x} (x^2 y) = 2xy'
+  relacionados: ["Derivada parcial mixta", "Gradiente", "Derivada parcial (símbolo)"]
+- nombre: Derivada parcial mixta
+  codigo: '\frac{\partial^{2} f}{\partial x \, \partial y}'
+  alias: [parcial segunda, cruzada]
+  temas: [calculo]
+- nombre: Gradiente
+  codigo: '\nabla f'
+  simbolo: ∇
+  alias: [nabla, gradiente]
+  temas: [calculo, simbolos]
+  uso: '\nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right)'
+  relacionados: ["Derivada parcial"]
+- nombre: Incremento
+  codigo: '\Delta x'
+  alias: [delta, variación, cambio]
+  temas: [calculo]
+- nombre: Integral indefinida
+  codigo: '\int f(x) \, dx'
+  simbolo: ∫
+  alias: [antiderivada, primitiva, integral]
+  temas: [calculo]
+  uso: '\int x^2 \, dx = \frac{x^3}{3} + C'
+  relacionados: ["Integral definida", "Espacio pequeño"]
+  nota: '`\,` deja un espacio pequeño antes de `dx`, como en los libros.'
+- nombre: Integral definida
+  codigo: '\int_{a}^{b} f(x) \, dx'
+  alias: [integral con límites]
+  temas: [calculo]
+  uso: '\int_{0}^{1} x^2 \, dx = \frac{1}{3}'
+  relacionados: ["Integral indefinida", "Evaluación de una integral", "Integral doble"]
+- nombre: Evaluación de una integral
+  codigo: '\left. F(x) \right|_{a}^{b}'
+  alias: [regla de barrow, teorema fundamental, barra de evaluación]
+  temas: [calculo, delimitadores]
+  uso: '\int_{0}^{1} x^2 \, dx = \left. \frac{x^3}{3} \right|_{0}^{1} = \frac{1}{3}'
+  relacionados: ["Integral definida", "Delimitador invisible"]
+- nombre: Integral doble
+  codigo: '\iint_{D} f(x, y) \, dA'
+  simbolo: ∬
+  alias: [integral múltiple]
+  temas: [calculo]
+- nombre: Integral triple
+  codigo: '\iiint_{V} f(x, y, z) \, dV'
+  simbolo: ∭
+  alias: [integral múltiple]
+  temas: [calculo]
+- nombre: Integral de línea cerrada
+  codigo: '\oint_{C} \mathbf{F} \cdot d\mathbf{r}'
+  simbolo: ∮
+  alias: [circulación, curva cerrada]
+  temas: [calculo]
+- nombre: Sumatoria
+  codigo: '\sum_{i=1}^{n} a_i'
+  simbolo: ∑
+  alias: [suma, sigma, sum]
+  temas: [calculo, numeros]
+  uso: '\sum_{i=1}^{n} i = \frac{n(n+1)}{2}'
+  relacionados: ["Serie", "Productoria", "Suma con varias condiciones"]
+  popular: 25
+- nombre: Serie
+  codigo: '\sum_{n=0}^{\infty} a_n'
+  alias: [serie infinita]
+  temas: [calculo]
+  uso: '\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}'
+  relacionados: ["Sumatoria", "Serie de Taylor"]
+- nombre: Productoria
+  codigo: '\prod_{i=1}^{n} a_i'
+  simbolo: ∏
+  alias: [producto, pi]
+  temas: [calculo, numeros]
+- nombre: Serie de Taylor
+  codigo: '\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x - a)^{n}'
+  alias: [desarrollo en serie, maclaurin]
+  temas: [calculo]
+- nombre: Suma con varias condiciones
+  codigo: '\sum_{\substack{1 \leq i \leq n \\ i \neq j}} a_i'
+  alias: [substack, condiciones en el índice]
+  temas: [calculo]
+
+# ── Álgebra lineal ──────────────────────────────────────────────────────
+- nombre: Vector (flecha)
+  codigo: '\vec{v}'
+  alias: [vector, flecha]
+  temas: [algebra-lineal, decoraciones]
+  relacionados: ["Vector (negrita)", "Rayo"]
+- nombre: Vector (negrita)
+  codigo: '\mathbf{v}'
+  alias: [vector, negrita]
+  temas: [algebra-lineal, estilos]
+  relacionados: ["Vector (flecha)", "Negrita"]
+- nombre: Norma
+  codigo: '\lVert \mathbf{v} \rVert'
+  simbolo: ‖
+  alias: [norma de un vector, magnitud, longitud, módulo de un vector, doble barra]
+  temas: [algebra-lineal, delimitadores]
+  uso: '\lVert \mathbf{u} + \mathbf{v} \rVert \leq \lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert'
+  relacionados: ["Valor absoluto", "Producto interno", "Vector (negrita)"]
+  popular: 3
+  nota: 'Con `\|v\|` también funciona; `\lVert` y `\rVert` dan el espaciado correcto.'
+- nombre: Producto interno
+  codigo: '\langle \mathbf{u}, \mathbf{v} \rangle'
+  alias: [producto escalar, producto punto, ángulos]
+  temas: [algebra-lineal, delimitadores]
+  uso: '\lVert \mathbf{v} \rVert = \sqrt{\langle \mathbf{v}, \mathbf{v} \rangle}'
+  relacionados: ["Producto punto", "Norma", "Ángulos (corchetes angulares)"]
+- nombre: Producto punto
+  codigo: '\mathbf{u} \cdot \mathbf{v}'
+  alias: [producto escalar]
+  temas: [algebra-lineal]
+  relacionados: ["Producto interno", "Producto cruz"]
+- nombre: Producto cruz
+  codigo: '\mathbf{u} \times \mathbf{v}'
+  alias: [producto vectorial]
+  temas: [algebra-lineal]
+  relacionados: ["Producto punto", "Multiplicación (cruz)"]
+- nombre: Matriz con paréntesis
+  codigo: |-
+    \begin{pmatrix}
+      a & b \\
+      c & d
+    \end{pmatrix}
+  alias: [matriz, pmatrix]
+  temas: [algebra-lineal]
+  relacionados: ["Matriz con corchetes", "Determinante", "Matriz general m × n"]
+  bloque: true
+- nombre: Matriz con corchetes
+  codigo: |-
+    \begin{bmatrix}
+      a & b \\
+      c & d
+    \end{bmatrix}
+  alias: [matriz, bmatrix]
+  temas: [algebra-lineal]
+  relacionados: ["Matriz con paréntesis", "Matriz general m × n"]
+  bloque: true
+- nombre: Determinante
+  codigo: |-
+    \begin{vmatrix}
+      a & b \\
+      c & d
+    \end{vmatrix}
+  alias: [determinante, vmatrix, barras]
+  temas: [algebra-lineal]
+  relacionados: ["Determinante (función)", "Matriz con paréntesis"]
+  bloque: true
+- nombre: Matriz con llaves o dobles barras
+  codigo: |-
+    \begin{Bmatrix}
+      a & b \\
+      c & d
+    \end{Bmatrix}
+  alias: [Bmatrix, Vmatrix, matriz]
+  temas: [algebra-lineal]
+  bloque: true
+  nota: 'Con `Vmatrix` en lugar de `Bmatrix`, la matriz queda entre dobles barras.'
+- nombre: Matriz general m × n
+  codigo: |-
+    A =
+    \begin{pmatrix}
+      a_{11} & a_{12} & \cdots & a_{1n} \\
+      a_{21} & a_{22} & \cdots & a_{2n} \\
+      \vdots & \vdots & \ddots & \vdots \\
+      a_{m1} & a_{m2} & \cdots & a_{mn}
+    \end{pmatrix}
+  alias: [matriz, puntos suspensivos, cdots, vdots, ddots]
+  temas: [algebra-lineal]
+  relacionados: ["Puntos verticales", "Puntos diagonales", "Matriz con paréntesis"]
+  bloque: true
+- nombre: Matriz aumentada
+  codigo: |-
+    \left(
+    \begin{array}{cc|c}
+      1 & 2 & 5 \\
+      3 & 4 & 6
+    \end{array}
+    \right)
+  alias: [matriz ampliada, sistema, array, línea vertical]
+  temas: [algebra-lineal]
+  relacionados: ["Operación de filas", "Sistema de ecuaciones"]
+  bloque: true
+  nota: 'La barra en `{cc|c}` separa los coeficientes de los términos independientes.'
+- nombre: Operación de filas
+  codigo: '\xrightarrow{F_2 - 3F_1}'
+  alias: [reducción por filas, gauss, eliminación, flecha con texto]
+  temas: [algebra-lineal, flechas]
+  relacionados: ["Matriz aumentada", "Flecha con texto encima"]
+- nombre: Sistema de ecuaciones
+  codigo: |-
+    \begin{cases}
+      2x + 3y = 7 \\
+      x - y = 1
+    \end{cases}
+  alias: [sistema, ecuaciones simultáneas, llave, cases]
+  temas: [algebra-lineal, ecuaciones]
+  relacionados: ["Sistema de ecuaciones alineado", "Matriz aumentada", "Función definida por partes"]
+  popular: 17
+  bloque: true
+- nombre: Sistema de ecuaciones alineado
+  codigo: |-
+    \left\{
+    \begin{aligned}
+      2x + 3y &= 7 \\
+      x - y &= 1
+    \end{aligned}
+    \right.
+  alias: [sistema, alinear, aligned, llave]
+  temas: [algebra-lineal, ecuaciones]
+  relacionados: ["Sistema de ecuaciones", "Alineación dentro de una fórmula"]
+  bloque: true
+  nota: 'El `&` marca dónde se alinean las ecuaciones; `\right.` cierra sin dibujar nada.'
+- nombre: Transpuesta
+  codigo: 'A^{T}'
+  alias: [traspuesta, transpose]
+  temas: [algebra-lineal]
+  uso: '(AB)^{T} = B^{T} A^{T}'
+  relacionados: ["Matriz inversa"]
+  nota: 'También se escribe `A^{\top}` o `A^{t}`.'
+- nombre: Matriz inversa
+  codigo: 'A^{-1}'
+  alias: [inversa]
+  temas: [algebra-lineal]
+  uso: 'A A^{-1} = I_{n}'
+  relacionados: ["Transpuesta", "Matriz identidad"]
+- nombre: Determinante (función)
+  codigo: '\det(A)'
+  alias: [det]
+  temas: [algebra-lineal]
+  uso: '\det(AB) = \det(A) \det(B)'
+  relacionados: ["Determinante"]
+- nombre: Traza
+  codigo: '\operatorname{tr}(A)'
+  alias: [trace]
+  temas: [algebra-lineal]
+- nombre: Rango de una matriz
+  codigo: '\operatorname{rango}(A)'
+  alias: [rank, rg]
+  temas: [algebra-lineal]
+- nombre: Matriz identidad
+  codigo: 'I_{n}'
+  alias: [identidad]
+  temas: [algebra-lineal]
+- nombre: Dimensión
+  codigo: '\dim V'
+  alias: [dim]
+  temas: [algebra-lineal]
+- nombre: Núcleo
+  codigo: '\ker T'
+  alias: [kernel, espacio nulo]
+  temas: [algebra-lineal, estructuras]
+- nombre: Espacio generado
+  codigo: '\operatorname{gen}\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}'
+  alias: [span, generado, combinaciones lineales]
+  temas: [algebra-lineal]
+- nombre: Suma directa
+  codigo: 'U \oplus W'
+  simbolo: ⊕
+  alias: [oplus]
+  temas: [algebra-lineal, estructuras]
+- nombre: Producto tensorial
+  codigo: 'U \otimes W'
+  simbolo: ⊗
+  alias: [otimes, tensor]
+  temas: [algebra-lineal, estructuras]
+
+# ── Geometría ───────────────────────────────────────────────────────────
+- nombre: Segmento
+  codigo: '\overline{AB}'
+  alias: [segmento de recta, barra encima]
+  temas: [geometria, decoraciones]
+  relacionados: ["Recta", "Rayo", "Barra larga"]
+  nota: 'Las letras de los puntos van en cursiva, como en el resto de la fórmula. El viejo `\rm` está obsoleto; si quieres letras rectas, usa `\mathrm{AB}`.'
+- nombre: Recta
+  codigo: '\overleftrightarrow{AB}'
+  alias: [recta por dos puntos, línea]
+  temas: [geometria, decoraciones]
+  relacionados: ["Segmento", "Rayo"]
+- nombre: Rayo
+  codigo: '\overrightarrow{AB}'
+  alias: [semirrecta, vector de A a B]
+  temas: [geometria, decoraciones, algebra-lineal]
+  relacionados: ["Segmento", "Recta", "Vector (flecha)"]
+- nombre: Arco
+  codigo: '\overset{\frown}{AB}'
+  simbolo: ⌒
+  alias: [arco de circunferencia, frown]
+  temas: [geometria, decoraciones]
+- nombre: Ángulo
+  codigo: '\angle ABC'
+  simbolo: ∠
+  alias: [angulo, angle]
+  temas: [geometria]
+  uso: 'm\angle ABC = 90^{\circ}'
+  relacionados: ["Medida de un ángulo", "Ángulo medido", "Grados"]
+- nombre: Medida de un ángulo
+  codigo: 'm\angle ABC'
+  alias: [medida angular]
+  temas: [geometria]
+  nota: 'Otros textos usan `\measuredangle ABC`.'
+- nombre: Ángulo medido
+  codigo: '\measuredangle ABC'
+  simbolo: ∡
+  alias: [measuredangle]
+  temas: [geometria]
+- nombre: Grados
+  codigo: '45^{\circ}'
+  simbolo: °
+  alias: [grado, ángulo en grados, circ]
+  temas: [geometria, trigonometria]
+  uso: '\sin 30^{\circ} = \frac{1}{2}'
+  relacionados: ["Ángulo", "Círculo pequeño"]
+  nota: 'Con el paquete gensymb también puedes escribir `45\degree`.'
+- nombre: Triángulo
+  codigo: '\triangle ABC'
+  simbolo: △
+  alias: [triangle]
+  temas: [geometria]
+  relacionados: ["Congruente", "Semejante"]
+- nombre: Cuadrilátero
+  codigo: '\square ABCD'
+  simbolo: □
+  alias: [cuadrado, square]
+  temas: [geometria]
+- nombre: Paralelo a
+  codigo: '\parallel'
+  ejemplo: 'r \parallel s'
+  simbolo: ∥
+  alias: [paralelas, parallel]
+  temas: [geometria, relaciones]
+  relacionados: ["Perpendicular a", "No paralelo a"]
+- nombre: No paralelo a
+  codigo: '\nparallel'
+  ejemplo: 'r \nparallel s'
+  simbolo: ∦
+  temas: [geometria, relaciones]
+- nombre: Perpendicular a
+  codigo: '\perp'
+  ejemplo: 'r \perp s'
+  simbolo: ⊥
+  alias: [perpendiculares, ortogonal, perp]
+  temas: [geometria, relaciones, algebra-lineal]
+  relacionados: ["Paralelo a", "Falso (contradicción)"]
+- nombre: No perpendicular a
+  codigo: '\not\perp'
+  ejemplo: 'r \not\perp s'
+  temas: [geometria, relaciones]
+- nombre: Punto en el plano
+  codigo: 'P(x, y)'
+  alias: [coordenadas, par ordenado]
+  temas: [geometria]
+- nombre: Distancia entre puntos
+  codigo: 'd(P, Q)'
+  alias: [distancia]
+  temas: [geometria]
+- nombre: Pi
+  codigo: '\pi'
+  simbolo: π
+  alias: [número pi, pi]
+  temas: [geometria, letras, trigonometria]
+
+# ── Trigonometría ───────────────────────────────────────────────────────
+- nombre: Seno
+  codigo: '\sin x'
+  alias: [sin, sen]
+  temas: [trigonometria]
+  uso: '\sin^{2} x + \cos^{2} x = 1'
+  relacionados: ["Seno (en español)", "Potencia de una función trigonométrica", "Arcoseno"]
+  nota: 'Para escribir «sen», como en español, usa `\operatorname{sen} x`.'
+- nombre: Seno (en español)
+  codigo: '\operatorname{sen} x'
+  alias: [sen, seno]
+  temas: [trigonometria]
+  relacionados: ["Seno", "Operador con nombre propio"]
+  nota: 'Con `\usepackage[spanish]{babel}` también existe `\sen`.'
+- nombre: Coseno
+  codigo: '\cos x'
+  alias: [cos]
+  temas: [trigonometria]
+- nombre: Tangente
+  codigo: '\tan x'
+  alias: [tan, tg]
+  temas: [trigonometria]
+- nombre: Cotangente
+  codigo: '\cot x'
+  alias: [cot, cotg]
+  temas: [trigonometria]
+- nombre: Secante
+  codigo: '\sec x'
+  alias: [sec]
+  temas: [trigonometria]
+- nombre: Cosecante
+  codigo: '\csc x'
+  alias: [csc, cosec]
+  temas: [trigonometria]
+  nota: 'Para escribir «cosec» usa `\operatorname{cosec} x`.'
+- nombre: Potencia de una función trigonométrica
+  codigo: '\sin^{2} x'
+  alias: [seno al cuadrado, identidad pitagórica]
+  temas: [trigonometria]
+- nombre: Arcoseno
+  codigo: '\arcsin x'
+  alias: [arcsin, seno inverso, arcsen]
+  temas: [trigonometria]
+  relacionados: ["Seno", "Arcocoseno", "Arcotangente"]
+  nota: 'En español: `\operatorname{arcsen} x`. También se escribe `\sin^{-1} x`.'
+- nombre: Arcocoseno
+  codigo: '\arccos x'
+  alias: [arccos, coseno inverso]
+  temas: [trigonometria]
+- nombre: Arcotangente
+  codigo: '\arctan x'
+  alias: [arctan, tangente inversa]
+  temas: [trigonometria]
+- nombre: Seno hiperbólico
+  codigo: '\sinh x'
+  alias: [sinh, senh]
+  temas: [trigonometria]
+- nombre: Coseno hiperbólico
+  codigo: '\cosh x'
+  alias: [cosh]
+  temas: [trigonometria]
+- nombre: Tangente hiperbólica
+  codigo: '\tanh x'
+  alias: [tanh]
+  temas: [trigonometria]
+- nombre: Cotangente hiperbólica
+  codigo: '\coth x'
+  alias: [coth]
+  temas: [trigonometria]
+
+# ── Probabilidad y estadística ──────────────────────────────────────────
+- nombre: Probabilidad
+  codigo: 'P(A)'
+  alias: [probabilidad de un evento]
+  temas: [probabilidad]
+- nombre: Probabilidad condicional
+  codigo: 'P(A \mid B)'
+  alias: [condicional, dado que]
+  temas: [probabilidad]
+  uso: 'P(A \mid B) = \frac{P(A \cap B)}{P(B)}'
+  relacionados: ["Probabilidad", "Divide a"]
+  nota: 'Usa `\mid` para la barra: deja el espacio correcto a cada lado.'
+- nombre: Espacio muestral
+  codigo: '\Omega'
+  simbolo: Ω
+  alias: [omega, espacio de resultados]
+  temas: [probabilidad, letras]
+- nombre: Combinaciones
+  codigo: '\binom{n}{k}'
+  alias: [coeficiente binomial, número combinatorio, binomio, n sobre k, combinatoria]
+  temas: [probabilidad, numeros]
+  uso: '\binom{5}{2} = 10'
+  relacionados: ["Fórmula de las combinaciones", "Permutaciones", "Factorial"]
+- nombre: Fórmula de las combinaciones
+  codigo: '\binom{n}{k} = \frac{n!}{k! \, (n - k)!}'
+  alias: [combinatoria]
+  temas: [probabilidad]
+- nombre: Permutaciones
+  codigo: 'P(n, k) = \frac{n!}{(n - k)!}'
+  alias: [variaciones, ordenaciones, combinatoria]
+  temas: [probabilidad]
+  relacionados: ["Combinaciones", "Factorial"]
+- nombre: Media muestral
+  codigo: '\bar{x}'
+  alias: [promedio, media, x barra]
+  temas: [probabilidad, decoraciones]
+  relacionados: ["Fórmula de la media", "Media poblacional", "Barra corta"]
+- nombre: Fórmula de la media
+  codigo: '\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i'
+  alias: [promedio]
+  temas: [probabilidad]
+- nombre: Media poblacional
+  codigo: '\mu'
+  simbolo: μ
+  alias: [mu, media]
+  temas: [probabilidad, letras]
+- nombre: Desviación estándar
+  codigo: '\sigma'
+  simbolo: σ
+  alias: [sigma, desviación típica]
+  temas: [probabilidad, letras]
+- nombre: Varianza
+  codigo: '\operatorname{Var}(X)'
+  alias: [var, sigma cuadrado]
+  temas: [probabilidad]
+  uso: '\operatorname{Var}(X) = \operatorname{E}[X^{2}] - (\operatorname{E}[X])^{2}'
+  relacionados: ["Esperanza", "Desviación estándar", "Covarianza"]
+  nota: 'También se escribe `\sigma^{2}`.'
+- nombre: Esperanza
+  codigo: '\operatorname{E}[X]'
+  alias: [valor esperado, esperanza matemática, media]
+  temas: [probabilidad]
+  relacionados: ["Varianza", "Media poblacional"]
+  nota: 'Otros textos usan `\mathbb{E}[X]`.'
+- nombre: Covarianza
+  codigo: '\operatorname{Cov}(X, Y)'
+  alias: [cov]
+  temas: [probabilidad]
+- nombre: Se distribuye como
+  codigo: 'X \sim N(\mu, \sigma^{2})'
+  alias: [distribución normal, distribución, sigue una distribución]
+  temas: [probabilidad]
+  relacionados: ["Distribución binomial", "Densidad normal", "Semejante"]
+- nombre: Distribución binomial
+  codigo: 'X \sim B(n, p)'
+  alias: [binomial]
+  temas: [probabilidad]
+- nombre: Densidad normal
+  codigo: 'f(x) = \frac{1}{\sigma \sqrt{2\pi}} \, e^{-\frac{(x - \mu)^{2}}{2\sigma^{2}}}'
+  alias: [campana de gauss, distribución normal]
+  temas: [probabilidad]
+- nombre: Puntuación z
+  codigo: 'z = \frac{x - \mu}{\sigma}'
+  alias: [tipificación, estandarización, valor z]
+  temas: [probabilidad]
+- nombre: Estimador
+  codigo: '\hat{p}'
+  alias: [p sombrero, gorro, estimación]
+  temas: [probabilidad, decoraciones]
+- nombre: Hipótesis nula y alternativa
+  codigo: 'H_0 \colon \mu = \mu_0 \quad H_1 \colon \mu \neq \mu_0'
+  alias: [prueba de hipótesis, contraste]
+  temas: [probabilidad]
+- nombre: Chi cuadrado
+  codigo: '\chi^{2}'
+  alias: [ji cuadrado, chi]
+  temas: [probabilidad, letras]
+
+# ── Estructuras algebraicas ─────────────────────────────────────────────
+- nombre: Grupo con su operación
+  codigo: '(G, \ast)'
+  alias: [grupo, operación binaria, asterisco]
+  temas: [estructuras]
+- nombre: Subgrupo
+  codigo: 'H \leq G'
+  alias: [subgrupo]
+  temas: [estructuras]
+- nombre: Subgrupo normal
+  codigo: 'N \trianglelefteq G'
+  simbolo: ⊴
+  alias: [normal, triangleleft]
+  temas: [estructuras]
+- nombre: Grupo cociente
+  codigo: 'G / N'
+  alias: [cociente]
+  temas: [estructuras]
+- nombre: Subgrupo generado
+  codigo: '\langle g \rangle'
+  alias: [generador, cíclico]
+  temas: [estructuras, delimitadores]
+- nombre: Índice de un subgrupo
+  codigo: '[G : H]'
+  alias: [índice]
+  temas: [estructuras]
+- nombre: Enteros módulo n
+  codigo: '\mathbb{Z}_{n}'
+  alias: [clases de residuos, modular]
+  temas: [estructuras, numeros]
+  nota: 'También se escribe `\mathbb{Z}/n\mathbb{Z}`.'
+- nombre: Isomorfismo
+  codigo: 'G \cong H'
+  alias: [isomorfo, isomorfos]
+  temas: [estructuras]
+- nombre: Imagen de un homomorfismo
+  codigo: '\operatorname{Im} \varphi'
+  alias: [imagen]
+  temas: [estructuras, algebra-lineal]
+- nombre: Grupo simétrico
+  codigo: 'S_{n}'
+  alias: [permutaciones]
+  temas: [estructuras]
+- nombre: Automorfismos
+  codigo: '\operatorname{Aut}(G)'
+  alias: [aut]
+  temas: [estructuras]
+- nombre: Clase lateral
+  codigo: 'aH'
+  alias: [coset, clase lateral izquierda]
+  temas: [estructuras]
+
+# ── Letras griegas y hebreas ────────────────────────────────────────────
+- {nombre: Alfa, codigo: '\alpha', simbolo: α, alias: [alpha], temas: [letras]}
+- {nombre: Beta, codigo: '\beta', simbolo: β, temas: [letras]}
+- {nombre: Gamma, codigo: '\gamma', simbolo: γ, temas: [letras]}
+- {nombre: Gamma mayúscula, codigo: '\Gamma', simbolo: Γ, temas: [letras]}
+- {nombre: Delta, codigo: '\delta', simbolo: δ, alias: [vardelta], temas: [letras], nota: 'No existe `\vardelta`. La delta mayúscula es `\Delta`.', relacionados: ["Delta mayúscula", "Incremento"]}
+- {nombre: Delta mayúscula, codigo: '\Delta', simbolo: Δ, alias: [incremento], temas: [letras]}
+- {nombre: Épsilon, codigo: '\epsilon', simbolo: ϵ, alias: [epsilon], temas: [letras], nota: 'En análisis se usa casi siempre la variante `\varepsilon`.', relacionados: ["Épsilon (variante)"]}
+- {nombre: Épsilon (variante), codigo: '\varepsilon', simbolo: ε, alias: [epsilon, varepsilon], temas: [letras], uso: '\forall \varepsilon > 0', relacionados: ["Épsilon", "Definición épsilon-delta"]}
+- {nombre: Zeta, codigo: '\zeta', simbolo: ζ, temas: [letras]}
+- {nombre: Eta, codigo: '\eta', simbolo: η, temas: [letras]}
+- {nombre: Theta, codigo: '\theta', simbolo: θ, alias: [teta, ángulo], temas: [letras, trigonometria], relacionados: ["Theta (variante)", "Theta mayúscula"]}
+- {nombre: Theta (variante), codigo: '\vartheta', simbolo: ϑ, alias: [teta], temas: [letras]}
+- {nombre: Theta mayúscula, codigo: '\Theta', simbolo: Θ, alias: [teta], temas: [letras]}
+- {nombre: Iota, codigo: '\iota', simbolo: ι, temas: [letras]}
+- {nombre: Kappa, codigo: '\kappa', simbolo: κ, alias: [cappa], temas: [letras]}
+- {nombre: Lambda, codigo: '\lambda', simbolo: λ, alias: [valor propio, eigenvalor], temas: [letras, algebra-lineal]}
+- {nombre: Lambda mayúscula, codigo: '\Lambda', simbolo: Λ, temas: [letras]}
+- {nombre: Mu, codigo: '\mu', ejemplo: '\mu', simbolo: μ, alias: [mi, my], temas: [letras]}
+- {nombre: Nu, codigo: '\nu', simbolo: ν, alias: [ni, ny], temas: [letras]}
+- {nombre: Xi, codigo: '\xi', simbolo: ξ, alias: [csi], temas: [letras]}
+- {nombre: Xi mayúscula, codigo: '\Xi', simbolo: Ξ, temas: [letras]}
+- {nombre: Ómicron, codigo: 'o', simbolo: ο, alias: [omicron], temas: [letras], nota: 'En LaTeX no existe `\omicron` (MathJax sí lo acepta): se escribe como la letra latina o.', relacionados: ["Letras griegas iguales a las latinas"]}
+- {nombre: Pi mayúscula, codigo: '\Pi', simbolo: Π, temas: [letras]}
+- {nombre: Pi (variante), codigo: '\varpi', simbolo: ϖ, temas: [letras]}
+- {nombre: Rho, codigo: '\rho', simbolo: ρ, alias: [ro, correlación], temas: [letras, probabilidad]}
+- {nombre: Rho (variante), codigo: '\varrho', simbolo: ϱ, alias: [ro], temas: [letras]}
+- {nombre: Sigma, codigo: '\sigma', ejemplo: '\sigma', simbolo: σ, temas: [letras]}
+- {nombre: Sigma final, codigo: '\varsigma', simbolo: ς, temas: [letras]}
+- {nombre: Sigma mayúscula, codigo: '\Sigma', simbolo: Σ, alias: [suma], temas: [letras], nota: 'Para una suma con límites usa `\sum`, que se ajusta al tamaño.', relacionados: ["Sumatoria", "Sigma"]}
+- {nombre: Tau, codigo: '\tau', simbolo: τ, temas: [letras]}
+- {nombre: Ípsilon, codigo: '\upsilon', simbolo: υ, alias: [upsilon], temas: [letras]}
+- {nombre: Ípsilon mayúscula, codigo: '\Upsilon', simbolo: Υ, alias: [upsilon], temas: [letras]}
+- {nombre: Phi, codigo: '\phi', simbolo: ϕ, alias: [fi], temas: [letras], relacionados: ["Phi (variante)", "Phi mayúscula"]}
+- {nombre: Phi (variante), codigo: '\varphi', simbolo: φ, alias: [fi, varphi, phi de euler], temas: [letras], relacionados: ["Phi", "Phi mayúscula"]}
+- {nombre: Phi mayúscula, codigo: '\Phi', simbolo: Φ, alias: [fi], temas: [letras]}
+- {nombre: Chi, codigo: '\chi', simbolo: χ, alias: [ji], temas: [letras]}
+- {nombre: Psi, codigo: '\psi', simbolo: ψ, temas: [letras]}
+- {nombre: Psi mayúscula, codigo: '\Psi', simbolo: Ψ, temas: [letras]}
+- {nombre: Omega, codigo: '\omega', simbolo: ω, temas: [letras]}
+- {nombre: Omega mayúscula, codigo: '\Omega', ejemplo: '\Omega', simbolo: Ω, temas: [letras]}
+- nombre: Letras griegas iguales a las latinas
+  codigo: 'A, B, E, Z, H, I, K, M, N, O, P, T, X'
+  alias: [alfa mayúscula, beta mayúscula, épsilon mayúscula, mayúsculas griegas]
+  temas: [letras]
+  nota: 'Las mayúsculas alfa, beta, épsilon, zeta, eta, iota, kappa, mu, nu, ómicron, rho, tau y chi se escriben como las latinas: no existe `\Alpha`.'
+- {nombre: Álef, codigo: '\aleph', simbolo: ℵ, alias: [aleph, hebreo], temas: [letras]}
+- {nombre: Bet, codigo: '\beth', simbolo: ℶ, alias: [beth, hebreo], temas: [letras]}
+- {nombre: Guímel, codigo: '\gimel', simbolo: ℷ, alias: [gimel, hebreo], temas: [letras]}
+- {nombre: Dálet, codigo: '\daleth', simbolo: ℸ, alias: [daleth, hebreo], temas: [letras]}
+
+# ── Estilos de letra ────────────────────────────────────────────────────
+- nombre: Texto normal en una fórmula
+  codigo: '\text{si } x > 0'
+  alias: [texto, palabras, text, mbox]
+  temas: [estilos, ecuaciones]
+  uso: 'f(x) = 0 \quad \text{si y solo si} \quad x = 1'
+  relacionados: ["Letra recta", "Operador con nombre propio"]
+  nota: 'Deja los espacios dentro de las llaves: fuera del texto, LaTeX los ignora. Reemplaza al antiguo `\mbox`.'
+- nombre: Pizarra (doble trazo)
+  codigo: '\mathbb{R}'
+  ejemplo: '\mathbb{N\,Z\,Q\,R\,C}'
+  alias: [blackboard bold, mathbb, conjuntos numéricos]
+  temas: [estilos]
+  relacionados: ["Números reales", "Caligráfica"]
+  nota: 'Solo funciona con mayúsculas.'
+- nombre: Caligráfica
+  codigo: '\mathcal{A}'
+  ejemplo: '\mathcal{A\,B\,F\,P}'
+  alias: [mathcal, cursiva elegante]
+  temas: [estilos]
+  nota: 'Solo funciona con mayúsculas.'
+- nombre: Script
+  codigo: '\mathscr{A}'
+  ejemplo: '\mathscr{A\,B\,F\,P}'
+  alias: [mathscr, manuscrita, caligráfica]
+  temas: [estilos]
+  paquete: mathrsfs
+- nombre: Fraktur
+  codigo: '\mathfrak{g}'
+  ejemplo: '\mathfrak{A\,B\,g\,h}'
+  alias: [mathfrak, gótica]
+  temas: [estilos]
+- nombre: Negrita
+  codigo: '\mathbf{v}'
+  ejemplo: '\mathbf{v} = (1, 2)'
+  alias: [bold, mathbf]
+  temas: [estilos]
+  relacionados: ["Negrita (también griegas)", "Vector (negrita)"]
+  nota: 'No sirve para letras griegas: para ellas usa `\boldsymbol{\alpha}`.'
+- nombre: Negrita (también griegas)
+  codigo: '\boldsymbol{\alpha}'
+  alias: [boldsymbol, negrita griega, bm]
+  temas: [estilos]
+- nombre: Letra recta
+  codigo: '\mathrm{d}x'
+  alias: [roman, recta, mathrm, rm]
+  temas: [estilos]
+  relacionados: ["Texto normal en una fórmula", "Operador con nombre propio"]
+  nota: 'Reemplaza al antiguo `\rm`, que está obsoleto.'
+- nombre: Cursiva
+  codigo: '\mathit{velocidad}'
+  ejemplo: '\mathit{ab}'
+  alias: [itálica, mathit]
+  temas: [estilos]
+- nombre: Sin serifa
+  codigo: '\mathsf{A}'
+  alias: [sans serif, mathsf]
+  temas: [estilos]
+- nombre: Máquina de escribir
+  codigo: '\mathtt{x}'
+  alias: [monoespaciada, mathtt, typewriter]
+  temas: [estilos]
+
+# ── Acentos y decoraciones ──────────────────────────────────────────────
+- {nombre: Gorro, codigo: '\hat{a}', alias: [sombrero, circunflejo, hat], temas: [decoraciones], relacionados: ["Gorro ancho", "Estimador"]}
+- {nombre: Gorro ancho, codigo: '\widehat{ABC}', alias: [widehat, ángulo], temas: [decoraciones]}
+- {nombre: Barra corta, codigo: '\bar{a}', alias: [bar, conjugado, media], temas: [decoraciones], nota: 'Para expresiones de más de una letra usa `\overline`.', relacionados: ["Barra larga", "Media muestral"]}
+- {nombre: Barra larga, codigo: '\overline{a + b}', alias: [overline, conjugado, segmento], temas: [decoraciones], relacionados: ["Barra corta", "Segmento", "Conjugado complejo"]}
+- {nombre: Subrayado, codigo: '\underline{a + b}', alias: [underline], temas: [decoraciones]}
+- {nombre: Tilde, codigo: '\tilde{a}', alias: [virgulilla, tilde], temas: [decoraciones]}
+- {nombre: Tilde ancha, codigo: '\widetilde{AB}', alias: [widetilde], temas: [decoraciones]}
+- {nombre: Punto encima, codigo: '\dot{a}', alias: [dot, derivada], temas: [decoraciones]}
+- {nombre: Dos puntos encima, codigo: '\ddot{a}', alias: [ddot, segunda derivada], temas: [decoraciones]}
+- {nombre: Prima, codigo: "a'", alias: [apóstrofo, prime, derivada], temas: [decoraciones]}
+- nombre: Llave superior
+  codigo: '\overbrace{a + \cdots + a}^{n \text{ veces}}'
+  alias: [overbrace, llave arriba]
+  temas: [decoraciones]
+  relacionados: ["Llave inferior"]
+- nombre: Llave inferior
+  codigo: '\underbrace{a + \cdots + a}_{n \text{ veces}}'
+  alias: [underbrace, llave abajo]
+  temas: [decoraciones]
+  uso: '\underbrace{1 + 1 + \cdots + 1}_{n} = n'
+  relacionados: ["Llave superior"]
+- nombre: Símbolo encima de otro
+  codigo: '\overset{!}{=}'
+  alias: [overset, stackrel]
+  temas: [decoraciones]
+- nombre: Símbolo debajo de otro
+  codigo: '\underset{x \to 0}{\sim}'
+  alias: [underset]
+  temas: [decoraciones]
+- nombre: Tachado
+  codigo: '\cancel{x}'
+  ejemplo: '\frac{\cancel{x} \, y}{\cancel{x}}'
+  alias: [cancelar, simplificar, cancel]
+  temas: [decoraciones]
+  relacionados: ["Recuadro"]
+  paquete: cancel
+  nota: 'Útil para mostrar una simplificación.'
+- nombre: Recuadro
+  codigo: '\boxed{x = 2}'
+  alias: [resultado, caja, enmarcar, boxed]
+  temas: [decoraciones, ecuaciones]
+
+# ── Flechas ─────────────────────────────────────────────────────────────
+- {nombre: Flecha a la izquierda, codigo: '\leftarrow', simbolo: ←, alias: [gets], temas: [flechas]}
+- {nombre: Flecha doble a la derecha, codigo: '\Rightarrow', simbolo: ⇒, alias: [implica, entonces], temas: [flechas, logica]}
+- {nombre: Flecha doble a la izquierda, codigo: '\Leftarrow', simbolo: ⇐, temas: [flechas]}
+- {nombre: Flecha doble en ambos sentidos, codigo: '\Leftrightarrow', simbolo: ⇔, alias: [equivalente, si y solo si], temas: [flechas, logica]}
+- {nombre: Flecha larga a la derecha, codigo: '\longrightarrow', simbolo: ⟶, alias: [tiende a], temas: [flechas]}
+- {nombre: Flecha larga a la izquierda, codigo: '\longleftarrow', simbolo: ⟵, temas: [flechas]}
+- {nombre: Flecha larga en ambos sentidos, codigo: '\longleftrightarrow', simbolo: ⟷, temas: [flechas]}
+- {nombre: Flecha larga de asignación, codigo: '\longmapsto', simbolo: ⟼, alias: [mapsto], temas: [flechas]}
+- {nombre: Flecha arriba, codigo: '\uparrow', simbolo: ↑, alias: [crece], temas: [flechas]}
+- {nombre: Flecha abajo, codigo: '\downarrow', simbolo: ↓, alias: [decrece], temas: [flechas]}
+- {nombre: Flecha arriba y abajo, codigo: '\updownarrow', simbolo: ↕, temas: [flechas]}
+- {nombre: Flecha doble arriba, codigo: '\Uparrow', simbolo: ⇑, temas: [flechas]}
+- {nombre: Flecha doble abajo, codigo: '\Downarrow', simbolo: ⇓, temas: [flechas]}
+- {nombre: Flecha noreste, codigo: '\nearrow', simbolo: ↗, alias: [diagonal, crece], temas: [flechas]}
+- {nombre: Flecha sureste, codigo: '\searrow', simbolo: ↘, alias: [diagonal, decrece], temas: [flechas]}
+- {nombre: Flecha suroeste, codigo: '\swarrow', simbolo: ↙, alias: [diagonal], temas: [flechas]}
+- {nombre: Flecha noroeste, codigo: '\nwarrow', simbolo: ↖, alias: [diagonal], temas: [flechas]}
+- {nombre: Flecha con gancho, codigo: '\hookrightarrow', simbolo: ↪, alias: [inclusión, inyección, hook], temas: [flechas]}
+- {nombre: Arpón, codigo: '\rightharpoonup', simbolo: ⇀, alias: [harpoon, convergencia débil], temas: [flechas]}
+- {nombre: Reacción reversible, codigo: '\rightleftharpoons', simbolo: ⇌, alias: [equilibrio, arpones], temas: [flechas]}
+- {nombre: Flecha con texto encima, codigo: '\xrightarrow{\text{texto}}', alias: [xrightarrow, flecha etiquetada], temas: [flechas]}
+- {nombre: Flecha con texto a la izquierda, codigo: '\xleftarrow{\text{texto}}', alias: [xleftarrow], temas: [flechas]}
+
+# ── Paréntesis y delimitadores ──────────────────────────────────────────
+- nombre: Llaves
+  codigo: '\{ \}'
+  ejemplo: '\{ a, b \}'
+  alias: [llave, corchetes, curly braces]
+  temas: [delimitadores]
+  relacionados: ["Llaves ajustadas", "Conjunto por extensión"]
+  nota: 'Sin la barra invertida, LaTeX usa las llaves para agrupar y no las dibuja.'
+- nombre: Ángulos (corchetes angulares)
+  codigo: '\langle \rangle'
+  ejemplo: '\langle a, b \rangle'
+  simbolo: ⟨⟩
+  alias: [langle, rangle, brackets angulares]
+  temas: [delimitadores]
+  nota: 'No uses `<` y `>`: son signos de desigualdad y quedan con otro espaciado.'
+- nombre: Paréntesis ajustados
+  codigo: '\left( \right)'
+  ejemplo: '\left( \frac{a}{b} \right)'
+  alias: [left right, paréntesis grandes, tamaño automático]
+  temas: [delimitadores]
+  uso: '\left( 1 + \frac{1}{n} \right)^{n}'
+  relacionados: ["Tamaños manuales", "Corchetes ajustados", "Delimitador invisible"]
+  nota: '`\left` y `\right` ajustan el tamaño al contenido y siempre van en pareja.'
+- nombre: Corchetes ajustados
+  codigo: '\left[ \right]'
+  ejemplo: '\left[ \frac{a}{b} \right]'
+  alias: [left right, corchetes grandes]
+  temas: [delimitadores]
+- nombre: Llaves ajustadas
+  codigo: '\left\{ \right\}'
+  ejemplo: '\left\{ \frac{a}{b} \right\}'
+  alias: [left right, llaves grandes]
+  temas: [delimitadores]
+- nombre: Tamaños manuales
+  codigo: '\bigl( \Bigl( \biggl( \Biggl('
+  ejemplo: '\Biggl( \biggl( \Bigl( \bigl( x \bigr) \Bigr) \biggr) \Biggr)'
+  alias: [big, Big, bigg, Bigg, tamaño de paréntesis]
+  temas: [delimitadores]
+  nota: 'Cada uno es más grande que el anterior. Cierra con `\bigr)`, `\Bigr)`, etc.'
+- nombre: Delimitador invisible
+  codigo: '\left. \right|'
+  ejemplo: '\left. \frac{x^2}{2} \right|_{0}^{1}'
+  alias: [punto, evaluación]
+  temas: [delimitadores]
+  relacionados: ["Evaluación de una integral", "Paréntesis ajustados"]
+  nota: '`\left.` no dibuja nada, pero hace pareja con el `\right` del otro lado.'
+
+# ── Espacios y puntos ───────────────────────────────────────────────────
+- {nombre: Puntos suspensivos bajos, codigo: '\ldots', ejemplo: 'a_1, a_2, \ldots, a_n', simbolo: …, alias: [puntos, etcétera, dots], temas: [espacios], relacionados: ["Puntos suspensivos centrados", "Puntos automáticos", "Puntos verticales"]}
+- {nombre: Puntos suspensivos centrados, codigo: '\cdots', ejemplo: 'a_1 + a_2 + \cdots + a_n', simbolo: ⋯, alias: [puntos, dots], temas: [espacios], nota: 'Entre operaciones (+, ·, =) usa `\cdots`; entre comas, `\ldots`.', relacionados: ["Puntos suspensivos bajos", "Puntos automáticos"]}
+- {nombre: Puntos verticales, codigo: '\vdots', simbolo: ⋮, alias: [puntos, matriz], temas: [espacios, algebra-lineal]}
+- {nombre: Puntos diagonales, codigo: '\ddots', simbolo: ⋱, alias: [puntos, matriz], temas: [espacios, algebra-lineal]}
+- {nombre: Puntos automáticos, codigo: '\dots', ejemplo: 'x_1, \dots, x_n', alias: [puntos], temas: [espacios], nota: 'Elige solo entre bajos y centrados según lo que sigue.'}
+- {nombre: Espacio pequeño, codigo: '\,', ejemplo: 'a \, b', alias: [espacio delgado, thin space], temas: [espacios], uso: '\int f(x) \, dx', relacionados: ["Espacio mediano", "Espacio grande", "Espacio negativo"]}
+- {nombre: Espacio mediano, codigo: '\:', ejemplo: 'a \: b', alias: [medium space], temas: [espacios]}
+- {nombre: Espacio grande, codigo: '\;', ejemplo: 'a \; b', alias: [thick space], temas: [espacios]}
+- {nombre: Espacio cuádruple, codigo: '\quad', ejemplo: 'a \quad b', alias: [quad, espacio largo], temas: [espacios], uso: 'x = 1 \quad \text{o} \quad x = -1', relacionados: ["Espacio doble cuádruple", "Espacio pequeño"]}
+- {nombre: Espacio doble cuádruple, codigo: '\qquad', ejemplo: 'a \qquad b', alias: [qquad], temas: [espacios]}
+- {nombre: Espacio negativo, codigo: '\!', ejemplo: 'a \! b', alias: [quitar espacio, juntar], temas: [espacios]}
+
+# ── Ecuaciones y alineación ─────────────────────────────────────────────
+- nombre: Ecuación numerada
+  codigo: |-
+    \begin{equation}
+      E = mc^2
+    \end{equation}
+  alias: [equation, numeración]
+  temas: [ecuaciones]
+  relacionados: ["Ecuación sin número", "Etiqueta y referencia", "Ecuaciones alineadas"]
+  bloque: true
+  nota: 'Va en el texto del documento, no dentro de `$...$` ni de `\[...\]`.'
+- nombre: Ecuación sin número
+  codigo: |-
+    \begin{equation*}
+      E = mc^2
+    \end{equation*}
+  alias: [equation*, sin numerar]
+  temas: [ecuaciones]
+  bloque: true
+- nombre: Ecuaciones alineadas
+  codigo: |-
+    \begin{align}
+      (a + b)^2 &= (a + b)(a + b) \\
+                &= a^2 + 2ab + b^2
+    \end{align}
+  alias: [align, alinear, igualdades, paso a paso]
+  temas: [ecuaciones]
+  relacionados: ["Ecuaciones alineadas sin número", "Alineación dentro de una fórmula", "Ecuación partida"]
+  bloque: true
+  nota: 'El `&` marca el punto de alineación y `\\` cambia de línea. `align*` no numera.'
+- nombre: Ecuaciones alineadas sin número
+  codigo: |-
+    \begin{align*}
+      x + y &= 5 \\
+      x - y &= 1
+    \end{align*}
+  alias: [align*, alinear]
+  temas: [ecuaciones]
+  bloque: true
+- nombre: Alineación dentro de una fórmula
+  codigo: |-
+    \begin{aligned}
+      a &= b + c \\
+        &= d
+    \end{aligned}
+  alias: [aligned, alinear en foros]
+  temas: [ecuaciones]
+  relacionados: ["Ecuaciones alineadas", "Sistema de ecuaciones alineado"]
+  bloque: true
+  nota: 'Va dentro de `\[...\]` o de otra fórmula: es lo que hay que usar en foros y en MathJax.'
+- nombre: Ecuaciones centradas
+  codigo: |-
+    \begin{gather}
+      a = b + c \\
+      d = e
+    \end{gather}
+  alias: [gather, varias ecuaciones]
+  temas: [ecuaciones]
+  bloque: true
+- nombre: Ecuación partida
+  codigo: |-
+    \begin{equation}
+      \begin{split}
+        f(x) &= (x + 1)^2 \\
+             &= x^2 + 2x + 1
+      \end{split}
+    \end{equation}
+  alias: [split, ecuación larga]
+  temas: [ecuaciones]
+  bloque: true
+  nota: 'Una sola ecuación en varias líneas, con un solo número.'
+- nombre: Etiqueta y referencia
+  codigo: |-
+    \begin{equation}
+      a^2 + b^2 = c^2 \label{eq:pitagoras}
+    \end{equation}
+    Por \eqref{eq:pitagoras}, ...
+  alias: [label, eqref, ref, citar ecuación]
+  temas: [ecuaciones]
+  bloque: true
+- nombre: Número propio
+  codigo: '\tag{*}'
+  ejemplo: 'a = b \tag{*}'
+  alias: [tag, etiqueta]
+  temas: [ecuaciones]
+- nombre: Sin número en una línea
+  codigo: '\notag'
+  alias: [nonumber, quitar número]
+  temas: [ecuaciones]
+  nota: 'Dentro de `align`, quita el número de una sola línea.'
+
+# ── Otros símbolos ──────────────────────────────────────────────────────
+- {nombre: Derivada parcial (símbolo), codigo: '\partial', simbolo: ∂, alias: [parcial, d redonda], temas: [simbolos]}
+- {nombre: Fin de demostración, codigo: '\blacksquare', simbolo: ∎, alias: [qed, cuadrado negro, lápida], temas: [simbolos, logica], nota: 'Con el entorno `proof` del paquete amsthm, LaTeX lo pone solo (como un cuadrado vacío).', relacionados: ["Cuadrado vacío", "Por lo tanto"]}
+- {nombre: Cuadrado vacío, codigo: '\square', ejemplo: '\square', simbolo: □, alias: [qed, cuadrado], temas: [simbolos]}
+- {nombre: Visto bueno, codigo: '\checkmark', simbolo: ✓, alias: [check, correcto, palomita], temas: [simbolos]}
+- {nombre: Asterisco, codigo: '\ast', simbolo: ∗, alias: [operación], temas: [simbolos, estructuras]}
+- {nombre: Estrella, codigo: '\star', simbolo: ⋆, temas: [simbolos]}
+- {nombre: Círculo pequeño, codigo: '\circ', simbolo: ∘, alias: [composición, grado], temas: [simbolos]}
+- {nombre: Viñeta, codigo: '\bullet', simbolo: ∙, alias: [punto grueso], temas: [simbolos]}
+- {nombre: Más en un círculo, codigo: '\oplus', ejemplo: 'a \oplus b', simbolo: ⊕, alias: [oplus, suma directa, xor], temas: [simbolos]}
+- {nombre: Por en un círculo, codigo: '\otimes', ejemplo: 'a \otimes b', simbolo: ⊗, alias: [otimes], temas: [simbolos]}
+- {nombre: Punto en un círculo, codigo: '\odot', simbolo: ⊙, alias: [odot, producto de Hadamard], temas: [simbolos]}
+- {nombre: Parte real, codigo: '\operatorname{Re}(z)', alias: [real], temas: [simbolos, numeros], nota: '`\Re` dibuja la variante gótica ℜ.', uso: 'z = \operatorname{Re}(z) + i \operatorname{Im}(z)', relacionados: ["Parte imaginaria", "Conjugado complejo"]}
+- {nombre: Parte imaginaria, codigo: '\operatorname{Im}(z)', alias: [imaginaria, imaginary part], temas: [simbolos, numeros], nota: '`\Im` dibuja la variante gótica ℑ.', relacionados: ["Parte real", "Conjugado complejo"]}
+- {nombre: Conjugado complejo, codigo: '\overline{z}', alias: [conjugado], temas: [simbolos, numeros], uso: 'z \overline{z} = \lvert z \rvert^{2}', relacionados: ["Parte real", "Barra larga"]}
+- {nombre: Unidad imaginaria, codigo: 'i', ejemplo: 'z = a + bi', alias: [imaginario], temas: [simbolos, numeros]}
+- {nombre: Ele cursiva, codigo: '\ell', simbolo: ℓ, alias: [longitud, ele], temas: [simbolos]}
+- {nombre: Hache barra, codigo: '\hbar', simbolo: ℏ, alias: [planck], temas: [simbolos]}
+- {nombre: Daga, codigo: '\dagger', simbolo: †, alias: [adjunta, dagger], temas: [simbolos]}
+- {nombre: Almohadilla, codigo: '\#', simbolo: '#', alias: [numeral, cardinal, gato], temas: [simbolos]}
