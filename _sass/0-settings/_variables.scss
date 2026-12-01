@@ -19,7 +19,7 @@ $base-font-size: 18px;
 $base-font-style: normal;
 $base-font-variant: normal;
 $base-font-weight: normal;
-$base-font-family: 'Poppins', Helvetica Neue, Helvetica, Arial, sans-serif;
+$base-font-family: 'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 $base-line-height: 1.6;
 
 // Headings
@@ -28,7 +28,7 @@ $heading-font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
 // Article typography (inspired by The Economist)
 $article-font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-$article-sans-font-family: 'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$article-sans-font-family: $base-font-family;
 $article-font-size: 19px;
 $article-font-size-mobile: 17.5px;
 $article-line-height: 1.6;
