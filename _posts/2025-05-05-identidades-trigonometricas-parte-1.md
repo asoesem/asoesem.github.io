@@ -458,8 +458,3 @@ $$
 |                                   | $$\sin^2 \vartheta \cos^2 \vartheta = \dfrac{1-\cos(4\vartheta)}{8}$$                                                                                                          |
 
 [Regresar al índice](#toc)
-
-## Lecturas relacionadas
-
-* [Identidades Trigonométricas - Parte II]({% post_url 2025-05-05-identidades-trigonometricas-parte-2 %})
-

@@ -73,13 +73,6 @@ $$=8 x^{3}x^{3}y^{5}z^{4}z^{3}+8 \cdot 2x^{3}y^{5}y^{2}z^{4} \hspace {1.5cm}$$ a
 
 $$=8x^{3}y^{5}z^{4}(x^{3}z^{3}+2y^{2})  \hspace{1.5 cm}$$ Aplicando la ley distributiva y obteniendo el mayor factor común entre los términos. 
 
-## Otros métodos de factorización:
-
-* [Cambio de Variable]({% post_url 2025-03-07-fact-cambio-de-variable %}).
-* [Completar Cuadrados]({% post_url 2025-03-10-fact-completar-cuadrados %}).
-* [División Sintética]({% post_url 2025-03-04-fact-division-sintetica %}).
-* [Por Inspección]({% post_url 2025-03-03-fact-inspeccion %}).
-
 ## Bibliografía consultada
 
 {% bibliography --file factoring --cited %}
