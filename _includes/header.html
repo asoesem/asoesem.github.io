@@ -1,4 +1,10 @@
 <!-- begin header -->
+{%- comment -%}
+  .header-wrap conserva el alto de la cabecera: cuando el lector baja y la
+  cabecera sale de la vista, js/common.js la convierte en una barra fija
+  compacta (.is-fixed) sin que el contenido se mueva.
+{%- endcomment -%}
+<div class="header-wrap">
 <header class="header">
   <div class="container">
     <div class="row">
@@ -47,6 +53,7 @@
           </div>
 
           <div class="nav-button">
+            <a href="{{ '/para-ti/' | relative_url }}" class="for-you-link">Para ti<span class="for-you-link__badge" hidden></span></a>
             <button type="button" class="search-button" aria-haspopup="dialog">
               <i class="search-button__icon ion ion-md-search" aria-hidden="true"></i>
               <span class="search-button__text">Buscar</span>
@@ -68,6 +75,7 @@
     </div>
   </div>
 </header>
+</div>
 <!-- end header -->
 
 {% include search.html %}

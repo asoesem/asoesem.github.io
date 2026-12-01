@@ -113,6 +113,160 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
+  // Temas seguidos y "Para ti"
+  // Los temas que sigue el lector y la fecha de su visita anterior se
+  // guardan solo en este navegador (localStorage); nada se envía a ningún lado.
+  ======================= */
+  const TOPICS_KEY = "asoesem.temas";
+  const VISIT_KEY = "asoesem.visita";
+  const NEW_VISIT_AFTER = 30 * 60 * 1000; // 30 minutos sin actividad = visita nueva
+
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+  };
+  const followedTopics = () => new Set(store.get(TOPICS_KEY, []));
+
+  // "since": cuándo terminó la visita anterior. Lo publicado después es "Nuevo".
+  const visit = (() => {
+    const now = Date.now();
+    const data = store.get(VISIT_KEY, null) || { since: now, lastSeen: now };
+    if (now - data.lastSeen > NEW_VISIT_AFTER) data.since = data.lastSeen;
+    data.lastSeen = now;
+    store.set(VISIT_KEY, data);
+    return data;
+  })();
+
+  function renderFollowing() {
+    const followed = followedTopics();
+
+    document.querySelectorAll(".follow-button").forEach((button) => {
+      const on = followed.has(button.dataset.topic);
+      button.hidden = false;
+      button.setAttribute("aria-pressed", on);
+      button.classList.toggle("is-following", on);
+      button.querySelector(".follow-button__label").textContent = on ? "Siguiendo" : "Seguir";
+    });
+
+    // Página /para-ti/
+    const panel = document.getElementById("panel-siguiendo");
+    if (panel) {
+      let shown = 0;
+      panel.querySelectorAll(".for-you__topic").forEach((section) => {
+        const on = followed.has(section.dataset.topic);
+        section.hidden = !on;
+        if (on) shown++;
+      });
+      panel.querySelector(".for-you__empty").hidden = shown > 0;
+      panel.querySelectorAll(".for-you__card").forEach((card) => {
+        const date = parseInt(card.dataset.date, 10) * 1000;
+        card.querySelector(".new-badge").hidden = !(date > visit.since);
+      });
+    }
+    updateNewBadge(followed);
+  }
+
+  // Número de artículos nuevos de los temas seguidos, junto a "Para ti".
+  let searchIndex = null;
+  function updateNewBadge(followed) {
+    const badges = document.querySelectorAll(".for-you-link__badge");
+    if (!badges.length) return;
+    const show = (count) => badges.forEach((badge) => {
+      badge.hidden = count === 0;
+      badge.textContent = count;
+      badge.parentElement.setAttribute("aria-label", count ? `Para ti: ${count} ${count === 1 ? "artículo nuevo" : "artículos nuevos"}` : "Para ti");
+    });
+    if (followed.size === 0) return show(0);
+    const count = (posts) => posts.filter((post) =>
+      parseInt(post.timestamp, 10) * 1000 > visit.since &&
+      post.tags.split("|").some((tag) => followed.has(tag))).length;
+    if (searchIndex) return show(count(searchIndex));
+    fetch("/search.json").then((r) => r.json()).then((posts) => {
+      searchIndex = posts;
+      show(count(posts));
+    }).catch(() => {});
+  }
+
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".follow-button");
+    if (!button) return;
+    const followed = followedTopics();
+    const topic = button.dataset.topic;
+    if (followed.has(topic)) followed.delete(topic); else followed.add(topic);
+    store.set(TOPICS_KEY, Array.from(followed));
+    renderFollowing();
+  });
+
+  // Otra pestaña cambió los temas seguidos
+  window.addEventListener("storage", (e) => { if (e.key === TOPICS_KEY) renderFollowing(); });
+
+  // Pestañas de /para-ti/: "Siguiendo" (predeterminada) y "Todos los temas" (#todos)
+  const tabs = Array.from(document.querySelectorAll(".for-you__tab"));
+  if (tabs.length) {
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.hidden = false;
+      tab.addEventListener("click", () => {
+        select(tab);
+        history.replaceState(null, "", tab.id === "tab-todos" ? "#todos" : location.pathname);
+      });
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          select(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+    select(location.hash === "#todos" ? tabs[1] : tabs[0]);
+  }
+
+  renderFollowing();
+
+
+  /* =======================
+  // Cabecera fija: cuando la cabecera sale de la vista se convierte en una
+  // barra compacta (.is-fixed). .header-wrap conserva su alto original.
+  ======================= */
+  const headerWrap = document.querySelector(".header-wrap");
+  const header = document.querySelector(".header");
+  if (headerWrap && header) {
+    const measure = () => {
+      if (!header.classList.contains("is-fixed")) {
+        headerWrap.style.setProperty("--header-height", header.offsetHeight + "px");
+      }
+    };
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const fixed = window.scrollY > headerWrap.offsetHeight;
+      if (fixed !== header.classList.contains("is-fixed")) {
+        header.classList.toggle("is-fixed", fixed);
+        if (!fixed) measure();
+      }
+    };
+    measure();
+    window.addEventListener("load", measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+    window.addEventListener("resize", () => { measure(); update(); });
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+
+  /* =======================
   // Submenús del menú principal: se abren con el botón (clic, Enter o
   // Espacio) y se cierran con Escape, al salir con Tab o al hacer clic fuera.
   ======================= */
@@ -179,7 +333,9 @@ document.addEventListener("DOMContentLoaded", function() {
     resultsContainer: document.getElementById("js-results-container"),
     json: "/search.json",
     searchResultTemplate: '<div class="search-results__item"><a href="{url}" class="search-results__image" style="background-image: url({image})"></a> <a href="{url}" class="search-results__link"><time class="search-results-date" datetime="{date}">{date}</time><div class="search-results-title">{title}</div></a></div>',
-    noResultsText: '<div class="no-results">No results found...</div>'
+    noResultsText: '<div class="no-results">No se encontraron resultados.</div>',
+    // "timestamp" solo lo usa "Para ti"; no debe coincidir con la búsqueda.
+    exclude: ['^\\d{9,11}$']
   });
 
 

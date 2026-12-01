@@ -254,3 +254,242 @@
     color: var(--accent-color);
   }
 }
+
+/* ---------------------------------------------------------------
+   Following topics ("Seguir"), "Explorar más" and "Para ti"
+   --------------------------------------------------------------- */
+.follow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 4px 12px;
+  font-family: $article-sans-font-family;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--heading-font-color);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .15s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    background-color: var(--background-alt-color);
+  }
+
+  // "+" in a circle; a check mark when following
+  .follow-button__icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: currentColor;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: var(--background-color);
+      transform: translate(-50%, -50%);
+    }
+
+    &::before { width: 8px; height: 2px; }
+    &::after { width: 2px; height: 8px; }
+  }
+
+  &.is-following {
+    border-color: transparent;
+    background-color: var(--background-alt-color-2);
+
+    .follow-button__icon {
+      background: none;
+
+      &::before {
+        width: 9px;
+        height: 5px;
+        background: none;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translate(-50%, -70%) rotate(-45deg);
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+.listing-actions {
+  margin: -8px 0 24px;
+}
+
+.topic-index__item .follow-button {
+  margin-bottom: 10px;
+}
+
+/* "Explorar más" (end of each post; also the empty state of "Para ti") */
+.explore-more {
+  margin-bottom: 32px;
+
+  .explore-more__title {
+    margin: 0 0 4px;
+    font-family: $article-sans-font-family;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .explore-more__feed {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: $article-sans-font-family;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--heading-font-color);
+    text-decoration: none;
+
+    &::before {
+      content: "→ ";
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.explore-more__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explore-more__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+
+  .explore-more__topic {
+    font-family: $article-sans-font-family;
+    font-size: 16px;
+    color: var(--heading-font-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* "Para ti" */
+.for-you__tabs {
+  display: flex;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--heading-font-color);
+}
+
+.for-you__tab {
+  padding: 8px 16px;
+  margin-bottom: -1px;
+  font-family: $article-sans-font-family;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-bottom-color: var(--heading-font-color);
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[aria-selected="true"] {
+    font-weight: 700;
+    color: var(--accent-color);
+    background-color: var(--background-color);
+    border-color: var(--heading-font-color);
+    border-bottom-color: var(--background-color);
+  }
+
+  & + & {
+    margin-left: -1px;
+  }
+}
+
+.for-you__intro {
+  margin: 12px 0 8px;
+  font-family: $article-font-family;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.for-you__empty {
+  max-width: 760px;
+  margin-top: 16px;
+  font-family: $article-font-family;
+  font-size: 18px;
+}
+
+.for-you__topic {
+  margin-top: 32px;
+
+  .home-head {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.for-you__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+
+  @media (max-width: $desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.for-you__card {
+  position: relative;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.new-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 2px 8px;
+  font-family: $article-sans-font-family;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--accent-color);
+  border-radius: 3px;
+
+  &[hidden] {
+    display: none;
+  }
+}

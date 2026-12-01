@@ -1,0 +1,62 @@
+---
+layout: default
+title: Para ti
+description: Los temas que sigues, en un solo lugar. Se guardan únicamente en este navegador, sin cuentas ni registros.
+permalink: /para-ti/
+sitemap: false
+---
+{%- comment -%}
+  Página personal: muestra solo los temas que sigue el lector (guardados en
+  localStorage por js/common.js). Trae todos los temas ya armados y el
+  JavaScript oculta los que no se siguen. Sin JavaScript se ve la pestaña
+  "Todos los temas".
+{%- endcomment -%}
+{%- capture topic_list -%}{% for tag in site.tags %}{{ tag[0] | slugify: "latin" }}#{{ tag[0] }}{% unless forloop.last %}^{% endunless %}{% endfor %}{%- endcapture -%}
+{%- assign topic_list = topic_list | split: "^" | sort -%}
+{%- capture popular_list -%}{% for tag in site.tags %}{% assign inverse = 999 | minus: tag[1].size %}{{ inverse | prepend: "000" | slice: -3, 3 }}#{{ tag[0] | slugify: "latin" }}#{{ tag[0] }}{% unless forloop.last %}^{% endunless %}{% endfor %}{%- endcapture -%}
+{%- assign popular_list = popular_list | split: "^" | sort -%}
+
+<div class="container listing for-you">
+  {% include listing-header.html title=page.title description=page.description %}
+
+  <div class="for-you__tabs" role="tablist" aria-label="Temas">
+    <button type="button" class="for-you__tab" role="tab" id="tab-siguiendo" aria-controls="panel-siguiendo" aria-selected="false" hidden>Siguiendo</button>
+    <button type="button" class="for-you__tab" role="tab" id="tab-todos" aria-controls="panel-todos" aria-selected="true" hidden>Todos los temas</button>
+  </div>
+
+  <section class="for-you__panel" id="panel-siguiendo" role="tabpanel" aria-labelledby="tab-siguiendo" hidden>
+    <p class="for-you__intro">Lo último de los temas que sigues.</p>
+
+    <div class="for-you__empty" hidden>
+      <p>Todavía no sigues ningún tema. Sigue los que te interesen y aquí verás sus artículos más recientes. Estos son los temas con más artículos:</p>
+      <ul class="explore-more__list">
+        {% for item in popular_list limit: 6 %}
+        {%- assign topic = item | split: "#" | last -%}
+        <li class="explore-more__item">
+          <a class="explore-more__topic" href="{{ topic | topic_url }}">{{ topic | topic_name }}</a>
+          {% include follow-button.html topic=topic %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% for item in topic_list %}
+    {%- assign topic = item | split: "#" | last -%}
+    <section class="for-you__topic" data-topic="{{ topic }}" hidden>
+      <h2 class="home-head"><a href="{{ topic | topic_url }}">{{ topic | topic_name }} →</a></h2>
+      <div class="for-you__grid">
+        {% for post in site.tags[topic] limit: 4 %}
+        <div class="for-you__card" data-date="{{ post.date | date: '%s' }}">
+          <span class="new-badge" hidden>Nuevo</span>
+          {% include home-story.html post=post variant="row" sizes="auto, (max-width: 1024px) 45vw, 300px" %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </section>
+
+  <section class="for-you__panel" id="panel-todos" role="tabpanel" aria-labelledby="tab-todos">
+    {% include topic-index.html %}
+  </section>
+</div>
