@@ -171,11 +171,23 @@ Factoriza completamente cada expresión.
 3. $$6m^2n(3mn - 2)$$
 4. $$7xy(x - 2y + 3)$$
 5. $$\frac{3}{10}x(2x + 3)$$
-6. $$(x + 3)\big[(x - 2) - 5\big] = (x + 3)(x - 7)$$
-7. Por agrupación: $$4x^2(x - 3) + 9(x - 3) = (x - 3)(4x^2 + 9)$$
-8. Primero el factor común 3, luego agrupación: $$3(2a^2b - 3ab^2 + 4a - 6b) = 3\big[ab(2a - 3b) + 2(2a - 3b)\big] = 3(2a - 3b)(ab + 2)$$
+6. El factor común es el binomio $$x + 3$$:
+
+   $$\begin{aligned} &(x + 3)(x - 2) - 5(x + 3) \\ &= (x + 3)\big[(x - 2) - 5\big] \\ &= (x + 3)(x - 7) \end{aligned}$$
+
+7. Por agrupación:
+
+   $$\begin{aligned} &4x^3 - 12x^2 + 9x - 27 \\ &= 4x^2(x - 3) + 9(x - 3) \\ &= (x - 3)(4x^2 + 9) \end{aligned}$$
+
+8. Primero el factor común 3, luego agrupación:
+
+   $$\begin{aligned} &6a^2b - 9ab^2 + 12a - 18b \\ &= 3(2a^2b - 3ab^2 + 4a - 6b) \\ &= 3\big[ab(2a - 3b) + 2(2a - 3b)\big] \\ &= 3(2a - 3b)(ab + 2) \end{aligned}$$
+
 9. $$5x^2y^3(2x^2 - 3xy^2 + 5)$$
-10. El factor común es $$3(x - 2)$$: $$3(x - 2)\big[(x - 2)^2 - 2(x - 2) + 3\big] = 3(x - 2)(x^2 - 6x + 11)$$
+10. El factor común es $$3(x - 2)$$:
+
+    $$\begin{aligned} &3(x - 2)^3 - 6(x - 2)^2 + 9(x - 2) \\ &= 3(x - 2)\big[(x - 2)^2 - 2(x - 2) + 3\big] \\ &= 3(x - 2)(x^2 - 6x + 11) \end{aligned}$$
+
 
 </details>
 
