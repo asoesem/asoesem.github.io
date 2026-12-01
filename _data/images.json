@@ -191,6 +191,22 @@
     "small": "/images/optimized/141-jpg-480.webp",
     "large": "/images/optimized/141-jpg-1200.webp"
   },
+  "/images/142.png": {
+    "sha1": "77cbeb82d267945ef0d70edafee8d12784236afb",
+    "width": 946,
+    "height": 710,
+    "srcset": "/images/optimized/142-png-480.webp 480w, /images/optimized/142-png-720.webp 720w, /images/optimized/142-png-946.webp 946w",
+    "small": "/images/optimized/142-png-480.webp",
+    "large": "/images/optimized/142-png-946.webp"
+  },
+  "/images/143.png": {
+    "sha1": "69be5852139da84747e555a367bc81f4d2aea3ef",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/143-png-480.webp 480w, /images/optimized/143-png-720.webp 720w, /images/optimized/143-png-960.webp 960w, /images/optimized/143-png-1200.webp 1200w",
+    "small": "/images/optimized/143-png-480.webp",
+    "large": "/images/optimized/143-png-1200.webp"
+  },
   "/images/36.jpg": {
     "sha1": "a7cb612a6d9dfdff9be96139757327b75a780812",
     "width": 1200,

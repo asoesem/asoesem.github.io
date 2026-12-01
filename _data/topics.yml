@@ -40,6 +40,9 @@ latex:
   name: LaTeX
   description: Cómo escribir matemática con LaTeX, desde fórmulas y documentos académicos hasta figuras geométricas y su uso en los foros de la UNED.
 
+lógica:
+  description: Proposiciones, conectores, cuantificadores y reglas de inferencia, la base del razonamiento y de las demostraciones matemáticas.
+
 matrícula:
   description: Guías y consejos para el proceso de matrícula y la elección de cursos en la UNED.
 
