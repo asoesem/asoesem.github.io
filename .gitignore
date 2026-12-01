@@ -11,3 +11,5 @@ vendor/
 *.iml
 *.ipr
 *.iws
+# Capturas temporales de Playwright
+.playwright-mcp/
