@@ -13,6 +13,7 @@
 {%- endcapture -%}
 {%- if page.collection == "posts" -%}
 {%- assign sd_author = site.authors | where: 'username', page.author | first -%}
+{%- include series-find.html url=page.url -%}
 {%- assign sd_description = page.description | default: page.excerpt | strip_html | strip_newlines -%}
 <script type="application/ld+json">
 {
@@ -28,6 +29,8 @@
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
   "inLanguage": "es",
   {% if page.tags.size > 0 %}"articleSection": {{ page.tags[0] | topic_name | jsonify }},{% endif %}
+  {% if series %}"isPartOf": { "@type": "CreativeWorkSeries", "name": {{ series.title | jsonify }}, "url": {{ series.posts[0] | absolute_url | jsonify }} },
+  "position": {{ series_index }},{% endif %}
   {% if page.keywords %}"keywords": {{ page.keywords | join: ", " | jsonify }},{% endif %}
   "url": {{ page.url | absolute_url | jsonify }}
 }

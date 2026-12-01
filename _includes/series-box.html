@@ -1,0 +1,35 @@
+{%- comment -%}
+  Recuadro "En esta serie" al final de un artículo que forma parte de una
+  serie (requiere haber incluido series-find.html). Lista todas las partes,
+  marca la actual y enlaza a la siguiente.
+{%- endcomment -%}
+{%- if series -%}
+<nav class="series-box" id="serie" aria-labelledby="serie-title">
+  <p class="series-box__label">En esta serie</p>
+  <h2 class="series-box__title" id="serie-title">{{ series.title }}</h2>
+  {% if series.description %}<p class="series-box__desc">{{ series.description }}</p>{% endif %}
+  <ol class="series-box__list">
+    {% for url in series.posts %}
+    {%- assign part = site.posts | where: "url", url | first -%}
+    {%- if part -%}
+    <li class="series-box__item{% if forloop.index == series_index %} is-current{% endif %}">
+      <span class="series-box__num" aria-hidden="true">{{ forloop.index }}</span>
+      {% if forloop.index == series_index %}
+      <span class="series-box__link" aria-current="page">{{ part.title }}</span>
+      <span class="series-box__here">Estás leyendo</span>
+      {% else %}
+      <a class="series-box__link" href="{{ part.url | relative_url }}">{{ part.title }}</a>
+      {% endif %}
+    </li>
+    {%- endif -%}
+    {% endfor %}
+  </ol>
+  {%- if series_index < series_size -%}
+    {%- assign next = site.posts | where: "url", series.posts[series_index] | first -%}
+    <a class="series-box__next" href="{{ next.url | relative_url }}"><span class="series-box__next-label">Siguiente</span> <span class="series-box__next-title">{{ next.title }}&nbsp;<span aria-hidden="true">→</span></span></a>
+  {%- else -%}
+    {%- assign first = site.posts | where: "url", series.posts[0] | first -%}
+    <p class="series-box__end">Llegaste a la última parte de la serie. <a href="{{ first.url | relative_url }}">Volver al inicio: {{ first.title }}</a></p>
+  {%- endif %}
+</nav>
+{%- endif -%}

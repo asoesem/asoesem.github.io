@@ -1,0 +1,190 @@
+/* ---------------------------------------------------------------
+   Tables in the style of The Economist (_plugins/tables.rb): only
+   horizontal rules, sans-serif text, content aligned to the top,
+   numbers right-aligned with tabular figures. Wide tables (4+
+   columns) break out of the reading column on desktop; long-text
+   tables become cards on phones.
+   --------------------------------------------------------------- */
+.table-wrap {
+  margin: 0 0 32px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  // Shadows at the edges when there is more to scroll (pure CSS:
+  // the "local" backgrounds cover the shadows at each end)
+  background:
+    linear-gradient(to right, var(--background-color) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--background-color) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .18), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .18), transparent) right / 12px 100% no-repeat scroll;
+
+  table {
+    margin: 0;
+  }
+}
+
+// Wider than the 600px reading column, up to 900px
+.table-wrap--wide {
+  $wide: min(900px, calc(100vw - 32px));
+  width: $wide;
+  margin-left: calc((100% - #{$wide}) / 2);
+}
+
+// Only tables processed by _plugins/tables.rb (inside .table-wrap); the
+// tool pages (Bloom, MEP...) keep their own table styles.
+.table-wrap table {
+  width: 100%;
+  min-width: 100%;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: lining-nums;
+  color: var(--heading-font-color);
+  background: transparent;
+  border-collapse: collapse;
+  border-top: 2px solid var(--heading-font-color);
+  hyphens: manual;
+
+  tr {
+    background: transparent;
+  }
+
+  th,
+  td {
+    padding: 10px 14px 10px 0;
+    text-align: left;
+    vertical-align: top;
+    border: none;
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  th {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    border-bottom: 1px solid var(--heading-font-color);
+  }
+
+  td {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  tbody tr:last-child td {
+    border-bottom-color: var(--heading-font-color);
+  }
+
+  tr.is-continued td {
+    border-bottom-color: transparent;
+  }
+
+  .num + th,
+  .num + td {
+    padding-left: 24px;
+  }
+
+  .num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  // Kramdown column alignment (|:--:|, |--:|) still wins
+  [style*="text-align: center"] { text-align: center; }
+  [style*="text-align: right"] { text-align: right; }
+
+  a {
+    text-underline-offset: 2px;
+  }
+
+  code {
+    padding: 1px 5px;
+    font-size: 13.5px;
+    background-color: var(--background-alt-color);
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  // MathJax in cells: a little extra room for fractions and limits
+  mjx-container {
+    margin: 0;
+  }
+}
+
+// Table without a header row (e.g. LaTeX references): no top header rule
+.table-wrap table.table--headless td:first-child {
+  min-width: 90px;
+}
+
+/* Long-text tables become cards on phones */
+@media (max-width: $mobile) {
+  .table-wrap:has(.table--stack) {
+    overflow: visible;
+    background: none;
+  }
+
+  .table-wrap table.table--stack {
+    border-top: none;
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    tr,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: 14px 0 6px;
+      border-top: 2px solid var(--heading-font-color);
+    }
+
+    td {
+      padding: 0 0 10px;
+      border: none;
+
+      &::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--text-alt-color);
+      }
+
+      // The first cell is the card title
+      &:first-child {
+        font-size: 18px;
+        font-weight: 700;
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+
+    tbody tr:last-child td {
+      border: none;
+    }
+  }
+}
+
+@media print {
+  .table-wrap,
+  .table-wrap--wide {
+    width: auto;
+    margin-left: 0;
+    overflow: visible;
+    background: none;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Identidades trigonométricas (parte I)"
+title: "Identidades trigonométricas (parte 1)"
 description: Se analiza de dónde se derivan algunas de las identidades trigonométricas más comunes.
 date: 2025-05-05T16:00:00-06:00
 author: edalorzo
@@ -453,7 +453,7 @@ $$
 |                                   | $$\tan(2\vartheta) = \dfrac{2\tan \vartheta}{1-\tan^2 \vartheta}$$                                                                                                             |
 | **Ángulo medio**                  | $$\sin\dfrac{\vartheta}{2} = \pm\sqrt{\dfrac{1-\cos\vartheta}{2}},\quad \cos\dfrac{\vartheta}{2} = \pm\sqrt{\dfrac{1+\cos\vartheta}{2}}$$                                      |
 |                                   | $$\tan\dfrac{\vartheta}{2} = \dfrac{1-\cos\vartheta}{\sin\vartheta} \quad = \dfrac{\sin \vartheta}{1-\cos \vartheta} \quad = \pm \sqrt{\dfrac{1-\cos \vartheta}{1+\cos \vartheta}}$$ |
-| **Reducción de Potencia**         | $$\sin^2 \vartheta = \dfrac{1-\cos(2\vartheta)}{2}$$                                                                                                                           |
+| **Reducción de potencia**         | $$\sin^2 \vartheta = \dfrac{1-\cos(2\vartheta)}{2}$$                                                                                                                           |
 |                                   | $$\cos^2 \vartheta = \dfrac{1+\cos(2\vartheta)}{2}$$                                                                                                                           |
 |                                   | $$\sin^2 \vartheta \cos^2 \vartheta = \dfrac{1-\cos(4\vartheta)}{8}$$                                                                                                          |
 

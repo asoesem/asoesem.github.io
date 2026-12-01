@@ -1,0 +1,27 @@
+# Series de artículos (_includes/series-box.html). Cada serie tiene un título,
+# una descripción opcional y sus artículos en el orden de lectura (por URL).
+# Un artículo pertenece a lo sumo a una serie.
+
+identidades-trigonometricas:
+  title: Identidades trigonométricas
+  description: De dónde provienen las identidades trigonométricas más comunes, en dos partes.
+  posts:
+    - /articulos/identidades-trigonometricas-parte-1
+    - /articulos/identidades-trigonometricas-parte-2
+
+metodos-de-factorizacion:
+  title: Métodos de factorización
+  description: Una guía de los principales métodos para factorizar expresiones algebraicas, del más sencillo al más avanzado.
+  posts:
+    - /articulos/factorizacion-por-factor-comun
+    - /articulos/fact-inspeccion
+    - /articulos/fact-completar-cuadrados
+    - /articulos/fact-cambio-de-variable
+    - /articulos/fact-division-sintetica
+
+ia-para-docentes:
+  title: Inteligencia artificial para docentes
+  description: El video taller sobre el uso de la inteligencia artificial en la docencia universitaria, en dos partes.
+  posts:
+    - /articulos/ia-en-docencia-universitaria-parte-1
+    - /articulos/ia-en-docencia-universitaria-parte-2

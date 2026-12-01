@@ -176,6 +176,8 @@ hr {
   }
 }
 
+// Global table styles: kept for the tool pages (Bloom, MEP...). Tables
+// inside posts and pages use _sass/3-modules/_tables.scss.
 .table-container {
   display: block;
   max-width: 100%;

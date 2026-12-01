@@ -1,0 +1,23 @@
+{%- comment -%}
+  Busca la serie (en _data/series.yml) a la que pertenece include.url.
+  Deja asignadas, para quien lo incluye:
+    series          la serie (title, description, posts) o nil
+    series_index    posición del artículo (empieza en 1)
+    series_size     número de partes
+    series_key      "|url1|url2|...|", para comprobar pertenencia con contains
+{%- endcomment -%}
+{%- assign series = nil -%}
+{%- assign series_index = 0 -%}
+{%- assign series_size = 0 -%}
+{%- assign series_key = "" -%}
+{%- for s in site.data.series -%}
+  {%- for url in s[1].posts -%}
+    {%- if url == include.url -%}
+      {%- assign series = s[1] -%}
+      {%- assign series_index = forloop.index -%}
+      {%- assign series_size = forloop.length -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if series -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if series -%}{%- assign series_key = series.posts | join: "|" | prepend: "|" | append: "|" -%}{%- endif -%}

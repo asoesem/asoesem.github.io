@@ -236,6 +236,27 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
+  // Tablas que no caben: se pueden recorrer con el teclado y los lectores
+  // de pantalla las anuncian como región (ver _plugins/tables.rb)
+  ======================= */
+  const updateTableWraps = () => document.querySelectorAll(".table-wrap").forEach((wrap) => {
+    const scrolls = wrap.scrollWidth > wrap.clientWidth + 1;
+    if (scrolls) {
+      wrap.tabIndex = 0;
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "Tabla (desplázate horizontalmente para ver todas las columnas)");
+    } else {
+      wrap.removeAttribute("tabindex");
+      wrap.removeAttribute("role");
+      wrap.removeAttribute("aria-label");
+    }
+  });
+  updateTableWraps();
+  window.addEventListener("load", updateTableWraps);
+  window.addEventListener("resize", updateTableWraps, { passive: true });
+
+
+  /* =======================
   // Artículos guardados
   // Lista de URL, la más reciente primero, solo en este navegador.
   ======================= */
