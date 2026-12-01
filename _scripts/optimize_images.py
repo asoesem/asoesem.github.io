@@ -122,6 +122,23 @@ def main():
             "large": url(widths[-1]),
         }
 
+    # Elimina variantes huérfanas (de imágenes que se borraron o renombraron).
+    expected = {
+        OUT / url_path.removeprefix("/images/optimized/")
+        for entry in manifest.values()
+        for url_path in (part.split(" ")[0] for part in entry["srcset"].split(", "))
+    }
+    removed = 0
+    for variant in OUT.rglob("*.webp"):
+        if variant not in expected:
+            variant.unlink()
+            removed += 1
+    for folder in sorted((d for d in OUT.rglob("*") if d.is_dir()), reverse=True):
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    if removed:
+        print(f"{removed} variantes huérfanas eliminadas")
+
     MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     print(f"{len(sources)} imágenes, {created} variantes generadas, manifiesto: {MANIFEST.relative_to(ROOT)}")
 

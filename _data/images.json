@@ -23,22 +23,6 @@
     "small": "/images/optimized/106-jpg-400.webp",
     "large": "/images/optimized/106-jpg-400.webp"
   },
-  "/images/107.jpg": {
-    "sha1": "755b977df40ae4ad559253173d7840eaa38a9460",
-    "width": 1300,
-    "height": 800,
-    "srcset": "/images/optimized/107-jpg-480.webp 480w, /images/optimized/107-jpg-960.webp 960w, /images/optimized/107-jpg-1300.webp 1300w",
-    "small": "/images/optimized/107-jpg-480.webp",
-    "large": "/images/optimized/107-jpg-1300.webp"
-  },
-  "/images/108.jpg": {
-    "sha1": "a043e5c45db17b21fcc2b80b95f347f9cd041b65",
-    "width": 1400,
-    "height": 1000,
-    "srcset": "/images/optimized/108-jpg-480.webp 480w, /images/optimized/108-jpg-960.webp 960w, /images/optimized/108-jpg-1400.webp 1400w",
-    "small": "/images/optimized/108-jpg-480.webp",
-    "large": "/images/optimized/108-jpg-1400.webp"
-  },
   "/images/109.jpg": {
     "sha1": "6631a30c3ae1e83c14c13df981d41367af500972",
     "width": 1400,
@@ -54,14 +38,6 @@
     "srcset": "/images/optimized/110-jpg-480.webp 480w, /images/optimized/110-jpg-960.webp 960w, /images/optimized/110-jpg-1400.webp 1400w",
     "small": "/images/optimized/110-jpg-480.webp",
     "large": "/images/optimized/110-jpg-1400.webp"
-  },
-  "/images/110.png": {
-    "sha1": "33aee412cafdd3e4f71a89f5ee095d74586f872c",
-    "width": 1400,
-    "height": 1000,
-    "srcset": "/images/optimized/110-png-480.webp 480w, /images/optimized/110-png-960.webp 960w, /images/optimized/110-png-1400.webp 1400w",
-    "small": "/images/optimized/110-png-480.webp",
-    "large": "/images/optimized/110-png-1400.webp"
   },
   "/images/111.jpg": {
     "sha1": "e8ed27f3276221138276ef9e118121526aaa47d5",
@@ -87,30 +63,6 @@
     "small": "/images/optimized/112-jpg-480.webp",
     "large": "/images/optimized/112-jpg-1600.webp"
   },
-  "/images/112.png": {
-    "sha1": "c679db9c6ced23455f07bea13c2a764b915e037a",
-    "width": 1400,
-    "height": 1000,
-    "srcset": "/images/optimized/112-png-480.webp 480w, /images/optimized/112-png-960.webp 960w, /images/optimized/112-png-1400.webp 1400w",
-    "small": "/images/optimized/112-png-480.webp",
-    "large": "/images/optimized/112-png-1400.webp"
-  },
-  "/images/113.png": {
-    "sha1": "31d4aa7694d13de6953ea0b1eaed139ec2a422f0",
-    "width": 1400,
-    "height": 1000,
-    "srcset": "/images/optimized/113-png-480.webp 480w, /images/optimized/113-png-960.webp 960w, /images/optimized/113-png-1400.webp 1400w",
-    "small": "/images/optimized/113-png-480.webp",
-    "large": "/images/optimized/113-png-1400.webp"
-  },
-  "/images/114.png": {
-    "sha1": "36e5fd89ad140762d58d6d4f1524f4ff01352fa3",
-    "width": 1400,
-    "height": 1000,
-    "srcset": "/images/optimized/114-png-480.webp 480w, /images/optimized/114-png-960.webp 960w, /images/optimized/114-png-1400.webp 1400w",
-    "small": "/images/optimized/114-png-480.webp",
-    "large": "/images/optimized/114-png-1400.webp"
-  },
   "/images/115.png": {
     "sha1": "4c80918b5d52e966b115e2122c2a4fc5a2a6ac27",
     "width": 1080,
@@ -134,14 +86,6 @@
     "srcset": "/images/optimized/117-png-480.webp 480w, /images/optimized/117-png-960.webp 960w, /images/optimized/117-png-1080.webp 1080w",
     "small": "/images/optimized/117-png-480.webp",
     "large": "/images/optimized/117-png-1080.webp"
-  },
-  "/images/118.png": {
-    "sha1": "a5fcb077e1bde1336b755fb0197fc4e8e3ac0a89",
-    "width": 500,
-    "height": 500,
-    "srcset": "/images/optimized/118-png-480.webp 480w, /images/optimized/118-png-500.webp 500w",
-    "small": "/images/optimized/118-png-480.webp",
-    "large": "/images/optimized/118-png-500.webp"
   },
   "/images/119.png": {
     "sha1": "e6cee65f6d1e9f39a9f8845da299b994d072c3eb",
@@ -199,46 +143,6 @@
     "small": "/images/optimized/125-png-480.webp",
     "large": "/images/optimized/125-png-1600.webp"
   },
-  "/images/126.png": {
-    "sha1": "0b1bbe1c3b0c78292e6fff57ac2dacdf06b7d680",
-    "width": 1080,
-    "height": 1080,
-    "srcset": "/images/optimized/126-png-480.webp 480w, /images/optimized/126-png-960.webp 960w, /images/optimized/126-png-1080.webp 1080w",
-    "small": "/images/optimized/126-png-480.webp",
-    "large": "/images/optimized/126-png-1080.webp"
-  },
-  "/images/127.jpg": {
-    "sha1": "c7b55143f7cf2ba4c4da6938bddd046109c20e66",
-    "width": 1414,
-    "height": 2000,
-    "srcset": "/images/optimized/127-jpg-480.webp 480w, /images/optimized/127-jpg-960.webp 960w, /images/optimized/127-jpg-1414.webp 1414w",
-    "small": "/images/optimized/127-jpg-480.webp",
-    "large": "/images/optimized/127-jpg-1414.webp"
-  },
-  "/images/128.jpg": {
-    "sha1": "9a239a2353f78a26d9b6b80e20bf7135bc62ef6e",
-    "width": 1928,
-    "height": 1927,
-    "srcset": "/images/optimized/128-jpg-480.webp 480w, /images/optimized/128-jpg-960.webp 960w, /images/optimized/128-jpg-1600.webp 1600w",
-    "small": "/images/optimized/128-jpg-480.webp",
-    "large": "/images/optimized/128-jpg-1600.webp"
-  },
-  "/images/129.png": {
-    "sha1": "f5ae6ae39658e6a8a0b65bd15e3b3af58b2690ac",
-    "width": 1080,
-    "height": 1080,
-    "srcset": "/images/optimized/129-png-480.webp 480w, /images/optimized/129-png-960.webp 960w, /images/optimized/129-png-1080.webp 1080w",
-    "small": "/images/optimized/129-png-480.webp",
-    "large": "/images/optimized/129-png-1080.webp"
-  },
-  "/images/130.jpg": {
-    "sha1": "8afe2b470af5075dc9283f2e55642106bfb8937c",
-    "width": 1968,
-    "height": 1200,
-    "srcset": "/images/optimized/130-jpg-480.webp 480w, /images/optimized/130-jpg-960.webp 960w, /images/optimized/130-jpg-1600.webp 1600w",
-    "small": "/images/optimized/130-jpg-480.webp",
-    "large": "/images/optimized/130-jpg-1600.webp"
-  },
   "/images/130.png": {
     "sha1": "7214854fa5b0354adf8ed7fd84c6d5f4e39771cf",
     "width": 800,
@@ -246,38 +150,6 @@
     "srcset": "/images/optimized/130-png-480.webp 480w, /images/optimized/130-png-800.webp 800w",
     "small": "/images/optimized/130-png-480.webp",
     "large": "/images/optimized/130-png-800.webp"
-  },
-  "/images/131.jpg": {
-    "sha1": "20303ddab61174e5608e154b537a952f532ebb5c",
-    "width": 1080,
-    "height": 1080,
-    "srcset": "/images/optimized/131-jpg-480.webp 480w, /images/optimized/131-jpg-960.webp 960w, /images/optimized/131-jpg-1080.webp 1080w",
-    "small": "/images/optimized/131-jpg-480.webp",
-    "large": "/images/optimized/131-jpg-1080.webp"
-  },
-  "/images/132.jpg": {
-    "sha1": "db5c0294d684217a9bf6db452396db8302162eff",
-    "width": 500,
-    "height": 500,
-    "srcset": "/images/optimized/132-jpg-480.webp 480w, /images/optimized/132-jpg-500.webp 500w",
-    "small": "/images/optimized/132-jpg-480.webp",
-    "large": "/images/optimized/132-jpg-500.webp"
-  },
-  "/images/133.png": {
-    "sha1": "663b7f02e9b00b668972a6be0afc5ad6b09a122d",
-    "width": 500,
-    "height": 500,
-    "srcset": "/images/optimized/133-png-480.webp 480w, /images/optimized/133-png-500.webp 500w",
-    "small": "/images/optimized/133-png-480.webp",
-    "large": "/images/optimized/133-png-500.webp"
-  },
-  "/images/134.jpg": {
-    "sha1": "6c660ea259f3131be8edc28d2d486cd5b4bf2588",
-    "width": 526,
-    "height": 526,
-    "srcset": "/images/optimized/134-jpg-480.webp 480w, /images/optimized/134-jpg-526.webp 526w",
-    "small": "/images/optimized/134-jpg-480.webp",
-    "large": "/images/optimized/134-jpg-526.webp"
   },
   "/images/135.jpg": {
     "sha1": "f0f99f57d94da6c704fd54e1d6d925c2837d9375",
@@ -351,14 +223,6 @@
     "small": "/images/optimized/39-jpg-480.webp",
     "large": "/images/optimized/39-jpg-1400.webp"
   },
-  "/images/40.jpg": {
-    "sha1": "1c12267c7a65e9292495aa31c5823d4d9377ed1f",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/40-jpg-480.webp 480w, /images/optimized/40-jpg-960.webp 960w, /images/optimized/40-jpg-1400.webp 1400w",
-    "small": "/images/optimized/40-jpg-480.webp",
-    "large": "/images/optimized/40-jpg-1400.webp"
-  },
   "/images/41.jpg": {
     "sha1": "f45c6fc8ae17c29fba090840bfb428378d9be794",
     "width": 1400,
@@ -374,22 +238,6 @@
     "srcset": "/images/optimized/42-jpg-480.webp 480w, /images/optimized/42-jpg-960.webp 960w, /images/optimized/42-jpg-1400.webp 1400w",
     "small": "/images/optimized/42-jpg-480.webp",
     "large": "/images/optimized/42-jpg-1400.webp"
-  },
-  "/images/43.jpg": {
-    "sha1": "af795d1f6a5a4a4698cc0f103d65b6c1eda76fbc",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/43-jpg-480.webp 480w, /images/optimized/43-jpg-960.webp 960w, /images/optimized/43-jpg-1400.webp 1400w",
-    "small": "/images/optimized/43-jpg-480.webp",
-    "large": "/images/optimized/43-jpg-1400.webp"
-  },
-  "/images/44.jpg": {
-    "sha1": "63b21e889e4f26aec65d143a056faabedaf0b9e0",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/44-jpg-480.webp 480w, /images/optimized/44-jpg-960.webp 960w, /images/optimized/44-jpg-1400.webp 1400w",
-    "small": "/images/optimized/44-jpg-480.webp",
-    "large": "/images/optimized/44-jpg-1400.webp"
   },
   "/images/45.jpg": {
     "sha1": "0a7b6d903208ddc576f32511ee45133fafb83344",
@@ -407,22 +255,6 @@
     "small": "/images/optimized/46-jpg-480.webp",
     "large": "/images/optimized/46-jpg-1400.webp"
   },
-  "/images/47.jpg": {
-    "sha1": "0ccaf5e3ac7f3d5110b3e3e04c41a9127aba8006",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/47-jpg-480.webp 480w, /images/optimized/47-jpg-960.webp 960w, /images/optimized/47-jpg-1400.webp 1400w",
-    "small": "/images/optimized/47-jpg-480.webp",
-    "large": "/images/optimized/47-jpg-1400.webp"
-  },
-  "/images/48.jpg": {
-    "sha1": "3935ae17df9d83c0085405c4b02d061a0baa4f09",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/48-jpg-480.webp 480w, /images/optimized/48-jpg-960.webp 960w, /images/optimized/48-jpg-1400.webp 1400w",
-    "small": "/images/optimized/48-jpg-480.webp",
-    "large": "/images/optimized/48-jpg-1400.webp"
-  },
   "/images/49.jpg": {
     "sha1": "667f25393ffad7f51d7d9c5080778e97f02964c9",
     "width": 1400,
@@ -431,14 +263,6 @@
     "small": "/images/optimized/49-jpg-480.webp",
     "large": "/images/optimized/49-jpg-1400.webp"
   },
-  "/images/50.jpg": {
-    "sha1": "d3b003e003267eebc3b9e30267a1582e68123ab7",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/50-jpg-480.webp 480w, /images/optimized/50-jpg-960.webp 960w, /images/optimized/50-jpg-1400.webp 1400w",
-    "small": "/images/optimized/50-jpg-480.webp",
-    "large": "/images/optimized/50-jpg-1400.webp"
-  },
   "/images/51.jpg": {
     "sha1": "300158095ea35c9f3ca4e872d4465536637450d8",
     "width": 1400,
@@ -446,14 +270,6 @@
     "srcset": "/images/optimized/51-jpg-480.webp 480w, /images/optimized/51-jpg-960.webp 960w, /images/optimized/51-jpg-1400.webp 1400w",
     "small": "/images/optimized/51-jpg-480.webp",
     "large": "/images/optimized/51-jpg-1400.webp"
-  },
-  "/images/52.jpg": {
-    "sha1": "184d0299661f3b4fb78b123f55d942d543ffbfaf",
-    "width": 1400,
-    "height": 1400,
-    "srcset": "/images/optimized/52-jpg-480.webp 480w, /images/optimized/52-jpg-960.webp 960w, /images/optimized/52-jpg-1400.webp 1400w",
-    "small": "/images/optimized/52-jpg-480.webp",
-    "large": "/images/optimized/52-jpg-1400.webp"
   },
   "/images/53.jpg": {
     "sha1": "df2e2c3f5ccd7b1079f638dfb9f818c1dddef86b",
@@ -1174,22 +990,6 @@
     "srcset": "/images/optimized/dot-talks/subitizing-patterns-png-480.webp 480w, /images/optimized/dot-talks/subitizing-patterns-png-800.webp 800w",
     "small": "/images/optimized/dot-talks/subitizing-patterns-png-480.webp",
     "large": "/images/optimized/dot-talks/subitizing-patterns-png-800.webp"
-  },
-  "/images/fact-inspect-1.png": {
-    "sha1": "508c50f1134dffd8ebab40670ca1b5e6845cce4a",
-    "width": 167,
-    "height": 109,
-    "srcset": "/images/optimized/fact-inspect-1-png-167.webp 167w",
-    "small": "/images/optimized/fact-inspect-1-png-167.webp",
-    "large": "/images/optimized/fact-inspect-1-png-167.webp"
-  },
-  "/images/fact-inspect-2.png": {
-    "sha1": "662b24be2068d881534e350c462b812061cc519e",
-    "width": 168,
-    "height": 109,
-    "srcset": "/images/optimized/fact-inspect-2-png-168.webp 168w",
-    "small": "/images/optimized/fact-inspect-2-png-168.webp",
-    "large": "/images/optimized/fact-inspect-2-png-168.webp"
   },
   "/images/insignias/mt-1.png": {
     "sha1": "a95dc45fefa62dad16215a36cde095d5f27fe41b",
