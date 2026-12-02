@@ -2,7 +2,7 @@
  * Geometría con LaTeX (/geometria-latex/, _pages/geometria-latex.html).
  *
  * - Galería: búsqueda (título, palabras clave, descripción y comandos, sin
- *   importar tildes) y botones por sección.
+ *   importar tildes, en singular o plural) y botones por sección.
  * - Panel de detalles (<dialog>): el diagrama en grande, su código con
  *   resaltado, «Abrir en Overleaf», copiar, descargar el .tex, los comandos
  *   que usa (cada uno filtra la galería) y otros diagramas de su sección.
@@ -37,6 +37,35 @@
       .replace(/\s+/g, " ").trim();
   }
 
+  // Singular y plural: «triángulos» encuentra «triángulo» y al revés. Cada
+  // palabra se compara con sus formas sin la terminación de plural (-s,
+  // -es, -ces → -z, como matrices → matriz) y por su comienzo, así también
+  // sirven las palabras a medio escribir («triang»).
+  function formas(palabra) {
+    var f = [palabra];
+    if (palabra.length > 3 && /s$/.test(palabra)) f.push(palabra.slice(0, -1));
+    if (palabra.length > 4 && /[^aeiou]es$/.test(palabra)) f.push(palabra.slice(0, -2));
+    if (palabra.length > 4 && /ces$/.test(palabra)) f.push(palabra.slice(0, -3) + "z");
+    return f;
+  }
+
+  // Todas las formas de las palabras de un texto ya normalizado.
+  function formasDe(texto) {
+    var todas = [];
+    texto.split(/[^a-z0-9ñ]+/).forEach(function (p) { if (p) todas.push.apply(todas, formas(p)); });
+    return todas;
+  }
+
+  // ¿Aparece cada palabra buscada, en singular o plural, en el texto?
+  function contienePalabras(palabras, formasTexto) {
+    return palabras.length > 0 && palabras.every(function (p) {
+      var buscadas = formas(p);
+      return formasTexto.some(function (t) {
+        return buscadas.some(function (b) { return t.indexOf(b) === 0; });
+      });
+    });
+  }
+
   var nombresSeccion = {};
   botones.forEach(function (b) { nombresSeccion[b.dataset.seccion] = b.textContent.trim(); });
 
@@ -56,6 +85,7 @@
         li.querySelector(".geo-ej__descripcion").textContent].join(" "))
     };
   });
+  datos.forEach(function (d) { d.formas = formasDe(d.texto); });
   var porId = {};
   datos.forEach(function (d) { porId[d.id] = d; });
 
@@ -95,7 +125,7 @@
     var comando = /^tkz[a-z]+$/.test(q) ? q : null;
     return mostrar(function (d) {
       if (comando) return d.comandos.some(function (c) { return c.toLowerCase() === comando; }) || d.comandos.some(function (c) { return c.toLowerCase().indexOf(comando) === 0; });
-      return palabras.every(function (p) { return d.texto.indexOf(p) >= 0; });
+      return contienePalabras(palabras, d.formas);
     }, function (n) {
       return n ? n + (n === 1 ? " diagrama" : " diagramas") + " para «" + original + "»." : "Ningún diagrama para «" + original + "».";
     });
