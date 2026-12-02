@@ -182,6 +182,23 @@
   }
 }
 
+// Link back to the section a page belongs to (page.padre), above the title,
+// like the red topic label of the articles (no uppercase: it keeps «LaTeX»).
+.listing-header__padre {
+  margin: 0 0 6px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+
+  a {
+    color: var(--accent-color);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 // Author of a page (page.author), under the description.
 .listing-header__byline {
   margin-top: 16px;
