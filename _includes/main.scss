@@ -109,7 +109,6 @@
 @import '4-layouts/home';
 
 @import '4-layouts/listing';
-@import '4-layouts/latex';
 /* >>>>>>>>>>>>>> :: 4.2-Authors <<<<<<<<<<<<<<< */
 @import '4-layouts/authors';
 /* >>>>>>>>>>>>>> :: 4.3-Tags Page <<<<<<<<<<<<<<< */
@@ -121,6 +120,12 @@
 ======================= */
 /* >>>>>>>>>>>>>> :: 5.1-Theorems <<<<<<<<<<<<<<< */
 @import '5-theorems/theorems';
+
+/* Styles only some pages need, listed in their front matter
+   (estilos: [4-layouts/latex]), so the rest of the site doesn't carry them. */
+{% for estilo in page.estilos %}
+@import '{{ estilo }}';
+{% endfor %}
 
 // Last, so it can override everything else when printing
 @import '2-base/print';
