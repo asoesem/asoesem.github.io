@@ -1,0 +1,347 @@
+# Áreas de la matemática de la referencia de LaTeX. Cada área publicada
+# tiene su página en /latex/<id>/ (_plugins/latex_areas.rb, layout
+# latex-area) con sus comandos, ejemplos completos y errores frecuentes.
+#
+#   id, nombre             dirección y nombre del área
+#   titulo_seo             el título que ve Google
+#   descripcion            una o dos oraciones
+#   cursos                 los cursos de la UNED que cubre (del Planificador)
+#   simbolos               una muestra para la tarjeta en /latex/
+#   temas                  los comandos de esas categorías de comandos.yml
+#   incluir                comandos de otras categorías (por su nombre)
+#   ejemplo_busqueda       el texto de ejemplo del buscador
+#   publicada              false mientras el área no tenga su contenido
+#   grupos                 (opcional) subtemas de la lista: nombre y comandos
+#                          (por su nombre, en ese orden); los que no estén
+#                          en ningún grupo van al final, en «Otros»
+#   ejemplos               lo que se escribe en esos cursos:
+#                          titulo, descripcion, tex (lo que va entre \[ y \])
+#   errores                mal, bien (código) y explicacion
+#
+# Un comando puede estar en varias áreas: las páginas pueden repetirse,
+# porque cada una sirve a quien lleva ese curso. Cada ejemplo y cada «bien»
+# debe compilar con pdflatex y dibujarse con MathJax (lo verifican las
+# pruebas).
+
+- id: logica
+  nombre: Lógica y demostraciones
+  titulo_seo: "Lógica en LaTeX: símbolos y ejemplos de tablas de verdad y demostraciones"
+  descripcion: Conectivos, cuantificadores, tablas de verdad, equivalencias y demostraciones paso a paso.
+  cursos: [Lógica y Teoría de Conjuntos]
+  simbolos: ['∀', '∃', '¬', '∧', '∨', '⟹', '⟺', '∴']
+  temas: [logica]
+  incluir: [Pertenece a, No pertenece a, Texto normal en una fórmula, Fin de demostración, Sumatoria]
+  ejemplo_busqueda: "Por ejemplo: para todo, implica, ∀"
+  publicada: true
+  grupos:
+    - nombre: Conectivos
+      comandos: [Negación, Conjunción, Disyunción, Disyunción exclusiva, Condicional, Bicondicional, Implica, Es implicado por, Si y solo si, Flecha doble a la derecha, Flecha doble en ambos sentidos]
+    - nombre: Cuantificadores
+      comandos: [Para todo, Existe, No existe, Existe un único, Pertenece a, No pertenece a]
+    - nombre: Equivalencias y tablas de verdad
+      comandos: [Equivalencia lógica, Verdadero (tautología), Falso (contradicción), Tabla de verdad]
+    - nombre: Demostraciones
+      comandos: [Se deduce, Consecuencia lógica, Por lo tanto, Porque, Fin de demostración, Texto normal en una fórmula, Sumatoria]
+  ejemplos:
+    - titulo: Tabla de verdad
+      descripcion: 'La contrarrecíproca: las columnas de p → q y ¬q → ¬p coinciden. Las columnas se definen con `{cc|cc}` y `\hline` traza la línea horizontal.'
+      tex: |-
+        \begin{array}{cc|cc}
+          p & q & p \to q & \neg q \to \neg p \\ \hline
+          V & V & V & V \\
+          V & F & F & F \\
+          F & V & V & V \\
+          F & F & V & V
+        \end{array}
+    - titulo: Equivalencias paso a paso
+      descripcion: 'Una cadena de equivalencias con la ley que justifica cada paso, alineada en el símbolo ≡ con `&` y con la justificación en una segunda columna.'
+      tex: |-
+        \begin{aligned}
+          \neg (p \to q) &\equiv \neg (\neg p \lor q) && \text{(definición de } \to \text{)} \\
+                         &\equiv \neg \neg p \land \neg q && \text{(De Morgan)} \\
+                         &\equiv p \land \neg q && \text{(doble negación)}
+        \end{aligned}
+    - titulo: Negación de una proposición con cuantificadores
+      descripcion: 'Al negar, cada ∀ pasa a ∃ y viceversa. `\;` deja un espacio entre los cuantificadores.'
+      tex: |-
+        \neg \left( \forall x \in \mathbb{R} \; \exists y \in \mathbb{R} : x + y = 0 \right)
+        \iff \exists x \in \mathbb{R} \; \forall y \in \mathbb{R} : x + y \neq 0
+    - titulo: Definición épsilon-delta de límite
+      descripcion: 'Dos cuantificadores anidados: «para todo ε existe δ». El orden importa: con `\exists` antes de `\forall`, la proposición dice otra cosa. `\;` separa los cuantificadores.'
+      tex: |-
+        \lim_{x \to a} f(x) = L \iff
+        \forall \varepsilon > 0 \; \exists \delta > 0 :
+        0 < \lvert x - a \rvert < \delta \implies \lvert f(x) - L \rvert < \varepsilon
+    - titulo: Regla de inferencia
+      descripcion: 'Las premisas sobre una línea y la conclusión debajo, como en el modus ponens.'
+      tex: |-
+        \begin{array}{rl}
+          1. & p \to q \\
+          2. & p \\ \hline
+          \therefore & q
+        \end{array}
+    - titulo: Demostración por inducción
+      descripcion: 'El paso inductivo de la fórmula de la suma de los primeros n números, con la hipótesis de inducción señalada.'
+      tex: |-
+        \begin{aligned}
+          \sum_{i=1}^{n+1} i &= \sum_{i=1}^{n} i + (n + 1) \\
+                             &= \frac{n(n + 1)}{2} + (n + 1) && \text{(hipótesis de inducción)} \\
+                             &= \frac{(n + 1)(n + 2)}{2}
+        \end{aligned}
+  errores:
+    - mal: 'p -> q'
+      bien: 'p \to q'
+      explicacion: 'Los guiones y el signo mayor no forman una flecha: usa `\to` (o `\implies` en una demostración).'
+    - mal: 'x \epsilon A'
+      bien: 'x \in A'
+      explicacion: '«Pertenece a» es `\in`. La épsilon griega se parece, pero es otra letra.'
+    - mal: 'x es par'
+      bien: 'x \text{ es par}'
+      explicacion: 'Las palabras sueltas en una fórmula salen en cursiva y sin espacios. Ponlas en `\text{}`.'
+    - mal: '\forall x\exists y'
+      bien: '\forall x \; \exists y'
+      explicacion: 'Sin espacio, los cuantificadores quedan pegados. `\;` los separa.'
+
+- id: conjuntos-y-funciones
+  nombre: Conjuntos, relaciones y funciones
+  titulo_seo: "Conjuntos y funciones en LaTeX: símbolos y ejemplos"
+  descripcion: Conjuntos por extensión y comprensión, operaciones, relaciones, funciones, dominio, imagen e intervalos.
+  cursos: [Lógica y Teoría de Conjuntos, Álgebra y Funciones, Matemática Introductoria]
+  simbolos: ['∈', '⊆', '∪', '∩', '∅', 'ℝ', '↦', '∘']
+  temas: [conjuntos, funciones]
+  incluir: [Intervalo cerrado, Intervalo abierto, Intervalo semiabierto, Intervalo no acotado, Infinito, Divide a, Para todo, Existe, Implica, Si y solo si]
+  ejemplo_busqueda: "Por ejemplo: subconjunto, unión, ∈"
+  publicada: true
+  grupos:
+    - nombre: Escribir conjuntos
+      comandos: [Conjunto por extensión, Conjunto por comprensión, Conjunto vacío, Conjunto vacío (variante), Cardinalidad, Conjunto potencia, Par ordenado, Producto cartesiano, Álef cero]
+    - nombre: Pertenencia e inclusión
+      comandos: [Pertenece a, No pertenece a, Contiene como elemento, Subconjunto, Subconjunto propio, Contenido en (⊂), No es subconjunto, No contenido en (⊄), Superconjunto, Superconjunto propio, Contiene a (⊃)]
+    - nombre: Operaciones
+      comandos: [Unión, Intersección, Diferencia de conjuntos, Diferencia simétrica, Complemento, Unión de una familia, Intersección de una familia]
+    - nombre: Conjuntos numéricos e intervalos
+      comandos: [Números naturales, Números enteros, Números racionales, Números irracionales, Números reales, Números complejos, Intervalo cerrado, Intervalo abierto, Intervalo semiabierto, Intervalo no acotado, Infinito]
+    - nombre: Funciones
+      comandos: [Función de un conjunto en otro, Regla de asignación, Composición de funciones, Función inversa, Dominio, Imagen o rango, Restricción de una función, Función definida por partes, Operador con nombre propio]
+    - nombre: Funciones elementales
+      comandos: [Potencia, Raíz cuadrada, Raíz n-ésima, Logaritmo en base b, Logaritmo natural, Exponencial, Valor absoluto, Piso, Techo, Signo, Máximo, Mínimo, Supremo, Ínfimo]
+    - nombre: Cuantificadores y conectivos
+      comandos: [Para todo, Existe, Implica, Condicional, Si y solo si, Divide a]
+  ejemplos:
+    - titulo: Conjunto por comprensión y por extensión
+      descripcion: 'Las llaves se escriben `\{` y `\}`, y la barra «tal que», `\mid`.'
+      tex: 'A = \{ x \in \mathbb{Z} \mid -2 \leq x < 3 \} = \{ -2, -1, 0, 1, 2 \}'
+    - titulo: Igualdad de conjuntos, elemento a elemento
+      descripcion: 'Una cadena de equivalencias alineada en ⟺ para demostrar una ley de De Morgan para conjuntos.'
+      tex: |-
+        \begin{aligned}
+          x \in A \setminus (B \cup C) &\iff x \in A \land x \notin B \cup C \\
+                                       &\iff x \in A \land x \notin B \land x \notin C \\
+                                       &\iff x \in A \setminus B \land x \in A \setminus C \\
+                                       &\iff x \in (A \setminus B) \cap (A \setminus C)
+        \end{aligned}
+    - titulo: Una relación definida por comprensión
+      descripcion: 'La relación «divide a» en A = {1, 2, 3}, como subconjunto del producto cartesiano.'
+      tex: |-
+        R = \{ (a, b) \in A \times A \mid a \mid b \}
+          = \{ (1, 1), (1, 2), (1, 3), (2, 2), (3, 3) \}
+    - titulo: Función definida por partes, con dominio e imagen
+      descripcion: 'La función valor absoluto escrita por casos. `\colon` da el espaciado correcto en f : ℝ → ℝ.'
+      tex: |-
+        f \colon \mathbb{R} \to \mathbb{R}, \quad
+        f(x) =
+        \begin{cases}
+          x  & \text{si } x \geq 0 \\
+          -x & \text{si } x < 0
+        \end{cases}
+        \qquad \operatorname{Dom}(f) = \mathbb{R}, \quad \operatorname{Im}(f) = [0, +\infty)
+    - titulo: Función inversa y composición
+      descripcion: 'Comprobar que dos funciones son inversas componiéndolas.'
+      tex: |-
+        \begin{aligned}
+          f(x) &= 2x + 3, \qquad f^{-1}(x) = \frac{x - 3}{2} \\
+          (f \circ f^{-1})(x) &= f\!\left( \frac{x - 3}{2} \right) = 2 \cdot \frac{x - 3}{2} + 3 = x
+        \end{aligned}
+    - titulo: Definición de función inyectiva
+      descripcion: 'Una definición con cuantificador e implicación.'
+      tex: 'f \text{ es inyectiva} \iff \forall x_1, x_2 \in A : f(x_1) = f(x_2) \implies x_1 = x_2'
+  errores:
+    - mal: 'A = {1, 2, 3}'
+      bien: 'A = \{1, 2, 3\}'
+      explicacion: 'Sin la barra invertida, LaTeX usa las llaves para agrupar y no las dibuja.'
+    - mal: '\{ x | x > 0 \}'
+      bien: '\{ x \mid x > 0 \}'
+      explicacion: 'Con `|` la barra queda pegada. `\mid` deja el espacio de «tal que».'
+    - mal: 'f: A \to B'
+      bien: 'f \colon A \to B'
+      explicacion: 'Con `:` los dos puntos quedan separados de la f como en una razón. `\colon` es el de las funciones.'
+    - mal: 'A \subset B'
+      bien: 'A \subseteq B'
+      explicacion: 'Según el libro, `\subset` significa «subconjunto» o «subconjunto propio». `\subseteq` (o `\subsetneq`) no deja dudas.'
+
+- id: algebra-y-precalculo
+  nombre: Álgebra y precálculo
+  titulo_seo: "Álgebra y precálculo en LaTeX: fracciones, raíces, logaritmos y ecuaciones"
+  descripcion: Fracciones, potencias, raíces, logaritmos, polinomios, ecuaciones, desigualdades y trigonometría.
+  cursos: [Matemática Introductoria, Álgebra y Funciones, Matemáticas para el Comercio]
+  simbolos: ['½', '√', 'x²', '±', '≤', 'log', 'sen', 'π']
+  temas: [numeros, trigonometria]
+  publicada: false
+
+- id: teoria-de-numeros
+  nombre: Teoría de números
+  titulo_seo: "Teoría de números en LaTeX: divisibilidad, congruencias y mcd"
+  descripcion: Divisibilidad, congruencias, máximo común divisor, números primos y ecuaciones diofánticas.
+  cursos: [Introducción a la Teoría de los Números]
+  simbolos: ['∣', '∤', '≡', 'mod', 'ℤ', '⌊x⌋', 'mcd', '∏']
+  temas: [numeros]
+  publicada: false
+
+- id: geometria
+  nombre: Geometría
+  titulo_seo: "Geometría en LaTeX: segmentos, ángulos, congruencia y demostraciones"
+  descripcion: Segmentos, rectas, ángulos, congruencia, semejanza y demostraciones de geometría.
+  cursos: [Geometría Euclídea I, Geometría Euclídea II, Construcciones Geométricas, Geometrías no Euclídeas]
+  simbolos: ['∠', '△', '≅', '∼', '∥', '⊥', '°', 'π']
+  temas: [geometria]
+  publicada: false
+
+- id: geometria-analitica
+  nombre: Geometría analítica y vectores
+  titulo_seo: "Geometría analítica en LaTeX: rectas, cónicas y vectores"
+  descripcion: Distancias, rectas, cónicas y vectores en el plano y el espacio.
+  cursos: [Geometría Analítica]
+  simbolos: ['v⃗', '‖v‖', '⟨u,v⟩', '×', 'ℝ²', 'ℝ³', 'x²', '⊥']
+  temas: [algebra-lineal, geometria]
+  publicada: false
+
+- id: calculo
+  nombre: Cálculo
+  titulo_seo: "Cálculo en LaTeX: límites, derivadas, integrales y series con ejemplos"
+  descripcion: Límites, derivadas, integrales, series y funciones de varias variables.
+  cursos: [Cálculo Diferencial, Cálculo Integral, Cálculo Superior]
+  simbolos: ['lim', '∫', '∑', '∂', '∇', '∞', 'dy/dx', '∬']
+  temas: [calculo]
+  incluir: [Seno, Coseno, Tangente, Logaritmo natural, Exponencial, Valor absoluto, Raíz cuadrada, Fracción, Infinito, Grados]
+  ejemplo_busqueda: "Por ejemplo: límite, integral, ∑"
+  publicada: true
+  grupos:
+    - nombre: Límites
+      comandos: [Límite, Límite por la derecha, Límite por la izquierda, Límite al infinito, Límite de una sucesión, Límite superior, Límite inferior, Supremo, Ínfimo, Infinito]
+    - nombre: Derivadas
+      comandos: [Derivada (Lagrange), Derivada de orden n, Derivada (Leibniz), Segunda derivada (Leibniz), Derivada evaluada en un punto, Derivada respecto del tiempo, Incremento]
+    - nombre: Integrales
+      comandos: [Integral indefinida, Integral definida, Evaluación de una integral]
+    - nombre: Sumas y series
+      comandos: [Sumatoria, Serie, Productoria, Serie de Taylor, Suma con varias condiciones]
+    - nombre: Varias variables
+      comandos: [Derivada parcial, Derivada parcial mixta, Gradiente, Integral doble, Integral triple, Integral de línea cerrada]
+    - nombre: Funciones elementales
+      comandos: [Fracción, Raíz cuadrada, Logaritmo natural, Exponencial, Valor absoluto, Máximo, Mínimo, Seno, Coseno, Tangente, Grados]
+  ejemplos:
+    - titulo: Límite que se resuelve factorizando
+      descripcion: 'Un límite paso a paso, alineado en el signo igual.'
+      tex: |-
+        \begin{aligned}
+          \lim_{x \to 2} \frac{x^2 - 4}{x - 2} &= \lim_{x \to 2} \frac{(x - 2)(x + 2)}{x - 2} \\
+                                               &= \lim_{x \to 2} (x + 2) = 4
+        \end{aligned}
+    - titulo: Definición épsilon-delta de límite
+      descripcion: 'La definición formal de límite. `\varepsilon` es la épsilon que se usa en análisis, `\lvert … \rvert` dibuja el valor absoluto y `\;` agrega un espacio entre los cuantificadores.'
+      tex: |-
+        \lim_{x \to a} f(x) = L \iff
+        \forall \varepsilon > 0 \; \exists \delta > 0 :
+        0 < \lvert x - a \rvert < \delta \implies \lvert f(x) - L \rvert < \varepsilon
+    - titulo: Derivada por definición
+      descripcion: 'La definición de derivada aplicada a f(x) = x².'
+      tex: |-
+        \begin{aligned}
+          f'(x) &= \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+                 = \lim_{h \to 0} \frac{(x + h)^2 - x^2}{h} \\
+                &= \lim_{h \to 0} \frac{2xh + h^2}{h}
+                 = \lim_{h \to 0} (2x + h) = 2x
+        \end{aligned}
+    - titulo: Regla de la cadena
+      descripcion: 'La notación de Leibniz con una función trigonométrica.'
+      tex: '\frac{d}{dx} \sin(x^2) = \cos(x^2) \cdot \frac{d}{dx}(x^2) = 2x \cos(x^2)'
+    - titulo: Integración por partes
+      descripcion: 'La elección de u y dv a la izquierda y el cálculo a la derecha. `\,` deja el espacio antes de dx.'
+      tex: |-
+        \begin{aligned}
+          u &= x, & dv &= e^{x} \, dx \\
+          du &= dx, & v &= e^{x}
+        \end{aligned}
+        \qquad
+        \int x e^{x} \, dx = x e^{x} - \int e^{x} \, dx = (x - 1) e^{x} + C
+    - titulo: Integral definida y su evaluación
+      descripcion: 'La barra de evaluación se escribe con `\left.` y `\right|`.'
+      tex: '\int_{0}^{\pi} \sin x \, dx = \left. -\cos x \right|_{0}^{\pi} = -\cos \pi + \cos 0 = 2'
+    - titulo: Serie geométrica
+      descripcion: 'Una serie con su condición de convergencia.'
+      tex: '\sum_{n=0}^{\infty} r^{n} = \frac{1}{1 - r}, \qquad \lvert r \rvert < 1'
+    - titulo: Integral doble
+      descripcion: 'Una integral iterada sobre un rectángulo, de adentro hacia afuera.'
+      tex: |-
+        \iint_{R} (x + y) \, dA = \int_{0}^{1} \int_{0}^{2} (x + y) \, dy \, dx
+                                = \int_{0}^{1} (2x + 2) \, dx = 3
+  errores:
+    - mal: 'lim_{x->0} f(x)'
+      bien: '\lim_{x \to 0} f(x)'
+      explicacion: 'Sin la barra invertida, «lim» sale en cursiva como tres variables. La flecha es `\to`.'
+    - mal: 'sin x + cos x'
+      bien: '\sin x + \cos x'
+      explicacion: 'Las funciones con nombre van con barra invertida para que salgan en letra recta.'
+    - mal: '\int f(x) dx'
+      bien: '\int f(x) \, dx'
+      explicacion: '`\,` deja el pequeño espacio que separa el integrando del diferencial.'
+    - mal: 'e^x+1'
+      bien: 'e^{x+1}'
+      explicacion: 'Sin llaves, el exponente es solo la x. Un exponente de más de un carácter va entre llaves.'
+    - mal: '(\frac{1}{2})^{n}'
+      bien: '\left( \frac{1}{2} \right)^{n}'
+      explicacion: '`\left(` y `\right)` ajustan los paréntesis al tamaño de la fracción.'
+
+- id: ecuaciones-diferenciales
+  nombre: Ecuaciones diferenciales
+  titulo_seo: "Ecuaciones diferenciales en LaTeX: notación y ejemplos"
+  descripcion: Derivadas sucesivas, condiciones iniciales, sistemas y la transformada de Laplace.
+  cursos: [Ecuaciones Diferenciales]
+  simbolos: ["y'", "y''", 'dy/dx', '∂', 'ℒ', 'e^x', '∫', '⋮']
+  temas: [calculo]
+  publicada: false
+
+- id: algebra-lineal
+  nombre: Álgebra lineal
+  titulo_seo: "Álgebra lineal en LaTeX: matrices, determinantes y sistemas con ejemplos"
+  descripcion: Matrices, determinantes, sistemas de ecuaciones, reducción por filas, espacios vectoriales y valores propios.
+  cursos: [Álgebra Lineal]
+  simbolos: ['(  )', '[  ]', '|A|', 'Aᵀ', 'A⁻¹', '⋯', '⋮', '⋱']
+  temas: [algebra-lineal]
+  publicada: false
+
+- id: algebra-abstracta
+  nombre: Álgebra abstracta
+  titulo_seo: "Álgebra abstracta en LaTeX: grupos, subgrupos y homomorfismos"
+  descripcion: Grupos, subgrupos, homomorfismos, permutaciones, tablas de Cayley y anillos.
+  cursos: [Álgebra Moderna]
+  simbolos: ['⟨g⟩', '⊴', '≅', 'ℤₙ', '∘', '⊕', 'ker', 'Sₙ']
+  temas: [estructuras]
+  publicada: false
+
+- id: analisis-y-topologia
+  nombre: Análisis, topología y variable compleja
+  titulo_seo: "Análisis real y topología en LaTeX: épsilon-delta, supremos y conjuntos abiertos"
+  descripcion: Sucesiones, épsilon-delta, supremos, conjuntos abiertos y cerrados, clausura y números complejos.
+  cursos: [Análisis Real, Topología, Variable Compleja]
+  simbolos: ['ε', 'δ', 'sup', 'inf', 'Ā', '∂A', 'ℂ', '∮']
+  temas: [calculo, conjuntos]
+  publicada: false
+
+- id: probabilidad-y-estadistica
+  nombre: Probabilidad y estadística
+  titulo_seo: "Probabilidad y estadística en LaTeX: combinatoria, distribuciones y fórmulas"
+  descripcion: Combinatoria, probabilidad, distribuciones, esperanza, estimadores y pruebas de hipótesis.
+  cursos: [Probabilidad y Estadística I, Probabilidad y Estadística II]
+  simbolos: ['P(A)', 'x̄', 'μ', 'σ', '∼', '(n k)', 'E[X]', 'χ²']
+  temas: [probabilidad]
+  publicada: false

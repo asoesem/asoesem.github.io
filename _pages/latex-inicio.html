@@ -11,8 +11,10 @@ estilos: [4-layouts/latex-inicio]
 math: false
 ---
 {%- comment -%}
-  Página principal de LaTeX: las herramientas (_data/herramientas_latex.yml) y las guías
-  (los artículos con el tema `latex`). Reemplaza al submenú LaTeX del menú.
+  Página principal de LaTeX: las herramientas (_data/herramientas_latex.yml),
+  la referencia por área (las áreas publicadas de _data/latex/areas.yml,
+  con un selector por curso de la UNED) y las guías (los artículos con el
+  tema `latex`). Reemplaza al submenú LaTeX del menú.
 {%- endcomment -%}
 {%- assign herramientas = site.data.herramientas_latex -%}
 {%- assign guias = site.tags.latex -%}
@@ -49,6 +51,55 @@ math: false
       {%- endfor %}
     </ul>
   </section>
+
+  {%- assign areas = site.data.latex.areas | where: "publicada", true %}
+  {%- if areas.size > 0 %}
+  <section aria-labelledby="areas-titulo">
+    <h2 class="latex-inicio__titulo" id="areas-titulo">Referencia por área</h2>
+    <p class="latex-inicio__intro">Los símbolos, ejemplos completos y errores frecuentes de cada área de la matemática, pensados para los cursos de la UNED y para cualquier curso similar.</p>
+
+    {%- comment -%} Curso → área. Un curso puede estar en varias áreas. {%- endcomment %}
+    {%- comment -%} La clave de orden va sin tildes, para que «Álgebra» no quede al final. {%- endcomment %}
+    {%- capture pares -%}{% for a in areas %}{% for c in a.cursos %}{{ c | slugify: "latin" }}|{{ c }}|{{ a.id }}|{{ a.nombre }}^{% endfor %}{% endfor %}{%- endcapture -%}
+    {%- assign pares = pares | split: "^" | sort %}
+    <div class="latex-curso">
+      <label for="latex-curso" class="latex-ref__etiqueta">¿Llevas un curso de la UNED?</label>
+      <select id="latex-curso">
+        <option value="">Elige tu curso…</option>
+        {%- for par in pares %}
+        {%- assign p = par | split: "|" %}
+        <option value="{{ '/latex/' | append: p[2] | append: '/' | relative_url }}">{{ p[1] }} — {{ p[3] }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+
+    <ul class="latex-areas">
+      {%- for a in areas %}
+      <li class="latex-area-tarjeta">
+        <a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}">
+          <span class="latex-area-tarjeta__simbolos" aria-hidden="true">{% for s in a.simbolos limit: 6 %}<span>{{ s }}</span>{% endfor %}</span>
+          <span class="latex-area-tarjeta__nombre">{{ a.nombre }}</span>
+          <span class="latex-area-tarjeta__descripcion">{{ a.descripcion }}</span>
+          <span class="latex-area-tarjeta__cursos">En la UNED: {{ a.cursos | join: ", " }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <script>
+    (function () {
+      var s = document.getElementById("latex-curso");
+      if (!s) return;
+      s.addEventListener("change", function () {
+        if (!s.value) return;
+        if (typeof window.asoesemEvento === "function") {
+          window.asoesemEvento("area_curso", { categoria: s.value.split("/").filter(Boolean).pop() });
+        }
+        location.href = s.value;
+      });
+    })();
+  </script>
+  {%- endif %}
 
   {%- if guias.size > 0 %}
   <section class="latex-inicio__guias" aria-labelledby="guias-titulo">

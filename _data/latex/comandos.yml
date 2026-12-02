@@ -930,13 +930,6 @@
   codigo: '\liminf_{n \to \infty} a_n'
   alias: [liminf]
   temas: [calculo]
-- nombre: Definición épsilon-delta
-  codigo: |-
-    \forall \varepsilon > 0 \; \exists \delta > 0 :
-    0 < \lvert x - a \rvert < \delta \implies \lvert f(x) - L \rvert < \varepsilon
-  alias: [epsilon delta, definición de límite]
-  temas: [calculo, logica]
-  bloque: true
 - nombre: Derivada (Lagrange)
   codigo: "f'(x)"
   alias: [prima, derivada, f prima]
@@ -1560,7 +1553,7 @@
 - {nombre: Delta, codigo: '\delta', simbolo: δ, alias: [vardelta], temas: [letras], nota: 'No existe `\vardelta`. La delta mayúscula es `\Delta`.', relacionados: ["Delta mayúscula", "Incremento"]}
 - {nombre: Delta mayúscula, codigo: '\Delta', simbolo: Δ, alias: [incremento], temas: [letras]}
 - {nombre: Épsilon, codigo: '\epsilon', simbolo: ϵ, alias: [epsilon], temas: [letras], nota: 'En análisis se usa casi siempre la variante `\varepsilon`.', relacionados: ["Épsilon (variante)"]}
-- {nombre: Épsilon (variante), codigo: '\varepsilon', simbolo: ε, alias: [epsilon, varepsilon], temas: [letras], uso: '\forall \varepsilon > 0', relacionados: ["Épsilon", "Definición épsilon-delta"]}
+- {nombre: Épsilon (variante), codigo: '\varepsilon', simbolo: ε, alias: [epsilon, varepsilon], temas: [letras], uso: '\forall \varepsilon > 0', relacionados: ["Épsilon"]}
 - {nombre: Zeta, codigo: '\zeta', simbolo: ζ, temas: [letras]}
 - {nombre: Eta, codigo: '\eta', simbolo: η, temas: [letras]}
 - {nombre: Theta, codigo: '\theta', simbolo: θ, alias: [teta, ángulo], temas: [letras, trigonometria], relacionados: ["Theta (variante)", "Theta mayúscula"]}

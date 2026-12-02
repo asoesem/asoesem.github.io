@@ -2,6 +2,8 @@
 # El orden de esta lista es el orden de los botones. Cada comando de
 # _data/latex/comandos.yml indica sus categorías en `temas` (la primera es la
 # principal). `antes` guarda nombres viejos para las URL ?cat=... anteriores.
+# `tipo: notacion` marca las de notación (letras, flechas…), que se usan en
+# todas las áreas: van en su propia fila de botones, después de los temas.
 
 - id: logica
   nombre: Lógica
@@ -15,6 +17,7 @@
   descripcion: Conjuntos numéricos, operaciones, fracciones, potencias, divisibilidad e intervalos.
   antes: [conjuntos-numericos, operadores-aritmeticos]
 - id: relaciones
+  tipo: notacion
   nombre: Relaciones
   descripcion: Igualdades, desigualdades, equivalencias y órdenes.
 - id: funciones
@@ -40,30 +43,38 @@
   nombre: Estructuras algebraicas
   descripcion: Grupos, subgrupos, homomorfismos y anillos.
 - id: letras
+  tipo: notacion
   nombre: Letras griegas y hebreas
   descripcion: El alfabeto griego en minúscula y mayúscula, sus variantes y las letras hebreas.
   antes: [griego, hebreo]
 - id: estilos
+  tipo: notacion
   nombre: Estilos de letra
   descripcion: Negrita, pizarra, caligráfica, texto normal dentro de una fórmula.
   antes: [fuentes]
 - id: decoraciones
+  tipo: notacion
   nombre: Acentos y decoraciones
   descripcion: Barras, gorros, flechas, llaves y tachados sobre o bajo una expresión.
 - id: flechas
+  tipo: notacion
   nombre: Flechas
   descripcion: Flechas simples, dobles, largas y con texto.
 - id: delimitadores
+  tipo: notacion
   nombre: Paréntesis y delimitadores
   descripcion: Paréntesis, corchetes, llaves y barras, y cómo ajustar su tamaño.
   antes: [parentesis]
 - id: espacios
+  tipo: notacion
   nombre: Espacios y puntos
   descripcion: Espacios dentro de una fórmula y puntos suspensivos.
   antes: [espaciado, puntos]
 - id: ecuaciones
+  tipo: notacion
   nombre: Ecuaciones y alineación
   descripcion: Entornos para ecuaciones numeradas, alineadas y por casos.
 - id: simbolos
+  tipo: notacion
   nombre: Otros símbolos
   descripcion: Infinito, derivada parcial, fin de demostración y otros símbolos sueltos.

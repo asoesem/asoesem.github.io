@@ -55,6 +55,20 @@ layout: null
     "timestamp": ""
   },
   {%- endfor %}
+  {%- assign areas_latex = site.data.latex.areas | where: "publicada", true %}
+  {%- for a in areas_latex %}
+  {
+    "title": {{ a.nombre | prepend: "LaTeX: " | jsonify }},
+    "url": {{ '/latex/' | append: a.id | append: '/' | relative_url | jsonify }},
+    "date": "Referencia por área",
+    "image": {{ '/images/42.jpg' | relative_url | jsonify }},
+    "description": {{ a.descripcion | jsonify }},
+    "topics": "LaTeX",
+    "keywords": {{ a.cursos | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  },
+  {%- endfor %}
   {%- for h in site.data.herramientas_latex %}
   {%- assign search_img = site.data.images[h.imagen] %}
   {

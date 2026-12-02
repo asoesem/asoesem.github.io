@@ -824,3 +824,58 @@
   background: transparent;
   border-style: dashed;
 }
+
+/* Links to the area pages, and the labels of the two rows of categories */
+.latex-ref__areas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+  font-size: 15px;
+
+  .latex-ref__etiqueta {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--heading-font-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.latex-ref__grupo {
+  align-self: center;
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-alt-color);
+
+  @media (max-width: $mobile) {
+    flex-shrink: 0;
+  }
+}
+
+// The two rows of categories share the line under them.
+.latex-ref__filas {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--heading-font-color);
+
+  .latex-ref__categorias {
+    padding-bottom: 0;
+    border-bottom: 0;
+
+    + .latex-ref__categorias {
+      margin-top: 10px;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    padding-bottom: 12px;
+  }
+}

@@ -59,6 +59,10 @@ permalink: /mapa-del-sitio/
         {% for h in site.data.herramientas_latex %}
         <li><a href="{{ h.url | relative_url }}">{{ h.titulo }}</a></li>
         {% endfor %}
+        {% assign areas_latex = site.data.latex.areas | where: "publicada", true %}
+        {% for a in areas_latex %}
+        <li><a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}">LaTeX para {{ a.nombre | downcase }}</a></li>
+        {% endfor %}
         {% for post in site.tags.latex %}
         <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
         {% endfor %}

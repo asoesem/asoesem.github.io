@@ -122,3 +122,98 @@
     background: var(--accent-color);
   }
 }
+
+/* Reference by area */
+.latex-inicio__intro {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.latex-curso {
+  max-width: 520px;
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-alt-color);
+  }
+
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--heading-font-color);
+    background: var(--background-color);
+    border: 1px solid var(--heading-font-color);
+    border-radius: 4px;
+  }
+}
+
+.latex-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.latex-area-tarjeta {
+  margin: 0;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 16px 18px;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--heading-font-color);
+
+      .latex-area-tarjeta__nombre {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.latex-area-tarjeta__simbolos {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 4px;
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", $heading-font-family;
+  font-size: 22px;
+  color: var(--heading-font-color);
+}
+
+.latex-area-tarjeta__nombre {
+  font-family: $heading-font-family;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--heading-font-color);
+}
+
+.latex-area-tarjeta__descripcion {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.latex-area-tarjeta__cursos {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--text-alt-color);
+}
