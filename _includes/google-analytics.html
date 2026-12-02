@@ -3,14 +3,34 @@
   cuando la página se abre en asoesem.org. Así una copia local compilada con
   JEKYLL_ENV=production no envía datos de prueba. Fuera de asoesem.org,
   gtag() existe pero solo acumula en dataLayer, sin enviar nada.
+  Los navegadores marcados con ?interno=1 envían traffic_type=internal, que
+  el filtro de datos «Internal Traffic» excluye (recursos/comun/barra.js
+  hace lo mismo).
 {%- endcomment -%}
 {% if jekyll.environment != "development" %}
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     if (/(^|\.)asoesem\.org$/.test(location.hostname)) {
+      // Tráfico interno: un navegador se marca una vez con ?interno=1 (y se
+      // desmarca con ?interno=0); sus visitas llevan traffic_type=internal y
+      // el filtro «Internal Traffic» de Analytics las excluye. La misma
+      // marca (localStorage asoesem.interno) vale para los recursos.
+      var interno = false;
+      try {
+        var marca = location.search.match(/[?&]interno=([01])(&|$)/);
+        if (marca) {
+          if (marca[1] === '1') localStorage.setItem('asoesem.interno', '1');
+          else localStorage.removeItem('asoesem.interno');
+          history.replaceState(null, '', location.pathname + location.search.replace(/([?&])interno=[01](&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+          alert(marca[1] === '1'
+            ? 'Este navegador quedó marcado como tráfico interno: sus visitas no se contarán en Google Analytics.'
+            : 'Este navegador ya no está marcado como tráfico interno.');
+        }
+        interno = localStorage.getItem('asoesem.interno') === '1';
+      } catch (e) {}
       gtag('js', new Date());
-      gtag('config', '{{ site.data.settings.google_analytics }}');
+      gtag('config', '{{ site.data.settings.google_analytics }}', interno ? { traffic_type: 'internal' } : {});
       var ga = document.createElement('script');
       ga.async = true;
       ga.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_analytics }}';
