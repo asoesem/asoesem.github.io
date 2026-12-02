@@ -258,8 +258,10 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       "acciones acciones";
   }
 
+  // Debajo del código y alineados con él, a la izquierda: se leen en el
+  // mismo orden que la fila y no quedan bajo el botón fijo del probador.
   .cmd-fila__acciones {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
@@ -683,16 +685,29 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     font-family: $latex-mono;
   }
 
+  // En el teléfono ocupa toda la pantalla: no hay lugar para la página y el
+  // probador a la vez, y con el teclado abierto se mezclaban. js/latex/
+  // probador.js ajusta su alto al espacio que deja el teclado.
   @media (max-width: $mobile) {
+    top: 0;
     right: 0;
-    bottom: 0;
+    bottom: auto;
     left: 0;
+    z-index: 200;
     width: auto;
-    max-height: 70vh;
-    max-height: 70dvh;
-    border-radius: 12px 12px 0 0;
-    border-bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
+}
+
+// Mientras el probador ocupa la pantalla, la página de fondo no se desplaza.
+.probador-pantalla,
+.probador-pantalla body {
+  overflow: hidden;
 }
 
 .probador__cabecera {
@@ -726,6 +741,8 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 .probador__cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px 12px 14px;
@@ -858,7 +875,7 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   width: 100%;
   padding: 8px 10px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;   // menos de 16 px hace que Safari en iPhone agrande la página
   color: var(--heading-font-color);
   background: var(--background-color);
   border: 1px solid var(--heading-font-color);
@@ -957,14 +974,9 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 .probador__texto {
   display: block;
   width: 100%;
-  min-height: 76px;
+  min-height: 190px;
   margin: 0;
   padding: 8px 10px;
-
-  // Más alto donde hay espacio (escritorio y tabletas).
-  @media (min-width: $mobile + 1) {
-    min-height: 150px;
-  }
   font-family: $latex-mono;
   font-size: 14px;
   line-height: 1.5;
@@ -973,6 +985,13 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   border: 1px solid var(--heading-font-color);
   border-radius: 6px;
   resize: vertical;
+
+  // En el teléfono: menos alto, y con letra de 16 px, porque con menos
+  // Safari en iPhone agranda la página al escribir y la deja ampliada.
+  @media (max-width: $mobile) {
+    min-height: 112px;
+    font-size: 16px;
+  }
 }
 
 .probador__vista {
