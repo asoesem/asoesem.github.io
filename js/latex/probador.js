@@ -5,8 +5,10 @@
  *
  * - Se abre y se cierra con el botón fijo «Probador LaTeX» o con Alt + P
  *   (⌥ + P en Mac, salvo dentro de un campo de texto, donde escribe «π»);
- *   Esc lo cierra. No bloquea la página. Los elementos [data-latex-atajo]
- *   muestran la combinación del sistema del lector.
+ *   Esc lo cierra. No bloquea la página (en el teléfono ocupa la pantalla
+ *   y se ajusta al espacio que deja el teclado). Los elementos [data-latex-atajo]
+ *   muestran la combinación del sistema del lector, y los
+ *   [data-latex-con-teclado] se esconden en pantallas solo táctiles.
  * - «Probar» (en una lista, una ficha o un ejemplo) reemplaza lo que hay en
  *   el editor; si eso no estaba guardado, se ofrece «Deshacer». «Copiar»
  *   nunca cambia el editor.
@@ -130,7 +132,7 @@
         '</nav>' +
         '<div class="probador__editor">' +
         '<label class="screen-reader-text" for="probador-texto">Fórmula en LaTeX</label>' +
-        '<textarea id="probador-texto" class="probador__texto" rows="3" maxlength="' + LIMITE + '" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Escribe o pega LaTeX, por ejemplo: \\forall x \\in A"></textarea>' +
+        '<textarea id="probador-texto" class="probador__texto" rows="5" maxlength="' + LIMITE + '" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Escribe o pega LaTeX, por ejemplo: \\forall x \\in A"></textarea>' +
         // Lo que actúa sobre el código, junto al código.
         '<div class="probador__acciones">' +
           botonTexto("probador__guardar", "guardar", "Guardar", "Guardar el código en el historial (" + TECLA + "S)") +
@@ -669,11 +671,38 @@
 
   // Mientras está abierto, la página gana espacio abajo para que nada quede
   // escondido detrás del panel.
+  // En el teléfono el probador ocupa toda la pantalla (el fondo no se
+  // desplaza); en pantallas más anchas, la página gana espacio abajo.
+  var enTelefono = window.matchMedia ? matchMedia("(max-width: 576px)") : { matches: false };
+
   function espacio() {
-    var abierto = panel && !panel.hidden;
-    document.documentElement.classList.toggle("probador-abierto", !!abierto);
-    document.documentElement.style.setProperty("--probador-alto", abierto ? Math.min(panel.offsetHeight, window.innerHeight * .6) + 24 + "px" : "0px");
+    var abierto = !!panel && !panel.hidden;
+    var raiz = document.documentElement;
+    raiz.classList.toggle("probador-pantalla", abierto && enTelefono.matches);
+    raiz.classList.toggle("probador-abierto", abierto && !enTelefono.matches);
+    raiz.style.setProperty("--probador-alto", abierto && !enTelefono.matches ? Math.min(panel.offsetHeight, window.innerHeight * .6) + 24 + "px" : "0px");
+    ajustarAlTeclado();
   }
+
+  // Con el teclado abierto, el espacio visible es menor que la pantalla: el
+  // probador se ajusta a él para que su encabezado y lo que se escribe se
+  // sigan viendo.
+  function ajustarAlTeclado() {
+    if (!panel) return;
+    var vv = window.visualViewport;
+    if (panel.hidden || !enTelefono.matches || !vv) {
+      panel.style.height = "";
+      panel.style.top = "";
+      return;
+    }
+    panel.style.height = vv.height + "px";
+    panel.style.top = vv.offsetTop + "px";
+  }
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", ajustarAlTeclado);
+    visualViewport.addEventListener("scroll", ajustarAlTeclado);
+  }
+  if (enTelefono.addEventListener) enTelefono.addEventListener("change", espacio);
 
   function cerrar() {
     if (!panel || panel.hidden) return;
@@ -926,6 +955,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-latex-atajo]"), function (k) {
       k.textContent = esMac ? "⌥ Opción + P" : "Alt + P";
     });
+    // Sin teclado ni ratón (un teléfono), el atajo no sirve: solo el botón.
+    if (window.matchMedia && !matchMedia("(any-pointer: fine)").matches) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-latex-con-teclado]"), function (e) { e.hidden = true; });
+    }
     // Los íconos (_includes/latex/iconos.html) deben estar en la página.
     document.body.appendChild(boton);
     if (leer(CLAVE_ABIERTO, "0") === "1") {
