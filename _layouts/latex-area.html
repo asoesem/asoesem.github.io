@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{%- comment -%}
+  Página de un área de LaTeX (/latex/<id>/), generada por
+  _plugins/latex_areas.rb a partir de _data/latex/areas.yml: los comandos
+  del área por subtema (page.grupos), los ejemplos completos y los errores
+  frecuentes. Usa los componentes de LaTeX (_includes/latex/, js/latex/,
+  _sass/latex/_componentes.scss); todo ocurre en la página: el probador se
+  abre aquí mismo.
+{%- endcomment -%}
+{%- assign area = page.area -%}
+{%- assign publicadas = site.data.latex.areas | where: "publicada", true -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container latex-area">
+
+  <nav class="latex-area__areas" aria-label="Áreas de la referencia de LaTeX">
+    {%- for a in publicadas %}
+    <a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}"{% if a.id == area.id %} aria-current="page"{% endif %}>{{ a.nombre }}</a>
+    {%- endfor %}
+  </nav>
+
+  <nav class="latex-area__indice" aria-label="En esta página">
+    <a href="#simbolos">Símbolos</a>
+    {%- if area.ejemplos %}<a href="#ejemplos">Ejemplos completos</a>{% endif %}
+    {%- if area.errores %}<a href="#errores">Errores frecuentes</a>{% endif %}
+  </nav>
+
+  {%- comment -%} Símbolos {%- endcomment %}
+  <section class="latex-area__bloque" id="simbolos" aria-labelledby="simbolos-titulo">
+    <h2 id="simbolos-titulo">Símbolos</h2>
+    <p class="latex-area__atajo">Prueba cualquier fórmula en el probador: ábrelo con <kbd data-latex-atajo>Alt + P</kbd> o con el botón «Probador LaTeX».</p>
+    {%- capture etiqueta %}Buscar en {{ area.nombre | downcase }}{% endcapture %}
+    {% include latex/lista.html grupos=page.grupos contexto=area.id etiqueta=etiqueta ejemplo=area.ejemplo_busqueda %}
+  </section>
+
+  {%- comment -%} Ejemplos completos {%- endcomment %}
+  {%- if area.ejemplos %}
+  <section class="latex-area__bloque" id="ejemplos" aria-labelledby="ejemplos-titulo" data-latex-ejemplos="{{ area.id }}">
+    <h2 id="ejemplos-titulo">Ejemplos completos</h2>
+    {%- for e in area.ejemplos %}
+    {% include latex/ejemplo.html titulo=e.titulo descripcion=e.descripcion tex=e.tex %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- comment -%} Errores frecuentes {%- endcomment %}
+  {%- if area.errores %}
+  <section class="latex-area__bloque" id="errores" aria-labelledby="errores-titulo">
+    <h2 id="errores-titulo">Errores frecuentes</h2>
+    <ul class="latex-errores">
+      {%- for err in area.errores %}
+      <li class="latex-error">
+        <div class="latex-error__caso latex-error__caso--mal">
+          <span class="latex-error__etiqueta">✗ Así no</span>
+          <code>{{ err.mal | escape }}</code>
+          <span class="latex-error__vista">\({{ err.mal | escape }}\)</span>
+        </div>
+        <div class="latex-error__caso latex-error__caso--bien">
+          <span class="latex-error__etiqueta">✓ Así sí</span>
+          <code>{{ err.bien | escape }}</code>
+          <span class="latex-error__vista">\({{ err.bien | escape }}\)</span>
+        </div>
+        <p class="latex-error__explicacion">{{ err.explicacion | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <aside class="latex-area__pie">
+    <h2>¿Necesitas otro símbolo?</h2>
+    <p>El buscador también muestra los de otras áreas. Para recorrer todos, por tema, está la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos</a>; para diagramas de geometría, <a href="{{ '/geometria-latex/' | relative_url }}">Geometría con LaTeX</a>.</p>
+  </aside>
+</div>
+
+{% include latex/componentes.html %}

@@ -68,11 +68,32 @@ math: true
     </div>
   </section>
 
-  <div class="latex-ref__categorias" role="group" aria-label="Categorías">
-    <button type="button" class="latex-ref__categoria" data-vista="populares" aria-pressed="true">Los más buscados</button>
-    {%- for c in categorias %}
-    <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
+  {%- assign areas_publicadas = site.data.latex.areas | where: "publicada", true %}
+  {%- if areas_publicadas.size > 0 %}
+  <p class="latex-ref__areas">
+    <span class="latex-ref__etiqueta">Por área, con ejemplos completos</span>
+    {%- for a in areas_publicadas %}
+    <a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}">{{ a.nombre }}</a>
     {%- endfor %}
+  </p>
+  {%- endif %}
+
+  {%- comment -%} Dos filas: temas de la matemática y tipos de notación. {%- endcomment %}
+  {%- assign notacion = categorias | where: "tipo", "notacion" %}
+  <div class="latex-ref__filas">
+    <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-temas">
+      <span class="latex-ref__grupo" id="grupo-temas">Temas</span>
+      <button type="button" class="latex-ref__categoria" data-vista="populares" aria-pressed="true">Los más buscados</button>
+      {%- for c in categorias %}{% unless c.tipo == "notacion" %}
+      <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
+      {%- endunless %}{% endfor %}
+    </div>
+    <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-notacion">
+      <span class="latex-ref__grupo" id="grupo-notacion">Notación</span>
+      {%- for c in notacion %}
+      <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
+      {%- endfor %}
+    </div>
   </div>
 
   <div class="latex-ref__encabezado">

@@ -1,0 +1,1162 @@
+/* ---------------------------------------------------------------
+   Componentes de LaTeX (js/latex/*.js, _includes/latex/*.html):
+   la lista de comandos, la ficha, los ejemplos completos y el
+   probador. Una página los carga con estilos: [latex/componentes].
+   --------------------------------------------------------------- */
+$latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+/* Botones de acción: siempre los mismos verbos, con ícono y nombre. */
+.cmd-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  font: inherit;
+  font-family: $article-sans-font-family;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+
+  .icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    border-color: var(--heading-font-color);
+  }
+
+  &--principal {
+    color: var(--background-color);
+    background: var(--heading-font-color);
+    border-color: var(--heading-font-color);
+  }
+
+  &.is-copiado {
+    color: #fff;
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: .4;
+  }
+
+  &.is-trabajando {
+    cursor: progress;
+    opacity: .6;
+  }
+}
+
+/* ---------- Buscador de una lista ---------- */
+.cmd-buscar {
+  max-width: 560px;
+  margin-bottom: 6px;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-alt-color);
+  }
+
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    font-size: 17px;
+    color: var(--heading-font-color);
+    background: var(--background-color);
+    border: 1px solid var(--heading-font-color);
+    border-radius: 6px;
+  }
+}
+
+.cmd-estado {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-alt-color);
+}
+
+.cmd-vacio {
+  margin: 8px 0 16px;
+  font-size: 15px;
+}
+
+/* ---------- Lista de comandos ---------- */
+.cmd-grupo {
+  margin-bottom: 24px;
+
+  > h3 {
+    margin: 0;
+    padding: 8px 0 6px;
+    font-family: $article-sans-font-family;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--heading-font-color);
+  }
+}
+
+.cmd-lista-wrap {
+  max-width: 1000px;
+}
+
+.cmd-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmd-fila {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(150px, 240px) auto;
+  grid-template-areas: "simbolo nombre codigo acciones";
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border-color);
+  font-family: $article-sans-font-family;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:target {
+    background: var(--background-alt-color);
+  }
+}
+
+.cmd-fila__simbolo {
+  grid-area: simbolo;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  overflow: hidden;
+  font-size: 105%;
+  color: var(--heading-font-color);
+
+  mjx-container {
+    margin: 0 !important;
+  }
+}
+
+.cmd-fila__nombre {
+  grid-area: nombre;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+// El nombre abre la ficha: un botón que se ve como un título con (i).
+.cmd-fila__titulo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading-font-color);
+}
+
+.cmd-fila__alias {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-alt-color);
+}
+
+.cmd-fila__aviso {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--accent-color);
+
+  code {
+    font-family: $latex-mono;
+    font-size: 12px;
+  }
+}
+
+.cmd-fila__codigo {
+  grid-area: codigo;
+  margin: 0;
+  padding: 6px 10px;
+  overflow-x: auto;
+  font-family: $latex-mono;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+}
+
+.cmd-fila__acciones {
+  grid-area: acciones;
+  display: flex;
+  gap: 6px;
+}
+
+// «Copiar» y «✓ Copiado» caben en el mismo ancho: al copiar, nada se mueve.
+.cmd-accion[data-accion="copiar"] {
+  justify-content: center;
+  min-width: 7.5em;
+}
+
+// Entornos (tablas, matrices): el dibujo, debajo del nombre.
+.cmd-fila--bloque {
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 240px) auto;
+  grid-template-areas:
+    "nombre codigo acciones"
+    "simbolo codigo acciones";
+
+  .cmd-fila__simbolo {
+    justify-content: flex-start;
+    font-size: 100%;
+  }
+
+  .cmd-fila__codigo {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .cmd-fila,
+  .cmd-fila--bloque {
+    grid-template-columns: minmax(48px, max-content) minmax(0, 1fr);
+    grid-template-areas:
+      "simbolo nombre"
+      "codigo codigo"
+      "acciones acciones";
+    gap: 8px 12px;
+  }
+
+  .cmd-fila--bloque {
+    grid-template-areas:
+      "nombre nombre"
+      "simbolo simbolo"
+      "codigo codigo"
+      "acciones acciones";
+  }
+
+  .cmd-fila__acciones {
+    justify-content: flex-end;
+  }
+}
+
+/* Resultados de otras áreas, en la misma lista. */
+.cmd-otras {
+  margin: 8px 0 24px;
+
+  > h3 {
+    margin: 0;
+    padding: 8px 0 6px;
+    font-family: $article-sans-font-family;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-alt-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+/* ---------- Ejemplos completos ---------- */
+.latex-ejemplo {
+  margin: 0 0 24px;
+  padding: 18px 20px 20px;
+  font-family: $article-sans-font-family;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  scroll-margin-top: 80px;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+  }
+
+  > p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-alt-color);
+
+    code {
+      font-family: $latex-mono;
+      font-size: 13.5px;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    padding: 14px 14px 16px;
+  }
+}
+
+.latex-ejemplo__vista {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  color: var(--heading-font-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.latex-ejemplo__codigo {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: $latex-mono;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+}
+
+.latex-ejemplo__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- Ficha de un comando (<dialog>) ---------- */
+.cmd-ficha {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(480px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  font-family: $article-sans-font-family;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 0;
+  border-left: 1px solid var(--border-color);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
+
+  &[open] {
+    animation: cmd-ficha-entra .2s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .45);
+  }
+
+  code,
+  pre {
+    font-family: $latex-mono;
+  }
+
+  @media (max-width: $mobile) {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-left: 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, .18);
+
+    &[open] {
+      animation-name: cmd-ficha-sube;
+    }
+  }
+}
+
+@keyframes cmd-ficha-entra {
+  from { transform: translateX(40px); opacity: 0; }
+}
+
+@keyframes cmd-ficha-sube {
+  from { transform: translateY(40px); opacity: 0; }
+}
+
+.cmd-ficha__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px 56px 12px 22px;
+  background: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cmd-ficha__atras {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px -4px;
+  padding: 2px 6px 2px 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-font-color);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--background-alt-color);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cmd-ficha__temas {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.cmd-ficha__titulo {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+  }
+}
+
+.cmd-ficha__alias {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-alt-color);
+}
+
+.cmd-ficha__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  padding: 7px;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--background-alt-color);
+  }
+}
+
+.cmd-ficha__cuerpo {
+  padding: 16px 22px 28px;
+
+  h3 {
+    margin: 24px 0 8px;
+    font-family: $article-sans-font-family;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-alt-color);
+  }
+}
+
+.cmd-ficha__vista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  font-size: 130%;
+  color: var(--heading-font-color);
+
+  &--uso {
+    min-height: 0;
+    font-size: 100%;
+  }
+}
+
+.cmd-ficha__codigo {
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+}
+
+.cmd-ficha__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+.cmd-ficha__avisos {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0 0 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    background: var(--background-alt-color);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 4px 4px 0;
+  }
+}
+
+.cmd-ficha__nota {
+  margin: 14px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+
+  &[hidden] {
+    display: none;
+  }
+
+  code {
+    font-size: 13.5px;
+  }
+}
+
+.cmd-ficha__uso[hidden],
+.cmd-ficha__relacionados[hidden] {
+  display: none;
+}
+
+.cmd-ficha__relacionados ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--heading-font-color);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--heading-font-color);
+    }
+  }
+}
+
+.cmd-ficha__rel-simbolo {
+  display: inline-flex;
+  min-width: 20px;
+  justify-content: center;
+}
+
+.cmd-ficha__pie {
+  margin: 28px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cmd-ficha__enlace {
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-alt-color);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--heading-font-color);
+  }
+}
+
+/* ---------- Probador (panel acoplado) ---------- */
+.probador-boton {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 12px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--background-color);
+  background: var(--heading-font-color);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  cursor: pointer;
+
+  kbd {
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    opacity: .75;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (max-width: $mobile) {
+    right: 12px;
+    bottom: 12px;
+
+    kbd {
+      display: none;
+    }
+  }
+}
+
+.probador {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  font-family: $article-sans-font-family;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
+  animation: cmd-ficha-sube .18s ease-out;
+
+  &[hidden] {
+    display: none;
+  }
+
+  code {
+    font-family: $latex-mono;
+  }
+
+  @media (max-width: $mobile) {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 70vh;
+    max-height: 70dvh;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+  }
+}
+
+.probador__cabecera {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.probador__titulo {
+  flex: 1;
+  margin: 0;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.probador__atajo {
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-alt-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.probador__cuerpo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 14px;
+}
+
+// Botón de solo ícono (con aria-label y title): siempre la misma forma.
+.cmd-icono {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--heading-font-color);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: .35;
+  }
+
+  &.is-copiado {
+    color: #fff;
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+
+  &.is-trabajando {
+    cursor: progress;
+    opacity: .6;
+  }
+}
+
+.probador__cerrar {
+  border-color: transparent;
+}
+
+.probador__historial {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+
+  .cmd-icono {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+// El contador abre la lista del historial.
+.probador__estado {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--heading-font-color);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+
+  .icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--text-alt-color);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--border-color);
+  }
+
+  &:disabled {
+    color: var(--text-alt-color);
+    cursor: default;
+
+    .icon {
+      display: none;
+    }
+  }
+
+  &[aria-expanded="true"] .icon {
+    transform: rotate(180deg);
+  }
+}
+
+// Con la lista abierta, las flechas (que cambian el editor) no aplican.
+.probador.is-lista .probador__nav {
+  visibility: hidden;
+}
+
+.probador__item-vista.is-error {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--accent-color);
+}
+
+.probador__editor[hidden],
+.probador__lista[hidden] {
+  display: none;
+}
+
+/* Lista del historial */
+.probador__lista-cabecera {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+
+  .probador__deshacer {
+    margin-left: auto;
+  }
+}
+
+.probador__lista-buscar {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--heading-font-color);
+  border-radius: 6px;
+}
+
+.probador__lista-estado {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: var(--text-alt-color);
+}
+
+.probador__lista-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.probador__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-color);
+
+  &[hidden] {
+    display: none;
+  }
+
+  .cmd-icono {
+    border-color: transparent;
+  }
+}
+
+.probador__item-cargar {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-areas:
+    "num vista"
+    "num codigo";
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 6px 8px 6px 4px;
+  font: inherit;
+  text-align: left;
+  color: var(--heading-font-color);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--background-alt-color);
+  }
+
+  .is-actual & {
+    border-color: var(--accent-color);
+  }
+}
+
+.probador__item-num {
+  grid-area: num;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-alt-color);
+}
+
+.probador__item-vista {
+  grid-area: vista;
+  display: block;
+  min-height: 28px;
+  max-height: 64px;
+  overflow: hidden;
+  font-size: 85%;
+
+  mjx-container[display="true"] {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+}
+
+.probador__item-codigo {
+  grid-area: codigo;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-alt-color);
+}
+
+.probador__texto {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  margin: 0;
+  padding: 8px 10px;
+
+  // Más alto donde hay espacio (escritorio y tabletas).
+  @media (min-width: $mobile + 1) {
+    min-height: 150px;
+  }
+  font-family: $latex-mono;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--heading-font-color);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.probador__vista {
+  min-height: 72px;
+  max-height: 260px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  overflow: auto;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 6px;
+
+  mjx-container[display="true"] {
+    margin: .4em 0 !important;
+  }
+}
+
+.probador__vacio {
+  margin: 18px 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-alt-color);
+}
+
+.probador__avisos {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.probador__aviso {
+  margin: 0 0 4px;
+  padding: 5px 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  border-left: 3px solid var(--border-color);
+
+  code {
+    font-size: 12.5px;
+  }
+
+  &--error {
+    border-left-color: var(--accent-color);
+  }
+
+  &--ok {
+    border-left-color: #2e8540;
+  }
+}
+
+.probador__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.probador__deshacer {
+  margin-left: auto;
+}
+
+// Debajo del dibujo: Copiar como (botón + menú) y Descargar.
+.probador__salida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.probador__copiar-como {
+  position: relative;
+  display: inline-flex;
+
+  .etiqueta code {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .probador__copiar {
+    border-radius: 6px 0 0 6px;
+  }
+
+  .probador__elegir {
+    padding: 5px 7px;
+    border-left: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 0 6px 6px 0;
+  }
+}
+
+.probador__menu {
+  position: fixed;   // js/latex/probador.js lo ubica junto al botón
+  z-index: 61;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+
+  &[hidden] {
+    display: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  button {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 10px 7px 8px;
+    font: inherit;
+    text-align: left;
+    color: var(--heading-font-color);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--background-alt-color);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      visibility: hidden;
+    }
+
+    &[aria-checked="true"] .icon {
+      visibility: visible;
+      color: var(--accent-color);
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+
+    code {
+      margin-left: 2px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  small {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--text-alt-color);
+  }
+}
+
+.probador__menu-separado {
+  margin-top: 4px !important;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-color);
+}
+
+// Espacio para que el probador abierto no tape el final de la página.
+.probador-abierto #main-content {
+  padding-bottom: var(--probador-alto, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd-ficha[open],
+  .probador {
+    animation: none;
+  }
+}
+
+@media print {
+  .probador,
+  .probador-boton,
+  .cmd-fila__acciones,
+  .latex-ejemplo__botones {
+    display: none !important;
+  }
+}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Un ejemplo completo de LaTeX (js/latex/ejemplos.js).
+  Parámetros: titulo, descripcion (Markdown en una línea, opcional), tex
+  (lo que va entre \[ y \]).
+  «Copiar» lo copia entre \[ y \]; «Probar» lo abre en el probador para
+  modificarlo (y copiarlo en otros formatos).
+{%- endcomment -%}
+{%- assign _id = include.titulo | slugify: "latin" -%}
+<article class="latex-ejemplo" id="ejemplo-{{ _id }}" data-ejemplo="{{ _id }}">
+  <h3>{{ include.titulo }}</h3>
+  {%- if include.descripcion %}
+  <p>{{ include.descripcion | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  <div class="latex-ejemplo__vista">\[
+{{ include.tex | escape }}
+\]</div>
+  <pre class="latex-ejemplo__codigo"><code>{{ include.tex | escape }}</code></pre>
+  <div class="latex-ejemplo__botones">
+    <button type="button" class="cmd-accion cmd-accion--principal" data-accion="copiar">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta">Copiar</span>
+    </button>
+    <button type="button" class="cmd-accion" data-accion="probar">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg><span class="etiqueta">Probar</span>
+    </button>
+  </div>
+</article>

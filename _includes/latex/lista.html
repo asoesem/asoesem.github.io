@@ -1,0 +1,34 @@
+{%- comment -%}
+  Una lista de comandos con su buscador (js/latex/lista.js).
+  Parámetros:
+    grupos    [{ nombre, comandos }] (un grupo sin nombre: sin subtítulo)
+    contexto  para Analytics y el id del buscador (p. ej. "logica")
+    etiqueta  texto del buscador (p. ej. "Buscar en lógica")
+    ejemplo   placeholder del buscador
+{%- endcomment -%}
+<div class="cmd-lista-wrap" data-latex-lista="{{ include.contexto }}">
+  <div class="cmd-buscar">
+    <label for="buscar-{{ include.contexto }}">{{ include.etiqueta }}</label>
+    <input id="buscar-{{ include.contexto }}" type="search" data-latex-buscar autocomplete="off" spellcheck="false" placeholder="{{ include.ejemplo }}">
+  </div>
+  <p class="cmd-estado" data-latex-estado aria-live="polite"></p>
+
+  {%- for g in include.grupos %}
+  <div class="cmd-grupo" data-latex-grupo>
+    {%- if g.nombre %}
+    <h3>{{ g.nombre }}</h3>
+    {%- endif %}
+    <ul class="cmd-lista">
+      {%- for c in g.comandos %}
+      {% include latex/fila.html c=c %}
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+
+  <p class="cmd-vacio" data-latex-vacio hidden>No encontramos ese comando. Prueba con otro nombre, con el símbolo (∀) o con el código (<code>\forall</code>).</p>
+  <div class="cmd-otras" data-latex-otras hidden>
+    <h3>En otras áreas</h3>
+    <ul class="cmd-lista"></ul>
+  </div>
+</div>
