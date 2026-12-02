@@ -112,6 +112,7 @@ The site includes a custom Jekyll plugin (`_plugins/math_block_tags.rb`) that pr
 - Custom theorem styling in `_sass/5-theorems/theorems.scss`
 - Responsive design with grid system
 - **Accessibility** (`_sass/2-base/_accessibility.scss`): never remove focus outlines (`outline: none`); keyboard focus is shown with `:focus-visible`. Interactive controls must be real `<button>`/`<a>` elements, not `<div>`s. Animations are disabled under `prefers-reduced-motion`. The layout has a "Saltar al contenido" skip link to `#main-content`.
+- **Page-specific styles**: the stylesheet is inlined in every page (`_includes/main.scss`), so styles that only one page uses go in their own partial, listed in that page's front matter (`estilos: [4-layouts/latex]`); `main.scss` imports them only there, before the print styles.
 - **Print** (`_sass/2-base/_print.scss`, imported last): printing or saving a post as PDF shows only the article, black on white, with external URLs in parentheses.
 
 ### SEO and references
