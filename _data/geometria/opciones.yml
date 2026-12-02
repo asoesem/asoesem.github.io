@@ -1,0 +1,70 @@
+# Opciones de estilo de tkz-euclide para /geometria-latex/ (del póster del
+# taller). Las vistas previas de líneas, grosores, flechas y patrones las
+# genera _scripts/geometria_latex.py compilando cada opción con tkz-euclide.
+
+posiciones:
+  descripcion: Dónde se coloca la etiqueta respecto del punto. Se usan en tkzLabelPoint, tkzLabelSegment, tkzLabelAngle y similares.
+  ejemplo: '\tkzLabelPoints[above right](A)'
+  filas:
+    - [above left, above, above right]
+    - [left, '', right]
+    - [below left, below, below right]
+  nota: 'Con una distancia también: `above=2pt`. En los segmentos, `pos` elige el lugar a lo largo del segmento: `pos=0` en el primer punto, `pos=0.5` en el medio, `pos=1` en el segundo.'
+
+lineas:
+  descripcion: El trazo de segmentos, rectas, polígonos y circunferencias.
+  ejemplo: '\tkzDrawLine[dashed](A,B)'
+  opciones: [solid, dotted, densely dotted, loosely dotted, dashed, densely dashed, loosely dashed, dashdotted, densely dashdotted, loosely dashdotted]
+
+grosores:
+  descripcion: El grosor del trazo. También se puede dar exacto con `line width=1.5pt`.
+  ejemplo: '\tkzDrawSegment[thick](A,B)'
+  opciones: [ultra thin, very thin, thin, semithick, thick, very thick, ultra thick]
+
+flechas:
+  descripcion: Las puntas de flecha de segmentos y rectas. Se escriben como inicio-fin; por ejemplo, `-Stealth` pone la punta solo al final.
+  ejemplo: '\tkzDrawLine[Triangle-Triangle](A,B)'
+  opciones: [Latex, Stealth, Triangle, Circle, Square, Diamond, Kite, Rectangle, Turned Square, 'Latex[round]', 'Stealth[round]']
+
+patrones:
+  descripcion: Rellenos con trama para polígonos, ángulos y sectores. Necesitan `\usetikzlibrary{patterns}`.
+  ejemplo: '\tkzDrawPolygon[pattern=dots, pattern color=blue](A,B,C)'
+  opciones: [horizontal lines, vertical lines, north east lines, north west lines, grid, crosshatch, dots, crosshatch dots, fivepointed stars, sixpointed stars, bricks, checkerboard]
+
+colores:
+  descripcion: 'Los colores básicos de LaTeX. Se mezclan con blanco usando `!`: `blue!30` es un azul al 30 %.'
+  ejemplo: '\tkzFillPolygon[fill=blue!30](A,B,C)'
+  # Valores de xcolor.
+  opciones:
+    - {nombre: red, hex: '#ff0000'}
+    - {nombre: green, hex: '#00ff00'}
+    - {nombre: blue, hex: '#0000ff'}
+    - {nombre: cyan, hex: '#00ffff'}
+    - {nombre: magenta, hex: '#ff00ff'}
+    - {nombre: yellow, hex: '#ffff00'}
+    - {nombre: black, hex: '#000000'}
+    - {nombre: gray, hex: '#808080'}
+    - {nombre: white, hex: '#ffffff'}
+    - {nombre: darkgray, hex: '#404040'}
+    - {nombre: lightgray, hex: '#bfbfbf'}
+    - {nombre: brown, hex: '#bf8040'}
+    - {nombre: lime, hex: '#bfff00'}
+    - {nombre: olive, hex: '#808000'}
+    - {nombre: orange, hex: '#ff8000'}
+    - {nombre: pink, hex: '#ffbfbf'}
+    - {nombre: purple, hex: '#bf0040'}
+    - {nombre: teal, hex: '#008080'}
+    - {nombre: violet, hex: '#800080'}
+
+unidades:
+  descripcion: Las medidas de tamaños y distancias, como `size=2pc` en una marca de ángulo o `above=2pt` en una etiqueta.
+  ejemplo: '\tkzMarkAngle[size=0.8cm](C,A,B)'
+  opciones:
+    - {nombre: cm, descripcion: centímetro}
+    - {nombre: mm, descripcion: milímetro}
+    - {nombre: in, descripcion: pulgada (2.54 cm)}
+    - {nombre: pt, descripcion: punto (≈ 0.35 mm)}
+    - {nombre: bp, descripcion: punto grande (1/72 de pulgada)}
+    - {nombre: pc, descripcion: pica (12 pt ≈ 4.2 mm)}
+    - {nombre: em, descripcion: el ancho de la letra M}
+    - {nombre: ex, descripcion: la altura de la letra x}

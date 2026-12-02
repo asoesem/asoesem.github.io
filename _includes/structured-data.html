@@ -35,6 +35,22 @@
   "url": {{ page.url | absolute_url | jsonify }}
 }
 </script>
+{%- elsif page.author -%}
+{%- comment -%} Páginas con autor (herramientas como /comandos-latex/). {%- endcomment -%}
+{%- assign sd_author = site.authors | where: 'username', page.author | first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ page.title | strip_html | jsonify }},
+  "description": {{ page.description | strip_html | strip_newlines | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
+  {% if sd_author %}"author": { "@type": "Person", "name": {{ sd_author.name | jsonify }}, "url": {{ sd_author.url | absolute_url | jsonify }} },{% endif %}
+  "publisher": {{ publisher }},
+  "inLanguage": "es"
+}
+</script>
 {%- elsif page.url == "/" -%}
 <script type="application/ld+json">
 {

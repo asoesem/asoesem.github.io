@@ -36,8 +36,8 @@ menu_settings:
         title: "LaTeX en foros"
       - url: "/articulos/como-escribir-un-doc-apa-en-latex"
         title: "LaTeX con APA 7"
-      - url: "/articulos/geometria-euclidea-con-latex"
-        title: "LaTeX para geometría"  
+      - url: "/geometria-latex/"
+        title: "Geometría con LaTeX"  
     - title: "Comisiones"
       submenu:
       - url: "/cofoma/"

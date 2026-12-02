@@ -1,0 +1,85 @@
+# Comandos de tkz-euclide para la referencia de /geometria-latex/, tomados
+# del póster del taller (documentos/concites/poster-comandos-tkz-euclide.pdf)
+# más los que usan los ejemplos y el póster no lista. La página muestra, de
+# cada uno, los ejemplos que lo usan (el campo `comandos` de ejemplos.json).
+- grupo: Plano cartesiano
+  comandos:
+    - {nombre: tkzInit, descripcion: 'Inicializa el plano cartesiano (sus límites y escala).'}
+    - {nombre: tkzDrawX, descripcion: 'Dibuja el eje x.'}
+    - {nombre: tkzDrawY, descripcion: 'Dibuja el eje y.'}
+    - {nombre: tkzDrawXY, descripcion: 'Dibuja los ejes x e y.'}
+    - {nombre: tkzGrid, descripcion: 'Dibuja una cuadrícula en el plano cartesiano.'}
+    - {nombre: tkzLabelX, descripcion: 'Coloca las graduaciones del eje x.'}
+    - {nombre: tkzLabelY, descripcion: 'Coloca las graduaciones del eje y.'}
+    - {nombre: tkzLabelXY, descripcion: 'Coloca las graduaciones de los ejes x e y.'}
+    - {nombre: tkzClip, descripcion: 'Recorta el dibujo al área del plano definida con tkzInit.'}
+- grupo: Puntos
+  comandos:
+    - {nombre: tkzDefPoint, descripcion: 'Define un punto por sus coordenadas.'}
+    - {nombre: tkzDefPoints, descripcion: 'Define varios puntos por sus coordenadas.'}
+    - {nombre: tkzDefShiftPoint, descripcion: 'Define un punto a partir de otro, con coordenadas polares o un desplazamiento.'}
+    - {nombre: tkzDefMidPoint, descripcion: 'Define el punto medio de un segmento.'}
+    - {nombre: tkzDefPointBy, descripcion: 'Define la imagen de un punto por una transformación (rotación, traslación, homotecia…).'}
+    - {nombre: tkzDefPointOnCircle, descripcion: 'Define un punto sobre una circunferencia, dado un ángulo.'}
+    - {nombre: tkzGetPoint, descripcion: 'Obtiene el punto que resulta de otra operación y le da un nombre.'}
+    - {nombre: tkzGetPoints, descripcion: 'Obtiene los dos puntos que resultan de otra operación.'}
+    - {nombre: tkzGetFirstPoint, descripcion: 'Obtiene el primero de los dos puntos que resultan de otra operación.'}
+    - {nombre: tkzGetSecondPoint, descripcion: 'Obtiene el segundo de los dos puntos que resultan de otra operación.'}
+    - {nombre: tkzDrawPoint, descripcion: 'Dibuja un punto ya definido.'}
+    - {nombre: tkzDrawPoints, descripcion: 'Dibuja varios puntos ya definidos.'}
+    - {nombre: tkzLabelPoint, descripcion: 'Etiqueta un punto ya definido.'}
+    - {nombre: tkzLabelPoints, descripcion: 'Etiqueta varios puntos ya definidos.'}
+- grupo: Segmentos
+  comandos:
+    - {nombre: tkzDrawSegment, descripcion: 'Dibuja el segmento entre dos puntos.'}
+    - {nombre: tkzDrawSegments, descripcion: 'Dibuja varios segmentos.'}
+    - {nombre: tkzLabelSegment, descripcion: 'Etiqueta un segmento.'}
+    - {nombre: tkzMarkSegment, descripcion: 'Marca un segmento (por ejemplo, con rayitas de congruencia).'}
+    - {nombre: tkzMarkSegments, descripcion: 'Marca varios segmentos.'}
+- grupo: Rectas
+  comandos:
+    - {nombre: tkzDrawLine, descripcion: 'Dibuja la recta que pasa por dos puntos.'}
+    - {nombre: tkzDrawLines, descripcion: 'Dibuja varias rectas.'}
+    - {nombre: tkzLabelLine, descripcion: 'Etiqueta una recta.'}
+    - {nombre: tkzDefLine, descripcion: 'Define una recta según su construcción (mediatriz, bisectriz, perpendicular, paralela…).'}
+    - {nombre: tkzShowLine, descripcion: 'Muestra los trazos de la construcción de una recta.'}
+- grupo: Ángulos
+  comandos:
+    - {nombre: tkzMarkAngle, descripcion: 'Marca el ángulo formado por tres puntos.'}
+    - {nombre: tkzMarkAngles, descripcion: 'Marca varios ángulos.'}
+    - {nombre: tkzMarkRightAngle, descripcion: 'Marca un ángulo recto formado por tres puntos.'}
+    - {nombre: tkzMarkRightAngles, descripcion: 'Marca varios ángulos rectos.'}
+    - {nombre: tkzLabelAngle, descripcion: 'Etiqueta el ángulo formado por tres puntos.'}
+    - {nombre: tkzFillAngle, descripcion: 'Rellena de color el ángulo formado por tres puntos.'}
+    - {nombre: tkzFillAngles, descripcion: 'Rellena de color varios ángulos.'}
+- grupo: Polígonos y triángulos
+  comandos:
+    - {nombre: tkzDrawPolygon, descripcion: 'Dibuja el polígono definido por varios puntos.'}
+    - {nombre: tkzDrawPolygons, descripcion: 'Dibuja varios polígonos.'}
+    - {nombre: tkzDrawPolySeg, descripcion: 'Dibuja una polilínea que pasa por varios puntos.'}
+    - {nombre: tkzFillPolygon, descripcion: 'Rellena un polígono de un color.'}
+    - {nombre: tkzDefTriangle, descripcion: 'Define el tercer vértice de un triángulo de un tipo dado (equilátero, isósceles rectángulo, de dos ángulos…).'}
+    - {nombre: tkzDefTriangleCenter, descripcion: 'Define un punto notable del triángulo (ortocentro, baricentro, incentro, circuncentro).'}
+    - {nombre: tkzDefSquare, descripcion: 'Define un cuadrado a partir de dos puntos.'}
+    - {nombre: tkzDefRectangle, descripcion: 'Define un rectángulo a partir de dos vértices opuestos.'}
+    - {nombre: tkzDefParallelogram, descripcion: 'Define un paralelogramo a partir de tres vértices.'}
+    - {nombre: tkzDefRegPolygon, descripcion: 'Define un polígono regular.'}
+- grupo: Circunferencias
+  comandos:
+    - {nombre: tkzDrawCircle, descripcion: 'Dibuja una circunferencia.'}
+    - {nombre: tkzDefCircle, descripcion: 'Define una circunferencia según sus datos (radio, diámetro, tres puntos…).'}
+    - {nombre: tkzDrawSemiCircle, descripcion: 'Dibuja un semicírculo.'}
+    - {nombre: tkzDrawArc, descripcion: 'Dibuja un arco.'}
+    - {nombre: tkzDrawSector, descripcion: 'Dibuja un sector circular.'}
+    - {nombre: tkzFillSector, descripcion: 'Rellena un sector circular.'}
+    - {nombre: tkzDrawEllipse, descripcion: 'Dibuja una elipse.'}
+- grupo: Intersecciones
+  comandos:
+    - {nombre: tkzInterLL, descripcion: 'Calcula el punto de intersección de dos rectas.'}
+    - {nombre: tkzInterLC, descripcion: 'Calcula los puntos de intersección de una recta y una circunferencia.'}
+    - {nombre: tkzInterCC, descripcion: 'Calcula los puntos de intersección de dos circunferencias.'}
+- grupo: Herramientas y texto
+  comandos:
+    - {nombre: tkzCompass, descripcion: 'Muestra los arcos de compás de una construcción.'}
+    - {nombre: tkzProtractor, descripcion: 'Dibuja un transportador para medir un ángulo.'}
+    - {nombre: tkzText, descripcion: 'Escribe un texto en una posición del dibujo.'}

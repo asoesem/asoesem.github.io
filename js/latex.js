@@ -3,7 +3,8 @@
  *
  * - Vistas: «Los más buscados» (al abrir la página) o una categoría.
  * - Búsqueda en todos los comandos por nombre, sinónimos, código o símbolo,
- *   sin importar tildes ni mayúsculas, con los mejores resultados primero.
+ *   sin importar tildes, mayúsculas ni plurales, con los mejores resultados
+ *   primero.
  * - MathJax dibuja cada fórmula solo cuando su tarjeta se vuelve visible.
  * - Copiar: el código solo, en línea \(…\) o centrado \[…\] (la preferencia se
  *   recuerda en este navegador). Los entornos se copian siempre tal cual.
@@ -58,6 +59,35 @@
       simbolo: (li.dataset.simbolo || "").trim()
     };
   });
+
+  // Singular y plural: «triángulos» encuentra «triángulo» y al revés. Cada
+  // palabra se compara con sus formas sin la terminación de plural (-s,
+  // -es, -ces → -z, como matrices → matriz) y por su comienzo, así también
+  // sirven las palabras a medio escribir («triang»).
+  function formas(palabra) {
+    var f = [palabra];
+    if (palabra.length > 3 && /s$/.test(palabra)) f.push(palabra.slice(0, -1));
+    if (palabra.length > 4 && /[^aeiou]es$/.test(palabra)) f.push(palabra.slice(0, -2));
+    if (palabra.length > 4 && /ces$/.test(palabra)) f.push(palabra.slice(0, -3) + "z");
+    return f;
+  }
+
+  // Todas las formas de las palabras de un texto ya normalizado.
+  function formasDe(texto) {
+    var todas = [];
+    texto.split(/[^a-z0-9ñ]+/).forEach(function (p) { if (p) todas.push.apply(todas, formas(p)); });
+    return todas;
+  }
+
+  // ¿Aparece cada palabra buscada, en singular o plural, en el texto?
+  function contienePalabras(palabras, formasTexto) {
+    return palabras.length > 0 && palabras.every(function (p) {
+      var buscadas = formas(p);
+      return formasTexto.some(function (t) {
+        return buscadas.some(function (b) { return t.indexOf(b) === 0; });
+      });
+    });
+  }
 
   /* ---------- Dibujar con MathJax al volverse visible ---------- */
 
@@ -163,6 +193,8 @@
     }
   }
 
+  datos.forEach(function (d) { d.formas = formasDe([d.nombre].concat(d.alias).join(" ")); });
+
   // Puntaje de una tarjeta para el texto buscado (0 = no coincide).
   function puntaje(d, q, palabras, original) {
     if (d.simbolo && original && d.simbolo.indexOf(original) >= 0) return 100;
@@ -174,6 +206,8 @@
     if (d.alias.some(function (a) { return a.indexOf(q) === 0; })) return 55;
     if (d.nombre.indexOf(q) >= 0) return 45;
     if (d.alias.some(function (a) { return a.indexOf(q) >= 0; })) return 40;
+    // En plural o a medio escribir: «matrices» encuentra «Matriz…».
+    if (contienePalabras(palabras, d.formas)) return 35;
     if (q.length >= 2 && (d.codigo.indexOf(q) >= 0 || d.codigoPlano.indexOf(q.replace(/\\/g, "")) >= 0)) return 30;
     // Varias palabras: todas deben aparecer en alguna parte.
     if (palabras.length > 1) {

@@ -1,9 +1,30 @@
 {%- comment -%}
   Encabezado de una página de listado (tema, blog, destacados, videos...).
   Parámetros: title, description (opcional), count (opcional)
+  Si la página define `author` (el username de _authors/), muestra la firma
+  como en los artículos, con la fecha de last_modified_at si la hay.
 {%- endcomment -%}
+{%- assign _autor = nil -%}
+{%- if page.author -%}{%- assign _autor = site.authors | where: 'username', page.author | first -%}{%- endif -%}
 <header class="listing-header">
   <h1 class="listing-header__title">{{ include.title }}</h1>
   {% if include.description %}<p class="listing-header__description">{{ include.description }}</p>{% endif %}
+  {%- if _autor %}
+  <div class="post-byline listing-header__byline">
+    {%- if _autor.image %}
+    <a href="{{ site.baseurl }}{{ _autor.url }}" class="post-byline__avatar" tabindex="-1" aria-hidden="true">
+      {% include responsive-image.html src=_autor.image alt="" sizes="auto, 44px" %}
+    </a>
+    {%- endif %}
+    <div class="post-byline__text">
+      <span class="post-byline__author">Por <a href="{{ site.baseurl }}{{ _autor.url }}">{{ _autor.name }}</a></span>
+      {%- if page.last_modified_at %}
+      {%- assign _meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+      {%- assign _mes = page.last_modified_at | date: "%-m" | minus: 1 %}
+      <span class="post-byline__meta">Actualizado el <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d" }} de {{ _meses[_mes] }} de {{ page.last_modified_at | date: "%Y" }}</time></span>
+      {%- endif %}
+    </div>
+  </div>
+  {%- endif %}
   {% if include.count %}<p class="listing-header__count">{{ include.count }} {% if include.count == 1 %}artículo{% else %}artículos{% endif %}</p>{% endif %}
 </header>
