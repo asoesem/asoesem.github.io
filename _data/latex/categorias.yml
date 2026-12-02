@@ -4,16 +4,21 @@
 # principal). `antes` guarda nombres viejos para las URL ?cat=... anteriores.
 # `tipo: notacion` marca las de notación (letras, flechas…), que se usan en
 # todas las áreas: van en su propia fila de botones, después de los temas.
+# `area` (en los temas) es la guía por área (_data/latex/areas.yml) que la
+# referencia sugiere, en una línea, cuando se elige ese tema.
 
 - id: logica
   nombre: Lógica
+  area: logica
   descripcion: Conectivos, cuantificadores y símbolos de demostración.
 - id: conjuntos
   nombre: Conjuntos
+  area: conjuntos-y-funciones
   descripcion: Pertenencia, inclusión, operaciones y notación de conjuntos.
   antes: [teoria-de-conjuntos]
 - id: numeros
   nombre: Números y aritmética
+  area: algebra-y-precalculo
   descripcion: Conjuntos numéricos, operaciones, fracciones, potencias, divisibilidad e intervalos.
   antes: [conjuntos-numericos, operadores-aritmeticos]
 - id: relaciones
@@ -22,25 +27,32 @@
   descripcion: Igualdades, desigualdades, equivalencias y órdenes.
 - id: funciones
   nombre: Funciones
+  area: conjuntos-y-funciones
   descripcion: Notación de funciones, logaritmos, valor absoluto y funciones a trozos.
 - id: calculo
   nombre: Cálculo
+  area: calculo
   descripcion: Límites, derivadas, integrales, sumas y series.
 - id: algebra-lineal
   nombre: Álgebra lineal
+  area: algebra-lineal
   descripcion: Vectores, matrices, determinantes y sistemas de ecuaciones.
   antes: [matrices]
 - id: geometria
   nombre: Geometría
+  area: geometria
   descripcion: Segmentos, rectas, ángulos, figuras y relaciones geométricas.
 - id: trigonometria
   nombre: Trigonometría
+  area: algebra-y-precalculo
   descripcion: Funciones trigonométricas, sus inversas y las hiperbólicas.
 - id: probabilidad
   nombre: Probabilidad y estadística
+  area: probabilidad-y-estadistica
   descripcion: Probabilidad, combinatoria, variables aleatorias y estadísticos.
 - id: estructuras
   nombre: Estructuras algebraicas
+  area: algebra-abstracta
   descripcion: Grupos, subgrupos, homomorfismos y anillos.
 - id: letras
   tipo: notacion

@@ -10,11 +10,11 @@
 - titulo: Comandos de LaTeX para matemáticas
   url: /comandos-latex/
   imagen: /images/42.jpg
-  descripcion: Busca cualquier símbolo por su nombre en español y copia su código, con el formato de los foros de Moodle si lo necesitas.
+  descripcion: Busca cualquier símbolo por su nombre en español, por el símbolo o por su código, y cópialo con un clic.
   incluye:
-    - 388 comandos en 19 categorías
-    - Notas, ejemplos de uso y comandos relacionados
-    - Un probador para escribir tu fórmula y ver si funciona
+    - 411 comandos en 19 categorías, por tema y por notación
+    - Los más buscados, a un clic
+    - El probador de LaTeX, para armar tu fórmula y copiarla en el formato de los foros de Moodle
   vista: simbolos
   simbolos: ['∀', '∃', '⟺', '∫', '∑', '√', '≤', '∈', 'ℝ', 'π', '∞', '∂']
 - titulo: Geometría con LaTeX

@@ -1,0 +1,195 @@
+/* ---------------------------------------------------------------
+   Referencia de comandos de LaTeX (/comandos-latex/,
+   js/latex/referencia.js). La lista, el buscador y el probador vienen
+   de latex/componentes; aquí, las categorías y lo propio de la página.
+   --------------------------------------------------------------- */
+.latex-referencia {
+  padding-bottom: 64px;
+  font-family: $article-sans-font-family;
+
+  code,
+  kbd {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+}
+
+// El buscador, con el atajo / dentro del campo.
+.latex-referencia__buscar {
+  max-width: 640px;
+}
+
+.latex-referencia__campo {
+  position: relative;
+
+  input {
+    padding-right: 48px;
+  }
+}
+
+.latex-referencia__atajo {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 1px 7px;
+  font-size: 13px;
+  color: var(--text-alt-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  // Sin teclado no hay atajo.
+  @media (hover: none) and (pointer: coarse) {
+    display: none;
+  }
+}
+
+.latex-referencia__filtros {
+  margin: 14px 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--heading-font-color);
+
+  @media (max-width: $mobile) {
+    padding-bottom: 8px;
+  }
+}
+
+/* Categorías: dos filas de botones; en el teléfono, cada fila se desplaza
+   de lado en una sola línea. */
+.latex-ref__categorias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  & + & {
+    margin-top: 10px;
+  }
+
+  @media (max-width: $mobile) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.latex-ref__grupo {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-alt-color);
+
+  @media (max-width: $mobile) {
+    flex-shrink: 0;
+  }
+}
+
+.latex-ref__categoria {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s ease;
+
+  &:hover {
+    border-color: var(--heading-font-color);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--background-color);
+    background: var(--heading-font-color);
+    border-color: var(--heading-font-color);
+  }
+
+  &[data-vista="populares"] {
+    font-weight: 600;
+  }
+
+  @media (max-width: $mobile) {
+    flex-shrink: 0;
+  }
+}
+
+.latex-referencia__encabezado {
+  padding-top: 20px;
+}
+
+.latex-referencia__titulo {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.latex-referencia__estado {
+  max-width: 760px;
+  margin-bottom: 4px;
+}
+
+// La guía por área del tema elegido: una línea, sin competir con la lista.
+.latex-referencia__area {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+
+  a {
+    font-weight: 600;
+    color: var(--accent-color);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.latex-referencia__sugerencia {
+  margin-top: 6px;
+}
+
+.latex-referencia__sugerido {
+  padding: 0;
+  font: inherit;
+  color: var(--heading-font-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+// La fila de un comando enlazado (#norma) se resalta un momento.
+.cmd-fila.is-destacada {
+  background: var(--background-alt-color);
+  box-shadow: inset 4px 0 0 var(--accent-color);
+  transition: background .3s ease;
+}
+
+.latex-referencia__pie {
+  max-width: 760px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  font-size: 15px;
+  line-height: 1.6;
+
+  p {
+    margin-bottom: 10px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

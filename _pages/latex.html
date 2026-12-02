@@ -9,198 +9,82 @@ image: '/images/42.jpg'
 padre: latex
 author: edalorzo
 last_modified_at: 2026-12-02T12:00:00-06:00
-estilos: [4-layouts/latex]
+estilos: [latex/componentes, 4-layouts/latex-referencia]
 math: true
 ---
 {%- comment -%}
-  Referencia de comandos de LaTeX. Los datos están en _data/latex/
-  (categorias.yml y comandos.yml); el comportamiento, en js/latex.js.
-  Arriba, el probador: una fórmula escrita por el lector, dibujada con
-  MathJax, con los errores en español y avisos de paquetes.
-  Todas las tarjetas están en el HTML (para buscadores y para la búsqueda),
-  pero solo se muestran las de la vista activa y MathJax dibuja cada fórmula
-  cuando la tarjeta se vuelve visible.
+  Referencia de comandos de LaTeX: encontrar un comando rápido. Datos en
+  _data/latex/ (categorias.yml y comandos.yml). Usa los componentes de LaTeX
+  (la lista de _includes/latex/lista.html, el probador) y js/latex/
+  referencia.js para las categorías, «Los más buscados», las direcciones
+  (#comando, ?cat=…), el atajo / y las sugerencias.
+  Todas las filas están en el HTML (para buscadores y para la búsqueda); se
+  ven las de la vista activa y MathJax dibuja cada una al volverse visible.
 {%- endcomment -%}
 {%- assign categorias = site.data.latex.categorias -%}
-{%- assign comandos = site.data.latex.comandos -%}
+{%- assign areas = site.data.latex.areas | where: "publicada", true -%}
 
 <div class="container listing listing--tool">
   {% include listing-header.html title=page.title description=page.description %}
 </div>
 
-<section class="latex-ref container" aria-label="Referencia de comandos">
-
-  <div class="latex-ref__herramientas">
-    <div class="latex-ref__buscar">
-      <label for="latex-buscar" class="latex-ref__etiqueta">Buscar un comando</label>
-      <input id="latex-buscar" type="search" autocomplete="off" spellcheck="false"
-             placeholder="Por ejemplo: para todo, norma, ≤, \forall">
+<div class="container latex-referencia">
+  <div class="cmd-lista-wrap" data-latex-lista="referencia">
+    <div class="cmd-buscar latex-referencia__buscar">
+      <label for="buscar-referencia">Buscar un comando</label>
+      <div class="latex-referencia__campo">
+        <input id="buscar-referencia" type="search" data-latex-buscar autocomplete="off" spellcheck="false" placeholder="Por ejemplo: para todo, flecha, ∑, \alpha" aria-describedby="buscar-atajo">
+        <kbd id="buscar-atajo" class="latex-referencia__atajo" title="Pulsa / para buscar"><span class="screen-reader-text">Atajo: </span>/</kbd>
+      </div>
     </div>
 
-    <fieldset class="latex-ref__formato">
-      <legend class="latex-ref__etiqueta">Copiar como</legend>
-      <label><input type="radio" name="latex-formato" value="codigo" checked> Solo el código</label>
-      <label><input type="radio" name="latex-formato" value="linea"> En línea <code>\(…\)</code></label>
-      <label><input type="radio" name="latex-formato" value="display"> Centrada <code>\[…\]</code></label>
-    </fieldset>
+    {%- comment -%} Dos filas: temas de la matemática y tipos de notación. {%- endcomment %}
+    <div class="latex-referencia__filtros">
+      <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-temas">
+        <span class="latex-ref__grupo" id="grupo-temas">Por tema</span>
+        <button type="button" class="latex-ref__categoria" data-vista="populares" aria-pressed="true">Los más buscados</button>
+        {%- for c in categorias %}{% unless c.tipo == "notacion" %}
+        {%- assign a = areas | where: "id", c.area | first %}
+        <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}"{% if a %} data-area="{{ '/latex/' | append: a.id | append: '/' | relative_url }}" data-area-nombre="{{ a.nombre | escape }}"{% endif %} aria-pressed="false">{{ c.nombre }}</button>
+        {%- endunless %}{% endfor %}
+      </div>
+      <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-notacion">
+        <span class="latex-ref__grupo" id="grupo-notacion">Por notación</span>
+        {%- for c in categorias %}{% if c.tipo == "notacion" %}
+        <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+
+    <div class="latex-referencia__encabezado">
+      <h2 class="latex-referencia__titulo" id="referencia-titulo">Los más buscados</h2>
+      <p class="cmd-estado latex-referencia__estado" data-latex-estado aria-live="polite">Los comandos que más se buscan en Google. Escribe arriba para buscar entre todos.</p>
+      <p class="latex-referencia__area" id="referencia-area" hidden></p>
+    </div>
+
+    <div class="cmd-grupo" data-latex-grupo>
+      <ul class="cmd-lista" aria-labelledby="referencia-titulo">
+        {%- for c in site.data.latex.comandos %}
+        {% include latex/fila.html c=c %}
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="cmd-vacio" data-latex-vacio hidden>
+      <p>No encontramos ese comando. Prueba con otro nombre, con el símbolo (≤) o con el código en inglés (<code>leq</code>).</p>
+      <p class="latex-referencia__sugerencia" id="referencia-sugerencia" hidden></p>
+    </div>
   </div>
 
-  <section class="latex-probador" aria-labelledby="latex-probador-titulo">
-    <div class="latex-probador__entrada">
-      <label for="latex-probador-texto" class="latex-ref__etiqueta" id="latex-probador-titulo">Prueba una fórmula</label>
-      <textarea id="latex-probador-texto" rows="2" maxlength="3000" spellcheck="false" autocomplete="off" autocapitalize="off"
-                aria-describedby="latex-probador-avisos"
-                placeholder="Escribe o pega LaTeX, por ejemplo: \lim_{x \to 0} \frac{\sin x}{x} = 1"></textarea>
-      <div class="latex-probador__opciones">
-        <span class="latex-probador__modo" role="group" aria-label="Cómo se dibuja">
-          <label><input type="radio" name="latex-probador-modo" value="display" checked> Centrada</label>
-          <label><input type="radio" name="latex-probador-modo" value="inline"> En línea</label>
-        </span>
-        <button type="button" class="latex-probador__boton" id="latex-probador-copiar">Copiar fórmula</button>
-        <button type="button" class="latex-probador__boton latex-probador__boton--suave" id="latex-probador-limpiar">Borrar</button>
-      </div>
-    </div>
-    <div class="latex-probador__salida">
-      <div class="latex-probador__vista" id="latex-probador-vista">
-        <p class="latex-probador__vacio">Aquí verás tu fórmula tal como se ve en los foros con MathJax.</p>
-      </div>
-      <ul class="latex-probador__avisos" id="latex-probador-avisos" aria-live="polite"></ul>
-    </div>
-  </section>
-
-  {%- assign areas_publicadas = site.data.latex.areas | where: "publicada", true %}
-  {%- if areas_publicadas.size > 0 %}
-  <p class="latex-ref__areas">
-    <span class="latex-ref__etiqueta">Por área, con ejemplos completos</span>
-    {%- for a in areas_publicadas %}
-    <a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}">{{ a.nombre }}</a>
-    {%- endfor %}
-  </p>
-  {%- endif %}
-
-  {%- comment -%} Dos filas: temas de la matemática y tipos de notación. {%- endcomment %}
-  {%- assign notacion = categorias | where: "tipo", "notacion" %}
-  <div class="latex-ref__filas">
-    <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-temas">
-      <span class="latex-ref__grupo" id="grupo-temas">Temas</span>
-      <button type="button" class="latex-ref__categoria" data-vista="populares" aria-pressed="true">Los más buscados</button>
-      {%- for c in categorias %}{% unless c.tipo == "notacion" %}
-      <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
-      {%- endunless %}{% endfor %}
-    </div>
-    <div class="latex-ref__categorias" role="group" aria-labelledby="grupo-notacion">
-      <span class="latex-ref__grupo" id="grupo-notacion">Notación</span>
-      {%- for c in notacion %}
-      <button type="button" class="latex-ref__categoria" data-vista="{{ c.id }}" data-antes="{{ c.antes | join: ' ' }}" data-descripcion="{{ c.descripcion | escape }}" aria-pressed="false">{{ c.nombre }}</button>
+  <aside class="latex-referencia__pie">
+    <p>Todos los comandos suponen que el documento carga <code>\usepackage{amsmath, amssymb}</code>, como casi todas las plantillas; si uno necesita otro paquete, su fila lo indica. En los foros con MathJax, como los de Moodle, no hace falta cargar nada: lee <a href="{{ '/articulos/latex-en-foro-de-consultas' | relative_url }}">cómo usar LaTeX en los foros</a>.</p>
+    <p><strong>Ejemplos completos y errores frecuentes por curso:</strong>
+      {%- for a in areas %}
+      <a href="{{ '/latex/' | append: a.id | append: '/' | relative_url }}">{{ a.nombre }}</a>{% unless forloop.last %} ·{% endunless %}
       {%- endfor %}
-    </div>
-  </div>
-
-  <div class="latex-ref__encabezado">
-    <h2 class="latex-ref__titulo" id="latex-titulo">Los más buscados</h2>
-    <p class="latex-ref__estado" id="latex-estado" aria-live="polite">Los comandos que más se buscan en Google. Escribe arriba para buscar entre todos.</p>
-  </div>
-
-  <ul class="latex-ref__lista" id="latex-lista" aria-labelledby="latex-titulo">
-    {%- for c in comandos %}
-    {%- assign id = c.nombre | slugify: "latin" %}
-    {%- assign tex = c.ejemplo | default: c.codigo %}
-    {%- assign detalles = false %}
-    {%- if c.nota or c.uso or c.relacionados %}{% assign detalles = true %}{% endif %}
-    <li class="latex-cmd{% if c.bloque %} latex-cmd--bloque{% endif %}{% if detalles %} latex-cmd--con-info{% endif %}" id="{{ id }}" data-temas="{{ c.temas | join: ' ' }}"{% if c.popular %} data-popular="{{ c.popular }}"{% endif %} data-alias="{{ c.alias | join: '|' | escape }}" data-simbolo="{{ c.simbolo | escape }}"{% if c.mathjax == false %} data-mathjax="no"{% endif %}{% if c.paquete %} data-paquete="{{ c.paquete }}"{% endif %}{% if c.bloque %} data-bloque="true"{% endif %}>
-      <h3 class="latex-cmd__nombre">{{ c.nombre }}</h3>
-      <div class="latex-cmd__vista" data-tex="{{ tex | escape }}" aria-hidden="true"></div>
-      <pre class="latex-cmd__codigo"><code>{{ c.codigo | escape }}</code></pre>
-      {%- if c.paquete %}
-      <p class="latex-cmd__aviso">Requiere <code>\usepackage{ {{- c.paquete -}} }</code></p>
-      {%- endif %}
-      {%- if c.mathjax == false %}
-      <p class="latex-cmd__aviso">No funciona en foros con MathJax</p>
-      {%- endif %}
-      <div class="latex-cmd__acciones">
-        {%- if detalles %}
-        <button type="button" class="latex-cmd__info" aria-haspopup="dialog" title="Detalles y ejemplos">
-          <svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#icono-info"></use></svg><span class="screen-reader-text">Detalles de {{ c.nombre }}</span>
-        </button>
-        {%- endif %}
-        <button type="button" class="latex-cmd__copiar">
-          <span class="latex-cmd__copiar-texto">Copiar</span><span class="screen-reader-text"> {{ c.nombre }}</span>
-        </button>
-      </div>
-      {%- if detalles %}
-      <div class="latex-cmd__detalles" hidden>
-        {%- if c.nota %}
-        <p class="latex-det__nota">{{ c.nota | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-        {%- endif %}
-        {%- if c.uso %}
-        <h3 class="latex-det__titulo">Ejemplo de uso</h3>
-        <div class="latex-det__vista" data-tex="{{ c.uso | escape }}" aria-hidden="true"></div>
-        <pre class="latex-det__codigo"><code>{{ c.uso | escape }}</code></pre>
-        {%- endif %}
-        {%- if c.relacionados %}
-        <h3 class="latex-det__titulo">Relacionados</h3>
-        <ul class="latex-det__relacionados">
-          {%- for r in c.relacionados %}
-          {%- assign rc = comandos | where: "nombre", r | first %}
-          <li><a href="#{{ r | slugify: 'latin' }}"><span>{{ r }}</span> <code>{{ rc.codigo | newline_to_br | split: "<br />" | first | strip | escape }}</code></a></li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
-      </div>
-      {%- endif %}
-    </li>
-    {%- endfor %}
-  </ul>
-
-  <p class="latex-ref__vacio" id="latex-vacio" hidden>
-    No encontramos ese comando. Prueba con otro nombre, con el símbolo (por ejemplo, ≤) o con el código en inglés (por ejemplo, <code>leq</code>).
-  </p>
-
-  <aside class="latex-ref__nota">
-    <h2>Antes de usar estos comandos</h2>
-    <p>Todos suponen que el preámbulo de tu documento carga <code>\usepackage{amsmath, amssymb}</code>, como hacen casi todas las plantillas. Si un comando necesita otro paquete, la tarjeta lo indica. El botón <span aria-hidden="true">ⓘ</span> de algunas tarjetas abre sus detalles: notas, un ejemplo de uso y comandos relacionados. En foros y plataformas que usan MathJax, como Moodle, no hace falta cargar nada.</p>
-    <p>¿Quieres escribir fórmulas en los foros de consulta? Lee <a href="{{ '/articulos/latex-en-foro-de-consultas' | relative_url }}">cómo usar LaTeX en los foros</a>.</p>
-  </aside>
-</section>
-
-{%- comment -%}
-  Ícono «información», dibujado para 18 px (los trazos de 1.6 px quedan
-  nítidos; los de Ionicons, pensados para 512 px, se ven borrosos a ese tamaño).
-{%- endcomment %}
-<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
-  <symbol id="icono-info" viewBox="0 0 20 20">
-    <circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    <circle cx="10" cy="6.2" r="1.15" fill="currentColor"/>
-    <rect x="9.2" y="8.4" width="1.6" height="6" rx=".8" fill="currentColor"/>
-  </symbol>
-</svg>
-
-{%- comment -%} Panel de detalles de un comando (js/latex.js lo llena). {%- endcomment %}
-<dialog class="latex-panel" id="latex-panel" aria-labelledby="latex-panel-titulo">
-  <div class="latex-panel__cabecera">
-    <p class="latex-panel__temas" id="latex-panel-temas"></p>
-    <h2 class="latex-panel__titulo" id="latex-panel-titulo" tabindex="-1"></h2>
-    <button type="button" class="latex-panel__cerrar" id="latex-panel-cerrar">
-      {% include icon.html name="close-outline" %}<span class="screen-reader-text">Cerrar</span>
-    </button>
-  </div>
-  <div class="latex-panel__cuerpo">
-    <div class="latex-panel__vista" id="latex-panel-vista" aria-hidden="true"></div>
-    <pre class="latex-panel__codigo"><code id="latex-panel-codigo"></code></pre>
-    <div class="latex-panel__botones" id="latex-panel-botones">
-      <button type="button" data-formato="codigo">Copiar código</button>
-      <button type="button" data-formato="linea">Copiar <code>\(…\)</code></button>
-      <button type="button" data-formato="display">Copiar <code>\[…\]</code></button>
-      <button type="button" data-formato="bloque">Copiar</button>
-      <button type="button" data-probar class="latex-panel__probar">Probar en el editor</button>
-    </div>
-    <div id="latex-panel-avisos"></div>
-    <div class="latex-panel__detalles" id="latex-panel-detalles"></div>
-    <p class="latex-panel__pie">
-      <button type="button" class="latex-panel__enlace" id="latex-panel-enlace">Copiar el enlace a este comando</button>
     </p>
-  </div>
-</dialog>
+  </aside>
+</div>
 
-<script src="{{ '/js/latex.js' | relative_url }}" defer></script>
-
+{% include latex/componentes.html %}
+<script src="{{ '/js/latex/referencia.js' | relative_url }}" defer></script>
