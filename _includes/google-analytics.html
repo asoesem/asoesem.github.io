@@ -1,11 +1,20 @@
+{%- comment -%}
+  Google Analytics: solo en la compilación de producción y, además, solo
+  cuando la página se abre en asoesem.org. Así una copia local compilada con
+  JEKYLL_ENV=production no envía datos de prueba. Fuera de asoesem.org,
+  gtag() existe pero solo acumula en dataLayer, sin enviar nada.
+{%- endcomment -%}
 {% if jekyll.environment != "development" %}
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_analytics }}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', '{{ site.data.settings.google_analytics }}');
+    if (/(^|\.)asoesem\.org$/.test(location.hostname)) {
+      gtag('js', new Date());
+      gtag('config', '{{ site.data.settings.google_analytics }}');
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_analytics }}';
+      document.head.appendChild(ga);
+    }
   </script>
 {% endif %}
