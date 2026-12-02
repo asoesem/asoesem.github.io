@@ -65,6 +65,15 @@
   var pendientes = [];
   var programado = false;
 
+  // Todo lo que dibuja MathJax en la página pasa por esta cola: así el
+  // probador puede apagar el enriquecimiento mientras dibuja sin afectar a
+  // las tarjetas.
+  var colaMJ = Promise.resolve();
+  function enCola(tarea) {
+    colaMJ = colaMJ.then(tarea).catch(function () {});
+    return colaMJ;
+  }
+
   function dibujarPendientes() {
     programado = false;
     var mj = window.MathJax;
@@ -79,8 +88,9 @@
       var tex = el.dataset.tex;
       el.textContent = NIVEL.test(tex) ? tex : "\\[" + tex + "\\]";
     });
-    mj.startup.promise.then(function () { return mj.typesetPromise(lote); })
-      .catch(function () {});
+    enCola(function () {
+      return mj.startup.promise.then(function () { return mj.typesetPromise(lote); });
+    });
   }
 
   function programar() {
@@ -568,31 +578,80 @@
     pAvisosP.appendChild(li);
   }
 
-  var cola = Promise.resolve();
-  var ultimoDesconocido = {};
+  // Más allá de esto, MathJax tarda; ninguna fórmula de un foro se acerca.
+  var LIMITE = 3000;
+  // Niveles de llaves o \\left anidados. Con ~100 fracciones anidadas el
+  // navegador no puede pintar el resultado y la pestaña se cae; ninguna
+  // fórmula real pasa de unos 10 niveles.
+  var MAX_NIVELES = 50;
 
-  function dibujarProbador() {
-    var tex = sinDelimitadores(pTexto.value);
-    try { localStorage.setItem(CLAVE_PROBADOR, pTexto.value); } catch (e) {}
-    cola = cola.then(function () {
-      var mj = window.MathJax;
-      if (!mj || !mj.startup || !mj.startup.promise) {
-        setTimeout(dibujarProbador, 300);
-        return;
+  function niveles(tex) {
+    var n = 0, max = 0, i = 0;
+    while (i < tex.length) {
+      var c = tex[i];
+      if (c === "\\") {
+        if (tex.indexOf("left", i + 1) === i + 1) { n++; i += 5; }
+        else if (tex.indexOf("right", i + 1) === i + 1) { n--; i += 6; }
+        else i += 2;                  // \\{, \\} y otros escapes no agrupan
+      } else {
+        if (c === "{") n++;
+        else if (c === "}") n--;
+        i++;
       }
+      if (n > max) max = n;
+    }
+    return max;
+  }
+  var ultimoDesconocido = {};
+  var dibujando = false, otraVez = false;
+
+  // Dibuja solo la versión más reciente: si el lector sigue escribiendo
+  // mientras se dibuja, al terminar se dibuja el texto actual, no cada tecla.
+  function dibujarProbador() {
+    try { localStorage.setItem(CLAVE_PROBADOR, pTexto.value); } catch (e) {}
+    if (dibujando) { otraVez = true; return; }
+    var mj = window.MathJax;
+    if (!mj || !mj.typesetPromise || !mj.startup || !mj.startup.promise) {
+      setTimeout(dibujarProbador, 300);
+      return;
+    }
+    dibujando = true;
+    var tex = sinDelimitadores(pTexto.value.slice(0, LIMITE));
+    enCola(function () {
       return mj.startup.promise.then(function () {
         mj.typesetClear([pVistaP]);
         pAvisosP.textContent = "";
         if (!tex) { pVistaP.innerHTML = vacioHTML; return; }
+        var prof = niveles(tex);
+        if (prof > MAX_NIVELES) {
+          pVistaP.innerHTML = vacioHTML;
+          aviso("La fórmula tiene " + prof + " niveles anidados y el máximo es " + MAX_NIVELES +
+            ": así de profunda, el navegador no puede dibujarla. Revisa las llaves o divídela en partes.", "error");
+          return;
+        }
         pVistaP.textContent = NIVEL.test(tex) ? tex
           : modo() === "inline" ? "\\(" + tex + "\\)" : "\\[" + tex + "\\]";
-        return mj.typesetPromise([pVistaP]).then(function () { revisar(tex); });
+        // Sin el análisis para lectores de pantalla («enriquecimiento»): con
+        // fórmulas grandes o muy anidadas tarda segundos y puede tumbar la
+        // pestaña. Quien usa un lector de pantalla tiene el código en el cuadro.
+        var doc = mj.startup.document, antes = doc.options.enableEnrichment;
+        doc.options.enableEnrichment = false;
+        return mj.typesetPromise([pVistaP])
+          .then(function () { revisar(tex); })
+          .then(function () { doc.options.enableEnrichment = antes; },
+                function () { doc.options.enableEnrichment = antes; });
       });
-    }).catch(function () {});
+    }).then(function () {
+      dibujando = false;
+      if (otraVez) { otraVez = false; dibujarProbador(); }
+    });
   }
 
   function revisar(tex) {
     var mj = window.MathJax;
+    var largo = pTexto.value.length;
+    if (largo >= LIMITE) aviso("Llegaste al límite de 3 000 caracteres. Para fórmulas más largas, divídelas en varias.", "info");
+    else if (largo > LIMITE - 500) aviso("Quedan " + (LIMITE - largo) + " caracteres.", "info");
     var mml = mj.startup.document.getMathItemsWithin(pVistaP)
       .map(function (it) { return mj.startup.toMML(it.root); }).join("");
     var hayError = false;
@@ -681,7 +740,7 @@
 
   try {
     var anterior = localStorage.getItem(CLAVE_PROBADOR);
-    if (anterior) { pTexto.value = anterior; dibujarProbador(); }
+    if (anterior) { pTexto.value = anterior.slice(0, LIMITE); dibujarProbador(); }
   } catch (e) {}
 
   /* ---------- Direcciones: #comando y ?cat= ---------- */
