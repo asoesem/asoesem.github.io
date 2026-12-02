@@ -381,6 +381,42 @@
   alias: [aleph, cardinal infinito, numerable]
   temas: [conjuntos, letras]
 
+- nombre: Clausura
+  codigo: '\overline{A}'
+  alias: [adherencia, cerradura, closure, conjunto cerrado]
+  temas: [conjuntos]
+  nota: 'La clausura de un conjunto es el menor cerrado que lo contiene. `\overline{}` cubre todo lo que va entre llaves.'
+  relacionados: ["Interior", "Frontera"]
+- nombre: Interior
+  codigo: '\operatorname{int}(A)'
+  alias: [interior, int, conjunto abierto]
+  temas: [conjuntos]
+  nota: 'También se escribe `\mathring{A}`.'
+  relacionados: ["Clausura", "Frontera"]
+- nombre: Frontera
+  codigo: '\partial A'
+  simbolo: ∂
+  alias: [borde, frontera, boundary]
+  temas: [conjuntos]
+  nota: 'Es el mismo símbolo de la derivada parcial.'
+  relacionados: ["Clausura", "Interior"]
+- nombre: Bola abierta
+  codigo: 'B(x, r)'
+  ejemplo: 'B(x, r) = \{ y \in X \mid d(x, y) < r \}'
+  alias: [bola, vecindad, entorno, bola de radio r]
+  temas: [conjuntos]
+  relacionados: ["Espacio métrico"]
+- nombre: Espacio métrico
+  codigo: '(X, d)'
+  alias: [métrica, espacio métrico, distancia]
+  temas: [conjuntos]
+  relacionados: ["Bola abierta", "Espacio topológico"]
+- nombre: Espacio topológico
+  codigo: '(X, \tau)'
+  alias: [topología, espacio topológico, tau]
+  temas: [conjuntos]
+  relacionados: ["Espacio métrico"]
+
 # ── Números y aritmética ─────────────────────────────────────────────────
 - nombre: Números naturales
   codigo: '\mathbb{N}'
@@ -607,6 +643,18 @@
   alias: [infinity, inf]
   temas: [numeros, calculo, simbolos]
   relacionados: ["Límite al infinito", "Intervalo no acotado", "Serie"]
+
+- nombre: Argumento de un complejo
+  codigo: '\arg z'
+  alias: [argumento, arg, ángulo de un complejo]
+  temas: [numeros]
+  relacionados: ["Exponencial compleja", "Parte real", "Parte imaginaria"]
+- nombre: Exponencial compleja
+  codigo: 'e^{i\theta}'
+  ejemplo: 'e^{i\theta} = \cos\theta + i \sin\theta'
+  alias: [fórmula de euler, forma exponencial, cis, forma polar]
+  temas: [numeros]
+  relacionados: ["Argumento de un complejo", "Unidad imaginaria"]
 
 # ── Relaciones ──────────────────────────────────────────────────────────
 - nombre: Diferente de
@@ -1041,6 +1089,67 @@
   alias: [substack, condiciones en el índice]
   temas: [calculo]
 
+- nombre: Segunda derivada (Lagrange)
+  codigo: "f''(x)"
+  ejemplo: "y'' + y = 0"
+  alias: [segunda derivada, y prima prima, biprima]
+  temas: [calculo]
+  relacionados: ["Derivada (Lagrange)", "Derivada de orden n", "Segunda derivada (Leibniz)"]
+- nombre: Transformada de Laplace
+  codigo: '\mathcal{L}\{ f(t) \}'
+  ejemplo: '\mathcal{L}\{ f(t) \} = F(s)'
+  alias: [laplace, transformada, transformada de laplace]
+  temas: [calculo]
+  nota: 'La L es caligráfica (`\mathcal{L}`) y las llaves se escriben `\{` y `\}`.'
+  uso: '\mathcal{L}\{ e^{at} \} = \frac{1}{s - a}'
+  relacionados: ["Transformada inversa de Laplace", "Convolución"]
+- nombre: Transformada inversa de Laplace
+  codigo: '\mathcal{L}^{-1}\{ F(s) \}'
+  alias: [laplace inversa, transformada inversa]
+  temas: [calculo]
+  relacionados: ["Transformada de Laplace"]
+- nombre: Convolución
+  codigo: '(f \ast g)(t)'
+  alias: [convolución, producto de convolución, convolution]
+  temas: [calculo]
+  relacionados: ["Transformada de Laplace", "Asterisco"]
+- nombre: Función escalón
+  codigo: 'u(t - a)'
+  alias: [escalón unitario, heaviside, función de heaviside]
+  temas: [calculo]
+  nota: 'También se escribe `\mathcal{U}(t - a)` o `H(t - a)`.'
+  relacionados: ["Delta de Dirac"]
+- nombre: Delta de Dirac
+  codigo: '\delta(t - a)'
+  alias: [dirac, impulso, función delta]
+  temas: [calculo]
+  relacionados: ["Función escalón"]
+- nombre: Wronskiano
+  codigo: 'W(y_{1}, y_{2})'
+  alias: [wronskiano, wronskian, independencia lineal]
+  temas: [calculo]
+- nombre: Sucesión
+  codigo: '(a_{n})_{n \in \mathbb{N}}'
+  alias: [sucesión, secuencia, sequence]
+  temas: [calculo]
+  relacionados: ["Subsucesión", "Convergencia de una sucesión", "Límite de una sucesión"]
+- nombre: Subsucesión
+  codigo: '(a_{n_{k}})_{k \in \mathbb{N}}'
+  alias: [subsucesión, subsequence]
+  temas: [calculo]
+  relacionados: ["Sucesión"]
+- nombre: Convergencia de una sucesión
+  codigo: 'a_{n} \to L'
+  ejemplo: 'a_{n} \to L \text{ cuando } n \to \infty'
+  alias: [converge, tiende a, convergencia]
+  temas: [calculo]
+  relacionados: ["Límite de una sucesión", "Sucesión"]
+- nombre: Residuo
+  codigo: '\operatorname{Res}(f, z_{0})'
+  alias: [residuo, residue, teorema de los residuos]
+  temas: [calculo]
+  relacionados: ["Integral de línea cerrada"]
+
 # ── Álgebra lineal ──────────────────────────────────────────────────────
 - nombre: Vector (flecha)
   codigo: '\vec{v}'
@@ -1225,6 +1334,33 @@
   simbolo: ⊗
   alias: [otimes, tensor]
   temas: [algebra-lineal, estructuras]
+
+- nombre: Vector por componentes
+  codigo: '\langle v_{1}, v_{2}, v_{3} \rangle'
+  alias: [componentes, coordenadas de un vector]
+  temas: [algebra-lineal]
+  nota: 'También se escribe entre paréntesis: `(v_{1}, v_{2}, v_{3})`.'
+  relacionados: ["Vectores unitarios canónicos", "Vector (negrita)"]
+- nombre: Vectores unitarios canónicos
+  codigo: '\hat{\imath}, \hat{\jmath}, \hat{k}'
+  ejemplo: '\mathbf{v} = 3\hat{\imath} - 2\hat{\jmath} + \hat{k}'
+  alias: [i j k, vectores canónicos, base canónica, imath, jmath]
+  temas: [algebra-lineal]
+  nota: '`\imath` y `\jmath` son la i y la j sin punto, para que el gorro no choque con él.'
+  relacionados: ["Vector unitario", "Vector por componentes"]
+- nombre: Vector unitario
+  codigo: '\hat{\mathbf{u}}'
+  ejemplo: '\hat{\mathbf{u}} = \frac{\mathbf{v}}{\lVert \mathbf{v} \rVert}'
+  alias: [versor, unitario, vector normalizado]
+  temas: [algebra-lineal]
+  relacionados: ["Norma", "Vectores unitarios canónicos"]
+- nombre: Proyección de un vector
+  codigo: '\operatorname{proy}_{\mathbf{v}} \mathbf{u}'
+  alias: [proyección, proyección ortogonal, proj]
+  temas: [algebra-lineal]
+  nota: 'En inglés se escribe `\operatorname{proj}`.'
+  uso: '\operatorname{proy}_{\mathbf{v}} \mathbf{u} = \frac{\mathbf{u} \cdot \mathbf{v}}{\lVert \mathbf{v} \rVert^{2}} \, \mathbf{v}'
+  relacionados: ["Producto punto", "Norma"]
 
 # ── Geometría ───────────────────────────────────────────────────────────
 - nombre: Segmento
@@ -1515,6 +1651,50 @@
   codigo: 'aH'
   alias: [coset, clase lateral izquierda]
   temas: [estructuras]
+
+- nombre: Subgrupo propio
+  codigo: 'H < G'
+  alias: [propio, subgrupo propio]
+  temas: [estructuras]
+  relacionados: ["Subgrupo"]
+- nombre: Orden de un elemento
+  codigo: '\operatorname{ord}(g)'
+  alias: [orden, orden de un elemento]
+  temas: [estructuras]
+  nota: 'También se escribe `\lvert g \rvert`.'
+  relacionados: ["Subgrupo generado", "Cardinalidad"]
+- nombre: Centro de un grupo
+  codigo: 'Z(G)'
+  alias: [centro, center]
+  temas: [estructuras]
+- nombre: Grupo diedral
+  codigo: 'D_{n}'
+  alias: [diedral, dihedral, simetrías de un polígono]
+  temas: [estructuras]
+  nota: 'Algunos libros lo escriben `D_{2n}`, por su orden.'
+  relacionados: ["Grupo simétrico"]
+- nombre: Producto directo
+  codigo: 'G \times H'
+  alias: [producto directo, producto de grupos]
+  temas: [estructuras]
+  relacionados: ["Suma directa"]
+- nombre: Grupo de unidades
+  codigo: '\mathbb{Z}_{n}^{\times}'
+  alias: [unidades, invertibles, U(n)]
+  temas: [estructuras]
+  nota: 'También se escribe `U(n)`.'
+  relacionados: ["Enteros módulo n"]
+- nombre: Anillo de polinomios
+  codigo: 'R[x]'
+  ejemplo: '\mathbb{Z}[x]'
+  alias: [polinomios, anillo de polinomios]
+  temas: [estructuras]
+- nombre: Clase de equivalencia
+  codigo: '[a]'
+  ejemplo: '[a] = \{ x \in A \mid x \sim a \}'
+  alias: [clase, clase de equivalencia, representante]
+  temas: [estructuras, conjuntos]
+  nota: 'En los enteros módulo n también se escribe `\overline{a}`.'
 
 # ── Letras griegas y hebreas ────────────────────────────────────────────
 - {nombre: Alfa, codigo: '\alpha', simbolo: α, alias: [alpha], temas: [letras]}
