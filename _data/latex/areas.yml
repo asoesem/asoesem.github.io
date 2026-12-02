@@ -31,8 +31,7 @@
   descripcion: Conectivos, cuantificadores, tablas de verdad, equivalencias y demostraciones paso a paso.
   cursos: [Lógica y Teoría de Conjuntos]
   simbolos: ['∀', '∃', '¬', '∧', '∨', '⟹', '⟺', '∴']
-  temas: [logica]
-  incluir: [Pertenece a, No pertenece a, Texto normal en una fórmula, Fin de demostración, Sumatoria]
+  temas: []
   ejemplo_busqueda: "Por ejemplo: para todo, implica, ∀"
   publicada: true
   grupos:
@@ -110,8 +109,7 @@
   descripcion: Conjuntos por extensión y comprensión, operaciones, relaciones, funciones, dominio, imagen e intervalos.
   cursos: [Lógica y Teoría de Conjuntos, Álgebra y Funciones, Matemática Introductoria]
   simbolos: ['∈', '⊆', '∪', '∩', '∅', 'ℝ', '↦', '∘']
-  temas: [conjuntos, funciones]
-  incluir: [Intervalo cerrado, Intervalo abierto, Intervalo semiabierto, Intervalo no acotado, Infinito, Divide a, Para todo, Existe, Implica, Si y solo si]
+  temas: []
   ejemplo_busqueda: "Por ejemplo: subconjunto, unión, ∈"
   publicada: true
   grupos:
@@ -411,8 +409,71 @@
   descripcion: Distancias, rectas, cónicas y vectores en el plano y el espacio.
   cursos: [Geometría Analítica]
   simbolos: ['v⃗', '‖v‖', '⟨u,v⟩', '×', 'ℝ²', 'ℝ³', 'x²', '⊥']
-  temas: [algebra-lineal, geometria]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: vector, norma, producto cruz"
+  publicada: true
+  grupos:
+    - nombre: Puntos y distancias
+      comandos: [Punto en el plano, Distancia entre puntos, Raíz cuadrada, Valor absoluto, Fracción, Más menos]
+    - nombre: Vectores
+      comandos: [Espacio de dimensión n, Vector (flecha), Vector (negrita), Vector por componentes, Vectores unitarios canónicos, Vector unitario, Norma, Producto punto, Producto cruz, Proyección de un vector]
+    - nombre: Rectas, ángulos y posiciones
+      comandos: [Recta, Segmento, Rayo, Ángulo, Paralelo a, No paralelo a, Perpendicular a, No perpendicular a, Theta, Grados, Pi]
+    - nombre: Trigonometría
+      comandos: [Seno, Coseno, Tangente, Arcocoseno, Arcotangente]
+  ejemplos:
+    - titulo: Distancia y punto medio
+      descripcion: 'La raíz cubre toda la suma; `\left(` y `\right)` ajustan los paréntesis del punto medio a las fracciones.'
+      tex: |-
+        d(P, Q) = \sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}, \qquad
+        M = \left( \frac{x_{1} + x_{2}}{2}, \frac{y_{1} + y_{2}}{2} \right)
+    - titulo: Pendiente y ecuación de la recta
+      descripcion: 'La pendiente entre dos puntos y la forma punto-pendiente.'
+      tex: 'm = \frac{y_{2} - y_{1}}{x_{2} - x_{1}}, \qquad y - y_{1} = m(x - x_{1})'
+    - titulo: Circunferencia y parábola
+      descripcion: 'Las ecuaciones canónicas, con centro o vértice en (h, k).'
+      tex: '(x - h)^{2} + (y - k)^{2} = r^{2} \qquad (x - h)^{2} = 4p(y - k)'
+    - titulo: Elipse e hipérbola
+      descripcion: 'Con `\frac{}{}` en lugar de la barra, para que quede claro qué divide a qué.'
+      tex: '\frac{x^{2}}{a^{2}} + \frac{y^{2}}{b^{2}} = 1 \qquad \frac{x^{2}}{a^{2}} - \frac{y^{2}}{b^{2}} = 1'
+    - titulo: Ángulo entre dos vectores
+      descripcion: 'El producto punto sobre el producto de las normas. `\,` separa las dos normas.'
+      tex: '\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\lVert \mathbf{u} \rVert \, \lVert \mathbf{v} \rVert}'
+    - titulo: Producto cruz como determinante
+      descripcion: 'La primera fila lleva los vectores canónicos: `\hat{\imath}` y `\hat{\jmath}` son la i y la j sin punto.'
+      tex: |-
+        \mathbf{u} \times \mathbf{v} =
+        \begin{vmatrix}
+          \hat{\imath} & \hat{\jmath} & \hat{k} \\
+          u_{1} & u_{2} & u_{3} \\
+          v_{1} & v_{2} & v_{3}
+        \end{vmatrix}
+    - titulo: Recta en el espacio
+      descripcion: 'La ecuación vectorial y las paramétricas, con `cases`.'
+      tex: |-
+        \mathbf{r}(t) = \mathbf{r}_{0} + t\mathbf{v}
+        \iff
+        \begin{cases}
+          x = x_{0} + at \\
+          y = y_{0} + bt \\
+          z = z_{0} + ct
+        \end{cases}
+    - titulo: Ecuación de un plano
+      descripcion: 'El plano que pasa por (x₀, y₀, z₀) con vector normal ⟨a, b, c⟩.'
+      tex: 'a(x - x_{0}) + b(y - y_{0}) + c(z - z_{0}) = 0'
+  errores:
+    - mal: '\hat{i}'
+      bien: '\hat{\imath}'
+      explicacion: 'El gorro choca con el punto de la i. `\imath` y `\jmath` son la i y la j sin punto.'
+    - mal: 'x^2/a^2 + y^2/b^2 = 1'
+      bien: '\frac{x^{2}}{a^{2}} + \frac{y^{2}}{b^{2}} = 1'
+      explicacion: 'Con la barra la ecuación se lee mal. `\frac{}{}` es la forma usual en geometría analítica.'
+    - mal: '\mathbf{u} . \mathbf{v}'
+      bien: '\mathbf{u} \cdot \mathbf{v}'
+      explicacion: 'El punto del teclado queda abajo. El producto punto es `\cdot`, centrado.'
+    - mal: 'proy_v u'
+      bien: '\operatorname{proy}_{\mathbf{v}} \mathbf{u}'
+      explicacion: 'Sin `\operatorname`, «proy» son cuatro variables en cursiva; el subíndice de más de un carácter va entre llaves.'
 
 - id: calculo
   nombre: Cálculo
@@ -420,8 +481,7 @@
   descripcion: Límites, derivadas, integrales, series y funciones de varias variables.
   cursos: [Cálculo Diferencial, Cálculo Integral, Cálculo Superior]
   simbolos: ['lim', '∫', '∑', '∂', '∇', '∞', 'dy/dx', '∬']
-  temas: [calculo]
-  incluir: [Seno, Coseno, Tangente, Logaritmo natural, Exponencial, Valor absoluto, Raíz cuadrada, Fracción, Infinito, Grados]
+  temas: []
   ejemplo_busqueda: "Por ejemplo: límite, integral, ∑"
   publicada: true
   grupos:
@@ -509,8 +569,64 @@
   descripcion: Derivadas sucesivas, condiciones iniciales, sistemas y la transformada de Laplace.
   cursos: [Ecuaciones Diferenciales]
   simbolos: ["y'", "y''", 'dy/dx', '∂', 'ℒ', 'e^x', '∫', '⋮']
-  temas: [calculo]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: derivada, Laplace, wronskiano"
+  publicada: true
+  grupos:
+    - nombre: Derivadas
+      comandos: [Derivada (Lagrange), Segunda derivada (Lagrange), Derivada de orden n, Derivada (Leibniz), Segunda derivada (Leibniz), Derivada respecto del tiempo, Dos puntos encima, Derivada parcial, Derivada parcial mixta]
+    - nombre: Soluciones
+      comandos: [Integral indefinida, Exponencial, Logaritmo natural, Seno, Coseno, Wronskiano, Sistema de ecuaciones, Función definida por partes]
+    - nombre: Transformada de Laplace
+      comandos: [Transformada de Laplace, Transformada inversa de Laplace, Integral definida, Infinito, Función escalón, Delta de Dirac, Convolución]
+    - nombre: Sistemas lineales
+      comandos: [Vector (negrita), Matriz con paréntesis, Lambda]
+  ejemplos:
+    - titulo: Ecuación separable
+      descripcion: 'Separar variables e integrar. `\,` deja el espacio antes de dx.'
+      tex: '\frac{dy}{dx} = ky \implies \int \frac{dy}{y} = \int k \, dx \implies y = Ce^{kx}'
+    - titulo: Ecuación lineal de primer orden
+      descripcion: 'La forma estándar y su factor integrante: una integral en el exponente.'
+      tex: "y' + P(x) \\, y = Q(x), \\qquad \\mu(x) = e^{\\int P(x) \\, dx}"
+    - titulo: Problema de valor inicial
+      descripcion: 'La ecuación y sus condiciones con `cases`, y la solución.'
+      tex: |-
+        \begin{cases}
+          y'' + 4y = 0 \\
+          y(0) = 1, \; y'(0) = 0
+        \end{cases}
+        \implies y = \cos(2x)
+    - titulo: Ecuación característica
+      descripcion: 'De una ecuación lineal homogénea con coeficientes constantes a su polinomio característico.'
+      tex: "ay'' + by' + cy = 0 \\implies ar^{2} + br + c = 0"
+    - titulo: Wronskiano
+      descripcion: 'Un determinante de 2 × 2 con `vmatrix`. Las primas se escriben con el apóstrofo.'
+      tex: |-
+        W(y_{1}, y_{2}) =
+        \begin{vmatrix} y_{1} & y_{2} \\ y_{1}' & y_{2}' \end{vmatrix}
+        = y_{1} y_{2}' - y_{1}' y_{2}
+    - titulo: Definición de la transformada de Laplace
+      descripcion: 'La L caligráfica (`\mathcal{L}`), las llaves escapadas `\{ \}` y una integral impropia.'
+      tex: '\mathcal{L}\{ f(t) \} = \int_{0}^{\infty} e^{-st} f(t) \, dt = F(s)'
+    - titulo: Transformada de una derivada
+      descripcion: 'La regla que convierte una ecuación diferencial en una ecuación algebraica en s.'
+      tex: "\\mathcal{L}\\{ y'' \\} = s^{2} Y(s) - s \\, y(0) - y'(0)"
+    - titulo: Sistema lineal con valores propios distintos
+      descripcion: 'Los vectores en negrita; los valores propios en los exponentes.'
+      tex: "\\mathbf{x}' = A\\mathbf{x}, \\qquad \\mathbf{x}(t) = c_{1} e^{\\lambda_{1} t} \\mathbf{v}_{1} + c_{2} e^{\\lambda_{2} t} \\mathbf{v}_{2}"
+  errores:
+    - mal: 'L\{f(t)\}'
+      bien: '\mathcal{L}\{ f(t) \}'
+      explicacion: 'La transformada de Laplace se escribe con una L caligráfica: `\mathcal{L}`.'
+    - mal: '\mathcal{L}{f(t)}'
+      bien: '\mathcal{L}\{ f(t) \}'
+      explicacion: 'Las llaves solas agrupan y no se ven. Para dibujarlas, escápalas: `\{` y `\}`.'
+    - mal: 'e^-st'
+      bien: 'e^{-st}'
+      explicacion: 'Sin llaves, el exponente es solo el signo menos. Todo el exponente va entre llaves.'
+    - mal: '\int f(x) dx'
+      bien: '\int f(x) \, dx'
+      explicacion: 'El diferencial va separado del integrando con un espacio pequeño: `\,`.'
 
 - id: algebra-lineal
   nombre: Álgebra lineal
@@ -523,7 +639,7 @@
   publicada: true
   grupos:
     - nombre: Vectores
-      comandos: [Espacio de dimensión n, Vector (flecha), Vector (negrita), Norma, Producto interno, Producto punto, Producto cruz, Perpendicular a]
+      comandos: [Espacio de dimensión n, Vector (flecha), Vector (negrita), Norma, Producto interno, Producto punto, Producto cruz, Paralelo a, No paralelo a, Perpendicular a, No perpendicular a]
     - nombre: Matrices
       comandos: [Matriz con paréntesis, Matriz con corchetes, Matriz con llaves o dobles barras, Matriz general m × n, Matriz identidad, Transpuesta, Matriz inversa, Puntos suspensivos centrados, Puntos verticales, Puntos diagonales]
     - nombre: Determinantes y sistemas
@@ -587,8 +703,65 @@
   descripcion: Grupos, subgrupos, homomorfismos, permutaciones, tablas de Cayley y anillos.
   cursos: [Álgebra Moderna]
   simbolos: ['⟨g⟩', '⊴', '≅', 'ℤₙ', '∘', '⊕', 'ker', 'Sₙ']
-  temas: [estructuras]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: subgrupo, normal, isomorfismo"
+  publicada: true
+  grupos:
+    - nombre: Grupos y subgrupos
+      comandos: [Grupo con su operación, Asterisco, Subgrupo, Subgrupo propio, Subgrupo normal, Subgrupo generado, Índice de un subgrupo, Clase lateral, Grupo cociente, Orden de un elemento, Centro de un grupo, Cardinalidad]
+    - nombre: Grupos conocidos
+      comandos: [Enteros módulo n, Grupo de unidades, Grupo simétrico, Grupo diedral, Producto directo]
+    - nombre: Homomorfismos
+      comandos: [Función de un conjunto en otro, Composición de funciones, Núcleo, Imagen de un homomorfismo, Isomorfismo, Automorfismos]
+    - nombre: Anillos y relaciones
+      comandos: [Anillo de polinomios, Clase de equivalencia, Congruencia módulo n, Divide a, Suma directa, Producto tensorial]
+  ejemplos:
+    - titulo: Criterio del subgrupo
+      descripcion: 'Una equivalencia con una condición en texto (`\text{ y }`) y un cuantificador al final.'
+      tex: 'H \leq G \iff H \neq \emptyset \text{ y } ab^{-1} \in H \; \forall a, b \in H'
+    - titulo: Teorema de Lagrange
+      descripcion: 'El orden del grupo como producto del índice por el orden del subgrupo.'
+      tex: 'H \leq G \implies \lvert G \rvert = [G : H] \, \lvert H \rvert'
+    - titulo: Primer teorema de isomorfía
+      descripcion: '`\ker` existe en LaTeX; para «Im» usa `\operatorname{Im}`.'
+      tex: '\varphi \colon G \to H \text{ homomorfismo} \implies G / \ker \varphi \cong \operatorname{Im} \varphi'
+    - titulo: Tabla de Cayley
+      descripcion: 'La suma en ℤ₃ con un `array`: la barra vertical y `\hline` separan los encabezados.'
+      tex: |-
+        \begin{array}{c|ccc}
+          + & \overline{0} & \overline{1} & \overline{2} \\ \hline
+          \overline{0} & \overline{0} & \overline{1} & \overline{2} \\
+          \overline{1} & \overline{1} & \overline{2} & \overline{0} \\
+          \overline{2} & \overline{2} & \overline{0} & \overline{1}
+        \end{array}
+    - titulo: Permutación en dos notaciones
+      descripcion: 'En dos filas con `pmatrix` y como ciclo; `\;` separa los números del ciclo.'
+      tex: '\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 3 & 1 \end{pmatrix} = (1 \; 2 \; 4)'
+    - titulo: Subgrupo cíclico
+      descripcion: 'El subgrupo generado por g y su orden.'
+      tex: '\langle g \rangle = \{ g^{k} \mid k \in \mathbb{Z} \}, \qquad \lvert \langle g \rangle \rvert = \operatorname{ord}(g)'
+    - titulo: Grupo cociente
+      descripcion: 'Las clases laterales de un subgrupo normal y cómo se multiplican.'
+      tex: 'G / N = \{ gN \mid g \in G \}, \qquad (aN)(bN) = (ab)N'
+    - titulo: Definición de homomorfismo
+      descripcion: 'La condición para todo par de elementos, con `\quad` antes del cuantificador.'
+      tex: '\varphi(ab) = \varphi(a) \, \varphi(b) \quad \forall a, b \in G'
+  errores:
+    - mal: '<g>'
+      bien: '\langle g \rangle'
+      explicacion: 'Los signos menor y mayor no son los corchetes del subgrupo generado: usa `\langle` y `\rangle`.'
+    - mal: 'Z_n'
+      bien: '\mathbb{Z}_{n}'
+      explicacion: 'Los enteros se escriben con la Z de pizarra: `\mathbb{Z}`.'
+    - mal: 'G/ker(\varphi)'
+      bien: 'G / \ker \varphi'
+      explicacion: 'Sin barra invertida, «ker» son tres variables en cursiva. `\ker` lo escribe recto.'
+    - mal: 'G \approx H'
+      bien: 'G \cong H'
+      explicacion: '`\approx` es «aproximadamente igual». El isomorfismo se escribe `\cong`.'
+    - mal: 'Im(\varphi)'
+      bien: '\operatorname{Im} \varphi'
+      explicacion: 'Sin `\operatorname`, «Im» son dos variables en cursiva.'
 
 - id: analisis-y-topologia
   nombre: Análisis, topología y variable compleja
@@ -596,8 +769,69 @@
   descripcion: Sucesiones, épsilon-delta, supremos, conjuntos abiertos y cerrados, clausura y números complejos.
   cursos: [Análisis Real, Topología, Variable Compleja]
   simbolos: ['ε', 'δ', 'sup', 'inf', 'Ā', '∂A', 'ℂ', '∮']
-  temas: [calculo, conjuntos]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: supremo, clausura, residuo"
+  publicada: true
+  grupos:
+    - nombre: Sucesiones y límites
+      comandos: [Sucesión, Subsucesión, Convergencia de una sucesión, Límite de una sucesión, Límite superior, Límite inferior, Supremo, Ínfimo, Valor absoluto, Infinito]
+    - nombre: Espacios métricos y topología
+      comandos: [Espacio métrico, Espacio topológico, Distancia entre puntos, Bola abierta, Clausura, Interior, Frontera, Norma, Unión de una familia, Intersección de una familia, Complemento]
+    - nombre: Para demostrar
+      comandos: [Para todo, Existe, Pertenece a, Subconjunto, Implica, Si y solo si]
+    - nombre: Variable compleja
+      comandos: [Números complejos, Unidad imaginaria, Parte real, Parte imaginaria, Conjugado complejo, Argumento de un complejo, Exponencial compleja, Residuo, Integral de línea cerrada]
+  ejemplos:
+    - titulo: Convergencia de una sucesión
+      descripcion: 'La definición con épsilon y N: dos cuantificadores separados con `\;`.'
+      tex: 'a_{n} \to L \iff \forall \varepsilon > 0 \; \exists N \in \mathbb{N} : n \geq N \implies \lvert a_{n} - L \rvert < \varepsilon'
+    - titulo: Continuidad en un punto
+      descripcion: 'La definición épsilon-delta; las palabras van en `\text{}`.'
+      tex: |-
+        f \text{ es continua en } a \iff
+        \forall \varepsilon > 0 \; \exists \delta > 0 :
+        \lvert x - a \rvert < \delta \implies \lvert f(x) - f(a) \rvert < \varepsilon
+    - titulo: Caracterización del supremo
+      descripcion: 'Cota superior y la menor de ellas, unidas con `\land`.'
+      tex: 's = \sup A \iff (\forall a \in A : a \leq s) \land (\forall \varepsilon > 0 \; \exists a \in A : a > s - \varepsilon)'
+    - titulo: Conjunto abierto
+      descripcion: 'La bola abierta por comprensión y la definición de abierto, en dos líneas centradas con `gathered`.'
+      tex: |-
+        \begin{gathered}
+          B(x, r) = \{ y \in X \mid d(x, y) < r \} \\
+          U \text{ abierto} \iff \forall x \in U \; \exists r > 0 : B(x, r) \subseteq U
+        \end{gathered}
+    - titulo: Clausura, interior y frontera
+      descripcion: '`\overline{A}` es la clausura y `\partial A`, la frontera.'
+      tex: '\overline{A} = A \cup \partial A, \qquad \operatorname{int}(A) = A \setminus \partial A'
+    - titulo: Desigualdad triangular
+      descripcion: 'Una de las propiedades de una métrica d.'
+      tex: 'd(x, z) \leq d(x, y) + d(y, z)'
+    - titulo: Forma polar de un número complejo
+      descripcion: 'La fórmula de Euler: `e^{i\theta}` lleva el exponente entre llaves.'
+      tex: 'z = r(\cos\theta + i \sin\theta) = re^{i\theta}, \qquad r = \lvert z \rvert, \; \theta = \arg z'
+    - titulo: Ecuaciones de Cauchy-Riemann
+      descripcion: 'Dos igualdades de derivadas parciales con `\partial`.'
+      tex: '\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}'
+    - titulo: Teorema de los residuos
+      descripcion: 'Una integral sobre una curva cerrada (`\oint`) y una suma de residuos.'
+      tex: '\oint_{\gamma} f(z) \, dz = 2\pi i \sum_{k=1}^{n} \operatorname{Res}(f, z_{k})'
+  errores:
+    - mal: 'sup A'
+      bien: '\sup A'
+      explicacion: 'Sin barra invertida, «sup» son tres variables en cursiva. `\sup` e `\inf` ya existen.'
+    - mal: 'a_n -> L'
+      bien: 'a_{n} \to L'
+      explicacion: 'El guion y el signo mayor no forman una flecha: usa `\to`.'
+    - mal: '\bar{A \cup B}'
+      bien: '\overline{A \cup B}'
+      explicacion: '`\bar` es una barra corta para una sola letra. Sobre una expresión usa `\overline{}`.'
+    - mal: 'Res(f, z_0)'
+      bien: '\operatorname{Res}(f, z_{0})'
+      explicacion: 'Sin `\operatorname`, «Res» son tres variables en cursiva.'
+    - mal: 'e^i\theta'
+      bien: 'e^{i\theta}'
+      explicacion: 'Sin llaves, el exponente es solo la i y θ queda abajo.'
 
 - id: probabilidad-y-estadistica
   nombre: Probabilidad y estadística
