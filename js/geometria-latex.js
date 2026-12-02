@@ -11,7 +11,8 @@
  * - Opciones de estilo: un clic copia la opción.
  * - Analytics: geo_ejemplo, geo_overleaf, geo_copiar, geo_descargar_tex,
  *   geo_copiar_enlace, geo_seccion, geo_busqueda, geo_sin_resultados,
- *   geo_comando, geo_opcion y geo_descarga.
+ *   geo_comando, geo_opcion, geo_descarga y geo_vista (qué partes de la
+ *   página llegó a ver el lector).
  */
 (function () {
   "use strict";
@@ -428,6 +429,25 @@
     else if (pasos > 0) pasos--;
     abrirPanel(d, origen);
   });
+
+  /* ---------- Hasta dónde llega el lector ---------- */
+
+  // geo_vista se envía una vez por visita cuando cada parte de la página
+  // aparece en pantalla: distingue a quien solo mira la galería de quien
+  // llega a la referencia de comandos, las opciones o las descargas.
+  if ("IntersectionObserver" in window) {
+    var vistas = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        vistas.unobserve(e.target);
+        evento("geo_vista", { categoria: e.target.id });
+      });
+    }, { rootMargin: "0px 0px -40% 0px" });   // cuando entra en el 60 % superior de la pantalla
+    ["galeria", "comandos", "opciones", "descargas"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) vistas.observe(el);
+    });
+  }
 
   var inicial = ejemploDelHash();
   if (inicial) abrirPanel(inicial, "enlace");
