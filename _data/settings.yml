@@ -29,15 +29,7 @@ menu_settings:
     - title: "Planificador"
       url: "/recursos/planificador/"
     - title: "LaTeX"
-      submenu:
-      - url: "/comandos-latex"
-        title: "Comandos LaTeX"
-      - url: "/articulos/latex-en-foro-de-consultas"
-        title: "LaTeX en foros"
-      - url: "/articulos/como-escribir-un-doc-apa-en-latex"
-        title: "LaTeX con APA 7"
-      - url: "/geometria-latex/"
-        title: "Geometría con LaTeX"  
+      url: "/latex/"
     - title: "Comisiones"
       submenu:
       - url: "/cofoma/"

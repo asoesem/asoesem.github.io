@@ -37,6 +37,36 @@ layout: null
     "keywords": "",
     "tags": "",
     "timestamp": ""
+  },
+  {%- endfor %}
+  {%- comment -%} La página de LaTeX y sus herramientas (_data/herramientas_latex.yml). {%- endcomment -%}
+  {%- assign latex_paginas = site.pages | where: "permalink", "/latex/" %}
+  {%- for pagina in latex_paginas %}
+  {%- assign search_img = site.data.images[pagina.image] %}
+  {
+    "title": {{ pagina.title | jsonify }},
+    "url": {{ pagina.url | relative_url | jsonify }},
+    "date": "Herramientas",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ pagina.image | relative_url | jsonify }}{% endif %},
+    "description": {{ pagina.description | jsonify }},
+    "topics": "LaTeX",
+    "keywords": "latex, overleaf, tikz, comandos, símbolos, fórmulas",
+    "tags": "",
+    "timestamp": ""
+  },
+  {%- endfor %}
+  {%- for h in site.data.herramientas_latex %}
+  {%- assign search_img = site.data.images[h.imagen] %}
+  {
+    "title": {{ h.titulo | jsonify }},
+    "url": {{ h.url | relative_url | jsonify }},
+    "date": "Herramientas",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ h.imagen | relative_url | jsonify }}{% endif %},
+    "description": {{ h.descripcion | jsonify }},
+    "topics": "LaTeX",
+    "keywords": {{ h.incluye | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
   }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
 ]

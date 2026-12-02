@@ -6,8 +6,8 @@ permalink: /mapa-del-sitio/
 ---
 {%- comment -%}
   Mapa del sitio para lectores, al estilo de The Economist. Se arma solo:
-  los temas salen de las etiquetas; Recursos, de _data/recursos.yml; LaTeX, del menú
-  (_data/settings.yml); y las demás columnas, de _data/footer.yml. Las URL
+  los temas salen de las etiquetas; Recursos, de _data/recursos.yml; LaTeX, de
+  _data/herramientas_latex.yml y los artículos con el tema latex; y las demás columnas, de _data/footer.yml. Las URL
   de footer.sitemap_exclude no se muestran. El sitemap.xml para buscadores
   sigue existiendo aparte.
 {%- endcomment -%}
@@ -49,6 +49,18 @@ permalink: /mapa-del-sitio/
       <ul>
         {% for r in site.data.recursos %}
         <li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="site-map__group">
+      <h2 class="site-map__heading"><a href="{{ '/latex/' | relative_url }}">LaTeX</a></h2>
+      <ul>
+        {% for h in site.data.herramientas_latex %}
+        <li><a href="{{ h.url | relative_url }}">{{ h.titulo }}</a></li>
+        {% endfor %}
+        {% for post in site.tags.latex %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
         {% endfor %}
       </ul>
     </section>

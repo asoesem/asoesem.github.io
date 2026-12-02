@@ -1,0 +1,29 @@
+# Herramientas de la página /latex/ (_pages/latex-inicio.html), en el orden
+# en que se muestran. Para sumar una herramienta, agrega una entrada; para
+# que su página enlace de vuelta a /latex/, ponle `padre: latex` en su front
+# matter. Los artículos con el tema `latex` aparecen solos en «Guías».
+#   titulo, url, descripcion   lo que muestra la tarjeta
+#   imagen                     portada en la búsqueda del sitio y al compartir
+#   incluye                    lista breve de lo que ofrece
+#   vista                      simbolos (una muestra de símbolos) o
+#                              diagramas (miniaturas de la galería de geometría)
+- titulo: Comandos de LaTeX para matemáticas
+  url: /comandos-latex/
+  imagen: /images/42.jpg
+  descripcion: Busca cualquier símbolo por su nombre en español y copia su código, con el formato de los foros de Moodle si lo necesitas.
+  incluye:
+    - 388 comandos en 19 categorías
+    - Notas, ejemplos de uso y comandos relacionados
+    - Un probador para escribir tu fórmula y ver si funciona
+  vista: simbolos
+  simbolos: ['∀', '∃', '⟺', '∫', '∑', '√', '≤', '∈', 'ℝ', 'π', '∞', '∂']
+- titulo: Geometría con LaTeX
+  url: /geometria-latex/
+  imagen: /images/64.jpeg
+  descripcion: Diagramas de geometría euclídea hechos con tkz-euclide, listos para copiar o abrir en Overleaf.
+  incluye:
+    - 65 diagramas, de los puntos y rectas a los puntos notables del triángulo
+    - La referencia de comandos y opciones de estilo
+    - El material del taller de CONCITES 2025
+  vista: diagramas
+  diagramas: [circuncentro, triangulo-escaleno-taller, recta-tangente-a-una-circunferencia, hexagono-regular-taller]

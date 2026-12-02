@@ -1,0 +1,59 @@
+---
+layout: default
+title: LaTeX para matemáticas
+description: Herramientas, guías y material para escribir matemáticas con LaTeX, en tus documentos, en Overleaf y en los foros de Moodle.
+seo_title: "LaTeX para matemáticas: herramientas, guías y ejemplos en español"
+permalink: /latex/
+image: '/images/42.jpg'
+author: edalorzo
+last_modified_at: 2026-12-02T12:00:00-06:00
+estilos: [4-layouts/latex-inicio]
+math: false
+---
+{%- comment -%}
+  Página principal de LaTeX: las herramientas (_data/herramientas_latex.yml) y las guías
+  (los artículos con el tema `latex`). Reemplaza al submenú LaTeX del menú.
+{%- endcomment -%}
+{%- assign herramientas = site.data.herramientas_latex -%}
+{%- assign guias = site.tags.latex -%}
+{%- assign ejemplos = site.data.geometria.ejemplos -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container latex-inicio">
+  <section aria-labelledby="herramientas-titulo">
+    <h2 class="latex-inicio__titulo" id="herramientas-titulo">Herramientas</h2>
+    <ul class="latex-herramientas">
+      {%- for h in herramientas %}
+      <li class="latex-herramienta">
+        <a class="latex-herramienta__vista latex-herramienta__vista--{{ h.vista }}" href="{{ h.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          {%- if h.vista == 'simbolos' %}
+          {%- for s in h.simbolos %}<span>{{ s }}</span>{% endfor %}
+          {%- elsif h.vista == 'diagramas' %}
+          {%- for id in h.diagramas %}{% assign d = ejemplos | where: "id", id | first %}{% if d %}<span><img src="{{ d.imagen | relative_url }}" alt="" loading="lazy"></span>{% endif %}{% endfor %}
+          {%- endif %}
+        </a>
+        <div class="latex-herramienta__texto">
+          <h3><a href="{{ h.url | relative_url }}">{{ h.titulo }}</a></h3>
+          <p>{{ h.descripcion }}</p>
+          {%- if h.incluye %}
+          <ul>
+            {%- for i in h.incluye %}<li>{{ i }}</li>{% endfor %}
+          </ul>
+          {%- endif %}
+          <a class="latex-herramienta__ir" href="{{ h.url | relative_url }}">Abrir<span class="screen-reader-text"> {{ h.titulo }}</span> →</a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- if guias.size > 0 %}
+  <section class="latex-inicio__guias" aria-labelledby="guias-titulo">
+    <h2 class="latex-inicio__titulo" id="guias-titulo">Guías</h2>
+    {% include post-list.html posts=guias %}
+  </section>
+  {%- endif %}
+</div>
