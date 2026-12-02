@@ -182,6 +182,11 @@
   }
 }
 
+// Author of a page (page.author), under the description.
+.listing-header__byline {
+  margin-top: 16px;
+}
+
 // Tool pages (e.g. LaTeX commands) only use the listing header
 .listing--tool {
   padding-bottom: 0;
