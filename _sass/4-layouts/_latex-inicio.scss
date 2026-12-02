@@ -1,0 +1,124 @@
+/* ---------------------------------------------------------------
+   Página principal de LaTeX (/latex/). Loaded only there.
+   --------------------------------------------------------------- */
+.latex-inicio {
+  padding-bottom: 64px;
+}
+
+.latex-inicio__titulo {
+  margin: 32px 0 16px;
+  padding-top: 16px;
+  font-size: 24px;
+  border-top: 1px solid var(--heading-font-color);
+}
+
+.latex-herramientas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.latex-herramienta {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+// A preview of what the tool offers: a few symbols or a few diagrams, drawn
+// on white like paper (also in dark mode).
+.latex-herramienta__vista {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 4px;
+  height: 170px;
+  padding: 20px;
+  color: #1a1a1a;
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+  text-decoration: none;
+
+  span {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", $heading-font-family;
+    font-size: 30px;
+    line-height: 1.4;
+  }
+}
+
+.latex-herramienta__vista--diagramas {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+
+  span {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.latex-herramienta__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+
+    a {
+      color: var(--heading-font-color);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  ul {
+    margin: 0 0 14px;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-alt-color);
+  }
+}
+
+.latex-herramienta__ir {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 7px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--background-color);
+  background: var(--heading-font-color);
+  border-radius: 4px;
+
+  &:hover {
+    color: var(--background-color);
+    background: var(--accent-color);
+  }
+}

@@ -9,3 +9,7 @@
 - from: /factor_comun_widget.html
   to: /recursos/practica-factorizacion/#factor-comun
   title: Practica la factorización
+
+- from: /articulos/geometria-euclidea-con-latex
+  to: /geometria-latex/
+  title: Geometría con LaTeX
