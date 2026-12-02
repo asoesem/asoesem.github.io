@@ -10,6 +10,8 @@
 #   temas                  los comandos de esas categorías de comandos.yml
 #   incluir                comandos de otras categorías (por su nombre)
 #   ejemplo_busqueda       el texto de ejemplo del buscador
+#   ver_tambien            (opcional) un recurso relacionado, al final de la
+#                          página: titulo, texto, url y enlace
 #   publicada              false mientras el área no tenga su contenido
 #   grupos                 (opcional) subtemas de la lista: nombre y comandos
 #                          (por su nombre, en ese orden); los que no estén
@@ -185,8 +187,83 @@
   descripcion: Fracciones, potencias, raíces, logaritmos, polinomios, ecuaciones, desigualdades y trigonometría.
   cursos: [Matemática Introductoria, Álgebra y Funciones, Matemáticas para el Comercio]
   simbolos: ['½', '√', 'x²', '±', '≤', 'log', 'sen', 'π']
-  temas: [numeros, trigonometria]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: fracción, raíz, logaritmo, ≤"
+  publicada: true
+  grupos:
+    - nombre: Operaciones y números
+      comandos: [Más menos, Menos más, Multiplicación (punto), Multiplicación (cruz), División, Fracción, Fracción grande, Porcentaje, Coma decimal, Decimal periódico, Aproximadamente igual, Números naturales, Números enteros, Números racionales, Números reales]
+    - nombre: Potencias, raíces y logaritmos
+      comandos: [Potencia, Subíndice, Raíz cuadrada, Raíz n-ésima, Exponencial, Logaritmo en base b, Logaritmo natural, Valor absoluto, Factorial, Combinaciones]
+    - nombre: Ecuaciones e inecuaciones
+      comandos: [Diferente de, Menor o igual que, Mayor o igual que, Intervalo cerrado, Intervalo abierto, Intervalo semiabierto, Intervalo no acotado, Infinito, Sistema de ecuaciones, Sistema de ecuaciones alineado, Recuadro, Texto normal en una fórmula]
+    - nombre: Funciones
+      comandos: [Función de un conjunto en otro, Regla de asignación, Composición de funciones, Función inversa, Dominio, Imagen o rango, Función definida por partes, Piso, Techo]
+    - nombre: Trigonometría
+      comandos: [Grados, Pi, Theta, Seno, Seno (en español), Coseno, Tangente, Cotangente, Secante, Cosecante, Potencia de una función trigonométrica, Arcoseno, Arcocoseno, Arcotangente]
+  ejemplos:
+    - titulo: Fórmula general de la ecuación cuadrática
+      descripcion: 'Las soluciones de ax² + bx + c = 0. `\pm` da el más menos y `\sqrt{}` se estira para cubrir todo el discriminante.'
+      tex: 'x = \frac{-b \pm \sqrt{b^{2} - 4ac}}{2a}'
+    - titulo: Factorizar un trinomio paso a paso
+      descripcion: 'Una cadena de igualdades alineada en el signo igual con `aligned` y `&`.'
+      tex: |-
+        \begin{aligned}
+          x^{2} - 5x + 6 &= x^{2} - 2x - 3x + 6 \\
+                         &= x(x - 2) - 3(x - 2) \\
+                         &= (x - 2)(x - 3)
+        \end{aligned}
+    - titulo: Racionalizar el denominador
+      descripcion: 'Multiplicar por una fracción igual a 1 para quitar la raíz del denominador.'
+      tex: '\frac{1}{\sqrt{3}} = \frac{1}{\sqrt{3}} \cdot \frac{\sqrt{3}}{\sqrt{3}} = \frac{\sqrt{3}}{3}'
+    - titulo: Inecuación con valor absoluto
+      descripcion: 'Cada paso es equivalente al anterior (`\iff`) y la solución termina como intervalo.'
+      tex: |-
+        \lvert 2x - 1 \rvert < 5 \iff -5 < 2x - 1 < 5
+        \iff -2 < x < 3 \iff x \in (-2, 3)
+    - titulo: Sistema de dos ecuaciones
+      descripcion: 'El entorno `cases` dibuja la llave; `\implies` lleva a la solución.'
+      tex: |-
+        \begin{cases}
+          2x + y = 7 \\
+          x - y = 2
+        \end{cases}
+        \implies x = 3, \; y = 1
+    - titulo: Propiedades de los logaritmos
+      descripcion: 'Tres igualdades alineadas. El subíndice de `\log_{b}` es la base.'
+      tex: |-
+        \begin{aligned}
+          \log_{b}(xy) &= \log_{b} x + \log_{b} y \\
+          \log_{b}\left(\frac{x}{y}\right) &= \log_{b} x - \log_{b} y \\
+          \log_{b}(x^{n}) &= n \log_{b} x
+        \end{aligned}
+    - titulo: Identidades trigonométricas
+      descripcion: 'La identidad pitagórica y las del ángulo doble. `\sin^{2}\theta` es la forma usual de escribir (sen θ)².'
+      tex: |-
+        \begin{aligned}
+          \sin^{2}\theta + \cos^{2}\theta &= 1 \\
+          \sin(2\theta) &= 2 \sin\theta \cos\theta \\
+          \cos(2\theta) &= \cos^{2}\theta - \sin^{2}\theta
+        \end{aligned}
+    - titulo: Interés compuesto
+      descripcion: 'Capital P a una tasa anual r, capitalizada n veces al año durante t años. `\left(` y `\right)` ajustan los paréntesis a la fracción.'
+      tex: 'A = P \left(1 + \frac{r}{n}\right)^{nt}'
+  errores:
+    - mal: 'x^10'
+      bien: 'x^{10}'
+      explicacion: 'Sin llaves, el exponente es solo el primer carácter: sale x¹0. Todo exponente de más de un carácter va entre llaves.'
+    - mal: 'sin x'
+      bien: '\sin x'
+      explicacion: 'Sin la barra invertida, «sin» son tres variables en cursiva. `\sin`, `\cos` o `\log` se escriben rectos.'
+    - mal: '\sen x'
+      bien: '\operatorname{sen} x'
+      explicacion: '`\sen` no existe en LaTeX. Para escribir «sen» como en español, usa `\operatorname{sen}`.'
+    - mal: '\sqrt 2x'
+      bien: '\sqrt{2x}'
+      explicacion: 'Sin llaves, la raíz cubre solo el 2. Lo que va dentro de la raíz va entre llaves.'
+    - mal: '(\frac{a}{b})^{2}'
+      bien: '\left(\frac{a}{b}\right)^{2}'
+      explicacion: 'Los paréntesis normales no crecen. `\left(` y `\right)` se ajustan a la altura de la fracción.'
 
 - id: teoria-de-numeros
   nombre: Teoría de números
@@ -194,8 +271,70 @@
   descripcion: Divisibilidad, congruencias, máximo común divisor, números primos y ecuaciones diofánticas.
   cursos: [Introducción a la Teoría de los Números]
   simbolos: ['∣', '∤', '≡', 'mod', 'ℤ', '⌊x⌋', 'mcd', '∏']
-  temas: [numeros]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: divide, congruencia, mcd"
+  publicada: true
+  grupos:
+    - nombre: Divisibilidad
+      comandos: [Divide a, No divide a, Máximo común divisor, Mínimo común múltiplo, Valor absoluto, Piso, Techo]
+    - nombre: Congruencias
+      comandos: [Equivalencia lógica, No equivalente, Congruencia módulo n, Operación módulo, Enteros módulo n]
+    - nombre: Conjuntos numéricos
+      comandos: [Números naturales, Números enteros, Números racionales, Números irracionales, Números reales, Números complejos]
+    - nombre: Sumas, productos y potencias
+      comandos: [Sumatoria, Productoria, Factorial, Combinaciones, Potencia, Subíndice]
+    - nombre: Para demostrar
+      comandos: [Para todo, Existe, Pertenece a, Implica, Si y solo si, Fin de demostración]
+  ejemplos:
+    - titulo: Algoritmo de la división
+      descripcion: 'El cociente q y el resto r, con la condición sobre el resto. `\quad` separa las dos partes.'
+      tex: 'a = bq + r, \quad 0 \leq r < \lvert b \rvert'
+    - titulo: Algoritmo de Euclides
+      descripcion: 'Las divisiones sucesivas alineadas en el signo igual; el último resto distinto de cero es el máximo común divisor.'
+      tex: |-
+        \begin{aligned}
+          252 &= 1 \cdot 198 + 54 \\
+          198 &= 3 \cdot 54 + 36 \\
+          54 &= 1 \cdot 36 + 18 \\
+          36 &= 2 \cdot 18 + 0
+        \end{aligned}
+        \qquad \operatorname{mcd}(252, 198) = 18
+    - titulo: Identidad de Bézout
+      descripcion: 'El máximo común divisor como combinación lineal entera. `\operatorname{mcd}` lo escribe recto, como en español.'
+      tex: '\operatorname{mcd}(a, b) = ax + by, \quad x, y \in \mathbb{Z}'
+    - titulo: Pequeño teorema de Fermat
+      descripcion: 'Una congruencia con `\equiv` y `\pmod{}`, que agrega el espacio y los paréntesis.'
+      tex: 'p \text{ primo}, \; p \nmid a \implies a^{p - 1} \equiv 1 \pmod{p}'
+    - titulo: Teorema fundamental de la aritmética
+      descripcion: 'La factorización en primos, con `\cdots` y con `\prod`.'
+      tex: 'n = p_{1}^{\alpha_{1}} p_{2}^{\alpha_{2}} \cdots p_{k}^{\alpha_{k}} = \prod_{i=1}^{k} p_{i}^{\alpha_{i}}'
+    - titulo: Teorema chino del resto
+      descripcion: 'Un sistema de congruencias con `cases` y su solución.'
+      tex: |-
+        \begin{cases}
+          x \equiv 2 \pmod{3} \\
+          x \equiv 3 \pmod{5}
+        \end{cases}
+        \implies x \equiv 8 \pmod{15}
+    - titulo: Función phi de Euler
+      descripcion: 'Un producto sobre los primos que dividen a n: la condición va debajo de `\prod`.'
+      tex: '\varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right)'
+  errores:
+    - mal: 'a | b'
+      bien: 'a \mid b'
+      explicacion: 'La barra del teclado queda pegada a las letras. `\mid` («divide a») lleva el espacio de una relación.'
+    - mal: 'a \not| b'
+      bien: 'a \nmid b'
+      explicacion: '«No divide a» tiene su propio símbolo: `\nmid`.'
+    - mal: 'x \equiv 3 (mod 5)'
+      bien: 'x \equiv 3 \pmod{5}'
+      explicacion: 'Escrito a mano, «mod» sale en cursiva y sin espacio. `\pmod{5}` agrega los paréntesis y el espacio.'
+    - mal: '17 mod 5 = 2'
+      bien: '17 \bmod 5 = 2'
+      explicacion: 'Para el resto como operación, usa `\bmod`: escribe «mod» recto y con espacios.'
+    - mal: 'mcd(a, b)'
+      bien: '\operatorname{mcd}(a, b)'
+      explicacion: 'Sin `\operatorname`, «mcd» son tres variables en cursiva.'
 
 - id: geometria
   nombre: Geometría
@@ -203,8 +342,68 @@
   descripcion: Segmentos, rectas, ángulos, congruencia, semejanza y demostraciones de geometría.
   cursos: [Geometría Euclídea I, Geometría Euclídea II, Construcciones Geométricas, Geometrías no Euclídeas]
   simbolos: ['∠', '△', '≅', '∼', '∥', '⊥', '°', 'π']
-  temas: [geometria]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: ángulo, triángulo, paralelo"
+  publicada: true
+  ver_tambien:
+    titulo: Diagramas de geometría con LaTeX
+    texto: Triángulos, circunferencias, construcciones y polígonos dibujados con tkz-euclide, con su código listo para copiar o abrir en Overleaf.
+    url: /geometria-latex/
+    enlace: Ver la galería de diagramas
+  grupos:
+    - nombre: Puntos, rectas y segmentos
+      comandos: [Segmento, Recta, Rayo, Arco, Punto en el plano, Distancia entre puntos, Paralelo a, No paralelo a, Perpendicular a, No perpendicular a, Pertenece a]
+    - nombre: Ángulos
+      comandos: [Ángulo, Medida de un ángulo, Ángulo medido, Gorro ancho, Grados, Theta, Pi]
+    - nombre: Figuras, congruencia y semejanza
+      comandos: [Triángulo, Cuadrilátero, Congruente, No congruente, Semejante, No semejante]
+    - nombre: Para demostrar
+      comandos: [Por lo tanto, Porque, Implica, Si y solo si, Texto normal en una fórmula, Fin de demostración]
+  ejemplos:
+    - titulo: Teorema de Pitágoras
+      descripcion: 'En un triángulo rectángulo en C. `^{\circ}` dibuja el símbolo de grados.'
+      tex: 'm\angle ACB = 90^{\circ} \implies AC^{2} + BC^{2} = AB^{2}'
+    - titulo: Criterio de congruencia LAL
+      descripcion: 'Dos lados y el ángulo comprendido. `\overline{}` marca los segmentos y `\cong`, la congruencia.'
+      tex: |-
+        \overline{AB} \cong \overline{DE}, \;
+        \angle B \cong \angle E, \;
+        \overline{BC} \cong \overline{EF}
+        \implies \triangle ABC \cong \triangle DEF
+    - titulo: Triángulos semejantes
+      descripcion: 'La semejanza (`\sim`) y la proporción entre los lados correspondientes.'
+      tex: '\triangle ABC \sim \triangle DEF \implies \frac{AB}{DE} = \frac{BC}{EF} = \frac{AC}{DF}'
+    - titulo: Ángulos entre paralelas
+      descripcion: 'Rectas con `\overleftrightarrow{}` y ángulos alternos internos.'
+      tex: '\overleftrightarrow{AB} \parallel \overleftrightarrow{CD} \implies m\angle ABC = m\angle BCD'
+    - titulo: Demostración en dos columnas
+      descripcion: 'Afirmaciones y razones con un `array` de dos columnas alineadas a la izquierda; `\hline` separa el encabezado.'
+      tex: |-
+        \begin{array}{ll}
+          \text{Afirmación} & \text{Razón} \\ \hline
+          \overline{AB} \cong \overline{AC} & \text{Hipótesis} \\
+          \angle B \cong \angle C & \text{Ángulos de la base de un triángulo isósceles} \\
+          \therefore \; \triangle ABC \text{ es isósceles} & \text{Definición}
+        \end{array}
+    - titulo: Fórmula de Herón
+      descripcion: 'El área de un triángulo a partir de sus lados; el semiperímetro se define al lado con `\quad`.'
+      tex: 'A = \sqrt{s(s - a)(s - b)(s - c)}, \quad s = \frac{a + b + c}{2}'
+  errores:
+    - mal: 'AB \cong CD'
+      bien: '\overline{AB} \cong \overline{CD}'
+      explicacion: 'Sin barra, AB es la longitud (o el producto de A por B). Los segmentos se escriben con `\overline{}`.'
+    - mal: '90^o'
+      bien: '90^{\circ}'
+      explicacion: 'La letra o no es el símbolo de grados: usa `^{\circ}`.'
+    - mal: '<ABC'
+      bien: '\angle ABC'
+      explicacion: 'El signo menor no es un ángulo: usa `\angle`.'
+    - mal: 'AB || CD'
+      bien: 'AB \parallel CD'
+      explicacion: 'Dos barras del teclado quedan separadas y sin el espacio de una relación. `\parallel` es el símbolo de paralelas.'
+    - mal: '\triangle ABC = \triangle DEF'
+      bien: '\triangle ABC \cong \triangle DEF'
+      explicacion: 'Dos triángulos distintos no son iguales: son congruentes (`\cong`) o semejantes (`\sim`).'
 
 - id: geometria-analitica
   nombre: Geometría analítica y vectores
@@ -233,7 +432,7 @@
     - nombre: Integrales
       comandos: [Integral indefinida, Integral definida, Evaluación de una integral]
     - nombre: Sumas y series
-      comandos: [Sumatoria, Serie, Productoria, Serie de Taylor, Suma con varias condiciones]
+      comandos: [Sumatoria, Serie, Productoria, Suma con varias condiciones]
     - nombre: Varias variables
       comandos: [Derivada parcial, Derivada parcial mixta, Gradiente, Integral doble, Integral triple, Integral de línea cerrada]
     - nombre: Funciones elementales
@@ -276,6 +475,9 @@
     - titulo: Integral definida y su evaluación
       descripcion: 'La barra de evaluación se escribe con `\left.` y `\right|`.'
       tex: '\int_{0}^{\pi} \sin x \, dx = \left. -\cos x \right|_{0}^{\pi} = -\cos \pi + \cos 0 = 2'
+    - titulo: Serie de Taylor
+      descripcion: 'La serie de una función alrededor de a. `f^{(n)}` es la derivada n-ésima: los paréntesis del exponente van entre llaves.'
+      tex: 'f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x - a)^{n}'
     - titulo: Serie geométrica
       descripcion: 'Una serie con su condición de convergencia.'
       tex: '\sum_{n=0}^{\infty} r^{n} = \frac{1}{1 - r}, \qquad \lvert r \rvert < 1'
@@ -316,8 +518,68 @@
   descripcion: Matrices, determinantes, sistemas de ecuaciones, reducción por filas, espacios vectoriales y valores propios.
   cursos: [Álgebra Lineal]
   simbolos: ['(  )', '[  ]', '|A|', 'Aᵀ', 'A⁻¹', '⋯', '⋮', '⋱']
-  temas: [algebra-lineal]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: matriz, determinante, norma"
+  publicada: true
+  grupos:
+    - nombre: Vectores
+      comandos: [Espacio de dimensión n, Vector (flecha), Vector (negrita), Norma, Producto interno, Producto punto, Producto cruz, Perpendicular a]
+    - nombre: Matrices
+      comandos: [Matriz con paréntesis, Matriz con corchetes, Matriz con llaves o dobles barras, Matriz general m × n, Matriz identidad, Transpuesta, Matriz inversa, Puntos suspensivos centrados, Puntos verticales, Puntos diagonales]
+    - nombre: Determinantes y sistemas
+      comandos: [Determinante, Determinante (función), Traza, Rango de una matriz, Sistema de ecuaciones, Matriz aumentada, Operación de filas]
+    - nombre: Espacios vectoriales y transformaciones
+      comandos: [Dimensión, Espacio generado, Suma directa, Producto tensorial, Núcleo, Imagen de un homomorfismo, Función de un conjunto en otro, Composición de funciones, Lambda]
+  ejemplos:
+    - titulo: Producto de matrices
+      descripcion: 'Dos matrices con `pmatrix`: `&` separa las columnas y `\\` las filas.'
+      tex: |-
+        \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+        \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix}
+        = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}
+    - titulo: Eliminación gaussiana
+      descripcion: 'La matriz aumentada es un `array` con una barra en la especificación de columnas (`cc|c`); `\xrightarrow{}` lleva la operación de filas encima.'
+      tex: |-
+        \left( \begin{array}{cc|c} 1 & 2 & 5 \\ 3 & 4 & 6 \end{array} \right)
+        \xrightarrow{F_{2} - 3F_{1}}
+        \left( \begin{array}{cc|c} 1 & 2 & 5 \\ 0 & -2 & -9 \end{array} \right)
+    - titulo: Determinante por cofactores
+      descripcion: 'El desarrollo por la primera fila de un determinante de 3 × 3, con `vmatrix`.'
+      tex: |-
+        \begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix}
+        = a \begin{vmatrix} e & f \\ h & i \end{vmatrix}
+        - b \begin{vmatrix} d & f \\ g & i \end{vmatrix}
+        + c \begin{vmatrix} d & e \\ g & h \end{vmatrix}
+    - titulo: Inversa de una matriz de 2 × 2
+      descripcion: 'Una fracción delante de la matriz y el exponente `^{-1}`.'
+      tex: |-
+        A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+        \implies A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+    - titulo: Valores y vectores propios
+      descripcion: 'Los vectores en negrita con `\mathbf{}` y la ecuación característica.'
+      tex: 'A\mathbf{v} = \lambda \mathbf{v}, \; \mathbf{v} \neq \mathbf{0} \iff \det(A - \lambda I) = 0'
+    - titulo: Espacio generado
+      descripcion: 'Las combinaciones lineales de k vectores, con `\ldots` en la lista y `\cdots` entre las sumas.'
+      tex: '\operatorname{gen}\{ \mathbf{v}_{1}, \ldots, \mathbf{v}_{k} \} = \{ c_{1}\mathbf{v}_{1} + \cdots + c_{k}\mathbf{v}_{k} \mid c_{i} \in \mathbb{R} \}'
+    - titulo: Teorema de la dimensión
+      descripcion: 'Para una transformación lineal T definida en V. `\ker` y `\dim` ya existen; `\operatorname{Im}` escribe «Im» recto.'
+      tex: '\dim V = \dim(\ker T) + \dim(\operatorname{Im} T)'
+  errores:
+    - mal: '\begin{matrix} 1 & 2 \\ 3 & 4 \end{matrix}'
+      bien: '\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}'
+      explicacion: '`matrix` no dibuja paréntesis. Usa `pmatrix` (paréntesis), `bmatrix` (corchetes) o `vmatrix` (determinante).'
+    - mal: '||\mathbf{v}||'
+      bien: '\lVert \mathbf{v} \rVert'
+      explicacion: 'Dos barras del teclado quedan separadas. La norma se escribe con `\lVert` y `\rVert`.'
+    - mal: '<\mathbf{u}, \mathbf{v}>'
+      bien: '\langle \mathbf{u}, \mathbf{v} \rangle'
+      explicacion: 'Los signos menor y mayor no son los corchetes del producto interno: usa `\langle` y `\rangle`.'
+    - mal: 'A^T^{-1}'
+      bien: '(A^{T})^{-1}'
+      explicacion: 'Dos exponentes seguidos dan error («Double exponent»). Agrupa con paréntesis.'
+    - mal: '\vec{AB}'
+      bien: '\overrightarrow{AB}'
+      explicacion: '`\vec` dibuja una flecha corta, para una sola letra. Sobre dos letras usa `\overrightarrow{}`.'
 
 - id: algebra-abstracta
   nombre: Álgebra abstracta
@@ -343,5 +605,62 @@
   descripcion: Combinatoria, probabilidad, distribuciones, esperanza, estimadores y pruebas de hipótesis.
   cursos: [Probabilidad y Estadística I, Probabilidad y Estadística II]
   simbolos: ['P(A)', 'x̄', 'μ', 'σ', '∼', '(n k)', 'E[X]', 'χ²']
-  temas: [probabilidad]
-  publicada: false
+  temas: []
+  ejemplo_busqueda: "Por ejemplo: probabilidad, media, varianza"
+  publicada: true
+  grupos:
+    - nombre: Eventos y probabilidad
+      comandos: [Espacio muestral, Probabilidad, Probabilidad condicional, Conjunto vacío, Unión, Intersección, Complemento, Porcentaje]
+    - nombre: Conteo
+      comandos: [Factorial, Combinaciones]
+    - nombre: Variables aleatorias
+      comandos: [Esperanza, Varianza, Covarianza, Se distribuye como, Distribución binomial, Media poblacional, Desviación estándar, Rho]
+    - nombre: Estadística
+      comandos: [Media muestral, Estimador, Chi cuadrado, Sumatoria, Raíz cuadrada, Coma decimal, Aproximadamente igual]
+  ejemplos:
+    - titulo: Permutaciones y combinaciones
+      descripcion: 'Las dos fórmulas de conteo, separadas con `\qquad`. `\binom{}{}` dibuja el coeficiente binomial.'
+      tex: 'P(n, k) = \frac{n!}{(n - k)!} \qquad \binom{n}{k} = \frac{n!}{k! \, (n - k)!}'
+    - titulo: Media y desviación estándar muestral
+      descripcion: 'La barra de `\bar{x}` y una raíz que cubre toda la suma.'
+      tex: |-
+        \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_{i}, \qquad
+        s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^{n} (x_{i} - \bar{x})^{2}}
+    - titulo: Teorema de Bayes
+      descripcion: 'La probabilidad condicional se escribe con `\mid`, que deja espacio a los dos lados de la barra.'
+      tex: 'P(A \mid B) = \frac{P(B \mid A) \, P(A)}{P(B)}'
+    - titulo: Distribución binomial
+      descripcion: 'La probabilidad de k éxitos en n ensayos.'
+      tex: 'P(X = k) = \binom{n}{k} p^{k} (1 - p)^{n - k}, \quad k = 0, 1, \ldots, n'
+    - titulo: Densidad normal
+      descripcion: 'Un exponente con fracción: `e^{-\frac{…}{…}}`. `\,` separa la constante de la exponencial.'
+      tex: 'f(x) = \frac{1}{\sigma \sqrt{2\pi}} \, e^{-\frac{(x - \mu)^{2}}{2\sigma^{2}}}'
+    - titulo: Estandarizar y calcular una probabilidad
+      descripcion: 'Con X ~ N(100, 15²). `{,}` escribe la coma decimal sin el espacio que LaTeX pone después de una coma.'
+      tex: |-
+        P(X \leq 110) = P\left(Z \leq \frac{110 - 100}{15}\right)
+        = P(Z \leq 0{,}67) \approx 0{,}7486
+    - titulo: Esperanza y varianza
+      descripcion: '`\operatorname{E}` y `\operatorname{Var}` escriben los operadores rectos.'
+      tex: |-
+        \operatorname{E}[X] = \sum_{i} x_{i} \, P(X = x_{i}), \qquad
+        \operatorname{Var}(X) = \operatorname{E}[X^{2}] - (\operatorname{E}[X])^{2}
+    - titulo: Prueba de hipótesis sobre la media
+      descripcion: 'Las hipótesis con `\colon` y el estadístico t.'
+      tex: 'H_{0} \colon \mu = \mu_{0} \qquad H_{1} \colon \mu \neq \mu_{0} \qquad t = \frac{\bar{x} - \mu_{0}}{s / \sqrt{n}}'
+  errores:
+    - mal: 'P(A|B)'
+      bien: 'P(A \mid B)'
+      explicacion: 'La barra del teclado queda pegada a las letras. `\mid` deja el espacio de una relación.'
+    - mal: '\bar{x + y}'
+      bien: '\overline{x + y}'
+      explicacion: '`\bar` es una barra corta para una sola letra. Sobre una expresión usa `\overline{}`.'
+    - mal: 'Var(X)'
+      bien: '\operatorname{Var}(X)'
+      explicacion: 'Sin `\operatorname`, «Var» son tres variables en cursiva.'
+    - mal: 'n!/k!(n-k)!'
+      bien: '\frac{n!}{k! \, (n - k)!}'
+      explicacion: 'Con la barra no queda claro qué está en el denominador. `\frac{}{}` lo deja sin ambigüedad.'
+    - mal: '0,05'
+      bien: '0{,}05'
+      explicacion: 'LaTeX pone un espacio después de cada coma. Entre llaves, la coma decimal queda pegada: `{,}`.'

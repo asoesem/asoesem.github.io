@@ -72,6 +72,16 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- if area.ver_tambien %}
+  {%- assign vt = area.ver_tambien %}
+  <aside class="latex-area__ver" aria-labelledby="ver-tambien-titulo">
+    <p class="latex-area__ver-kicker">También en ASOESEM</p>
+    <h2 id="ver-tambien-titulo">{{ vt.titulo }}</h2>
+    <p>{{ vt.texto }}</p>
+    <a href="{{ vt.url | relative_url }}">{{ vt.enlace }} <span aria-hidden="true">→</span></a>
+  </aside>
+  {%- endif %}
+
   <aside class="latex-area__pie">
     <h2>¿Necesitas otro símbolo?</h2>
     <p>El buscador también muestra los de otras áreas. Para recorrer todos, por tema, está la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos</a>; para diagramas de geometría, <a href="{{ '/geometria-latex/' | relative_url }}">Geometría con LaTeX</a>.</p>

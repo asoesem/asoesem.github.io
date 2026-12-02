@@ -160,6 +160,43 @@
   }
 }
 
+// Un recurso relacionado (ver_tambien en areas.yml), al final del área.
+.latex-area__ver {
+  max-width: 720px;
+  margin-top: 48px;
+  padding: 20px 22px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 8px;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+  }
+
+  p {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  a {
+    font-weight: 700;
+    color: var(--heading-font-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.latex-area__ver-kicker {
+  margin-bottom: 4px !important;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
 .latex-area__pie {
   max-width: 720px;
   margin-top: 48px;

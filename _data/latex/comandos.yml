@@ -447,7 +447,7 @@
   temas: [numeros]
 - nombre: Más menos
   codigo: '\pm'
-  ejemplo: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+  ejemplo: '\pm a'
   simbolo: ±
   alias: [más o menos, plus minus, fórmula general]
   temas: [numeros]
@@ -576,7 +576,7 @@
   alias: [factorial]
   temas: [numeros, probabilidad]
   uso: '5! = 120'
-  relacionados: ["Combinaciones", "Permutaciones"]
+  relacionados: ["Combinaciones"]
 - nombre: Intervalo cerrado
   codigo: '[a, b]'
   alias: [intervalo, intervalos]
@@ -1030,16 +1030,12 @@
   alias: [serie infinita]
   temas: [calculo]
   uso: '\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}'
-  relacionados: ["Sumatoria", "Serie de Taylor"]
+  relacionados: ["Sumatoria"]
 - nombre: Productoria
   codigo: '\prod_{i=1}^{n} a_i'
   simbolo: ∏
   alias: [producto, pi]
   temas: [calculo, numeros]
-- nombre: Serie de Taylor
-  codigo: '\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x - a)^{n}'
-  alias: [desarrollo en serie, maclaurin]
-  temas: [calculo]
 - nombre: Suma con varias condiciones
   codigo: '\sum_{\substack{1 \leq i \leq n \\ i \neq j}} a_i'
   alias: [substack, condiciones en el índice]
@@ -1417,25 +1413,12 @@
   alias: [coeficiente binomial, número combinatorio, binomio, n sobre k, combinatoria]
   temas: [probabilidad, numeros]
   uso: '\binom{5}{2} = 10'
-  relacionados: ["Fórmula de las combinaciones", "Permutaciones", "Factorial"]
-- nombre: Fórmula de las combinaciones
-  codigo: '\binom{n}{k} = \frac{n!}{k! \, (n - k)!}'
-  alias: [combinatoria]
-  temas: [probabilidad]
-- nombre: Permutaciones
-  codigo: 'P(n, k) = \frac{n!}{(n - k)!}'
-  alias: [variaciones, ordenaciones, combinatoria]
-  temas: [probabilidad]
-  relacionados: ["Combinaciones", "Factorial"]
+  relacionados: ["Factorial"]
 - nombre: Media muestral
   codigo: '\bar{x}'
   alias: [promedio, media, x barra]
   temas: [probabilidad, decoraciones]
-  relacionados: ["Fórmula de la media", "Media poblacional", "Barra corta"]
-- nombre: Fórmula de la media
-  codigo: '\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i'
-  alias: [promedio]
-  temas: [probabilidad]
+  relacionados: ["Media poblacional", "Barra corta"]
 - nombre: Media poblacional
   codigo: '\mu'
   simbolo: μ
@@ -1467,27 +1450,15 @@
   codigo: 'X \sim N(\mu, \sigma^{2})'
   alias: [distribución normal, distribución, sigue una distribución]
   temas: [probabilidad]
-  relacionados: ["Distribución binomial", "Densidad normal", "Semejante"]
+  relacionados: ["Distribución binomial", "Semejante"]
 - nombre: Distribución binomial
   codigo: 'X \sim B(n, p)'
   alias: [binomial]
-  temas: [probabilidad]
-- nombre: Densidad normal
-  codigo: 'f(x) = \frac{1}{\sigma \sqrt{2\pi}} \, e^{-\frac{(x - \mu)^{2}}{2\sigma^{2}}}'
-  alias: [campana de gauss, distribución normal]
-  temas: [probabilidad]
-- nombre: Puntuación z
-  codigo: 'z = \frac{x - \mu}{\sigma}'
-  alias: [tipificación, estandarización, valor z]
   temas: [probabilidad]
 - nombre: Estimador
   codigo: '\hat{p}'
   alias: [p sombrero, gorro, estimación]
   temas: [probabilidad, decoraciones]
-- nombre: Hipótesis nula y alternativa
-  codigo: 'H_0 \colon \mu = \mu_0 \quad H_1 \colon \mu \neq \mu_0'
-  alias: [prueba de hipótesis, contraste]
-  temas: [probabilidad]
 - nombre: Chi cuadrado
   codigo: '\chi^{2}'
   alias: [ji cuadrado, chi]
