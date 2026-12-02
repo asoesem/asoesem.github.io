@@ -1,0 +1,282 @@
+---
+layout: default
+title: Geometría con LaTeX
+seo_title: "Geometría con LaTeX y tkz-euclide: 65 diagramas para copiar o abrir en Overleaf"
+description: Diagramas de geometría euclídea hechos con LaTeX y tkz-euclide, con su código para copiar o abrir en Overleaf, la referencia de comandos y las opciones de estilo.
+seo_description: "65 diagramas de geometría euclídea con LaTeX y tkz-euclide: triángulos, circunferencias, polígonos y más, con su código listo para copiar o abrir en Overleaf."
+permalink: /geometria-latex/
+author: edalorzo
+last_modified_at: 2026-12-02T12:00:00-06:00
+image: '/images/64.jpeg'
+estilos: [4-layouts/latex, 4-layouts/geometria]
+math: false
+---
+{%- comment -%}
+  Galería de diagramas de geometría con tkz-euclide. Datos en
+  _data/geometria/ (ejemplos.json, secciones.yml, comandos.yml,
+  opciones.yml y vistas.json); las imágenes las genera
+  _scripts/geometria_latex.py compilando el código de cada ejemplo. El
+  comportamiento está en js/geometria-latex.js; el panel de detalles usa los
+  estilos del de /comandos-latex/ (4-layouts/latex).
+{%- endcomment -%}
+{%- assign ejemplos = site.data.geometria.ejemplos -%}
+{%- assign secciones = site.data.geometria.secciones -%}
+{%- assign grupos = site.data.geometria.comandos -%}
+{%- assign op = site.data.geometria.opciones -%}
+{%- assign vistas = site.data.geometria.vistas -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container geo">
+
+
+  <nav class="geo__indice" aria-label="En esta página">
+    <a href="#galeria">Galería</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#opciones">Opciones de estilo</a>
+    <a href="#descargas">Descargas</a>
+  </nav>
+
+  {%- comment -%} Galería {%- endcomment %}
+  <section class="geo-bloque" id="galeria" aria-labelledby="galeria-titulo">
+    <h2 class="screen-reader-text" id="galeria-titulo">Galería de ejemplos</h2>
+
+    <div class="geo-filtros">
+      <div class="latex-ref__buscar">
+        <label for="geo-buscar" class="latex-ref__etiqueta">Buscar un diagrama</label>
+        <input id="geo-buscar" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Por ejemplo: triángulo, mediatriz, circunferencia o tkzDrawCircle">
+      </div>
+      <div class="latex-ref__categorias" role="group" aria-label="Secciones">
+        <button type="button" class="latex-ref__categoria" data-seccion="todas" aria-pressed="true">Todas</button>
+        {%- for s in secciones %}
+        <button type="button" class="latex-ref__categoria" data-seccion="{{ s.id }}" aria-pressed="false">{{ s.nombre }}</button>
+        {%- endfor %}
+      </div>
+      <p class="latex-ref__estado" id="geo-estado" aria-live="polite">{{ ejemplos.size }} diagramas.</p>
+    </div>
+
+    <div id="geo-galeria">
+      {%- for s in secciones %}
+      {%- assign de_seccion = ejemplos | where: "seccion", s.id %}
+      <section class="geo-seccion" data-seccion="{{ s.id }}" aria-labelledby="seccion-{{ s.id }}">
+        <h3 class="geo-seccion__titulo" id="seccion-{{ s.id }}">{{ s.nombre }}</h3>
+        <p class="geo-seccion__descripcion">{{ s.descripcion }}</p>
+        <ul class="geo-grid">
+          {%- for e in de_seccion %}
+          <li class="geo-ej" id="{{ e.id }}" data-seccion="{{ s.id }}" data-palabras="{{ e.palabras | join: '|' | escape }}" data-comandos="{{ e.comandos | join: ' ' }}"{% if e.archivos %} data-archivos="{{ e.archivos | join: ' ' }}"{% endif %}>
+            <a class="geo-ej__enlace" href="#{{ e.id }}" aria-haspopup="dialog">
+              <span class="geo-ej__img"><img src="{{ e.imagen | relative_url }}" alt="" loading="lazy" decoding="async"></span>
+              <span class="geo-ej__titulo">{{ e.titulo }}</span>
+            </a>
+            <div class="geo-ej__datos" hidden>
+              <p class="geo-ej__descripcion">{{ e.descripcion }}</p>
+              <pre class="geo-ej__codigo"><code>{{ e.codigo | escape }}</code></pre>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endfor %}
+    </div>
+    <p class="latex-ref__vacio" id="geo-vacio" hidden>
+      No encontramos ese diagrama. Prueba con otra palabra (triángulo, ángulo, circunferencia, polígono) o con el nombre de un comando, como <code>tkzDrawCircle</code>.
+    </p>
+  </section>
+
+  {%- comment -%} Referencia de comandos {%- endcomment %}
+  <section class="geo-bloque" id="comandos" aria-labelledby="comandos-titulo">
+    <h2 class="geo-bloque__titulo" id="comandos-titulo">Comandos de tkz-euclide</h2>
+    <p class="geo-bloque__intro"><a href="https://ctan.org/pkg/tkz-euclide">tkz-euclide</a> es un paquete de LaTeX para dibujar geometría como se construye en clase: con puntos, rectas, circunferencias e intersecciones. Todos los diagramas usan esta estructura. El dibujo va dentro de <code>tikzpicture</code>: primero se <strong>definen</strong> los puntos (<code>\tkzDef…</code>), después se <strong>dibujan</strong> (<code>\tkzDraw…</code>) y al final se <strong>etiquetan</strong> o <strong>marcan</strong> (<code>\tkzLabel…</code>, <code>\tkzMark…</code>).</p>
+    <pre class="geo-estructura"><code>\documentclass[tikz,border=2mm]{standalone}
+\usepackage{tkz-euclide}
+
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 4/0/B, 1/3/C}
+  \tkzDrawPolygon(A,B,C)
+  \tkzLabelPoints(A,B)
+  \tkzLabelPoints[above](C)
+\end{tikzpicture}
+\end{document}</code></pre>
+
+    <div class="geo-comandos">
+      {%- for g in grupos %}
+      <div class="geo-comandos__grupo">
+        <h3 class="geo-comandos__titulo">{{ g.grupo }}</h3>
+        <dl>
+          {%- for c in g.comandos %}
+          {%- assign usan = ejemplos | where_exp: "e", "e.comandos contains c.nombre" %}
+          <div class="geo-comando">
+            <dt><code>\{{ c.nombre }}</code></dt>
+            <dd>
+              {{ c.descripcion }}
+              {%- if usan.size > 0 %}
+              <button type="button" class="geo-comando__ver" data-comando="{{ c.nombre }}">{{ usan.size }} {% if usan.size == 1 %}ejemplo{% else %}ejemplos{% endif %}</button>
+              {%- endif %}
+            </dd>
+          </div>
+          {%- endfor %}
+        </dl>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {%- comment -%} Opciones de estilo {%- endcomment %}
+  <section class="geo-bloque" id="opciones" aria-labelledby="opciones-titulo">
+    <h2 class="geo-bloque__titulo" id="opciones-titulo">Opciones de estilo</h2>
+    <p class="geo-bloque__intro">Las opciones van entre corchetes, antes de los puntos: <code>\tkzDrawSegment[dashed, thick, red](A,B)</code>. Haz clic en una opción para copiarla.</p>
+
+    <div class="geo-opciones">
+      <div class="geo-opcion" id="opciones-posiciones">
+        <h3>Posición de las etiquetas</h3>
+        <p>{{ op.posiciones.descripcion }}</p>
+        <table class="geo-posiciones">
+          <caption class="screen-reader-text">Posiciones de una etiqueta alrededor del punto</caption>
+          <tbody>
+            {%- for fila in op.posiciones.filas %}
+            <tr>
+              {%- for celda in fila %}
+              <td>{% if celda == '' %}<span class="geo-posiciones__punto" aria-label="el punto">●</span>{% else %}<button type="button" class="geo-copiable" data-copiar="{{ celda }}">{{ celda }}</button>{% endif %}</td>
+              {%- endfor %}
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <p class="geo-opcion__nota">{{ op.posiciones.nota | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <pre class="geo-opcion__ejemplo"><code>{{ op.posiciones.ejemplo }}</code></pre>
+      </div>
+
+      {%- assign con_vista = "lineas,grosores,flechas,patrones" | split: "," %}
+      {%- assign titulos = "Tipos de línea,Grosor del trazo,Flechas,Tramas" | split: "," %}
+      {%- for clave in con_vista %}
+      {%- assign datos = op[clave] %}
+      <div class="geo-opcion" id="opciones-{{ clave }}">
+        <h3>{{ titulos[forloop.index0] }}</h3>
+        <p>{{ datos.descripcion | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <ul class="geo-muestras{% if clave == 'patrones' %} geo-muestras--tramas{% endif %}">
+          {%- for o in datos.opciones %}
+          {%- capture llave %}{{ clave }}/{{ o }}{% endcapture %}
+          <li>
+            <button type="button" class="geo-copiable geo-muestra" data-copiar="{% if clave == 'flechas' %}-{% if o contains '[' %}{ {{- o -}} }{% else %}{{ o }}{% endif %}{% elsif clave == 'patrones' %}pattern={{ o }}{% else %}{{ o }}{% endif %}">
+              <img src="{{ vistas[llave] | relative_url }}" alt="" loading="lazy">
+              <code>{% if clave == 'flechas' %}-{% if o contains '[' %}{ {{- o -}} }{% else %}{{ o }}{% endif %}{% elsif clave == 'patrones' %}pattern={{ o }}{% else %}{{ o }}{% endif %}</code>
+            </button>
+          </li>
+          {%- endfor %}
+        </ul>
+        <pre class="geo-opcion__ejemplo"><code>{{ datos.ejemplo }}</code></pre>
+      </div>
+      {%- endfor %}
+
+      <div class="geo-opcion" id="opciones-colores">
+        <h3>Colores</h3>
+        <p>{{ op.colores.descripcion | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <ul class="geo-colores">
+          {%- for c in op.colores.opciones %}
+          <li><button type="button" class="geo-copiable geo-color" data-copiar="{{ c.nombre }}"><span class="geo-color__muestra" style="background: {{ c.hex }}"></span><code>{{ c.nombre }}</code></button></li>
+          {%- endfor %}
+        </ul>
+        <pre class="geo-opcion__ejemplo"><code>{{ op.colores.ejemplo }}</code></pre>
+      </div>
+
+      <div class="geo-opcion" id="opciones-unidades">
+        <h3>Unidades de medida</h3>
+        <p>{{ op.unidades.descripcion | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <dl class="geo-unidades">
+          {%- for u in op.unidades.opciones %}
+          <div><dt><code>{{ u.nombre }}</code></dt><dd>{{ u.descripcion }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <pre class="geo-opcion__ejemplo"><code>{{ op.unidades.ejemplo }}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Descargas {%- endcomment %}
+  <section class="geo-bloque" id="descargas" aria-labelledby="descargas-titulo">
+    <h2 class="geo-bloque__titulo" id="descargas-titulo">Descargas</h2>
+    <p class="geo-bloque__intro">El material del taller «Geometría euclidiana con LaTeX» del <a href="https://www.cientec.or.cr/programas/educadores-divulgadores/concites-m-2025">Congreso Nacional de Ciencia, Tecnología y Sociedad (CONCITES) 2025</a>.</p>
+    <ul class="geo-descargas">
+      <li class="geo-descarga">
+        <img src="{{ '/images/geometria-latex/descargas/poster-comandos-tkz-euclide.webp' | relative_url }}" alt="" loading="lazy">
+        <div>
+          <h3><a href="{{ '/documentos/concites/poster-comandos-tkz-euclide.pdf' | relative_url }}" data-descarga="poster">Póster de comandos</a></h3>
+          <p>Una hoja con los comandos más usados y todas las opciones de estilo: posiciones, líneas, colores, flechas, tramas y medidas. Para imprimir y tener a mano.</p>
+          <p class="geo-descarga__meta">PDF · 1 página · 830 KB</p>
+        </div>
+      </li>
+      <li class="geo-descarga">
+        <img class="geo-descarga__horizontal" src="{{ '/images/geometria-latex/descargas/ejemplos-geometria-latex.webp' | relative_url }}" alt="" loading="lazy">
+        <div>
+          <h3><a href="{{ '/documentos/concites/ejemplos-geometria-latex.pdf' | relative_url }}" data-descarga="presentacion">Presentación del taller</a></h3>
+          <p>Los ejemplos 1 a 51 de la galería, uno por diapositiva, con el código al lado del diagrama.</p>
+          <p class="geo-descarga__meta">PDF · 53 diapositivas · 310 KB</p>
+        </div>
+      </li>
+      <li class="geo-descarga">
+        <img src="{{ '/images/geometria-latex/descargas/taller-geometria-latex.webp' | relative_url }}" alt="" loading="lazy">
+        <div>
+          <h3><a href="{{ '/documentos/concites/taller-geometria-latex.pdf' | relative_url }}" data-descarga="talleres">Talleres de práctica</a></h3>
+          <p>Cinco ejercicios: ángulos, triángulos, polígonos regulares, circunferencias y la pirámide de Giza. Cada uno muestra la figura que hay que lograr y los comandos que se necesitan. Las soluciones están en la sección <a href="#galeria" data-ir-seccion="talleres">Talleres</a> de la galería.</p>
+          <p class="geo-descarga__meta">PDF · 6 páginas · 260 KB</p>
+        </div>
+      </li>
+      <li class="geo-descarga">
+        {%- assign mosaico = "triangulo-escaleno-taller,circunferencia-y-sectores-circulares-taller,angulo-agudo-taller,hexagono-regular-taller" | split: "," %}
+        <span class="geo-descarga__zip" aria-hidden="true">
+          {%- for id in mosaico %}{% assign m = ejemplos | where: "id", id | first %}{% if m %}<img src="{{ m.imagen | relative_url }}" alt="" loading="lazy">{% endif %}{% endfor -%}
+          <span class="geo-descarga__etiqueta">ZIP</span>
+        </span>
+        <div>
+          <h3><a href="{{ '/documentos/concites/caja-de-arena-taller.zip' | relative_url }}" data-descarga="caja-de-arena">Caja de arena</a></h3>
+          <p>Un proyecto con todos los ejemplos y las plantillas de los talleres en archivos <code>.tex</code>. En Overleaf, súbelo con <em>Nuevo proyecto → Subir proyecto</em>.</p>
+          <p class="geo-descarga__meta">ZIP · 70 archivos · 38 KB</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+{%- comment -%} Panel de detalles de un diagrama (js/geometria-latex.js lo llena). {%- endcomment %}
+<dialog class="latex-panel geo-panel" id="geo-panel" aria-labelledby="geo-panel-titulo">
+  <div class="latex-panel__cabecera">
+    <p class="latex-panel__temas" id="geo-panel-seccion"></p>
+    <h2 class="latex-panel__titulo" id="geo-panel-titulo" tabindex="-1"></h2>
+    <button type="button" class="latex-panel__cerrar" id="geo-panel-cerrar">
+      {% include icon.html name="close-outline" %}<span class="screen-reader-text">Cerrar</span>
+    </button>
+  </div>
+  <div class="latex-panel__cuerpo">
+    <div class="geo-panel__img"><img id="geo-panel-img" alt=""></div>
+    <p class="geo-panel__descripcion" id="geo-panel-descripcion"></p>
+    <div class="latex-panel__botones geo-panel__botones">
+      <button type="button" id="geo-overleaf">Abrir en Overleaf</button>
+      <button type="button" id="geo-copiar">Copiar código</button>
+      <button type="button" id="geo-descargar">Descargar .tex</button>
+    </div>
+    <p class="geo-panel__nota" id="geo-panel-nota" hidden></p>
+    <pre class="latex-panel__codigo geo-panel__codigo"><code id="geo-panel-codigo"></code></pre>
+    <h3 class="latex-det__titulo">Comandos que usa</h3>
+    <ul class="geo-panel__comandos" id="geo-panel-comandos"></ul>
+    <h3 class="latex-det__titulo" id="geo-panel-otros-titulo">Más de esta sección</h3>
+    <ul class="geo-panel__otros" id="geo-panel-otros"></ul>
+    <p class="latex-panel__pie">
+      <button type="button" class="latex-panel__enlace" id="geo-panel-enlace">Copiar el enlace a este diagrama</button>
+    </p>
+  </div>
+</dialog>
+
+{%- comment -%}
+  «Abrir en Overleaf»: el formulario oficial de Overleaf
+  (https://www.overleaf.com/devs) crea un proyecto con el código y lo compila.
+{%- endcomment %}
+<form id="geo-overleaf-form" action="https://www.overleaf.com/docs" method="post" target="_blank" hidden></form>
+
+<script id="geo-comandos-datos" type="application/json">
+{ {%- for g in grupos %}{% for c in g.comandos %}"{{ c.nombre }}": {{ c.descripcion | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor -%} }
+</script>
+<script src="{{ '/js/geometria-latex.js' | relative_url }}" defer></script>

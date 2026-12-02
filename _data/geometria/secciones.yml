@@ -1,0 +1,33 @@
+# Secciones de la galería de /geometria-latex/, en el orden de la
+# presentación del taller de CONCITES 2025 (los ejemplos 1 a 51) más los
+# talleres. Cada ejemplo de ejemplos.json indica su sección en `seccion`.
+- id: coordenadas
+  nombre: Sistema de coordenadas
+  descripcion: El plano cartesiano, la recta numérica y la cuadrícula.
+- id: puntos
+  nombre: Puntos
+  descripcion: Definir, dibujar y etiquetar puntos, también en coordenadas polares.
+- id: segmentos
+  nombre: Segmentos
+  descripcion: Segmentos, marcas de congruencia, cotas y punto medio.
+- id: rectas
+  nombre: Rectas
+  descripcion: Rectas, rayos, mediatriz, bisectriz, perpendiculares, paralelas e intersecciones.
+- id: angulos
+  nombre: Ángulos
+  descripcion: Marcar, rellenar y etiquetar ángulos, y el ángulo recto.
+- id: triangulos
+  nombre: Triángulos
+  descripcion: Construcción de triángulos y sus puntos notables.
+- id: poligonos
+  nombre: Polígonos
+  descripcion: Polígonos, cuadriláteros, polígonos regulares y sectores circulares.
+- id: circunferencias
+  nombre: Circunferencias
+  descripcion: Circunferencias, tangentes, intersecciones, arcos, semicírculos y elipses.
+- id: herramientas
+  nombre: Compás y transformaciones
+  descripcion: Construcciones con compás, el transportador, escalas y rotaciones.
+- id: talleres
+  nombre: Talleres
+  descripcion: Las soluciones de los cinco talleres de práctica y una plantilla para empezar.

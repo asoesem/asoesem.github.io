@@ -1,0 +1,643 @@
+/* ---------------------------------------------------------------
+   Geometría con LaTeX (/geometria-latex/, js/geometria-latex.js)
+   Loaded only on that page (estilos: in its front matter), together with
+   4-layouts/latex, whose details panel and filters it reuses.
+   --------------------------------------------------------------- */
+
+// Syntax colors for the LaTeX code.
+.geo,
+.geo-panel {
+  --geo-comando: #0b5ea8;
+  --geo-opcion: #8a4b08;
+  --geo-comentario: #6b7177;
+}
+
+.dark-mode .geo,
+.dark-mode .geo-panel {
+  --geo-comando: #79b8ff;
+  --geo-opcion: #e3a25a;
+  --geo-comentario: #9aa3ab;
+}
+
+.geo {
+  padding-bottom: 64px;
+  font-family: $article-sans-font-family;
+
+  code,
+  pre {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+}
+
+// The author's byline above already ends in a line: only a bottom border.
+.geo__indice {
+  display: flex;
+  margin-top: 4px;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 8px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 15px;
+  font-weight: 600;
+
+  a {
+    color: var(--heading-font-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.geo-bloque {
+  padding-top: 32px;
+  scroll-margin-top: 80px;
+
+  &#galeria {
+    padding-top: 20px;
+  }
+}
+
+.geo-bloque__titulo {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+.geo-bloque__intro {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.geo-filtros {
+  .latex-ref__buscar {
+    margin-bottom: 16px;
+  }
+
+  .latex-ref__categorias {
+    padding-bottom: 12px;
+    border-bottom: 0;
+  }
+}
+
+/* Gallery */
+.geo-seccion {
+  padding-top: 20px;
+  border-top: 1px solid var(--heading-font-color);
+  margin-top: 16px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.geo-seccion__titulo {
+  margin: 0 0 2px;
+  font-size: 22px;
+}
+
+.geo-seccion__descripcion {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--text-alt-color);
+}
+
+.geo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.geo-ej {
+  margin: 0;
+  scroll-margin-top: 90px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.geo-ej__enlace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--heading-font-color);
+  text-decoration: none !important;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color .15s ease;
+
+  &:hover {
+    border-color: var(--heading-font-color);
+
+    .geo-ej__titulo {
+      text-decoration: underline;
+    }
+  }
+}
+
+// The diagrams are drawn black on white, like on paper, also in dark mode.
+.geo-ej__img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 12px;
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+// Always two lines tall and at the foot of the card, so the titles of a row
+// line up whether they take one line or two.
+.geo-ej__titulo {
+  display: flex;
+  align-items: center;
+  min-height: calc(2 * 1.3em + 22px);
+  margin-top: auto;
+  padding: 11px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Command reference */
+.geo-estructura,
+.geo-opcion__ejemplo {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+}
+
+.geo-comandos {
+  columns: 2 420px;
+  column-gap: 40px;
+}
+
+.geo-comandos__grupo {
+  break-inside: avoid;
+  margin-bottom: 20px;
+
+  dl {
+    margin: 0;
+  }
+}
+
+.geo-comandos__titulo {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  font-size: 17px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.geo-comando {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14.5px;
+  line-height: 1.45;
+
+  dt {
+    margin: 0;
+
+    code {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--heading-font-color);
+    }
+  }
+
+  dd {
+    margin: 2px 0 0;
+    color: var(--text-color);
+  }
+}
+
+.geo-comando__ver {
+  margin-left: 4px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Style options */
+.geo-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 8px 40px;
+}
+
+.geo-opcion {
+  min-width: 0;
+  scroll-margin-top: 80px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+
+  > p {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--text-alt-color);
+  }
+
+  code {
+    font-size: .92em;
+  }
+}
+
+.geo-opcion__nota {
+  margin-top: 10px !important;
+}
+
+.geo-copiable {
+  font: inherit;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: copy;
+
+  &:hover {
+    border-color: var(--heading-font-color);
+  }
+
+  &.is-copiado {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px var(--accent-color);
+  }
+}
+
+.geo-posiciones {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 6px;
+
+  td {
+    padding: 0;
+    text-align: center;
+    border: 0;
+    background: transparent;
+  }
+
+  .geo-copiable {
+    width: 100%;
+    padding: 8px 4px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+}
+
+.geo-posiciones__punto {
+  font-size: 22px;
+  color: var(--heading-font-color);
+}
+
+.geo-muestras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.geo-muestra {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+
+  img {
+    height: 28px;
+    padding: 2px 6px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  code {
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.geo-muestras--tramas .geo-muestra img {
+  height: 56px;
+}
+
+.geo-colores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.geo-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+
+  code {
+    font-size: 13px;
+  }
+}
+
+.geo-color__muestra {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(0, 0, 0, .25);
+  border-radius: 3px;
+}
+
+.geo-unidades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+
+  div {
+    display: flex;
+    gap: 8px;
+  }
+
+  dt {
+    min-width: 28px;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text-alt-color);
+  }
+}
+
+/* Downloads */
+.geo-descargas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.geo-descarga {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  > img,
+  .geo-descarga__zip {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+    border: 1px solid var(--border-color);
+  }
+
+  // The presentation's slides are landscape: show the whole slide.
+  > img.geo-descarga__horizontal {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+}
+
+// The sandbox ZIP: a mosaic of diagrams from the gallery, with a ZIP tag.
+.geo-descarga__zip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  padding: 8px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.geo-descarga__etiqueta {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #fff;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.geo-descarga__meta {
+  font-size: 13px !important;
+  color: var(--text-alt-color);
+}
+
+/* Details panel (extends .latex-panel) */
+.geo-panel {
+  width: min(560px, 100%);
+}
+
+.geo-panel__img[hidden] {
+  display: none;
+}
+
+.geo-panel__img {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+  }
+}
+
+.geo-panel__descripcion {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.geo-panel__botones button:first-child {
+  color: #fff;
+  background: #138a36;
+  border-color: #138a36;
+}
+
+.geo-panel__nota {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-alt-color);
+}
+
+.geo-panel__codigo {
+  max-height: 340px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  overflow: auto;
+}
+
+.tok-comando {
+  color: var(--geo-comando);
+}
+
+.tok-opcion {
+  color: var(--geo-opcion);
+}
+
+.tok-comentario {
+  font-style: italic;
+  color: var(--geo-comentario);
+}
+
+.geo-panel__comandos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.45;
+
+  li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.geo-panel__comando {
+  padding: 0 4px;
+  font: inherit;
+  color: var(--geo-comando);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: currentColor;
+  }
+
+  code {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.geo-panel__otros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: var(--heading-font-color);
+  }
+}
+
+.geo-panel__mini {
+  display: flex;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

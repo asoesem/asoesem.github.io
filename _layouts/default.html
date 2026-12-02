@@ -33,7 +33,8 @@
   <!-- Soporte LaTeX con MathJax: solo se carga si la página contiene notación
        matemática o si la declara con `math: true` (p. ej. páginas que generan
        fórmulas desde JavaScript). -->
-  {% if page.math == true or content contains '\(' or content contains '\[' or content contains '$$' or content contains '\begin{' %}
+  {%- comment -%} math: false lo evita en páginas que muestran código de LaTeX sin fórmulas. {%- endcomment %}
+  {% if page.math == false %}{% elsif page.math == true or content contains '\(' or content contains '\[' or content contains '$$' or content contains '\begin{' %}
   <script>
     MathJax = {
       tex: {
