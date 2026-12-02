@@ -1,0 +1,656 @@
+/* ---------------------------------------------------------------
+   Referencia de comandos de LaTeX (/comandos-latex/, js/latex.js)
+   --------------------------------------------------------------- */
+.latex-ref {
+  padding-bottom: 64px;
+  font-family: $article-sans-font-family;
+
+  code,
+  pre {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+}
+
+.latex-ref__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-alt-color);
+}
+
+.latex-ref__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 32px;
+  margin-bottom: 20px;
+}
+
+.latex-ref__buscar {
+  flex: 1 1 420px;
+  max-width: 640px;
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 18px;
+    color: var(--heading-font-color);
+    background: var(--background-color);
+    border: 1px solid var(--heading-font-color);
+    border-radius: 4px;
+  }
+}
+
+.latex-ref__formato {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+  color: var(--text-color);
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: var(--accent-color);
+  }
+
+  code {
+    font-size: 13px;
+  }
+}
+
+.latex-ref__categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--heading-font-color);
+
+  // On phones, one row that scrolls sideways instead of half a screen of chips.
+  @media (max-width: $mobile) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 16px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.latex-ref__categoria {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s ease;
+
+  &:hover {
+    border-color: var(--heading-font-color);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--background-color);
+    background: var(--heading-font-color);
+    border-color: var(--heading-font-color);
+  }
+
+  &[data-vista="populares"] {
+    font-weight: 600;
+  }
+
+  @media (max-width: $mobile) {
+    flex-shrink: 0;
+  }
+}
+
+.latex-ref__encabezado {
+  margin: 24px 0 16px;
+}
+
+.latex-ref__titulo {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.latex-ref__estado {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-alt-color);
+}
+
+.latex-ref__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.latex-cmd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: copy;
+  transition: border-color .15s ease, box-shadow .3s ease;
+
+  &:hover {
+    border-color: var(--text-alt-color);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-copiado {
+    border-color: var(--accent-color);
+  }
+
+  &.is-destacado {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-color);
+  }
+}
+
+// Entornos y ejemplos de varias líneas: tarjeta ancha.
+.latex-cmd--bloque {
+  grid-column: span 2;
+
+  @media (max-width: $mobile) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: $mobile) {
+  .latex-cmd {
+    padding: 10px 10px 10px;
+  }
+
+  .latex-cmd__vista {
+    min-height: 52px;
+  }
+
+  .latex-cmd__codigo {
+    font-size: 12.5px;
+  }
+
+  .latex-ref__formato label {
+    margin-right: 12px;
+    font-size: 14px;
+  }
+}
+
+.latex-cmd__nombre {
+  margin: 0 64px 6px 0;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  // Always two lines, so the formulas of a row sit at the same height.
+  min-height: 2.6em;
+
+  @media (max-width: $mobile) {
+    margin-right: 56px;
+    font-size: 14px;
+  }
+}
+
+.latex-cmd__vista {
+  // Takes the free space, so the code sits at the bottom of every card and
+  // the cards of a row line up.
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--heading-font-color);
+
+  mjx-container[display="true"] {
+    margin: 4px 0 !important;
+  }
+}
+
+.latex-cmd__codigo {
+  margin: 0;
+  padding: 6px 8px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre;
+  word-break: normal;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+  cursor: text;
+}
+
+// Package needed or not supported by MathJax: short and in red, because it
+// prevents a compile error.
+.latex-cmd__aviso {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-color);
+
+  code {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.latex-cmd__acciones {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+
+  // On phones the buttons go to the foot of the card, so the name keeps the
+  // whole width.
+  @media (max-width: $mobile) {
+    position: static;
+    order: 10;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+}
+
+.latex-cmd__copiar,
+.latex-cmd__info {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-alt-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+
+  .latex-cmd:hover &,
+  &:focus-visible {
+    color: var(--heading-font-color);
+    border-color: var(--heading-font-color);
+  }
+
+  &.is-copiado {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+}
+
+.latex-cmd__info {
+  padding: 2px 4px;
+
+  .icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.latex-cmd--con-info .latex-cmd__nombre {
+  margin-right: 92px;
+}
+
+@media (max-width: $mobile) {
+  .latex-cmd__nombre,
+  .latex-cmd--con-info .latex-cmd__nombre {
+    margin-right: 0;
+  }
+}
+
+.latex-ref__vacio {
+  padding: 24px 0;
+  font-size: 16px;
+}
+
+.latex-ref__nota {
+  max-width: $article-measure;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  font-size: 15px;
+
+  h2 {
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  p {
+    margin-bottom: 8px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* Details panel (<dialog>): a sheet on the right on desktop, from the
+   bottom on phones. */
+.latex-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(480px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  font-family: $article-sans-font-family;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 0;
+  border-left: 1px solid var(--border-color);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
+
+  &[open] {
+    animation: latex-panel-entra .2s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .45);
+  }
+
+  code,
+  pre {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  @media (max-width: $mobile) {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-left: 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, .18);
+
+    &[open] {
+      animation-name: latex-panel-sube;
+    }
+  }
+}
+
+@keyframes latex-panel-entra {
+  from { transform: translateX(40px); opacity: 0; }
+}
+
+@keyframes latex-panel-sube {
+  from { transform: translateY(40px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latex-panel[open] {
+    animation: none;
+  }
+}
+
+.latex-panel__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 18px 56px 12px 22px;
+  background: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.latex-panel__temas {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+
+  a {
+    color: var(--accent-color);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.latex-panel__titulo {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+  }
+}
+
+.latex-panel__cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  padding: 6px;
+  color: var(--heading-font-color);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    background: var(--background-alt-color);
+  }
+}
+
+.latex-panel__cuerpo {
+  padding: 16px 22px 28px;
+}
+
+.latex-panel__vista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  font-size: 130%;
+  color: var(--heading-font-color);
+}
+
+.latex-panel__codigo,
+.latex-det__codigo {
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre;
+  word-break: normal;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 4px;
+}
+
+.latex-det__codigo {
+  font-size: 13px;
+  cursor: copy;
+  border: 1px solid transparent;
+
+  &.is-copiado {
+    border-color: var(--accent-color);
+  }
+}
+
+.latex-panel__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+
+  button {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--heading-font-color);
+    background: transparent;
+    border: 1px solid var(--heading-font-color);
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:first-child,
+    &[data-formato="bloque"] {
+      color: var(--background-color);
+      background: var(--heading-font-color);
+    }
+
+    &.is-copiado {
+      color: var(--background-color);
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    code {
+      font-size: 12.5px;
+    }
+  }
+}
+
+.latex-panel__detalles {
+  font-size: 15px;
+  line-height: 1.55;
+
+  code {
+    font-size: 13px;
+  }
+}
+
+.latex-det__nota {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  background: var(--background-alt-color);
+  border-left: 3px solid var(--accent-color);
+}
+
+.latex-det__titulo {
+  margin: 24px 0 8px;
+  font-family: $article-sans-font-family;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-alt-color);
+}
+
+.latex-det__vista {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  color: var(--heading-font-color);
+
+  mjx-container[display="true"] {
+    margin: 4px 0 !important;
+  }
+}
+
+.latex-det__relacionados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+
+  li {
+    margin: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 2px;
+    color: var(--heading-font-color);
+
+    &:hover span {
+      text-decoration: underline;
+    }
+  }
+
+  code {
+    flex-shrink: 0;
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-alt-color);
+  }
+}
+
+.latex-panel__pie {
+  margin: 24px 0 0;
+}
+
+.latex-panel__enlace {
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-alt-color);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &.is-copiado {
+    color: var(--accent-color);
+  }
+}

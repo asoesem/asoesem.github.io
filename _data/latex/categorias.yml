@@ -1,0 +1,69 @@
+# Categorías de la referencia de comandos de LaTeX (/comandos-latex/).
+# El orden de esta lista es el orden de los botones. Cada comando de
+# _data/latex/comandos.yml indica sus categorías en `temas` (la primera es la
+# principal). `antes` guarda nombres viejos para las URL ?cat=... anteriores.
+
+- id: logica
+  nombre: Lógica
+  descripcion: Conectivos, cuantificadores y símbolos de demostración.
+- id: conjuntos
+  nombre: Conjuntos
+  descripcion: Pertenencia, inclusión, operaciones y notación de conjuntos.
+  antes: [teoria-de-conjuntos]
+- id: numeros
+  nombre: Números y aritmética
+  descripcion: Conjuntos numéricos, operaciones, fracciones, potencias, divisibilidad e intervalos.
+  antes: [conjuntos-numericos, operadores-aritmeticos]
+- id: relaciones
+  nombre: Relaciones
+  descripcion: Igualdades, desigualdades, equivalencias y órdenes.
+- id: funciones
+  nombre: Funciones
+  descripcion: Notación de funciones, logaritmos, valor absoluto y funciones a trozos.
+- id: calculo
+  nombre: Cálculo
+  descripcion: Límites, derivadas, integrales, sumas y series.
+- id: algebra-lineal
+  nombre: Álgebra lineal
+  descripcion: Vectores, matrices, determinantes y sistemas de ecuaciones.
+  antes: [matrices]
+- id: geometria
+  nombre: Geometría
+  descripcion: Segmentos, rectas, ángulos, figuras y relaciones geométricas.
+- id: trigonometria
+  nombre: Trigonometría
+  descripcion: Funciones trigonométricas, sus inversas y las hiperbólicas.
+- id: probabilidad
+  nombre: Probabilidad y estadística
+  descripcion: Probabilidad, combinatoria, variables aleatorias y estadísticos.
+- id: estructuras
+  nombre: Estructuras algebraicas
+  descripcion: Grupos, subgrupos, homomorfismos y anillos.
+- id: letras
+  nombre: Letras griegas y hebreas
+  descripcion: El alfabeto griego en minúscula y mayúscula, sus variantes y las letras hebreas.
+  antes: [griego, hebreo]
+- id: estilos
+  nombre: Estilos de letra
+  descripcion: Negrita, pizarra, caligráfica, texto normal dentro de una fórmula.
+  antes: [fuentes]
+- id: decoraciones
+  nombre: Acentos y decoraciones
+  descripcion: Barras, gorros, flechas, llaves y tachados sobre o bajo una expresión.
+- id: flechas
+  nombre: Flechas
+  descripcion: Flechas simples, dobles, largas y con texto.
+- id: delimitadores
+  nombre: Paréntesis y delimitadores
+  descripcion: Paréntesis, corchetes, llaves y barras, y cómo ajustar su tamaño.
+  antes: [parentesis]
+- id: espacios
+  nombre: Espacios y puntos
+  descripcion: Espacios dentro de una fórmula y puntos suspensivos.
+  antes: [espaciado, puntos]
+- id: ecuaciones
+  nombre: Ecuaciones y alineación
+  descripcion: Entornos para ecuaciones numeradas, alineadas y por casos.
+- id: simbolos
+  nombre: Otros símbolos
+  descripcion: Infinito, derivada parcial, fin de demostración y otros símbolos sueltos.
