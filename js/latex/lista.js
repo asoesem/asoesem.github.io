@@ -12,6 +12,8 @@
  *   áreas (de /latex/comandos.json), con las mismas filas.
  *
  * Atributos del contenedor: data-latex-lista="<contexto para Analytics>".
+ * LatexLista.filtrar(raiz, fn) decide qué filas se ven sin búsqueda; cada
+ * búsqueda avisa con el evento «latex:lista» {termino, resultados} en raiz.
  * Analytics: latex_copiar {comando, formato, origen: <contexto>},
  * latex_busqueda / latex_sin_resultados {termino, resultados, origen}.
  */
@@ -29,6 +31,10 @@
     var grupos = Array.prototype.slice.call(raiz.querySelectorAll("[data-latex-grupo]"));
     var filas = Array.prototype.slice.call(raiz.querySelectorAll(".cmd-fila"));
     var propios = {};
+
+    // Un filtro externo decide qué filas se ven cuando no hay búsqueda (la
+    // referencia lo usa para sus categorías); al escribir se busca en todas.
+    raiz._filtro = null;
 
     var datos = filas.map(function (li) {
       propios[li.dataset.id] = true;
@@ -114,7 +120,7 @@
       var palabras = q.replace(/\\/g, " ").split(" ").filter(Boolean);
       var n = 0;
       datos.forEach(function (d) {
-        var ver = coincideCon(d, original, q, palabras);
+        var ver = q ? coincideCon(d, original, q, palabras) : (!raiz._filtro || raiz._filtro(d.li));
         d.li.hidden = !ver;
         if (ver) n++;
       });
@@ -124,6 +130,7 @@
       if (vacio) vacio.hidden = n > 0;
       if (estado) estado.textContent = q ? n + (n === 1 ? " comando" : " comandos") + " para «" + original + "»." : "";
       buscarEnOtras(original, q, palabras, n);
+      raiz.dispatchEvent(new CustomEvent("latex:lista", { detail: { termino: original, resultados: n } }));
       clearTimeout(espera);
       espera = setTimeout(function () {
         if (q.length < 2 || q === ultimo) return;
@@ -159,6 +166,7 @@
       });
     }
 
+    raiz._buscar = buscar;
     buscador.addEventListener("input", buscar);
     buscador.addEventListener("keydown", function (e) {
       if (e.key === "Enter") e.preventDefault();
@@ -235,5 +243,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarTodas);
   else iniciarTodas();
 
-  window.LatexLista = { fila: fila, icono: icono };
+  // Aplica un filtro (función de la fila → booleano) a una lista y la redibuja.
+  function filtrar(raiz, fn) {
+    raiz._filtro = fn;
+    if (raiz._buscar) raiz._buscar();
+  }
+
+  window.LatexLista = { fila: fila, icono: icono, filtrar: filtrar };
 })();

@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign _c = include.c -%}
 {%- assign _id = _c.nombre | slugify: "latin" -%}
-<li class="cmd-fila{% if _c.bloque %} cmd-fila--bloque{% endif %}" id="cmd-{{ _id }}" data-id="{{ _id }}" data-alias="{{ _c.alias | join: '|' | escape }}" data-simbolo="{{ _c.simbolo | escape }}">
+<li class="cmd-fila{% if _c.bloque %} cmd-fila--bloque{% endif %}" id="cmd-{{ _id }}" data-id="{{ _id }}" data-temas="{{ _c.temas | join: ' ' }}"{% if _c.popular %} data-popular="{{ _c.popular }}"{% endif %} data-alias="{{ _c.alias | join: '|' | escape }}" data-simbolo="{{ _c.simbolo | escape }}">
   <div class="cmd-fila__simbolo" data-tex="{{ _c.ejemplo | default: _c.codigo | escape }}" aria-hidden="true"></div>
   <div class="cmd-fila__nombre">
     <span class="cmd-fila__titulo">{{ _c.nombre }}</span>
