@@ -616,6 +616,20 @@
   }
 }
 
+// An example of a message as it looks in a forum (post__mensaje): a plain
+// box in the article's text style, not a blockquote.
+.post__mensaje {
+  margin: 0 0 1.4em;
+  padding: 16px 20px;
+  background: var(--background-alt-color);
+  border-left: 3px solid var(--text-alt-color);
+  border-radius: 4px;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
 // "Practicar": the way into the practice tab of the article's method.
 .article-actions a.article-action--practice {
   color: var(--accent-color);
