@@ -1,0 +1,187 @@
+# Google Analytics en asoesem.org
+
+Todo lo que el sitio mide: cómo se carga Analytics, cómo se excluyen las visitas propias, qué dimensiones y eventos clave hay en la propiedad, y qué significa cada evento.
+
+Esta carpeta empieza con `_`, así que Jekyll no la publica. Cuando agregues, cambies o quites un evento, actualiza este documento en el mismo pull request.
+
+## Configuración
+
+| | |
+|---|---|
+| **Propiedad** | `G-X8T5QZ0TD4` (`google_analytics` en `_data/settings.yml`) |
+| **Dónde se carga** | `_includes/google-analytics.html` en las páginas del sitio y `recursos/comun/barra.js` en los recursos (`recursos/`). |
+| **Cuándo envía datos** | Solo en la compilación de producción (`JEKYLL_ENV=production`, la de GitHub Actions) **y** solo si la página se abre en `asoesem.org`. En una compilación de desarrollo o en otro dominio, `gtag()` no envía nada. |
+| **Cómo envía eventos** | `window.asoesemEvento(nombre, parámetros)`, definido en `js/eventos.js` (sitio) y en `barra.js` (recursos). Los componentes de LaTeX lo llaman a través de `LatexNucleo.evento()` (`js/latex/nucleo.js`). |
+| **Consola de Analytics** | Administrar → Visualización de datos → Eventos (eventos clave) y Definiciones personalizadas (dimensiones). |
+
+### Excluir las visitas propias
+
+Cada navegador del equipo se marca una vez abriendo cualquier página con `?interno=1`, por ejemplo `https://asoesem.org/?interno=1`. El sitio guarda `asoesem.interno` en `localStorage` y, desde entonces, ese navegador envía `traffic_type: internal`. El filtro de datos **«Internal Traffic»** (Administrar → Recogida y modificación de datos → Filtros de datos, **activo**) descarta esos eventos. `?interno=0` quita la marca.
+
+- La marca es por navegador: hay que ponerla en cada uno (Safari, Chrome y Firefox del teléfono, el del computador) y de nuevo si se borran sus datos.
+- No se usa la dirección IP porque la del teléfono cambia entre el wifi y los datos móviles.
+- El filtro no es retroactivo: lo que se midió antes queda contado.
+
+### Probar eventos sin contaminar los datos
+
+Nunca se compila con `JEKYLL_ENV=production` en local. Para probar que una página envía sus eventos, se simula `gtag` antes de que cargue la página y se lee `dataLayer`; por ejemplo, con Playwright:
+
+```js
+await context.addInitScript(() => {
+  window.dataLayer = [];
+  window.gtag = (...a) => dataLayer.push(a);
+});
+// … usar la página …
+const eventos = await page.evaluate(() => dataLayer.filter(x => x[0] === 'event'));
+```
+
+Al revisar el sitio publicado con un navegador automatizado, se bloquean antes las solicitudes a `google-analytics.com` y `googletagmanager.com`.
+
+## Dimensiones y métricas personalizadas
+
+Un parámetro de evento solo aparece en los informes si está registrado como dimensión (o métrica), y solo desde el día en que se registra. Todas tienen alcance de evento.
+
+| Dimensión | Parámetro | Qué guarda | Eventos |
+|---|---|---|---|
+| Acción | `accion` | Qué hizo el lector | `latex_ejemplo`, `latex_probador`, `seguir_tema`, `guardar_articulo` |
+| Archivo | `archivo` | Material descargado de la galería de geometría | `geo_descarga` |
+| Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista` |
+| Comando | `comando` | Comando de LaTeX | `latex_copiar`, `latex_comando_desconocido`, `geo_comando`, `geo_opcion` |
+| Destino | `destino` | Ruta del artículo al que navega el lector | `serie_navegar`, `mas_de_tema`, `busqueda_resultado` |
+| Ejemplo | `ejemplo` | Diagrama de geometría o ejemplo completo de LaTeX | `geo_*`, `latex_ejemplo` |
+| Formato | `formato` | Formato de copia | `latex_copiar` |
+| Método | `metodo` | Método de la práctica, o cómo se compartió | `practica_*`, `compartir` |
+| Nivel | `nivel` | Nivel del ejercicio de la práctica | `practica_ejercicio`, `practica_solucion` |
+| Nuevo | `nuevo` | Si el artículo abierto desde «Para ti» era nuevo | `para_ti_articulo` |
+| Origen | `origen` | Desde dónde ocurrió la acción | varios (ver cada evento) |
+| Pestaña | `pestana` | Pestaña de «Para ti» | `para_ti_visita` |
+| Recurso | `recurso` | Recurso al que se navega | `ir_a_recurso` |
+| Tema | `tema` | Tema seguido o dejado | `seguir_tema` |
+| Término | `termino` | Lo que se escribió en un buscador | `latex_busqueda`, `latex_sin_resultados`, `geo_busqueda`, `geo_sin_resultados` |
+
+| Métrica | Parámetro | Qué guarda | Eventos |
+|---|---|---|---|
+| Resultados de búsqueda | `resultados` | Cuántos resultados dio una búsqueda | `latex_busqueda`, `geo_busqueda` |
+
+Parámetros que se envían pero **no están registrados** (no aparecen en los informes estándar; sí en BigQuery o si se registran): `total` (`latex_probador`), `tipo` (`serie_navegar`), `temas` y `nuevos` (`para_ti_visita`, `para_ti_abrir`). `search_term` es una dimensión propia de Analytics.
+
+## Eventos clave
+
+Los eventos clave son las acciones que indican que el sitio fue útil. Se marcan con la estrella en Administrar → Eventos, y solo cuando el evento ya llegó al menos una vez.
+
+| Evento | Por qué es clave |
+|---|---|
+| `latex_copiar` | El lector se llevó un comando o una fórmula. |
+| `geo_overleaf` | Abrió un diagrama en Overleaf para usarlo. |
+| `practica_ejercicio` | Pidió un ejercicio de práctica. |
+| `practica_solucion` | Revisó la solución de un ejercicio. |
+| `seguir_tema` | Sigue un tema: volverá por más. |
+| `guardar_articulo` | Guardó un artículo para leerlo después. |
+| `serie_navegar` | Siguió leyendo la siguiente parte de una serie. |
+| `para_ti_articulo` | Abrió un artículo desde «Para ti». |
+
+**Por marcar cuando lleguen con visitas reales:** `latex_probador` (guardó o usó el historial del probador), `latex_ejemplo` (copió o probó un ejemplo completo), `geo_copiar` y `geo_descargar_tex` (se llevó el código de un diagrama).
+
+`purchase` aparece marcado por defecto en toda propiedad de Analytics; el sitio no lo envía.
+
+## Eventos del sitio (`js/eventos.js`)
+
+Se escuchan en todo el sitio, sin tocar el código de cada componente.
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `seguir_tema` | Clic en «Seguir» de un tema (al final de un artículo, en la página del tema o en el índice de temas). | `tema`; `accion`: `seguir` o `dejar` | Qué temas interesan lo suficiente como para seguirlos. |
+| `guardar_articulo` | Clic en «Guardar» bajo el título de un artículo. | `accion`: `guardar` o `quitar` | Qué artículos la gente quiere conservar. |
+| `compartir` | Clic en una opción del diálogo de compartir, o en «Compartir» en un teléfono (menú nativo). | `metodo`: `whatsapp`, `facebook`, `linkedin`, `x`, `email`, `copiar` o `nativo` | Qué se comparte y por qué canal. |
+| `serie_navegar` | Clic en un enlace del recuadro «En esta serie». | `tipo`: `siguiente` o `parte`; `destino` | Si los lectores siguen las series hasta el final. |
+| `mas_de_tema` | Clic en un artículo de «Más de &lt;tema&gt;» al final de un artículo. | `destino` | Si las recomendaciones del final funcionan. |
+| `ir_a_recurso` | Clic en un enlace a un recurso (`/recursos/<nombre>/`). | `recurso`; `origen`: `articulo`, `menu` u `otro` | Qué recursos atraen y desde dónde se llega a ellos. |
+| `ver_soluciones` | Se abre un desplegable de soluciones en un artículo. | — | Si los lectores resuelven los ejercicios y revisan las soluciones. |
+| `ver_referencias` | Se abre la bibliografía desplegable de un artículo. | — | Interés en las fuentes. |
+| `search` | Búsqueda del sitio: el término, 1,5 s después de dejar de escribir (3 letras o más). | `search_term` | Qué busca la gente y no encuentra en la portada. Evento recomendado de Analytics. |
+| `busqueda_resultado` | Clic en un resultado de la búsqueda del sitio. | `destino` | Si la búsqueda lleva a lo que se busca. |
+| `para_ti_abrir` | Clic en «Para ti» de la cabecera. | `nuevos`: artículos nuevos marcados en el enlace | Si el aviso de novedades atrae. |
+| `para_ti_visita` | Al abrir `/para-ti/`. | `temas`: temas que sigue; `nuevos`: artículos nuevos; `pestana` | Cuánto usan los lectores los temas que siguen. |
+| `para_ti_articulo` | Clic en un artículo de «Para ti». | `origen`: `siguiendo` o `guardados`; `nuevo`: `si` o `no` | Si «Para ti» trae de vuelta a los lectores. |
+
+## Práctica de factorización (`recursos/practica-factorizacion/js/app.js`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `practica_metodo` | Clic en la pestaña de un método. | `metodo` (por ejemplo `factor-comun`) | Qué métodos de factorización se practican. |
+| `practica_ejercicio` | Se pide un ejercicio nuevo. | `metodo`, `nivel` | Cuánto se practica y en qué nivel. |
+| `practica_solucion` | Se abre la solución de un ejercicio. | `metodo`, `nivel` | Dónde se atascan los estudiantes. |
+
+## LaTeX
+
+### `/latex/` (`_pages/latex-inicio.html`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `area_curso` | Se elige un curso en «¿Llevas un curso de la UNED?». | `categoria`: el id del área a la que lleva | Qué cursos de la UNED traen lectores. |
+
+### Listas de comandos, en las áreas y la referencia (`js/latex/lista.js`)
+
+En estos eventos, `origen` (o el contexto) es el id del área, por ejemplo `calculo`, o `referencia` en `/comandos-latex/`.
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_copiar` | «Copiar» en la fila de un comando. | `comando`: id del comando; `formato`: `codigo`; `origen` | Qué comandos se usan de verdad. |
+| `latex_busqueda` | Búsqueda en una lista, 1,5 s después de dejar de escribir (2 letras o más). | `termino` (sin tildes, en minúsculas); `resultados`; `origen` | Cómo buscan los lectores los comandos. |
+| `latex_sin_resultados` | La misma búsqueda, cuando no encontró nada. | `termino`; `origen` | **Comandos que faltan** en la referencia. |
+
+### Referencia de comandos (`js/latex/referencia.js`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_categoria` | Clic en una categoría («Por tema» o «Por notación»). | `categoria`: id de la categoría o `populares` | Qué categorías se exploran. |
+
+### Ejemplos completos de las áreas (`js/latex/ejemplos.js`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_ejemplo` | «Copiar» o «Probar» en un ejemplo completo. | `ejemplo`: id del ejemplo; `accion`: `copiar` o `probar`; `origen`: id del área | Qué ejemplos sirven, y si se copian tal cual o se adaptan. |
+
+### Probador de LaTeX (`js/latex/probador.js`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `ficha`, `referencia` o el id del área («Probar» en una fila) | Cuánto se usa el probador y cómo se llega a él. |
+| `latex_copiar` | «Copiar como» o «Descargar». | `comando`: `probador`; `formato`: `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
+| `latex_probador` | Guardar, Guardar como, Borrar, navegar el historial o usar su lista. | `accion`: `guardar`, `guardar_como`, `borrar`, `historial` (« ‹ › »), `lista` (abrir la lista) o `lista_cargar` (cargar desde la lista); `total`: expresiones guardadas | Si el probador se usa para trabajar, no solo para mirar. |
+| `latex_comando_desconocido` | El probador encuentra un comando que no existe (una vez por comando y visita). | `comando`: el comando escrito, por ejemplo `\alfa` | Errores frecuentes y comandos que faltan. |
+
+### Ficha de un comando (`js/latex/ficha.js`)
+
+Componente opcional; ninguna página lo usa desde el rediseño de la referencia. Si se vuelve a cargar, envía `latex_detalles` (`comando`; `origen`: `lista`, `relacionado`, `enlace` o `probar`), `latex_copiar` (`origen: ficha`) y `latex_copiar_enlace` (`comando`).
+
+## Geometría con LaTeX (`js/geometria-latex.js`)
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `geo_ejemplo` | Se abre un diagrama. | `ejemplo`: id del diagrama; `origen`: `galeria`, `relacionado` o `enlace` | Qué diagramas interesan. |
+| `geo_copiar` | Se copia el código de un diagrama. | `ejemplo` | Qué diagramas se usan. |
+| `geo_descargar_tex` | Se descarga el `.tex` de un diagrama. | `ejemplo` | Ídem, en un documento propio. |
+| `geo_overleaf` | «Abrir en Overleaf». | `ejemplo` | Ídem, en Overleaf. **Evento clave.** |
+| `geo_copiar_enlace` | Se copia el enlace a un diagrama. | `ejemplo` | Qué diagramas se comparten. |
+| `geo_seccion` | Clic en una sección de la galería. | `categoria`: id de la sección | Qué tipos de construcción se exploran. |
+| `geo_busqueda` | Búsqueda en la galería. | `termino`; `resultados` | Qué buscan. |
+| `geo_sin_resultados` | La misma búsqueda, sin resultados. | `termino` | Diagramas que faltan. |
+| `geo_comando` | «Ver diagramas» de un comando de la referencia de tkz-euclide. | `comando` | Qué comandos de tkz-euclide se estudian. |
+| `geo_opcion` | Se copia una opción de estilo. | `comando`: la opción copiada | Qué estilos se usan. |
+| `geo_descarga` | Clic en un material de descarga. | `archivo`: `poster`, `presentacion`, `talleres` o `caja-de-arena` | Qué materiales del taller se descargan. |
+| `geo_vista` | Cada parte de la página entra en pantalla (una vez por visita). | `categoria`: `galeria`, `comandos`, `opciones` o `descargas` | Hasta dónde llegan los lectores en la página. |
+
+## Eventos automáticos de Analytics
+
+Analytics los envía sin código propio (medición mejorada): `page_view`, `session_start`, `first_visit`, `user_engagement`, `scroll` (90 % de la página), `click` (enlaces a otros sitios), `file_download`, `form_start`, `form_submit` y `view_item`.
+
+**Históricos:** `tkz_example_viewed` y `tkz_search_performed` venían del antiguo artículo de geometría euclídea con LaTeX, retirado en el PR #45. Ya no se envían.
+
+## Agregar un evento
+
+1. **Nombre:** en español, en minúsculas y con guiones bajos, con el prefijo de su parte del sitio (`latex_`, `geo_`, `practica_`, `para_ti_`). Reutiliza los parámetros que ya existen (`origen`, `accion`, `comando`…) para no gastar dimensiones.
+2. **Código:** llama a `window.asoesemEvento(nombre, parámetros)`; en los componentes de LaTeX, a `LatexNucleo.evento()`. Si es una interacción general del sitio, agrégalo a `js/eventos.js`.
+3. **Prueba:** simula `gtag` y revisa `dataLayer`, como se explica arriba.
+4. **Analytics:** si usa un parámetro nuevo, registra su dimensión en Definiciones personalizadas. Si es un evento clave, márcalo con la estrella cuando llegue el primero.
+5. **Este documento:** agrega el evento aquí.
