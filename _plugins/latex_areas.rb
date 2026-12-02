@@ -1,9 +1,9 @@
 # Páginas de las áreas de LaTeX.
 #
 # Genera /latex/<id>/ (layout "latex-area") por cada área publicada de
-# _data/latex/areas.yml, con sus comandos: los de las categorías de `temas`
-# y los de `incluir`, repartidos en los `grupos` del área (subtemas, en su
-# orden) o, sin grupos, en el orden de _data/latex/comandos.yml. Avisa si un
+# _data/latex/areas.yml, con sus comandos: los de las categorías de `temas`,
+# los de `incluir` y los nombrados en los `grupos` del área (subtemas, en su
+# orden), o, sin grupos, en el orden de _data/latex/comandos.yml. Avisa si un
 # nombre de `incluir` o de un grupo no existe en el área.
 module LatexAreas
   class Generator < Jekyll::Generator
@@ -19,7 +19,8 @@ module LatexAreas
       areas.each do |area|
         next unless area["publicada"]
         temas = Array(area["temas"])
-        incluir = Array(area["incluir"])
+        # Los comandos nombrados en los grupos también son del área.
+        incluir = Array(area["incluir"]) + Array(area["grupos"]).flat_map { |g| Array(g["comandos"]) }
         faltan = incluir - nombres
         unless faltan.empty?
           Jekyll.logger.warn "Áreas de LaTeX:", "#{area['id']}: no existen en comandos.yml: #{faltan.join(', ')}"

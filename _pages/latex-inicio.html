@@ -60,7 +60,7 @@ math: false
 
     {%- comment -%} Curso → área. Un curso puede estar en varias áreas. {%- endcomment %}
     {%- comment -%} La clave de orden va sin tildes, para que «Álgebra» no quede al final. {%- endcomment %}
-    {%- capture pares -%}{% for a in areas %}{% for c in a.cursos %}{{ c | slugify: "latin" }}|{{ c }}|{{ a.id }}|{{ a.nombre }}^{% endfor %}{% endfor %}{%- endcapture -%}
+    {%- capture pares -%}{% for a in areas %}{% for c in a.cursos %}{{ c | slugify: "latin" }}!|{{ c }}|{{ a.id }}|{{ a.nombre }}^{% endfor %}{% endfor %}{%- endcapture -%}
     {%- assign pares = pares | split: "^" | sort %}
     <div class="latex-curso">
       <label for="latex-curso" class="latex-ref__etiqueta">¿Llevas un curso de la UNED?</label>
