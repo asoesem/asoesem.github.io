@@ -11,6 +11,8 @@ math: true
 {%- comment -%}
   Referencia de comandos de LaTeX. Los datos están en _data/latex/
   (categorias.yml y comandos.yml); el comportamiento, en js/latex.js.
+  Arriba, el probador: una fórmula escrita por el lector, dibujada con
+  MathJax, con los errores en español y avisos de paquetes.
   Todas las tarjetas están en el HTML (para buscadores y para la búsqueda),
   pero solo se muestran las de la vista activa y MathJax dibuja cada fórmula
   cuando la tarjeta se vuelve visible.
@@ -39,6 +41,29 @@ math: true
     </fieldset>
   </div>
 
+  <section class="latex-probador" aria-labelledby="latex-probador-titulo">
+    <div class="latex-probador__entrada">
+      <label for="latex-probador-texto" class="latex-ref__etiqueta" id="latex-probador-titulo">Prueba una fórmula</label>
+      <textarea id="latex-probador-texto" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"
+                aria-describedby="latex-probador-avisos"
+                placeholder="Escribe o pega LaTeX, por ejemplo: \lim_{x \to 0} \frac{\sin x}{x} = 1"></textarea>
+      <div class="latex-probador__opciones">
+        <span class="latex-probador__modo" role="group" aria-label="Cómo se dibuja">
+          <label><input type="radio" name="latex-probador-modo" value="display" checked> Centrada</label>
+          <label><input type="radio" name="latex-probador-modo" value="inline"> En línea</label>
+        </span>
+        <button type="button" class="latex-probador__boton" id="latex-probador-copiar">Copiar fórmula</button>
+        <button type="button" class="latex-probador__boton latex-probador__boton--suave" id="latex-probador-limpiar">Borrar</button>
+      </div>
+    </div>
+    <div class="latex-probador__salida">
+      <div class="latex-probador__vista" id="latex-probador-vista">
+        <p class="latex-probador__vacio">Aquí verás tu fórmula tal como se ve en los foros con MathJax.</p>
+      </div>
+      <ul class="latex-probador__avisos" id="latex-probador-avisos" aria-live="polite"></ul>
+    </div>
+  </section>
+
   <div class="latex-ref__categorias" role="group" aria-label="Categorías">
     <button type="button" class="latex-ref__categoria" data-vista="populares" aria-pressed="true">Los más buscados</button>
     {%- for c in categorias %}
@@ -57,7 +82,7 @@ math: true
     {%- assign tex = c.ejemplo | default: c.codigo %}
     {%- assign detalles = false %}
     {%- if c.nota or c.uso or c.relacionados %}{% assign detalles = true %}{% endif %}
-    <li class="latex-cmd{% if c.bloque %} latex-cmd--bloque{% endif %}{% if detalles %} latex-cmd--con-info{% endif %}" id="{{ id }}" data-temas="{{ c.temas | join: ' ' }}"{% if c.popular %} data-popular="{{ c.popular }}"{% endif %} data-alias="{{ c.alias | join: '|' | escape }}" data-simbolo="{{ c.simbolo | escape }}"{% if c.mathjax == false %} data-mathjax="no"{% endif %}{% if c.bloque %} data-bloque="true"{% endif %}>
+    <li class="latex-cmd{% if c.bloque %} latex-cmd--bloque{% endif %}{% if detalles %} latex-cmd--con-info{% endif %}" id="{{ id }}" data-temas="{{ c.temas | join: ' ' }}"{% if c.popular %} data-popular="{{ c.popular }}"{% endif %} data-alias="{{ c.alias | join: '|' | escape }}" data-simbolo="{{ c.simbolo | escape }}"{% if c.mathjax == false %} data-mathjax="no"{% endif %}{% if c.paquete %} data-paquete="{{ c.paquete }}"{% endif %}{% if c.bloque %} data-bloque="true"{% endif %}>
       <h3 class="latex-cmd__nombre">{{ c.nombre }}</h3>
       <div class="latex-cmd__vista" data-tex="{{ tex | escape }}" aria-hidden="true"></div>
       <pre class="latex-cmd__codigo"><code>{{ c.codigo | escape }}</code></pre>
@@ -142,6 +167,7 @@ math: true
       <button type="button" data-formato="dolar">Copiar <code>$…$</code></button>
       <button type="button" data-formato="display">Copiar <code>\[…\]</code></button>
       <button type="button" data-formato="bloque">Copiar</button>
+      <button type="button" data-probar class="latex-panel__probar">Probar en el editor</button>
     </div>
     <div id="latex-panel-avisos"></div>
     <div class="latex-panel__detalles" id="latex-panel-detalles"></div>
