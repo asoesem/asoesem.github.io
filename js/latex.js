@@ -5,7 +5,7 @@
  * - Búsqueda en todos los comandos por nombre, sinónimos, código o símbolo,
  *   sin importar tildes ni mayúsculas, con los mejores resultados primero.
  * - MathJax dibuja cada fórmula solo cuando su tarjeta se vuelve visible.
- * - Copiar: el código solo, entre $…$ o entre \[…\] (la preferencia se
+ * - Copiar: el código solo, en línea \(…\) o centrado \[…\] (la preferencia se
  *   recuerda en este navegador). Los entornos se copian siempre tal cual.
  * - Panel de detalles (<dialog>): notas, ejemplo de uso, relacionados y los
  *   tres formatos de copia. #para-todo abre el panel de ese comando, así
@@ -233,6 +233,7 @@
   var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="latex-formato"]'));
   try {
     var guardado = localStorage.getItem(CLAVE_FORMATO);
+    if (guardado === "dolar") guardado = "linea";   // antes se copiaba $…$
     radios.forEach(function (r) { if (r.value === guardado) r.checked = true; });
   } catch (e) {}
   radios.forEach(function (r) {
@@ -254,7 +255,8 @@
   function conFormato(li, f) {
     var codigo = codigoDe(li);
     if (li.dataset.bloque === "true") return codigo;
-    if (f === "dolar") return "$" + codigo + "$";
+    // \\(…\\) y no $…$: en los foros con MathJax (Moodle) el $…$ no funciona.
+    if (f === "linea") return "\\(" + codigo + "\\)";
     if (f === "display") return "\\[" + codigo + "\\]";
     return codigo;
   }
@@ -717,11 +719,13 @@
     pTexto.focus();
   });
 
+  // Copia con los delimitadores del modo elegido en el probador: en línea
+  // \\(…\\), centrada \\[…\\]. Los entornos (align...) van tal cual.
   document.getElementById("latex-probador-copiar").addEventListener("click", function () {
     var tex = sinDelimitadores(pTexto.value);
     if (!tex) { pTexto.focus(); return; }
-    var f = NIVEL.test(tex) ? "bloque" : formatoElegido();
-    var texto = f === "dolar" ? "$" + tex + "$" : f === "display" ? "\\[" + tex + "\\]" : tex;
+    var f = NIVEL.test(tex) ? "bloque" : modo() === "inline" ? "linea" : "display";
+    var texto = f === "linea" ? "\\(" + tex + "\\)" : f === "display" ? "\\[" + tex + "\\]" : tex;
     copiarCon(this, texto);
     evento("latex_copiar", { comando: "probador", formato: f, origen: "probador" });
   });
