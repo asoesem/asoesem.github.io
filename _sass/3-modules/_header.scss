@@ -86,7 +86,10 @@
           left: 0;
           padding: 0;
           opacity: 1;
-          visibility: visible;
+          // inherit, not visible: a child with visibility: visible is shown
+          // (and clickable) even inside the hidden menu, so these links
+          // caught taps over the page while the menu was closed.
+          visibility: inherit;
           transform: scale(1);
           min-width: auto;
           border: none;
