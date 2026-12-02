@@ -30,6 +30,7 @@ bundle exec jekyll serve --drafts
 
 ### Local testing and Google Analytics
 Always build and serve the site in the `development` environment when testing locally: `bundle exec jekyll serve` or `bundle exec jekyll build` with no `JEKYLL_ENV` (or `JEKYLL_ENV=development`). Never set `JEKYLL_ENV=production` locally: only the GitHub Actions deploy builds for production. Analytics data from local tests contaminates the site's real statistics.
+- To exclude your own visits on the live site (phone, other browsers), open any page once with `?interno=1` in each browser: it stores `asoesem.interno` in `localStorage` and from then on that browser sends `traffic_type: internal`, which the Analytics data filter "Internal Traffic" excludes (`?interno=0` removes the mark). Resources honor the same mark (`recursos/comun/barra.js`).
 - A development build doesn't include Google Analytics. Production builds also check the hostname, so Analytics only sends data on asoesem.org (`_includes/google-analytics.html`; the resources do the same in `recursos/comun/barra.js`).
 - To test that a page sends its events, stub `window.gtag` before the page loads (e.g. with Playwright's `addInitScript(() => { window.dataLayer = []; window.gtag = (...a) => dataLayer.push(a); })`) and read `dataLayer`.
 - When checking the live site (asoesem.org) with a browser script, block requests to `google-analytics.com` and `googletagmanager.com` first, so the visit isn't counted.

@@ -27,7 +27,8 @@
  * - Emite el evento "asoesem:tema" en document ({ detail: { oscuro } })
  *   cada vez que cambia el tema.
  * - Carga Google Analytics (la misma propiedad que el sitio), solo en
- *   asoesem.org, y ofrece window.asoesemEvento(nombre, parametros) para que
+ *   asoesem.org (con traffic_type=internal en los navegadores que el sitio
+ *   marcó con ?interno=1), y ofrece window.asoesemEvento(nombre, parametros) para que
  *   el recurso registre sus propios eventos.
  */
 (function () {
@@ -36,10 +37,15 @@
   // Google Analytics: la propiedad del sitio, solo en producción.
   var ANALYTICS = "G-X8T5QZ0TD4";
   if (/(^|\.)asoesem\.org$/.test(location.hostname)) {
+    // Tráfico interno: la marca que pone el sitio con ?interno=1
+    // (localStorage asoesem.interno); el filtro «Internal Traffic» de
+    // Analytics excluye esas visitas.
+    var interno = false;
+    try { interno = localStorage.getItem("asoesem.interno") === "1"; } catch (e) {}
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", ANALYTICS);
+    window.gtag("config", ANALYTICS, interno ? { traffic_type: "internal" } : {});
     var ga = document.createElement("script");
     ga.async = true;
     ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ANALYTICS;
