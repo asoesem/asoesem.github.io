@@ -654,3 +654,173 @@
     color: var(--accent-color);
   }
 }
+
+/* Formula tester ("Prueba una fórmula"): the text on the left, the preview
+   on the right; stacked on phones. */
+.latex-probador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 24px;
+  margin: 4px 0 24px;
+  padding: 16px;
+  background: var(--background-alt-color);
+  border-radius: 6px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -16px 20px;
+    border-radius: 0;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--heading-font-color);
+    background: var(--background-color);
+    border: 1px solid var(--heading-font-color);
+    border-radius: 4px;
+    resize: vertical;
+  }
+}
+
+.latex-probador__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.latex-probador__modo {
+  display: inline-flex;
+  gap: 12px;
+  margin-right: auto;
+
+  // On phones: the mode on its own line, the two buttons below it.
+  @media (max-width: $mobile) {
+    flex-basis: 100%;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: var(--accent-color);
+  }
+}
+
+.latex-probador__boton {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--background-color);
+  background: var(--heading-font-color);
+  border: 1px solid var(--heading-font-color);
+  border-radius: 4px;
+  cursor: pointer;
+
+  &.is-copiado {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+}
+
+.latex-probador__boton--suave {
+  color: var(--heading-font-color);
+  background: transparent;
+}
+
+.latex-probador__salida {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.latex-probador__vista {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  mjx-container[display="true"] {
+    margin: 4px 0 !important;
+  }
+}
+
+.latex-probador__vacio {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-alt-color);
+}
+
+.latex-probador__avisos {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.45;
+
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+}
+
+.latex-probador__aviso {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: .5em;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-alt-color);
+  }
+}
+
+.latex-probador__aviso--error {
+  color: var(--accent-color);
+
+  &::before {
+    background: var(--accent-color);
+  }
+}
+
+.latex-probador__aviso--ok {
+  color: var(--text-alt-color);
+
+  &::before {
+    background: #2e7d32;
+  }
+}
+
+.latex-panel__botones .latex-panel__probar {
+  flex-basis: 100%;
+  color: var(--heading-font-color);
+  background: transparent;
+  border-style: dashed;
+}

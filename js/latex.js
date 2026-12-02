@@ -11,8 +11,12 @@
  *   tres formatos de copia. #para-todo abre el panel de ese comando, así
  *   que cada comando tiene su propia dirección.
  * - ?cat=logica abre una categoría (también acepta nombres anteriores).
+ * - Probador: dibuja la fórmula que escribe el lector, traduce los errores
+ *   de MathJax, sugiere el comando correcto (\alfa → \alpha) y avisa qué
+ *   paquete hace falta en un documento.
  * - Analytics: latex_copiar, latex_copiar_enlace, latex_detalles,
- *   latex_categoria, latex_busqueda y latex_sin_resultados.
+ *   latex_categoria, latex_busqueda, latex_sin_resultados, latex_probar y
+ *   latex_comando_desconocido.
  */
 (function () {
   "use strict";
@@ -61,6 +65,15 @@
   var pendientes = [];
   var programado = false;
 
+  // Todo lo que dibuja MathJax en la página pasa por esta cola: así el
+  // probador puede apagar el enriquecimiento mientras dibuja sin afectar a
+  // las tarjetas.
+  var colaMJ = Promise.resolve();
+  function enCola(tarea) {
+    colaMJ = colaMJ.then(tarea).catch(function () {});
+    return colaMJ;
+  }
+
   function dibujarPendientes() {
     programado = false;
     var mj = window.MathJax;
@@ -75,8 +88,9 @@
       var tex = el.dataset.tex;
       el.textContent = NIVEL.test(tex) ? tex : "\\[" + tex + "\\]";
     });
-    mj.startup.promise.then(function () { return mj.typesetPromise(lote); })
-      .catch(function () {});
+    enCola(function () {
+      return mj.startup.promise.then(function () { return mj.typesetPromise(lote); });
+    });
   }
 
   function programar() {
@@ -346,6 +360,7 @@
     pCodigo.textContent = codigoDe(li);
     var bloque = li.dataset.bloque === "true";
     Array.prototype.forEach.call(pBotones.querySelectorAll("button"), function (b) {
+      if (b.hasAttribute("data-probar")) return;
       b.hidden = bloque ? b.dataset.formato !== "bloque" : b.dataset.formato === "bloque";
     });
     pAvisos.textContent = "";
@@ -419,6 +434,7 @@
   pBotones.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || !actual) return;
+    if (b.hasAttribute("data-probar")) { probarComando(actual); return; }
     var f = b.dataset.formato;
     copiarCon(b, conFormato(actual, f));
     evento("latex_copiar", { comando: actual.id, formato: f, origen: "panel" });
@@ -442,6 +458,290 @@
     copiarCon(this, location.origin + location.pathname + "#" + actual.id);
     evento("latex_copiar_enlace", { comando: actual.id });
   });
+
+  /* ---------- Probador de fórmulas ---------- */
+
+  var pTexto = document.getElementById("latex-probador-texto");
+  var pVistaP = document.getElementById("latex-probador-vista");
+  var pAvisosP = document.getElementById("latex-probador-avisos");
+  var modos = Array.prototype.slice.call(document.querySelectorAll('input[name="latex-probador-modo"]'));
+  var CLAVE_PROBADOR = "asoesem.latex.probador";
+  var vacioHTML = pVistaP.innerHTML;
+
+  // Lo que sabemos de cada comando, a partir de las tarjetas: nombres y
+  // sinónimos (para sugerir), paquete y si MathJax lo reconoce.
+  var conocidos = {};       // "forall" -> true
+  var porNombre = {};       // "alfa" -> {codigo, nombre}
+  var paquetes = {};        // "mathscr" -> "mathrsfs"
+  var sinMathJax = {};      // "coloneqq" -> "mathtools"
+  datos.forEach(function (d) {
+    var codigo = codigoDe(d.li);
+    var nombre = d.li.querySelector(".latex-cmd__nombre").textContent;
+    var principal = (codigo.match(/\\([A-Za-z]+)/) || [])[1];
+    (codigo.match(/\\[A-Za-z]+/g) || []).forEach(function (c) { conocidos[c.slice(1)] = true; });
+    d.sugerencia = { codigo: principal ? "\\" + principal : codigo.split("\n")[0], nombre: nombre };
+    if (principal && d.li.dataset.paquete) paquetes[principal] = d.li.dataset.paquete;
+    if (principal && d.li.dataset.mathjax === "no") sinMathJax[principal] = d.li.dataset.paquete || "";
+  });
+
+  // Primero los nombres y después los sinónimos, para que \\infinito sugiera
+  // «Infinito» y no otro comando que lo tenga como sinónimo.
+  datos.forEach(function (d) {
+    var k = d.nombre.replace(/[^a-z0-9]/g, "");
+    if (k && !porNombre[k]) porNombre[k] = d.sugerencia;
+  });
+  datos.forEach(function (d) {
+    d.alias.forEach(function (n) {
+      var k = n.replace(/[^a-z0-9]/g, "");
+      if (k && !porNombre[k]) porNombre[k] = d.sugerencia;
+    });
+  });
+
+  function distancia(a, b) {
+    var f = [], i, j;
+    for (i = 0; i <= a.length; i++) f[i] = [i];
+    for (j = 0; j <= b.length; j++) f[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        f[i][j] = Math.min(f[i - 1][j] + 1, f[i][j - 1] + 1, f[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+    }
+    return f[a.length][b.length];
+  }
+
+  // Para un comando desconocido: por nombre o sinónimo (\alfa, \vardelta,
+  // \infinito) o por parecido (\lamda, \sqr).
+  function sugerir(cmd) {
+    var k = normalizar(cmd).replace(/[^a-z0-9]/g, "");
+    if (porNombre[k]) return porNombre[k];
+    var mejor = null, dist = 3;
+    Object.keys(conocidos).forEach(function (c) {
+      if (Math.abs(c.length - cmd.length) > 2) return;
+      var dd = distancia(cmd, c);
+      if (dd < dist) { dist = dd; mejor = c; }
+    });
+    return mejor && dist <= (cmd.length > 4 ? 2 : 1) ? { codigo: "\\" + mejor } : null;
+  }
+
+  // Errores de MathJax, en español.
+  var ERRORES = [
+    [/^Undefined control sequence (\\\S+)/, function (m) { return "No existe el comando " + m[1] + "."; }],
+    [/^Missing argument for (\\\S+)/, function (m) { return "Falta un argumento para " + m[1] + ": revisa que tenga todas sus llaves, por ejemplo \\frac{a}{b}."; }],
+    [/^Extra open brace or missing close brace/, function () { return "Falta cerrar una llave }."; }],
+    [/^Missing close brace/, function () { return "Falta cerrar una llave }."; }],
+    [/^Extra close brace or missing open brace/, function () { return "Sobra una llave } o falta abrir una {."; }],
+    [/^Missing (\\right|\\left)|^Extra (\\right|\\left)|\\left.*\\right/, function () { return "Cada \\left necesita su \\right (usa \\right. si no quieres dibujar nada)."; }],
+    [/^Misplaced &/, function () { return "El símbolo & solo se usa dentro de entornos como aligned, cases o una matriz."; }],
+    [/^Double exponent/, function () { return "Exponente doble: usa llaves, por ejemplo x^{a^{b}}."; }],
+    [/^Double subscripts/, function () { return "Subíndice doble: usa llaves, por ejemplo x_{i_{j}}."; }],
+    [/^Unknown environment '([^']+)'/, function (m) { return "No existe el entorno " + m[1] + "."; }],
+    [/^\\begin\{([^}]+)\} ended with \\end\{([^}]+)\}/, function (m) { return "El entorno " + m[1] + " se cierra con \\end{" + m[2] + "}: los nombres deben coincidir."; }],
+    [/^Missing \\end\{([^}]+)\}|^Missing \\end/, function (m) { return "Falta \\end{" + (m[1] || "…") + "}."; }],
+    [/^Extra \\end/, function () { return "Sobra un \\end{…} sin su \\begin{…}."; }],
+    [/^Erroneous nesting|can't be used in|not allowed in/, function () { return "Ese entorno no puede ir aquí: dentro de una fórmula usa aligned en lugar de align."; }]
+  ];
+
+  function traducir(msj) {
+    for (var i = 0; i < ERRORES.length; i++) {
+      var m = msj.match(ERRORES[i][0]);
+      if (m) return ERRORES[i][1](m);
+    }
+    return "MathJax no pudo dibujar la fórmula: " + msj;
+  }
+
+  // Quita los delimitadores con que se suele pegar una fórmula.
+  function sinDelimitadores(t) {
+    t = t.trim();
+    var pares = [["$$", "$$"], ["\\[", "\\]"], ["\\(", "\\)"], ["$", "$"]];
+    for (var i = 0; i < pares.length; i++) {
+      var a = pares[i][0], b = pares[i][1];
+      if (t.length >= a.length + b.length && t.indexOf(a) === 0 && t.slice(-b.length) === b) {
+        return t.slice(a.length, t.length - b.length).trim();
+      }
+    }
+    return t;
+  }
+
+  function modo() {
+    var r = modos.filter(function (x) { return x.checked; })[0];
+    return r ? r.value : "display";
+  }
+
+  function aviso(texto, clase) {
+    var li = document.createElement("li");
+    li.className = "latex-probador__aviso" + (clase ? " latex-probador__aviso--" + clase : "");
+    // Los comandos (\algo) en letra de código.
+    texto.split(/(\\[A-Za-z]+(?:\{[^}]*\})?|\\[^A-Za-z\s])/).forEach(function (parte, i) {
+      if (i % 2) { var c = document.createElement("code"); c.textContent = parte; li.appendChild(c); }
+      else if (parte) li.appendChild(document.createTextNode(parte));
+    });
+    pAvisosP.appendChild(li);
+  }
+
+  // Más allá de esto, MathJax tarda; ninguna fórmula de un foro se acerca.
+  var LIMITE = 3000;
+  // Niveles de llaves o \\left anidados. Con ~100 fracciones anidadas el
+  // navegador no puede pintar el resultado y la pestaña se cae; ninguna
+  // fórmula real pasa de unos 10 niveles.
+  var MAX_NIVELES = 50;
+
+  function niveles(tex) {
+    var n = 0, max = 0, i = 0;
+    while (i < tex.length) {
+      var c = tex[i];
+      if (c === "\\") {
+        if (tex.indexOf("left", i + 1) === i + 1) { n++; i += 5; }
+        else if (tex.indexOf("right", i + 1) === i + 1) { n--; i += 6; }
+        else i += 2;                  // \\{, \\} y otros escapes no agrupan
+      } else {
+        if (c === "{") n++;
+        else if (c === "}") n--;
+        i++;
+      }
+      if (n > max) max = n;
+    }
+    return max;
+  }
+  var ultimoDesconocido = {};
+  var dibujando = false, otraVez = false;
+
+  // Dibuja solo la versión más reciente: si el lector sigue escribiendo
+  // mientras se dibuja, al terminar se dibuja el texto actual, no cada tecla.
+  function dibujarProbador() {
+    try { localStorage.setItem(CLAVE_PROBADOR, pTexto.value); } catch (e) {}
+    if (dibujando) { otraVez = true; return; }
+    var mj = window.MathJax;
+    if (!mj || !mj.typesetPromise || !mj.startup || !mj.startup.promise) {
+      setTimeout(dibujarProbador, 300);
+      return;
+    }
+    dibujando = true;
+    var tex = sinDelimitadores(pTexto.value.slice(0, LIMITE));
+    enCola(function () {
+      return mj.startup.promise.then(function () {
+        mj.typesetClear([pVistaP]);
+        pAvisosP.textContent = "";
+        if (!tex) { pVistaP.innerHTML = vacioHTML; return; }
+        var prof = niveles(tex);
+        if (prof > MAX_NIVELES) {
+          pVistaP.innerHTML = vacioHTML;
+          aviso("La fórmula tiene " + prof + " niveles anidados y el máximo es " + MAX_NIVELES +
+            ": así de profunda, el navegador no puede dibujarla. Revisa las llaves o divídela en partes.", "error");
+          return;
+        }
+        pVistaP.textContent = NIVEL.test(tex) ? tex
+          : modo() === "inline" ? "\\(" + tex + "\\)" : "\\[" + tex + "\\]";
+        // Sin el análisis para lectores de pantalla («enriquecimiento»): con
+        // fórmulas grandes o muy anidadas tarda segundos y puede tumbar la
+        // pestaña. Quien usa un lector de pantalla tiene el código en el cuadro.
+        var doc = mj.startup.document, antes = doc.options.enableEnrichment;
+        doc.options.enableEnrichment = false;
+        return mj.typesetPromise([pVistaP])
+          .then(function () { revisar(tex); })
+          .then(function () { doc.options.enableEnrichment = antes; },
+                function () { doc.options.enableEnrichment = antes; });
+      });
+    }).then(function () {
+      dibujando = false;
+      if (otraVez) { otraVez = false; dibujarProbador(); }
+    });
+  }
+
+  function revisar(tex) {
+    var mj = window.MathJax;
+    var largo = pTexto.value.length;
+    if (largo >= LIMITE) aviso("Llegaste al límite de 3 000 caracteres. Para fórmulas más largas, divídelas en varias.", "info");
+    else if (largo > LIMITE - 500) aviso("Quedan " + (LIMITE - largo) + " caracteres.", "info");
+    var mml = mj.startup.document.getMathItemsWithin(pVistaP)
+      .map(function (it) { return mj.startup.toMML(it.root); }).join("");
+    var hayError = false;
+    // MathJax no encontró la fórmula: casi siempre, una llave sin cerrar que
+    // se tragó el delimitador final.
+    if (!pVistaP.querySelector("mjx-container")) {
+      var abiertas = (tex.match(/(^|[^\\])\{/g) || []).length, cerradas = (tex.match(/(^|[^\\])\}/g) || []).length;
+      aviso(abiertas > cerradas ? "Falta cerrar una llave }." : "MathJax no pudo dibujar la fórmula: revisa las llaves y los delimitadores.", "error");
+      return;
+    }
+    // Errores de sintaxis (merror).
+    var err = mml.match(/<merror[^>]*data-mjx-error="([^"]*)"/) || mml.match(/<merror[\s\S]*?<mtext[^>]*>([^<]*)</);
+    if (err) {
+      hayError = true;
+      aviso(traducir(err[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")), "error");
+    }
+    // Comandos que MathJax no conoce (los dibuja en rojo).
+    var vistos = {};
+    (mml.match(/<mtext[^>]*mathcolor="red"[^>]*>\\([A-Za-z]+)</g) || []).forEach(function (m) {
+      var cmd = m.match(/\\([A-Za-z]+)</)[1];
+      if (vistos[cmd]) return;
+      vistos[cmd] = true;
+      hayError = true;
+      if (cmd in sinMathJax) {
+        aviso("\\" + cmd + " no funciona en foros con MathJax" +
+          (sinMathJax[cmd] ? "; en un documento, carga \\usepackage{" + sinMathJax[cmd] + "}." : "."), "error");
+        return;
+      }
+      var s = sugerir(cmd);
+      aviso("No existe el comando \\" + cmd + "." +
+        (s ? " ¿Quisiste decir " + s.codigo + (s.nombre ? " (" + s.nombre.toLowerCase() + ")" : "") + "?" : ""), "error");
+      if (!ultimoDesconocido[cmd]) {
+        ultimoDesconocido[cmd] = true;
+        evento("latex_comando_desconocido", { comando: "\\" + cmd });
+      }
+    });
+    // Paquetes que hacen falta en un documento.
+    var avisados = {};
+    (tex.match(/\\[A-Za-z]+/g) || []).forEach(function (c) {
+      c = c.slice(1);
+      if (paquetes[c] && !(c in sinMathJax) && !avisados[paquetes[c]]) {
+        avisados[paquetes[c]] = true;
+        aviso("En un documento, \\" + c + " necesita \\usepackage{" + paquetes[c] + "}.", "info");
+      }
+    });
+    if (!hayError) aviso("Se ve bien: así aparecerá en un foro con MathJax.", "ok");
+  }
+
+  var esperaProbador = null, probado = false;
+  pTexto.addEventListener("input", function () {
+    clearTimeout(esperaProbador);
+    esperaProbador = setTimeout(dibujarProbador, 350);
+    if (!probado && pTexto.value.trim()) {
+      probado = true;
+      evento("latex_probar", { origen: "escribir" });
+    }
+  });
+  modos.forEach(function (r) { r.addEventListener("change", dibujarProbador); });
+
+  document.getElementById("latex-probador-limpiar").addEventListener("click", function () {
+    pTexto.value = "";
+    dibujarProbador();
+    pTexto.focus();
+  });
+
+  document.getElementById("latex-probador-copiar").addEventListener("click", function () {
+    var tex = sinDelimitadores(pTexto.value);
+    if (!tex) { pTexto.focus(); return; }
+    var f = NIVEL.test(tex) ? "bloque" : formatoElegido();
+    var texto = f === "dolar" ? "$" + tex + "$" : f === "display" ? "\\[" + tex + "\\]" : tex;
+    copiarCon(this, texto);
+    evento("latex_copiar", { comando: "probador", formato: f, origen: "probador" });
+  });
+
+  // «Probar en el editor», desde el panel: el ejemplo de uso o el del comando.
+  function probarComando(li) {
+    var uso = li.querySelector(".latex-det__codigo");
+    pTexto.value = uso ? uso.textContent : li.querySelector(".latex-cmd__vista").dataset.tex;
+    cerrarPanel();
+    pTexto.closest(".latex-probador").scrollIntoView({ block: "start" });
+    dibujarProbador();
+    // Después de que el panel devuelva el foco a la tarjeta.
+    setTimeout(function () { pTexto.focus(); }, 60);
+    evento("latex_probar", { origen: "panel", comando: li.id });
+  }
+
+  try {
+    var anterior = localStorage.getItem(CLAVE_PROBADOR);
+    if (anterior) { pTexto.value = anterior.slice(0, LIMITE); dibujarProbador(); }
+  } catch (e) {}
 
   /* ---------- Direcciones: #comando y ?cat= ---------- */
 
