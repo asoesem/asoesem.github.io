@@ -293,16 +293,31 @@
   background: var(--background-color);
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  cursor: copy;
+  cursor: pointer;
 
   &:hover {
     border-color: var(--heading-font-color);
+    background: var(--background-alt-color);
+  }
+
+  // Just copied: the label reads «✓ Copiado» for a moment.
+  &.is-copiado,
+  &.is-copiado code {
+    color: #138a36;
   }
 
   &.is-copiado {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 2px var(--accent-color);
+    border-color: #138a36;
   }
+}
+
+.dark-mode .geo-copiable.is-copiado,
+.dark-mode .geo-copiable.is-copiado code {
+  color: #4cc06f;
+}
+
+.dark-mode .geo-copiable.is-copiado {
+  border-color: #4cc06f;
 }
 
 .geo-posiciones {

@@ -202,7 +202,7 @@
     var original = boton._original || (boton._original = boton.innerHTML);
     return copiarTexto(texto).then(function () {
       boton.classList.add("is-copiado");
-      if (!boton.classList.contains("geo-copiable")) boton.textContent = "Copiado";
+      boton.textContent = "Copiado";
       clearTimeout(boton._espera);
       boton._espera = setTimeout(function () {
         boton.innerHTML = original;
@@ -211,11 +211,49 @@
     });
   }
 
-  // Opciones de estilo.
+  // Opciones de estilo: un clic copia la opción al portapapeles. La opción
+  // muestra «✓ Copiado» un momento (solo una a la vez, para que no parezca
+  // una selección) y el aviso se anuncia a los lectores de pantalla.
+  var avisoOpcion = document.getElementById("geo-aviso");
+  var opcionCopiada = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".geo-copiable"), function (b) {
+    b.title = "Copiar «" + b.dataset.copiar + "» al portapapeles";
+    b.setAttribute("aria-label", "Copiar " + b.dataset.copiar);
+  });
+
+  function etiquetaDe(b) {
+    return b.querySelector("code") || b;
+  }
+
+  function restaurarOpcion(b) {
+    clearTimeout(b._espera);
+    if (b._etiqueta != null) etiquetaDe(b).textContent = b._etiqueta;
+    b.classList.remove("is-copiado");
+    if (opcionCopiada === b) opcionCopiada = null;
+  }
+
+  function copiarOpcion(b) {
+    var texto = b.dataset.copiar;
+    copiarTexto(texto).then(function () {
+      if (opcionCopiada && opcionCopiada !== b) restaurarOpcion(opcionCopiada);
+      opcionCopiada = b;
+      var etiqueta = etiquetaDe(b);
+      if (b._etiqueta == null) b._etiqueta = etiqueta.textContent;
+      etiqueta.textContent = "✓ Copiado";
+      b.classList.add("is-copiado");
+      if (avisoOpcion) avisoOpcion.textContent = "Copiado al portapapeles: " + texto;
+      clearTimeout(b._espera);
+      b._espera = setTimeout(function () { restaurarOpcion(b); }, 1600);
+    }, function () {
+      if (avisoOpcion) avisoOpcion.textContent = "No se pudo copiar. Selecciona el código y cópialo a mano.";
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".geo-copiable");
     if (!b) return;
-    copiarCon(b, b.dataset.copiar);
+    copiarOpcion(b);
     evento("geo_opcion", { comando: b.dataset.copiar });
   });
 
