@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Geometría analítica"
+seo_title: "Geometría analítica: distancia, ecuación de la recta y cónicas"
+description: "La distancia y el punto medio, la pendiente y las ecuaciones de la recta, las rectas paralelas y perpendiculares, y la circunferencia, la elipse y la hipérbola, con su código de LaTeX para copiar."
+seo_description: "Formulario de geometría analítica: distancia entre dos puntos, punto medio, pendiente, ecuación de la recta, circunferencia, elipse e hipérbola."
+keywords: [geometría analítica, distancia entre dos puntos, punto medio, pendiente de una recta, ecuación de la recta, rectas perpendiculares, ecuación de la elipse, ecuación de la hipérbola]
+permalink: /formulas/geometria-analitica/
+formulario: geometria-analitica
+orden: 7
+padre: formulas
+image: '/images/formulas/portada-geometria-analitica.png'
+author: edalorzo
+last_modified_at: 2026-12-03T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario, graficos/panel]
+---
+{%- comment -%}
+  Formulario «Geometría analítica», del póster «Álgebra y Trigonometría». Las fórmulas
+  están en _data/formulas/geometria-analitica.yml; la plantilla es _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha. Con «Probar» la abres en TeXtico, tu ayudante de LaTeX, para modificarla o copiarla en otro formato (para Moodle, Word, Overleaf o una imagen).
+  </p>
+
+  {% include formulario.html %}
+</div>

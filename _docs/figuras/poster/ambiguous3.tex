@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.5]
+    \tkzDefPoints{
+        0  /0  /A,
+        5  /0  /B,
+        9  /0  /C,
+        7  /7  /D}
+
+    \tkzFillAngle[size=2.8,cyan!20](C,A,D)
+    \tkzMarkAngle[size=2.8](C,A,D)
+    \tkzLabelAngle[pos=1.8](C,A,D){$\alpha=50^{\circ}$}
+
+    \tkzDrawSegment(A,D)
+    \tkzDrawSegment[dashed](B,D)
+    \tkzDrawSegment[dashed](C,D)
+    
+    \tkzDrawSegment[dashed,dim={$c_1$,-25pt,}](A,B)
+    \tkzDrawSegment[dashed,dim={$c_2$,-45pt,}](A,C)
+    
+    \tkzLabelSegment[above left](A,D){$11$}
+    \tkzLabelSegment[above left](B,D){$9$}
+    \tkzLabelSegment[above right](C,D){$9$}
+
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoint[above right](B){$B_1$}
+    \tkzLabelPoint[below right](C){$B_2$}
+    \tkzLabelPoint[above](D){$C$}
+\end{tikzpicture}

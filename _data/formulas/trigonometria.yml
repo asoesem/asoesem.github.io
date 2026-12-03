@@ -1,0 +1,131 @@
+# Formulario de trigonometría (/formulas/trigonometria/): radianes, líneas
+# trigonométricas, ángulos de referencia y resolución de triángulos. Tomado
+# del póster «Álgebra y Trigonometría» (páginas 4 a 6), con correcciones; las
+# figuras salen de sus fuentes TikZ (_docs/figuras/poster/). Las identidades
+# están en su propio formulario. Los campos están documentados en
+# _data/formulas/identidades-trigonometricas.yml.
+
+tema: Trigonometría
+muestra: '\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}'
+
+secciones:
+  - id: radianes
+    titulo: Grados y radianes
+    corto: Radianes
+    intro: 'Un radián es el ángulo central que abarca un arco de la misma longitud que el radio. Como la circunferencia mide \(2\pi r\), el radio cabe \(2\pi\) veces en ella: una vuelta completa mide \(2\pi\) radianes, o \(360^\circ\). Sean \(g\) un ángulo en grados y \(r\) el mismo ángulo en radianes:'
+    imagenes:
+      - src: /images/formulas/circulo-radianes.png
+        alt: 'Círculo con los ángulos 0, π/4, π/2, 3π/4, π, 5π/4, 3π/2 y 7π/4 radianes.'
+        pie: Ángulos notables en radianes
+      - src: /images/formulas/circulo-grados.png
+        alt: 'Círculo con los ángulos 0°, 45°, 90°, 135°, 180°, 225°, 270° y 315°.'
+        pie: Los mismos ángulos en grados
+    formulas:
+      - tex: '\pi \text{ rad} = 180^\circ'
+        nombre: Equivalencia básica
+      - tex: '1 \text{ rad} = \frac{180^\circ}{\pi} \approx 57.3^\circ'
+        nombre: Un radián en grados
+      - tex: '1^\circ = \frac{\pi}{180} \text{ rad}'
+        nombre: Un grado en radianes
+      - tex: 'r = g \cdot \frac{\pi}{180}'
+        nombre: De grados a radianes
+      - tex: 'g = r \cdot \frac{180}{\pi}'
+        nombre: De radianes a grados
+      - tex: 's = r\theta'
+        nombre: Longitud de un arco (θ en radianes)
+
+  - id: lineas
+    titulo: Líneas trigonométricas
+    corto: Líneas trigonométricas
+    intro: 'En un círculo de radio 1 (el círculo trigonométrico), cada función de un ángulo agudo \(\theta\) es la longitud de un segmento. En la figura, \(\overline{OB}\), \(\overline{OD}\) y \(\overline{OR}\) son radios, de longitud 1:'
+    columnas: 3
+    imagenes:
+      - src: /images/formulas/lineas-trigonometricas.png
+        alt: 'Círculo trigonométrico con un ángulo agudo θ y los segmentos que miden sus seis funciones: AB el seno, OA el coseno, CD la tangente, OP la cosecante, OC la secante y RP la cotangente.'
+    formulas:
+      - '\sin\theta = \frac{AB}{OB} = AB'
+      - '\cos\theta = \frac{OA}{OB} = OA'
+      - '\tan\theta = \frac{CD}{OD} = CD'
+      - '\csc\theta = \frac{OP}{OR} = OP'
+      - '\sec\theta = \frac{OC}{OD} = OC'
+      - '\cot\theta = \frac{RP}{OR} = RP'
+    nota: 'De ahí sus nombres: la tangente y la cotangente miden segmentos tangentes al círculo, y la secante, uno que lo corta.'
+
+  - id: referencia
+    titulo: Ángulos de referencia
+    corto: Ángulos de referencia
+    intro: 'El ángulo de referencia \(\theta_r\) de un ángulo \(\theta\) en posición normal es el ángulo agudo que forma su lado terminal con el eje \(x\). Las funciones de \(\theta\) valen lo mismo que las de \(\theta_r\), salvo por el signo, que depende del cuadrante de \(\theta\):'
+    columnas: 3
+    imagenes:
+      - src: /images/formulas/angulo-referencia-ii.png
+        alt: 'Ángulo θ en el segundo cuadrante y su ángulo de referencia θr = π − θ.'
+        pie: 'Segundo cuadrante: \(\theta_r = \pi - \theta\)'
+      - src: /images/formulas/angulo-referencia-iii.png
+        alt: 'Ángulo θ en el tercer cuadrante y su ángulo de referencia θr = θ − π.'
+        pie: 'Tercer cuadrante: \(\theta_r = \theta - \pi\)'
+      - src: /images/formulas/angulo-referencia-iv.png
+        alt: 'Ángulo θ en el cuarto cuadrante y su ángulo de referencia θr = 2π − θ.'
+        pie: 'Cuarto cuadrante: \(\theta_r = 2\pi - \theta\)'
+    formulas:
+      - tex: '\theta_r = \pi - \theta'
+        nombre: Segundo cuadrante
+      - tex: '\theta_r = \theta - \pi'
+        nombre: Tercer cuadrante
+      - tex: '\theta_r = 2\pi - \theta'
+        nombre: Cuarto cuadrante
+      - '|\sin\theta| = \sin\theta_r'
+      - '|\cos\theta| = \cos\theta_r'
+      - '|\tan\theta| = \tan\theta_r'
+    nota: 'En grados: \(\theta_r = 180^\circ - \theta\), \(\theta - 180^\circ\) y \(360^\circ - \theta\). El signo de cada función por cuadrante está en el <a href="/formulas/identidades-trigonometricas/#signos">formulario de identidades</a>.'
+
+  - id: elevacion-depresion
+    titulo: Ángulos de elevación y de depresión
+    corto: Elevación y depresión
+    intro: 'Ambos se miden desde la horizontal hasta la línea de visión: el de elevación, cuando el observador mira hacia arriba (1); el de depresión, cuando mira hacia abajo (2). Como las dos horizontales son paralelas, el ángulo de elevación desde \(O\) y el de depresión desde \(P\) son iguales (alternos internos).'
+    imagenes:
+      - src: /images/formulas/angulos-elevacion-depresion.png
+        alt: 'Dos observadores, O abajo y P arriba, unidos por la línea de visión: el ángulo de elevación en O y el de depresión en P, medidos desde sus horizontales.'
+    formulas:
+      - tex: '\tan\alpha = \frac{\text{altura}}{\text{distancia horizontal}}'
+        nombre: Altura con el ángulo de elevación α
+
+  - id: ley-senos
+    titulo: Ley de senos
+    corto: Ley de senos
+    intro: 'En todo triángulo, los lados son proporcionales a los senos de los ángulos opuestos. Sirve para resolver un triángulo cuando se conocen dos ángulos y un lado, o dos lados y el ángulo opuesto a uno de ellos (el caso ambiguo, más abajo). Mueve los vértices del triángulo para comprobarla:'
+    grafico: triangulo
+    imagenes:
+      - src: /images/formulas/ley-de-senos.png
+        alt: 'Triángulo ABC con los lados a, b y c opuestos a los ángulos α, β y γ.'
+        pie: 'Cada lado se nombra con la letra minúscula del vértice opuesto.'
+    formulas:
+      - '\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}'
+      - '\frac{\sin\alpha}{a} = \frac{\sin\beta}{b} = \frac{\sin\gamma}{c}'
+
+  - id: ley-cosenos
+    titulo: Ley de cosenos
+    corto: Ley de cosenos
+    intro: 'Relaciona los tres lados de un triángulo con el coseno de uno de sus ángulos: es el teorema de Pitágoras corregido para triángulos que no son rectángulos. Sirve cuando se conocen los tres lados, o dos lados y el ángulo comprendido entre ellos:'
+    columnas: 3
+    formulas:
+      - 'a^2 = b^2 + c^2 - 2bc\cos\alpha'
+      - 'b^2 = a^2 + c^2 - 2ac\cos\beta'
+      - 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
+      - '\alpha = \cos^{-1}\left(\frac{b^2 + c^2 - a^2}{2bc}\right)'
+      - '\beta = \cos^{-1}\left(\frac{a^2 + c^2 - b^2}{2ac}\right)'
+      - '\gamma = \cos^{-1}\left(\frac{a^2 + b^2 - c^2}{2ab}\right)'
+    nota: 'Si el ángulo es recto, su coseno es 0 y la ley se reduce al teorema de Pitágoras: \(c^2 = a^2 + b^2\).'
+
+  - id: caso-ambiguo
+    titulo: El caso ambiguo (LLA)
+    corto: Caso ambiguo
+    intro: 'Si se conocen dos lados y el ángulo opuesto a uno de ellos, puede haber dos triángulos, uno o ninguno: el lado \(a\), opuesto a \(\alpha\), puede cerrar el triángulo en dos puntos (\(B_1\) y \(B_2\)), en uno o en ninguno. El tercer lado sale de despejar la ley de cosenos con la fórmula general; el signo \(\pm\) da las dos soluciones, y si la raíz es negativa no hay triángulo:'
+    columnas: 3
+    imagenes:
+      - src: /images/formulas/caso-ambiguo.png
+        alt: 'Triángulo con el lado b y el ángulo α en A: el lado a, opuesto a α, corta la base en dos puntos, B1 y B2.'
+    formulas:
+      - 'c = b\cos\alpha \pm \sqrt{a^2 - b^2\sin^2\alpha}'
+      - 'a = c\cos\beta \pm \sqrt{b^2 - c^2\sin^2\beta}'
+      - 'b = a\cos\gamma \pm \sqrt{c^2 - a^2\sin^2\gamma}'
+    ejemplo: '<p>Sean \(a = 9\), \(b = 11\) y \(\alpha = 50^\circ\). Con la ley de cosenos, \(a^2 = b^2 + c^2 - 2bc\cos\alpha\):</p>\[81 = 121 + c^2 - 22\cos(50^\circ)\,c \implies c^2 - 22\cos(50^\circ)\,c + 40 = 0\]<p>de donde \(c_1 \approx 3.91\) y \(c_2 \approx 10.23\): hay dos triángulos. Con la ley de senos se obtiene el ángulo en \(B\):</p>\[\frac{\sin 50^\circ}{9} = \frac{\sin B_2}{11} \implies B_2 = \sin^{-1}\left(\frac{11\sin 50^\circ}{9}\right) \approx 69.44^\circ\]<p>y, como \(\operatorname{sen}\theta = \operatorname{sen}(180^\circ - \theta)\), también \(B_1 = 180^\circ - B_2 \approx 110.56^\circ\). Los ángulos en \(C\) son \(180^\circ - 50^\circ - B_1 \approx 19.44^\circ\) y \(180^\circ - 50^\circ - B_2 \approx 60.56^\circ\), y la ley de senos confirma los dos lados: \(c_1 = \frac{9\,\operatorname{sen} 19.44^\circ}{\operatorname{sen} 50^\circ} \approx 3.91\) y \(c_2 = \frac{9\,\operatorname{sen} 60.56^\circ}{\operatorname{sen} 50^\circ} \approx 10.23\).</p><img src="/images/formulas/caso-ambiguo-ejemplo.png" alt="Los dos triángulos del ejemplo: AC = 11, ángulo de 50° en A, y el lado de 9 que corta la base en B1 (c1 ≈ 3.91) y en B2 (c2 ≈ 10.23)." loading="lazy" class="formulario__ejemplo-img">'

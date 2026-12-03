@@ -1,0 +1,63 @@
+\begin{tikzpicture}[scale=1]
+    
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(0,10){R}
+    \tkzDrawArc[rotate,dashed,gray](O,R)(-90)
+
+    \tkzCalcLength(O,R) \tkzGetLength{dOR}
+    \tkzDefPoint(\dOR,0){D}
+    \tkzDefShiftPoint[O](30:\dOR){B}
+
+    % Tangente & Cotangente
+    \tkzDefLine[tangent at=D](O) \tkzGetPoint{t}
+    \tkzDefLine[tangent at=R](O) \tkzGetPoint{c}
+    
+    \tkzInterLL(R,c)(O,B) \tkzGetPoint{P}
+    \tkzInterLL(D,t)(O,P) \tkzGetPoint{C}
+    
+    %Seno
+    \tkzDefLine[perpendicular=through B,K=-1](O,D) \tkzGetPoint{s}
+    \tkzInterLL(O,D)(B,s) \tkzGetPoint{A}
+
+    % Dibujar los 4 cuadrantes
+    \tkzDrawSegment(O,D)
+    \tkzDrawSegment(O,R)
+    %\tkzDrawSegment(O,S)
+    %\tkzDrawSegment(O,T)
+
+    % Radios de los cuadrantes
+    \tkzLabelSegment[above](O,D){$1$}
+    \tkzLabelSegment[left](O,R){$1$}
+
+    % Cotangente
+    \tkzDrawSegment[dim={$\cot \theta_{1}$,20pt,},style={teal}](R,P)
+    % Cosecante
+    \tkzDrawSegment[dim={$\csc \theta_{1}$,42pt,},style={sloped,blue}](O,P)
+     % Secante
+    \tkzDrawSegment[dim={$\sec \theta_{1}$,22pt,},style={sloped,red}](O,C)
+    % Seno
+    \tkzDrawSegment[dim={$\sin \theta_{1}$,20pt,},style={sloped,blue}](A,B) 
+    % Coseno
+    \tkzDrawSegment[dim={$\cos \theta_{1}$,-20pt,},style={red}](O,A)
+    % Tangente
+    \tkzDrawSegment[dim={$\tan \theta_{1}$,-20pt,},style={sloped,teal}](D,C)
+
+    \tkzFillAngle[size=2,cyan!20](A,O,B)
+    \tkzMarkAngle[size=2](A,O,B)
+    \tkzLabelAngle[pos=1.5](A,O,B){$\theta_{1}$}
+
+    \tkzFillAngle[size=2,cyan!20](R,P,O)
+    \tkzMarkAngle[size=2](R,P,O)
+    \tkzLabelAngle[pos=1.5](R,P,O){$\theta_{1}$}
+    
+    \tkzLabelPoint[below left](O){\small $O$}
+    \tkzLabelPoint[above right](A){\small $A$}
+    \tkzLabelPoint[below right](D){\small $D$}
+    \tkzLabelPoint[above](B){\small $B$}
+    \tkzLabelPoint[above](C){\small $C$}
+    \tkzLabelPoint[right](P){\small $P$}
+    \tkzLabelPoint[above left](R){\small $R$}
+
+    \tkzDrawPoints[size=3](A,B,C,D,O,P,R)
+    
+\end{tikzpicture}

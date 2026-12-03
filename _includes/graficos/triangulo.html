@@ -1,0 +1,56 @@
+{%- comment -%}
+  Un triángulo para comprobar las leyes de senos y de cosenos
+  (js/graficos/triangulo.js, con JSXGraph): el lector arrastra los vértices A,
+  B y C (o escribe sus coordenadas) y ve los lados a, b y c, los ángulos α, β
+  y γ, las razones a/sen α, b/sen β y c/sen γ (siempre iguales) y la ley de
+  cosenos. Estilos: graficos/panel (`estilos` de la página). Parámetros
+  opcionales: id (por omisión "triangulo") y seno (por omisión "sen").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "triangulo" -%}
+{%- assign _sen = include.seno | default: "sen" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="triangulo" data-seno="{{ _sen }}" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="Triángulo ABC con los lados a, b y c opuestos a los ángulos α, β y γ.">
+      <polygon class="principal" points="-96,48 96,48 24,-84" fill="none"/>
+      <circle class="punto" cx="-96" cy="48" r="5"/>
+      <circle class="punto" cx="96" cy="48" r="5"/>
+      <circle class="punto" cx="24" cy="-84" r="5"/>
+      <text class="texto" x="-114" y="66">A</text>
+      <text class="texto" x="102" y="66">B</text>
+      <text class="texto" x="20" y="-94">C</text>
+      <text class="texto" x="70" y="-24">a</text>
+      <text class="texto" x="-48" y="-24">b</text>
+      <text class="texto" x="-4" y="70">c</text>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">Leyes de senos y de cosenos</p>
+    <p class="grafico__ayuda">Arrastra los vértices <i>A</i>, <i>B</i> y <i>C</i>, o escribe sus coordenadas: las razones de la ley de senos siempre coinciden.</p>
+
+    <div class="grafico__controles grafico__coordenadas">
+      <span class="grafico__punto"><span class="grafico__punto-nombre"><i>A</i></span>
+      <label>x <input type="number" step="0.5" min="-5.5" max="5.5" value="-4" data-coord="Ax" aria-label="Abscisa de A" disabled></label>
+      <label>y <input type="number" step="0.5" min="-5.5" max="5.5" value="-2" data-coord="Ay" aria-label="Ordenada de A" disabled></label></span>
+      <span class="grafico__punto"><span class="grafico__punto-nombre"><i>B</i></span>
+      <label>x <input type="number" step="0.5" min="-5.5" max="5.5" value="4" data-coord="Bx" aria-label="Abscisa de B" disabled></label>
+      <label>y <input type="number" step="0.5" min="-5.5" max="5.5" value="-2" data-coord="By" aria-label="Ordenada de B" disabled></label></span>
+      <span class="grafico__punto"><span class="grafico__punto-nombre"><i>C</i></span>
+      <label>x <input type="number" step="0.5" min="-5.5" max="5.5" value="1" data-coord="Cx" aria-label="Abscisa de C" disabled></label>
+      <label>y <input type="number" step="0.5" min="-5.5" max="5.5" value="3.5" data-coord="Cy" aria-label="Ordenada de C" disabled></label></span>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-secundario"><dt>Lados <i>a</i>, <i>b</i>, <i>c</i></dt><dd data-valor="lados"></dd></div>
+      <div class="is-secundario"><dt>Ángulos <i>α</i>, <i>β</i>, <i>γ</i></dt><dd data-valor="angulos"></dd></div>
+      <div class="is-principal"><dt><i>a</i>/{{ _sen }} <i>α</i></dt><dd data-valor="razon-a"></dd></div>
+      <div class="is-principal"><dt><i>b</i>/{{ _sen }} <i>β</i></dt><dd data-valor="razon-b"></dd></div>
+      <div class="is-principal"><dt><i>c</i>/{{ _sen }} <i>γ</i></dt><dd data-valor="razon-c"></dd></div>
+      <div><dt><i>a</i>² y <i>b</i>² + <i>c</i>² − 2<i>bc</i> cos <i>α</i></dt><dd data-valor="cosenos"></dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota"></p>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

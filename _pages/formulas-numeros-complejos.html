@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Números complejos"
+seo_title: "Números complejos: fórmulas de operaciones, conjugado y módulo"
+description: "La unidad imaginaria y sus potencias, la forma binómica, las operaciones con números complejos, el conjugado y el módulo, con su código de LaTeX para copiar."
+seo_description: "Formulario de números complejos: potencias de i, suma, resta, producto y cociente de complejos, conjugado y módulo."
+keywords: [números complejos, unidad imaginaria, potencias de i, división de números complejos, conjugado, módulo de un número complejo]
+permalink: /formulas/numeros-complejos/
+formulario: numeros-complejos
+orden: 5
+padre: formulas
+image: '/images/formulas/portada-numeros-complejos.png'
+author: edalorzo
+last_modified_at: 2026-12-03T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario]
+---
+{%- comment -%}
+  Formulario «Números complejos», del póster «Álgebra y Trigonometría». Las fórmulas
+  están en _data/formulas/numeros-complejos.yml; la plantilla es _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha. Con «Probar» la abres en TeXtico, tu ayudante de LaTeX, para modificarla o copiarla en otro formato (para Moodle, Word, Overleaf o una imagen).
+  </p>
+
+  {% include formulario.html %}
+</div>

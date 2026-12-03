@@ -1,0 +1,80 @@
+# Formulario de geometría analítica (/formulas/geometria-analitica/):
+# distancia, rectas y cónicas. Tomado del póster «Álgebra y Trigonometría»
+# (página 3), con correcciones. Los campos están documentados en
+# _data/formulas/identidades-trigonometricas.yml.
+
+tema: Funciones y geometría analítica
+muestra: 'm = \frac{y_2 - y_1}{x_2 - x_1}'
+
+secciones:
+  - id: distancia
+    titulo: Distancia y punto medio
+    corto: Distancia
+    intro: 'Sean \(P_1 = (x_1, y_1)\) y \(P_2 = (x_2, y_2)\) dos puntos del plano:'
+    formulas:
+      - tex: 'd(P_1, P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}'
+        nombre: Distancia entre dos puntos
+      - tex: 'M = \left(\frac{x_1 + x_2}{2},\, \frac{y_1 + y_2}{2}\right)'
+        nombre: Punto medio
+
+  - id: pendiente
+    titulo: Pendiente y ecuaciones de la recta
+    corto: Rectas
+    intro: 'Mueve los puntos \(P_1\) y \(P_2\) para ver cómo cambian la pendiente y la ecuación de la recta que pasa por ellos.'
+    grafico: recta
+    formulas:
+      - tex: 'm = \frac{y_2 - y_1}{x_2 - x_1} = \frac{\Delta y}{\Delta x}'
+        nombre: Pendiente (x₁ ≠ x₂)
+      - tex: 'y = mx + b'
+        nombre: Forma pendiente-intersección
+      - tex: 'y - y_1 = m(x - x_1)'
+        nombre: Forma punto-pendiente
+      - tex: 'ax + by = c'
+        nombre: Forma general
+      - tex: 'y = -\frac{a}{b}x + \frac{c}{b}'
+        nombre: La forma general despejada (b ≠ 0)
+      - tex: 'x = x_1'
+        nombre: Recta vertical (sin pendiente)
+    nota: 'La recta horizontal \(y = b\) tiene pendiente 0; la vertical \(x = x_1\) no tiene pendiente definida, porque \(\Delta x = 0\).'
+
+  - id: paralelas-perpendiculares
+    titulo: Rectas paralelas y perpendiculares
+    corto: Paralelas y perpendiculares
+    intro: 'Dadas dos rectas distintas, no verticales, con pendientes \(m_1\) y \(m_2\):'
+    formulas:
+      - tex: 'm_1 = m_2'
+        nombre: Paralelas
+      - tex: 'm_1 \cdot m_2 = -1'
+        nombre: Perpendiculares
+      - tex: 'm_2 = -\frac{1}{m_1}'
+        nombre: Pendiente de la perpendicular
+
+  - id: circulo
+    titulo: Circunferencia
+    corto: Circunferencia
+    intro: 'La circunferencia de centro \((h, k)\) y radio \(r\) es el conjunto de puntos a distancia \(r\) del centro:'
+    formulas:
+      - tex: '(x - h)^2 + (y - k)^2 = r^2'
+        nombre: Centro (h, k)
+      - tex: 'x^2 + y^2 = r^2'
+        nombre: Centro en el origen
+
+  - id: elipse
+    titulo: Elipse
+    corto: Elipse
+    intro: 'La elipse de centro \((h, k)\) con vértices a \(a\) unidades a la derecha y a la izquierda del centro, y a \(b\) unidades arriba y abajo:'
+    formulas:
+      - '\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1'
+
+  - id: hiperbola
+    titulo: Hipérbola
+    corto: Hipérbola
+    intro: 'La hipérbola de centro \((h, k)\) que se abre a la izquierda y a la derecha, con vértices a \(a\) unidades del centro y asíntotas de pendiente \(\pm\frac{b}{a}\) que pasan por el centro:'
+    formulas:
+      - tex: '\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1'
+        nombre: Se abre a la izquierda y a la derecha
+      - tex: 'y - k = \pm\frac{b}{a}(x - h)'
+        nombre: Asíntotas
+      - tex: '\frac{(y - k)^2}{b^2} - \frac{(x - h)^2}{a^2} = 1'
+        nombre: Se abre hacia arriba y hacia abajo
+    nota: 'La diferencia con la elipse está en el signo: en la elipse los dos términos se suman; en la hipérbola, se restan.'

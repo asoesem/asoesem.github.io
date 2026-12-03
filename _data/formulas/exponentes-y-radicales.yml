@@ -1,0 +1,96 @@
+# Formulario de exponentes y radicales (/formulas/exponentes-y-radicales/).
+# Tomado del póster «Álgebra y Trigonometría» (página 1), con correcciones.
+# Los campos están documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: 'x^m \cdot x^n = x^{m+n}'
+
+secciones:
+  - id: potencia
+    titulo: Qué es una potencia
+    corto: Potencia
+    intro: 'Elevar una base \(b\) a un exponente natural \(n\) es multiplicar la base por sí misma \(n\) veces:'
+    formulas:
+      - 'b^n = \underbrace{b \cdot b \cdot b \cdots b}_{n \text{ veces}}'
+
+  - id: leyes-exponentes
+    titulo: Leyes de los exponentes
+    corto: Leyes de los exponentes
+    intro: 'Para bases reales y exponentes enteros (o racionales, si las bases son positivas), con las bases de los denominadores distintas de cero:'
+    formulas:
+      - tex: 'x^m \cdot x^n = x^{m+n}'
+        nombre: Producto de potencias de igual base
+      - tex: '\frac{x^m}{x^n} = x^{m-n} = \frac{1}{x^{n-m}}'
+        nombre: Cociente de potencias de igual base
+      - tex: '(x^m)^n = x^{m \cdot n}'
+        nombre: Potencia de una potencia
+      - tex: '(xy)^n = x^n \cdot y^n'
+        nombre: Potencia de un producto
+      - tex: '\left(\frac{x}{y}\right)^n = \frac{x^n}{y^n}'
+        nombre: Potencia de un cociente
+      - tex: 'x^{-n} = \frac{1}{x^n}'
+        nombre: Exponente negativo
+      - tex: '\left(\frac{x}{y}\right)^{-n} = \left(\frac{y}{x}\right)^n'
+        nombre: Cociente con exponente negativo
+      - tex: 'x^{\frac{m}{n}} = \sqrt[n]{x^m} = \left(\sqrt[n]{x}\right)^m'
+        nombre: Exponente fraccionario
+      - tex: 'x^{\frac{1}{n}} = \sqrt[n]{x}'
+        nombre: Raíz como potencia
+      - tex: 'x^0 = 1 \quad (x \neq 0)'
+        nombre: Exponente cero
+      - tex: 'x^1 = x'
+        nombre: Exponente uno
+      - tex: '1^n = 1'
+        nombre: Base uno
+
+  - id: signos
+    titulo: Signo de una potencia
+    corto: Signo
+    lista:
+      - 'Si \(b > 0\), entonces \(b^n > 0\) para todo exponente.'
+      - 'Si \(b \neq 0\) y \(n\) es par, entonces \(b^n > 0\): por ejemplo, \((-2)^4 = 16\).'
+      - 'Si \(b < 0\) y \(n\) es impar, entonces \(b^n < 0\): por ejemplo, \((-2)^3 = -8\).'
+    nota: 'Cuidado con los paréntesis: \((-2)^2 = 4\), pero \(-2^2 = -(2^2) = -4\).'
+
+  - id: exponente-cero
+    titulo: De dónde salen el exponente cero y los negativos
+    corto: Exponente cero
+    intro: 'Al dividir dos potencias iguales de la misma base, la ley del cociente da exponente cero; y al dividir entre una potencia mayor, uno negativo:'
+    formulas:
+      - '\frac{a^n}{a^n} = a^{n-n} = a^0 = 1'
+      - '\frac{a^0}{a^n} = a^{0-n} = a^{-n} = \frac{1}{a^n}'
+    nota: 'La expresión \(0^0\) no está definida en general: por un lado \(a^0 = 1\) para todo \(a \neq 0\), y por otro \(0^a = 0\) para todo \(a > 0\). En algunos contextos (polinomios, combinatoria) se conviene en que \(0^0 = 1\), porque simplifica las fórmulas.'
+
+  - id: radicales
+    titulo: Qué es una raíz
+    corto: Raíz
+    intro: 'La raíz enésima de \(a\) es el número \(b\) que, elevado a la \(n\), da \(a\). Si \(n\) es par, se piden \(a \geq 0\) y \(b \geq 0\); si \(n\) es impar, \(a\) y \(b\) pueden ser cualquier número real. La radicación y la potenciación del mismo índice se anulan, y una raíz es una potencia de exponente \(\frac{1}{n}\):'
+    formulas:
+      - '\sqrt[n]{a} = b \iff b^n = a'
+      - '\left(\sqrt[n]{a}\right)^n = a'
+      - '\left(a^{\frac{1}{n}}\right)^n = a^{\frac{n}{n}} = a'
+      - '\sqrt[n]{a} = a^{\frac{1}{n}}'
+
+  - id: leyes-radicales
+    titulo: Leyes de los radicales
+    corto: Leyes de los radicales
+    intro: 'Para radicandos que hagan reales las raíces (no negativos, si el índice es par) y denominadores distintos de cero:'
+    formulas:
+      - tex: '\sqrt[n]{a^n} = \begin{cases} a & \text{si } n \text{ es impar} \\ |a| & \text{si } n \text{ es par} \end{cases}'
+        nombre: Raíz de una potencia del mismo índice
+      - tex: '\sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m = a^{\frac{m}{n}}'
+        nombre: Raíz de una potencia
+      - tex: '\sqrt[n]{ab} = \sqrt[n]{a} \cdot \sqrt[n]{b}'
+        nombre: Raíz de un producto
+      - tex: '\sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}}'
+        nombre: Raíz de un cociente
+      - tex: '\sqrt[n]{\sqrt[m]{a}} = \sqrt[nm]{a}'
+        nombre: Raíz de una raíz
+      - tex: '\sqrt[kn]{a^{km}} = \sqrt[n]{a^m}'
+        nombre: Simplificación del índice
+      - tex: '\sqrt[n]{a} \cdot \sqrt[m]{b} = \sqrt[nm]{a^m b^n}'
+        nombre: Producto con distinto índice
+      - tex: '\frac{\sqrt[n]{a}}{\sqrt[m]{b}} = \sqrt[nm]{\frac{a^m}{b^n}}'
+        nombre: Cociente con distinto índice
+      - tex: '\sqrt[n]{a\sqrt[m]{b}} = \sqrt[nm]{a^m b}'
+        nombre: Introducir un factor en la raíz

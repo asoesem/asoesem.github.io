@@ -1,0 +1,225 @@
+/* Gráficos interactivos de los formularios (transformaciones, recta,
+   triángulo): el lienzo de JSXGraph y, al lado o debajo, un panel con los
+   controles y los valores. Lo carga cada página que los usa con
+   `estilos: [graficos/panel]`. El círculo trigonométrico tiene sus propios
+   estilos (graficos/circulo), con la misma estructura. */
+.grafico {
+  --grafico-1: #d7191f;   // la curva o el objeto principal
+  --grafico-2: #1f5fbf;   // el secundario (catetos, lados…)
+  --grafico-3: #6b7280;   // lo de referencia (la función original…)
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 16px 32px;
+  margin: 8px 0 24px;
+  padding: 16px;
+  font-family: $article-sans-font-family;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  @media (max-width: $mobile) {
+    padding: 12px;
+  }
+}
+
+:root[dark] .grafico {
+  --grafico-1: #ff6b63;
+  --grafico-2: #6aa5ff;
+  --grafico-3: #9aa1aa;
+}
+
+.grafico__lienzo {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.grafico__tablero,
+.grafico__fijo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grafico__tablero {
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+// El dibujo fijo, mientras JSXGraph carga (o si no carga).
+.grafico__fijo {
+  .eje { stroke: var(--text-alt-color); stroke-width: 1; }
+  .rejilla { stroke: var(--border-color); stroke-width: 1; }
+  .principal { fill: none; stroke: var(--grafico-1); stroke-width: 3; }
+  .secundario { fill: none; stroke: var(--grafico-2); stroke-width: 2; }
+  .referencia { fill: none; stroke: var(--grafico-3); stroke-width: 2; stroke-dasharray: 5 4; }
+  .punto { fill: var(--heading-font-color); }
+  .texto { font-size: 14px; fill: var(--heading-font-color); paint-order: stroke; stroke: var(--background-color); stroke-width: 4px; stroke-linejoin: round; }
+}
+
+.grafico.is-listo .grafico__fijo {
+  display: none;
+}
+
+.grafico:not(.is-listo) .grafico__tablero {
+  visibility: hidden;
+}
+
+// Sin JSXGraph: queda el dibujo fijo; los controles, que no harían nada, se ocultan.
+.grafico.is-sin-grafico {
+  .grafico__ayuda,
+  .grafico__controles {
+    display: none;
+  }
+}
+
+.grafico__titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading-font-color);
+}
+
+.grafico__ayuda,
+.grafico__nota {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-alt-color);
+}
+
+.grafico__nota {
+  margin: 10px 0 0;
+}
+
+.grafico__controles {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.grafico__control {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-color);
+  }
+
+  select {
+    font: inherit;
+    font-weight: 400;
+    padding: 4px 8px;
+    color: var(--text-color);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+
+  output {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-alt-color);
+  }
+}
+
+.grafico__control-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+// Coordenadas de los puntos: casillas numéricas en fila.
+.grafico__coordenadas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 14px;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  input {
+    width: 4.2em;
+    padding: 3px 6px;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-color);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+}
+
+// Un punto con sus dos casillas: no se separan al cambiar de línea.
+.grafico__punto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.grafico__punto-nombre {
+  min-width: 1.8em;
+  font-weight: 700;
+}
+
+.grafico__valores {
+  display: grid;
+  margin: 0 0 12px;
+  font-size: 15px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .is-principal dt { color: var(--grafico-1); }
+  .is-secundario dt { color: var(--grafico-2); }
+}
+
+// Dentro de un artículo: que la tipografía del texto no lo altere.
+.post__content .grafico {
+  p,
+  dl {
+    font-family: $article-sans-font-family;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+@media print {
+  .grafico__controles,
+  .grafico__ayuda {
+    display: none;
+  }
+}

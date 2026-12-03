@@ -1,0 +1,68 @@
+# Formulario de desigualdades y valor absoluto
+# (/formulas/desigualdades-y-valor-absoluto/). Tomado del póster «Álgebra y
+# Trigonometría» (página 2). Los campos están documentados en
+# _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: '|a| < b \iff -b < a < b'
+
+secciones:
+  - id: desigualdades
+    titulo: Propiedades de las desigualdades
+    corto: Desigualdades
+    intro: 'Sean \(a\), \(b\) y \(c\) números reales:'
+    formulas:
+      - tex: 'a > b \text{ y } b > c \implies a > c'
+        nombre: Transitiva
+      - tex: 'a > b \implies a + c > b + c'
+        nombre: Sumar o restar lo mismo
+      - tex: 'a > b \text{ y } c > 0 \implies ac > bc'
+        nombre: Multiplicar por un positivo
+      - tex: 'a > b \text{ y } c < 0 \implies ac < bc'
+        nombre: Multiplicar por un negativo invierte el signo
+      - tex: 'a > b \implies -a < -b'
+        nombre: Cambiar de signo invierte la desigualdad
+      - tex: 'a > b > 0 \implies \frac{1}{a} < \frac{1}{b}'
+        nombre: Recíprocos de positivos
+    nota: 'Lo mismo vale al dividir: entre un positivo, la desigualdad se conserva (\(\frac{a}{c} > \frac{b}{c}\)); entre un negativo, se invierte (\(\frac{a}{c} < \frac{b}{c}\)).'
+
+  - id: valor-absoluto
+    titulo: Valor absoluto
+    corto: Valor absoluto
+    intro: 'El valor absoluto de un número es su distancia al cero en la recta numérica. Sean \(a\) y \(b\) números reales:'
+    formulas:
+      - tex: '|a| = \begin{cases} a & \text{si } a \geq 0 \\ -a & \text{si } a < 0 \end{cases}'
+        nombre: Definición
+      - tex: '|a| \geq 0'
+        nombre: Nunca es negativo
+      - tex: '|a| = 0 \iff a = 0'
+        nombre: Solo el cero tiene valor absoluto cero
+      - tex: '-|a| \leq a \leq |a|'
+        nombre: Cota del número
+      - tex: '|-a| = |a|'
+        nombre: Simetría
+      - tex: '|a - b| = |b - a|'
+        nombre: Distancia entre dos números
+      - tex: '|ab| = |a| \cdot |b|'
+        nombre: Producto
+      - tex: '\left|\frac{a}{b}\right| = \frac{|a|}{|b|} \quad (b \neq 0)'
+        nombre: Cociente
+      - tex: '|a^n| = |a|^n'
+        nombre: Potencia
+      - tex: '\sqrt{a^2} = |a|'
+        nombre: Raíz de un cuadrado
+      - tex: '|a + b| \leq |a| + |b|'
+        nombre: Desigualdad triangular
+      - tex: '|a - b| \geq \big||a| - |b|\big|'
+        nombre: Desigualdad triangular inversa
+
+  - id: desigualdades-valor-absoluto
+    titulo: Desigualdades con valor absoluto
+    corto: Con valor absoluto
+    intro: 'Sean \(a\) y \(b\) números reales, con \(b > 0\). Una desigualdad con valor absoluto equivale a una o dos desigualdades sin él:'
+    formulas:
+      - '|a| < b \iff -b < a < b'
+      - '|a| \leq b \iff -b \leq a \leq b'
+      - '|a| > b \iff a < -b \text{ o } a > b'
+      - '|a| \geq b \iff a \leq -b \text{ o } a \geq b'
+    nota: 'Con «menor que» la solución es un solo intervalo, alrededor del cero; con «mayor que», dos intervalos separados.'

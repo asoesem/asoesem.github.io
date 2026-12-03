@@ -1,0 +1,58 @@
+# Formulario de números complejos (/formulas/numeros-complejos/). Tomado del
+# póster «Álgebra y Trigonometría» (página 3), con correcciones. Los campos
+# están documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: 'i^2 = -1'
+
+secciones:
+  - id: unidad-imaginaria
+    titulo: La unidad imaginaria
+    corto: Unidad imaginaria
+    intro: 'La unidad imaginaria \(i\) es el número cuyo cuadrado es \(-1\). Con ella, las raíces cuadradas de números negativos tienen sentido. Sus potencias se repiten cada cuatro:'
+    columnas: 3
+    formulas:
+      - 'i = \sqrt{-1}'
+      - 'i^2 = -1'
+      - '\sqrt{-a} = i\sqrt{a} \quad (a \geq 0)'
+      - 'i^3 = -i'
+      - 'i^4 = 1'
+      - 'i^n = i^{\,n \bmod 4}'
+
+  - id: forma-binomica
+    titulo: Forma binómica
+    corto: Forma binómica
+    intro: 'Todo número complejo se escribe como \(z = a + bi\), con \(a\) y \(b\) reales: \(a\) es su parte real y \(b\) su parte imaginaria. Dos complejos son iguales si lo son sus partes reales y sus partes imaginarias.'
+    formulas:
+      - tex: 'z = a + bi'
+        nombre: Forma binómica
+      - tex: 'a + bi = c + di \iff a = c \text{ y } b = d'
+        nombre: Igualdad
+
+  - id: operaciones
+    titulo: Operaciones
+    corto: Operaciones
+    intro: 'Se opera como con polinomios en \(i\), reemplazando \(i^2\) por \(-1\):'
+    formulas:
+      - tex: '(a+bi) + (c+di) = (a+c) + (b+d)i'
+        nombre: Suma
+      - tex: '(a+bi) - (c+di) = (a-c) + (b-d)i'
+        nombre: Resta
+      - tex: '(a+bi)(c+di) = (ac-bd) + (ad+bc)i'
+        nombre: Producto
+      - tex: '\frac{a+bi}{c+di} = \frac{(ac+bd) + (bc-ad)i}{c^2+d^2}'
+        nombre: Cociente (c + di ≠ 0)
+    nota: 'Para dividir, se multiplican el numerador y el denominador por el conjugado del denominador, \(c - di\): así el denominador queda real, \((c+di)(c-di) = c^2 + d^2\).'
+
+  - id: conjugado-modulo
+    titulo: Conjugado y módulo
+    corto: Conjugado y módulo
+    formulas:
+      - tex: '\overline{a+bi} = a - bi'
+        nombre: Conjugado
+      - tex: '(a+bi)(a-bi) = a^2 + b^2'
+        nombre: Un complejo por su conjugado
+      - tex: '|a+bi| = \sqrt{a^2+b^2}'
+        nombre: Módulo
+      - tex: 'z \cdot \overline{z} = |z|^2'
+        nombre: Módulo y conjugado

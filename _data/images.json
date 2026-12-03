@@ -495,6 +495,150 @@
     "small": "/images/optimized/dot-talks/subitizing-patterns-png-480.webp",
     "large": "/images/optimized/dot-talks/subitizing-patterns-png-800.webp"
   },
+  "/images/formulas/angulo-referencia-ii.png": {
+    "sha1": "fde7e39fb8d408b2c049561e30231b03542a9af7",
+    "width": 394,
+    "height": 384,
+    "srcset": "/images/optimized/formulas/angulo-referencia-ii-png-394.webp 394w",
+    "small": "/images/optimized/formulas/angulo-referencia-ii-png-394.webp",
+    "large": "/images/optimized/formulas/angulo-referencia-ii-png-394.webp"
+  },
+  "/images/formulas/angulo-referencia-iii.png": {
+    "sha1": "4b00221a62fbfe97afda351493b59e225fb0d7db",
+    "width": 394,
+    "height": 384,
+    "srcset": "/images/optimized/formulas/angulo-referencia-iii-png-394.webp 394w",
+    "small": "/images/optimized/formulas/angulo-referencia-iii-png-394.webp",
+    "large": "/images/optimized/formulas/angulo-referencia-iii-png-394.webp"
+  },
+  "/images/formulas/angulo-referencia-iv.png": {
+    "sha1": "e42794b5f990b38b1add5431c7e91728700d9ac9",
+    "width": 394,
+    "height": 384,
+    "srcset": "/images/optimized/formulas/angulo-referencia-iv-png-394.webp 394w",
+    "small": "/images/optimized/formulas/angulo-referencia-iv-png-394.webp",
+    "large": "/images/optimized/formulas/angulo-referencia-iv-png-394.webp"
+  },
+  "/images/formulas/angulos-elevacion-depresion.png": {
+    "sha1": "64aba2816006ef2c6cf3e5cbfdc5d37415b11682",
+    "width": 799,
+    "height": 745,
+    "srcset": "/images/optimized/formulas/angulos-elevacion-depresion-png-480.webp 480w, /images/optimized/formulas/angulos-elevacion-depresion-png-720.webp 720w, /images/optimized/formulas/angulos-elevacion-depresion-png-799.webp 799w",
+    "small": "/images/optimized/formulas/angulos-elevacion-depresion-png-480.webp",
+    "large": "/images/optimized/formulas/angulos-elevacion-depresion-png-799.webp"
+  },
+  "/images/formulas/caso-ambiguo-ejemplo.png": {
+    "sha1": "1ab1ca2a21afa354df87d13e56fbdf64ffe7d006",
+    "width": 733,
+    "height": 698,
+    "srcset": "/images/optimized/formulas/caso-ambiguo-ejemplo-png-480.webp 480w, /images/optimized/formulas/caso-ambiguo-ejemplo-png-720.webp 720w, /images/optimized/formulas/caso-ambiguo-ejemplo-png-733.webp 733w",
+    "small": "/images/optimized/formulas/caso-ambiguo-ejemplo-png-480.webp",
+    "large": "/images/optimized/formulas/caso-ambiguo-ejemplo-png-733.webp"
+  },
+  "/images/formulas/caso-ambiguo.png": {
+    "sha1": "526589160bff480edd09623a8e390258b2bb53dd",
+    "width": 733,
+    "height": 580,
+    "srcset": "/images/optimized/formulas/caso-ambiguo-png-480.webp 480w, /images/optimized/formulas/caso-ambiguo-png-720.webp 720w, /images/optimized/formulas/caso-ambiguo-png-733.webp 733w",
+    "small": "/images/optimized/formulas/caso-ambiguo-png-480.webp",
+    "large": "/images/optimized/formulas/caso-ambiguo-png-733.webp"
+  },
+  "/images/formulas/circulo-grados.png": {
+    "sha1": "8a85957133402ebf0ca80973f88527f6bc45ec06",
+    "width": 693,
+    "height": 554,
+    "srcset": "/images/optimized/formulas/circulo-grados-png-480.webp 480w, /images/optimized/formulas/circulo-grados-png-693.webp 693w",
+    "small": "/images/optimized/formulas/circulo-grados-png-480.webp",
+    "large": "/images/optimized/formulas/circulo-grados-png-693.webp"
+  },
+  "/images/formulas/circulo-radianes.png": {
+    "sha1": "00f3113b8c3aae7fb793accc80b700a214dd30a8",
+    "width": 612,
+    "height": 627,
+    "srcset": "/images/optimized/formulas/circulo-radianes-png-480.webp 480w, /images/optimized/formulas/circulo-radianes-png-612.webp 612w",
+    "small": "/images/optimized/formulas/circulo-radianes-png-480.webp",
+    "large": "/images/optimized/formulas/circulo-radianes-png-612.webp"
+  },
+  "/images/formulas/ley-de-senos.png": {
+    "sha1": "ec77d1a20c697d5a273a570d2fb6f9f55636c104",
+    "width": 571,
+    "height": 554,
+    "srcset": "/images/optimized/formulas/ley-de-senos-png-480.webp 480w, /images/optimized/formulas/ley-de-senos-png-571.webp 571w",
+    "small": "/images/optimized/formulas/ley-de-senos-png-480.webp",
+    "large": "/images/optimized/formulas/ley-de-senos-png-571.webp"
+  },
+  "/images/formulas/lineas-trigonometricas.png": {
+    "sha1": "d577e15eed7b9bd27565a63deb7058660923aead",
+    "width": 917,
+    "height": 677,
+    "srcset": "/images/optimized/formulas/lineas-trigonometricas-png-480.webp 480w, /images/optimized/formulas/lineas-trigonometricas-png-720.webp 720w, /images/optimized/formulas/lineas-trigonometricas-png-917.webp 917w",
+    "small": "/images/optimized/formulas/lineas-trigonometricas-png-480.webp",
+    "large": "/images/optimized/formulas/lineas-trigonometricas-png-917.webp"
+  },
+  "/images/formulas/portada-algebra.png": {
+    "sha1": "ec90f5147e7e8e20ebe3596715d127f0ad0ede0b",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-algebra-png-480.webp 480w, /images/optimized/formulas/portada-algebra-png-720.webp 720w, /images/optimized/formulas/portada-algebra-png-960.webp 960w, /images/optimized/formulas/portada-algebra-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-algebra-png-480.webp",
+    "large": "/images/optimized/formulas/portada-algebra-png-1200.webp"
+  },
+  "/images/formulas/portada-desigualdades-y-valor-absoluto.png": {
+    "sha1": "f2fe98235af00719675ff2a7bbebed75ff0f6462",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-480.webp 480w, /images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-720.webp 720w, /images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-960.webp 960w, /images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-480.webp",
+    "large": "/images/optimized/formulas/portada-desigualdades-y-valor-absoluto-png-1200.webp"
+  },
+  "/images/formulas/portada-exponentes-y-radicales.png": {
+    "sha1": "1eb11f6261b1b44ec80942279d5c7d0922a3b369",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-exponentes-y-radicales-png-480.webp 480w, /images/optimized/formulas/portada-exponentes-y-radicales-png-720.webp 720w, /images/optimized/formulas/portada-exponentes-y-radicales-png-960.webp 960w, /images/optimized/formulas/portada-exponentes-y-radicales-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-exponentes-y-radicales-png-480.webp",
+    "large": "/images/optimized/formulas/portada-exponentes-y-radicales-png-1200.webp"
+  },
+  "/images/formulas/portada-funciones.png": {
+    "sha1": "6fe08c7bdf3eb79600b1c546cfd182944ea6d05c",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-funciones-png-480.webp 480w, /images/optimized/formulas/portada-funciones-png-720.webp 720w, /images/optimized/formulas/portada-funciones-png-960.webp 960w, /images/optimized/formulas/portada-funciones-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-funciones-png-480.webp",
+    "large": "/images/optimized/formulas/portada-funciones-png-1200.webp"
+  },
+  "/images/formulas/portada-geometria-analitica.png": {
+    "sha1": "49fe58b95fee1e88711afeded7e1ad0429693a9d",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-geometria-analitica-png-480.webp 480w, /images/optimized/formulas/portada-geometria-analitica-png-720.webp 720w, /images/optimized/formulas/portada-geometria-analitica-png-960.webp 960w, /images/optimized/formulas/portada-geometria-analitica-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-geometria-analitica-png-480.webp",
+    "large": "/images/optimized/formulas/portada-geometria-analitica-png-1200.webp"
+  },
+  "/images/formulas/portada-logaritmos.png": {
+    "sha1": "216f0d0275ec29500827b4e23804a273bb5b832a",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-logaritmos-png-480.webp 480w, /images/optimized/formulas/portada-logaritmos-png-720.webp 720w, /images/optimized/formulas/portada-logaritmos-png-960.webp 960w, /images/optimized/formulas/portada-logaritmos-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-logaritmos-png-480.webp",
+    "large": "/images/optimized/formulas/portada-logaritmos-png-1200.webp"
+  },
+  "/images/formulas/portada-numeros-complejos.png": {
+    "sha1": "698922e4241fa16d850ea998b9446da7e0cbdc7d",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-numeros-complejos-png-480.webp 480w, /images/optimized/formulas/portada-numeros-complejos-png-720.webp 720w, /images/optimized/formulas/portada-numeros-complejos-png-960.webp 960w, /images/optimized/formulas/portada-numeros-complejos-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-numeros-complejos-png-480.webp",
+    "large": "/images/optimized/formulas/portada-numeros-complejos-png-1200.webp"
+  },
+  "/images/formulas/portada-trigonometria.png": {
+    "sha1": "e22ec866d0113ea871a1a44c83658c4870430f51",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-trigonometria-png-480.webp 480w, /images/optimized/formulas/portada-trigonometria-png-720.webp 720w, /images/optimized/formulas/portada-trigonometria-png-960.webp 960w, /images/optimized/formulas/portada-trigonometria-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-trigonometria-png-480.webp",
+    "large": "/images/optimized/formulas/portada-trigonometria-png-1200.webp"
+  },
   "/images/insignias/mt-1.png": {
     "sha1": "a95dc45fefa62dad16215a36cde095d5f27fe41b",
     "width": 400,

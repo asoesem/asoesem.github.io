@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Trigonometría: radianes, ángulos y triángulos"
+seo_title: "Fórmulas de trigonometría: radianes, ley de senos y ley de cosenos"
+description: "La conversión entre grados y radianes, las líneas trigonométricas, los ángulos de referencia, la ley de senos, la ley de cosenos y el caso ambiguo, con figuras, un triángulo interactivo y su código de LaTeX para copiar."
+seo_description: "Formulario de trigonometría: grados y radianes, ángulos de referencia, ley de senos, ley de cosenos y el caso ambiguo, con figuras y ejemplos."
+keywords: [ley de senos, ley de cosenos, radianes a grados, ángulo de referencia, caso ambiguo, ángulo de elevación, líneas trigonométricas, resolución de triángulos]
+permalink: /formulas/trigonometria/
+formulario: trigonometria
+orden: 8
+padre: formulas
+image: '/images/formulas/portada-trigonometria.png'
+author: edalorzo
+last_modified_at: 2026-12-03T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario, graficos/panel]
+---
+{%- comment -%}
+  Formulario «Trigonometría: radianes, ángulos y triángulos», del póster «Álgebra y Trigonometría». Las fórmulas
+  están en _data/formulas/trigonometria.yml; la plantilla es _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha. Con «Probar» la abres en TeXtico, tu ayudante de LaTeX, para modificarla o copiarla en otro formato (para Moodle, Word, Overleaf o una imagen).
+  </p>
+
+  {% include formulario.html %}
+</div>
