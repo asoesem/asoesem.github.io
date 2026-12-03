@@ -45,6 +45,16 @@ permalink: /mapa-del-sitio/
     {% endfor %}
 
     <section class="site-map__group">
+      <h2 class="site-map__heading"><a href="{{ '/formulas/' | relative_url }}">Fórmulas</a></h2>
+      <ul>
+        {% assign formularios = site.pages | where_exp: "p", "p.formulario" | sort: "orden" %}
+        {% for f in formularios %}
+        <li><a href="{{ f.url | relative_url }}">{{ f.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="site-map__group">
       <h2 class="site-map__heading"><a href="{{ '/recursos/' | relative_url }}">Recursos</a></h2>
       <ul>
         {% for r in site.data.recursos %}
@@ -70,7 +80,7 @@ permalink: /mapa-del-sitio/
     </section>
 
     {% for item in site.data.settings.menu_settings.menu_items %}
-    {%- if item.submenu and item.title != "Comisiones" and item.title != "Consultas" -%}
+    {%- if item.submenu and item.title != "Consultas" -%}
     <section class="site-map__group">
       <h2 class="site-map__heading">{{ item.title }}</h2>
       <ul>

@@ -1,7 +1,8 @@
 {%- comment -%}
   Encabezado de una página de listado (tema, blog, destacados, videos...).
   Parámetros: title, description (opcional), count (opcional)
-  Con `padre: latex`, muestra arriba del título el enlace «LaTeX» a /latex/.
+  Con `padre: latex` (o `padre: formulas`), muestra arriba del título el
+  enlace «LaTeX» a /latex/ (o «Fórmulas» a /formulas/).
   Si la página define `author` (el username de _authors/), muestra la firma
   como en los artículos, con la fecha de last_modified_at si la hay.
 {%- endcomment -%}
@@ -10,6 +11,8 @@
 <header class="listing-header">
   {%- if page.padre == 'latex' %}
   <p class="listing-header__padre"><a href="{{ '/latex/' | relative_url }}">LaTeX</a></p>
+  {%- elsif page.padre == 'formulas' %}
+  <p class="listing-header__padre"><a href="{{ '/formulas/' | relative_url }}">Fórmulas</a></p>
   {%- endif %}
   <h1 class="listing-header__title">{{ include.title }}</h1>
   {% if include.description %}<p class="listing-header__description">{{ include.description }}</p>{% endif %}

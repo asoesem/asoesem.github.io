@@ -6,7 +6,6 @@ date: 2024-07-10T00:00:00-06:00
 author: axell
 image: '/images/112.png'
 tags: [Pedagogía,Matemática,Teoria de los números]
-#commissions: [cocodi,cofoma]
 featured: true
 comments: true
 share: true

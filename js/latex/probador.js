@@ -1,9 +1,9 @@
 /*
- * Probador de LaTeX (window.LatexProbador): un panel acoplado, siempre a
+ * TeXtico, tu ayudante de LaTeX (window.LatexProbador; nació como el probador): un panel acoplado, siempre a
  * mano, para escribir una fórmula, verla dibujada (o saber qué error tiene),
  * guardarla en un historial y copiarla en el formato que haga falta.
  *
- * - Se abre y se cierra con el botón fijo «Probador LaTeX» o con Alt + P
+ * - Se abre y se cierra con el botón fijo «TeXtico» o con Alt + P
  *   (⌥ + P en Mac, salvo dentro de un campo de texto, donde escribe «π»);
  *   Esc lo cierra. No bloquea la página (en el teléfono ocupa la pantalla
  *   y se ajusta al espacio que deja el teclado). Los elementos [data-latex-atajo]
@@ -22,10 +22,9 @@
  *   código; un clic la carga en el editor.
  * - Guardar, Guardar como y Borrar van debajo del código (actúan sobre él);
  *   Copiar como y Descargar, debajo del dibujo (actúan sobre el resultado).
- * - Copiar como (js/latex/formatos.js): un botón que copia en el formato
- *   elegido y un menú para elegir otro (\(…\), $…$, \[…\], $$…$$, MathML,
- *   SVG o imagen PNG), que copia al elegirlo y queda como predeterminado.
- *   Descargar baja la imagen PNG.
+ * - Copiar como: el componente de js/latex/copiar-como.js (un botón que copia
+ *   en el formato elegido y un menú para elegir otro). Descargar baja la
+ *   imagen PNG.
  * - Recuerda el texto, la expresión del historial, el formato y si estaba
  *   abierto.
  * - Dibuja con MathJax (el motor de los foros de Moodle), traduce los
@@ -70,12 +69,6 @@
   function botonTexto(clase, nombre, etiqueta, titulo) {
     return '<button type="button" class="cmd-accion ' + clase + '"' + (titulo ? ' title="' + titulo + '"' : '') + '>' + icono(nombre) + '<span class="etiqueta">' + etiqueta + '</span></button>';
   }
-  // «En línea \(…\)» → «En línea <code>\(…\)</code>».
-  function nombreHTML(f) {
-    var i = f.nombre.indexOf(f.corto);
-    return i > 0 ? escapar(f.nombre.slice(0, i)) + "<code>" + escapar(f.corto) + "</code>" : escapar(f.nombre);
-  }
-
   function escapar(t) {
     return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -87,40 +80,32 @@
   boton.className = "probador-boton";
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "probador-latex");
-  boton.innerHTML = icono("probar", 18) + '<span>Probador LaTeX</span><kbd>' + ATAJO + '</kbd>';
-  boton.title = "Abre el probador de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
+  boton.innerHTML = icono("probar", 18) + '<span>TeXtico</span><kbd>' + ATAJO + '</kbd>';
+  boton.title = "Abre TeXtico, tu ayudante de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
+  boton.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
   boton.addEventListener("click", function () { alternar("boton"); });
 
   /* ---------- El panel (se construye la primera vez) ---------- */
 
   var panel = null, texto, vista, avisos, estado, deshacerBtn;
   var editor, lista, listaBuscar, listaItems, listaEstado;
-  var copiarBtn, elegirBtn, menu, descargarBtn, guardarBtn, guardarComoBtn;
-  var CLAVE_FORMATO = "asoesem.latex.probador.formato";
-  var formato = leer(CLAVE_FORMATO, "linea");
-  if (!F.LISTA.some(function (f) { return f.id === formato; })) formato = "linea";
+  var copiar, descargarBtn, guardarBtn, guardarComoBtn;
   var actualId = null;     // la expresión del historial que se está editando
   var previo = null;       // lo que «Deshacer» recupera
   var compila = false;     // la última fórmula se dibujó sin errores
-  var vacioHTML = '<p class="probador__vacio">Escribe una fórmula o pulsa «Probar» en cualquier comando o ejemplo.</p>';
+  var vacioHTML = '<p class="probador__vacio">Escribe LaTeX arriba o pulsa «Probar» en cualquier comando, ejemplo o fórmula del sitio.</p>';
 
   function construir() {
     panel = document.createElement("section");
     panel.className = "probador";
     panel.id = "probador-latex";
-    panel.setAttribute("aria-label", "Probador de LaTeX");
+    panel.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
     panel.hidden = true;
-    var opciones = F.LISTA.map(function (f) {
-      return '<li role="none"' + (f.id === "png" ? ' class="probador__menu-separado"' : '') + '>' +
-        '<button type="button" role="menuitemradio" aria-checked="false" data-formato="' + f.id + '" tabindex="-1">' +
-          icono("hecho") + '<span><strong>' + nombreHTML(f) + '</strong><small>' + escapar(f.nota) + '</small></span>' +
-        '</button></li>';
-    }).join("");
     panel.innerHTML =
       '<header class="probador__cabecera">' +
-        '<h2 class="probador__titulo">Probador de LaTeX</h2>' +
+        '<h2 class="probador__titulo">TeXtico <span class="probador__subtitulo">tu ayudante de LaTeX</span></h2>' +
         '<span class="probador__atajo" aria-hidden="true">' + ATAJO + '</span>' +
-        botonIcono("probador__cerrar", "cerrar", "Cerrar el probador (Esc). Lo que escribiste se conserva.") +
+        botonIcono("probador__cerrar", "cerrar", "Cerrar TeXtico (Esc). Lo que escribiste se conserva.") +
       '</header>' +
       '<div class="probador__cuerpo">' +
         '<nav class="probador__historial" aria-label="Historial de expresiones">' +
@@ -146,11 +131,7 @@
         // mathjax_ignore: que el MathJax de la página no tome \(…\) o $$…$$
         // de los nombres de los formatos por fórmulas.
         '<div class="probador__salida mathjax_ignore tex2jax_ignore">' +
-          '<div class="probador__copiar-como">' +
-            '<button type="button" class="cmd-accion cmd-accion--principal probador__copiar">' + icono("copiar") + '<span class="etiqueta"></span></button>' +
-            '<button type="button" class="cmd-accion cmd-accion--principal probador__elegir" aria-haspopup="menu" aria-expanded="false" aria-controls="probador-menu" aria-label="Elegir cómo copiar" title="Elegir cómo copiar">' + icono("desplegar") + '</button>' +
-            '<ul class="probador__menu" id="probador-menu" role="menu" aria-label="Copiar como" hidden>' + opciones + '</ul>' +
-          '</div>' +
+          '<span class="probador__copiar-sitio"></span>' +
           botonTexto("probador__descargar", "descargar", "Descargar", "Descargar la fórmula como imagen PNG") +
         '</div>' +
         '</div>' +
@@ -181,11 +162,16 @@
     listaEstado = panel.querySelector(".probador__lista-estado");
     guardarBtn = panel.querySelector(".probador__guardar");
     guardarComoBtn = panel.querySelector(".probador__guardar-como");
-    copiarBtn = panel.querySelector(".probador__copiar");
-    elegirBtn = panel.querySelector(".probador__elegir");
-    menu = panel.querySelector(".probador__menu");
     descargarBtn = panel.querySelector(".probador__descargar");
-    marcarFormato();
+    // «Copiar como» (js/latex/copiar-como.js), el mismo de todo el sitio.
+    copiar = window.LatexCopiarComo.crear({
+      principal: true,
+      tex: function () { return actual(); },
+      vista: function () { return vista; },
+      evento: function () { return { comando: "probador", origen: "probador" }; },
+      alError: function (m) { aviso(m, "error"); }
+    });
+    panel.querySelector(".probador__copiar-sitio").replaceWith(copiar.elemento);
 
     texto.value = leer(CLAVE_TEXTO, "").slice(0, LIMITE);
     actualId = leer(CLAVE_ACTUAL, null);
@@ -238,42 +224,7 @@
       var b = e.target.closest("[data-ir]");
       if (b && !b.disabled) ir(b.dataset.ir);
     });
-    copiarBtn.addEventListener("click", function () { copiarFormato(formato, copiarBtn); });
     descargarBtn.addEventListener("click", descargar);
-    elegirBtn.addEventListener("click", function () { menu.hidden ? abrirMenu(0) : cerrarMenu(); });
-    elegirBtn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); abrirMenu(e.key === "ArrowUp" ? -1 : 0); }
-    });
-    menu.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-formato]");
-      if (!b) return;
-      formato = b.dataset.formato;
-      guardarLocal(CLAVE_FORMATO, formato);
-      marcarFormato();
-      cerrarMenu(true);
-      copiarFormato(formato, copiarBtn);
-    });
-    menu.addEventListener("keydown", function (e) {
-      var items = opcionesMenu(), i = items.indexOf(document.activeElement);
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
-      } else if (e.key === "Home" || e.key === "End") {
-        e.preventDefault();
-        items[e.key === "Home" ? 0 : items.length - 1].focus();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();   // cierra el menú, no el probador
-        cerrarMenu(true);
-      } else if (e.key === "Tab") {
-        cerrarMenu();
-      }
-    });
-    document.addEventListener("click", function (e) {
-      if (!menu.hidden && !e.target.closest(".probador__copiar-como")) cerrarMenu();
-    });
-    panel.querySelector(".probador__cuerpo").addEventListener("scroll", function () { cerrarMenu(); });
-    window.addEventListener("resize", function () { cerrarMenu(); });
     panel.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); cerrar(); }
     });
@@ -442,14 +393,13 @@
   function alDibujar() {
     if (!panel) return;
     var ok = !!actual() && compila;
-    copiarBtn.disabled = elegirBtn.disabled = descargarBtn.disabled = !ok;
+    descargarBtn.disabled = !ok;
     guardarBtn.disabled = guardarComoBtn.disabled = !ok;
     guardarBtn.title = ok ? "Guardar el código en el historial (" + TECLA + "S)"
       : actual() ? "Corrige la fórmula para guardarla" : "Escribe una fórmula para guardarla";
     guardarComoBtn.title = ok ? "Guardar el código como una expresión nueva (" + TECLA + (esMac ? "⇧S" : "Mayús+S") + ")" : guardarBtn.title;
-    if (!ok) cerrarMenu();
     var t = ok ? "" : actual() ? "Corrige la fórmula para copiarla" : "Escribe una fórmula para copiarla";
-    copiarBtn.title = t || "Copiar como " + nombreFormato().nombre;
+    copiar.habilitar(ok, t);
     descargarBtn.title = t || "Descargar la fórmula como imagen PNG";
   }
 
@@ -457,7 +407,7 @@
 
   function abrirLista() {
     if (!H.lista().length) return;
-    cerrarMenu();
+    window.LatexCopiarComo.cerrarMenu();
     editor.hidden = true;
     lista.hidden = false;
     panel.classList.add("is-lista");
@@ -563,53 +513,7 @@
     else listaBuscar.focus();
   }
 
-  /* ---------- Copiar como (botón con menú) y Descargar ---------- */
-
-  function nombreFormato() {
-    return F.LISTA.filter(function (f) { return f.id === formato; })[0];
-  }
-
-  // El botón dice el formato elegido; el menú lo marca.
-  function marcarFormato() {
-    copiarBtn._estado = null;
-    var f = nombreFormato();
-    copiarBtn.querySelector(".etiqueta").innerHTML = "Copiar " + (f.corto === "imagen" ? "imagen" : "<code>" + escapar(f.corto) + "</code>");
-    Array.prototype.forEach.call(menu.querySelectorAll("[data-formato]"), function (b) {
-      b.setAttribute("aria-checked", b.dataset.formato === formato ? "true" : "false");
-    });
-  }
-
-  function opcionesMenu() {
-    return Array.prototype.slice.call(menu.querySelectorAll("[data-formato]"));
-  }
-
-  function abrirMenu(foco) {
-    if (elegirBtn.disabled) return;
-    menu.hidden = false;
-    elegirBtn.setAttribute("aria-expanded", "true");
-    var items = opcionesMenu();
-    var i = foco === -1 ? items.length - 1 : Math.max(0, items.findIndex(function (b) { return b.dataset.formato === formato; }));
-    ubicarMenu();
-    items[i].focus({ preventScroll: true });
-  }
-
-  // El menú flota sobre todo (position: fixed), pegado al botón: abajo si
-  // cabe y si no arriba, para que siempre se vea entero.
-  function ubicarMenu() {
-    var r = copiarBtn.getBoundingClientRect();
-    var alto = menu.offsetHeight, ancho = menu.offsetWidth, margen = 8;
-    var abajo = window.innerHeight - r.bottom - margen;
-    var top = abajo >= alto + 6 || abajo > r.top ? r.bottom + 6 : r.top - alto - 6;
-    menu.style.top = Math.max(margen, top) + "px";
-    menu.style.left = Math.max(margen, Math.min(r.left, window.innerWidth - ancho - margen)) + "px";
-  }
-
-  function cerrarMenu(enfocar) {
-    if (!menu || menu.hidden) return;
-    menu.hidden = true;
-    elegirBtn.setAttribute("aria-expanded", "false");
-    if (enfocar) elegirBtn.focus();
-  }
+  /* ---------- Descargar (Copiar como está en js/latex/copiar-como.js) ---------- */
 
   function descargar() {
     var tex = actual();
@@ -622,29 +526,6 @@
     }, function () {
       descargarBtn.classList.remove("is-trabajando");
       aviso("No se pudo generar la imagen. Inténtalo de nuevo.", "error");
-    });
-  }
-
-  function copiarFormato(id, b) {
-    var tex = actual();
-    if (!tex || !compila) return;
-    var listo;
-    if (id === "png") {
-      listo = F.copiarPNG(tex).then(function (r) { return r === "copiado" ? "Imagen copiada" : "Descargada"; });
-    } else if (id === "svg") {
-      listo = F.svg(tex).then(N.copiar).then(function () { return "Copiado"; });
-    } else {
-      listo = N.copiar(F.texto(id, tex, vista)).then(function () { return "Copiado"; });
-    }
-    b.classList.add("is-trabajando");
-    listo.then(function (msj) {
-      b.classList.remove("is-trabajando");
-      N.marcarCopiado(b, msj);
-      N.evento("latex_copiar", { comando: "probador", formato: id, origen: "probador" });
-    }, function () {
-      b.classList.remove("is-trabajando");
-      N.anunciar("No se pudo copiar.");
-      aviso("No se pudo " + (id === "png" ? "generar la imagen" : "copiar") + ". Inténtalo de nuevo.", "error");
     });
   }
 

@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/68.png'
 tags: [cursos]
 keywords: [cálculo diferencial, 03427, curso UNED, evaluación, consejos, derivadas, pósters]
-commissions: [cofoma]
 toc: true
 ---
 

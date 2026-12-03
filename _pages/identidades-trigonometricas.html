@@ -1,0 +1,43 @@
+---
+layout: default
+title: Identidades trigonométricas
+seo_title: "Identidades trigonométricas: formulario completo"
+description: "Todas las identidades trigonométricas en una página: recíprocas, pitagóricas, de ángulo doble, ángulo medio, suma y resta, y más, con su código de LaTeX para copiar."
+seo_description: "Formulario de identidades trigonométricas: recíprocas, pitagóricas, ángulo doble, ángulo medio, suma y resta, producto a suma y reducción, listas para copiar."
+keywords: [identidades trigonométricas, formulario de trigonometría, identidades pitagóricas, ángulo doble, ángulo medio, fórmulas de reducción, seno y coseno, precálculo]
+permalink: /formulas/identidades-trigonometricas/
+formulario: identidades-trigonometricas
+orden: 1
+padre: formulas
+image: '/images/62.png'
+author: edalorzo
+last_modified_at: 2026-12-02T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario, graficos/circulo]
+---
+{%- comment -%}
+  Formulario de identidades trigonométricas, del póster «Álgebra y
+  Trigonometría». Las fórmulas están en
+  _data/formulas/identidades-trigonometricas.yml; la plantilla es
+  _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha. Con «Probar» la abres en TeXtico, tu ayudante de LaTeX, para modificarla o copiarla en otro formato (para Moodle, Word, Overleaf o una imagen).
+  </p>
+
+  {% include formulario.html %}
+
+  <aside class="formulario__ver" aria-labelledby="demostraciones-titulo">
+    <p class="formulario__ver-kicker">¿Por qué son ciertas?</p>
+    <h2 id="demostraciones-titulo">Demostraciones de identidades trigonométricas</h2>
+    <p>De dónde sale cada una de estas identidades, deducida paso a paso a partir del círculo unitario: las pitagóricas, las de ángulo doble, reducción de potencia y ángulo medio en la primera parte, y el seno y el coseno de una suma o una diferencia en la segunda.</p>
+    <ul>
+      <li><a href="{{ '/articulos/demostraciones-identidades-trigonometricas-parte-1' | relative_url }}">Demostraciones de identidades trigonométricas (parte 1)</a></li>
+      <li><a href="{{ '/articulos/demostraciones-identidades-trigonometricas-parte-2' | relative_url }}">Demostraciones de identidades trigonométricas (parte 2)</a></li>
+    </ul>
+  </aside>
+</div>

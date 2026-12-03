@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/49.jpg'
 tags: [cursos, lógica]
 keywords: [lógica, teoría de conjuntos, 03423, curso UNED, evaluación, consejos, solucionarios, libros recomendados]
-commissions: [cofoma]
 toc: true
 archive: true
 ---

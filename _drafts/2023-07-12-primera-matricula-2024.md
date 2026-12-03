@@ -6,7 +6,6 @@ date: 2023-12-07T10:00:00-06:00
 #author: axell
 image: '/images/108.jpg'
 tags: [noticias,matrícula]
-#commissions: [cofoma]
 #featured: false
 #comments: false
 #share: false

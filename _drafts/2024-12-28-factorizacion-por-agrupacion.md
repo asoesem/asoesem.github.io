@@ -6,7 +6,6 @@ date: 2024-12-28T00:00:00-06:00
 author: axell
 image: '/images/112.png'
 tags: [Precálculo,Matemática]
-#commissions: [cocodi,cofoma]
 featured: true
 comments: true
 share: true

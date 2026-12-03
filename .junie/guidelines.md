@@ -63,7 +63,6 @@ Troubleshooting:
   author: autor_id
   image: '/images/imagen.png'
   tags: [tag1, tag2]
-  commissions: [cofoma, cocodi]
   featured: true/false
   toc: true/false
   ---

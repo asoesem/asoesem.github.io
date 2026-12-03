@@ -1,0 +1,79 @@
+{%- comment -%}
+  Círculo trigonométrico interactivo: componente reutilizable, en cualquier
+  página o artículo.
+
+    {% include graficos/circulo-trigonometrico.html %}
+    {% include graficos/circulo-trigonometrico.html id="circulo-2" tangente=false simbolo="ϑ" seno="sin" %}
+
+  Parámetros (todos opcionales):
+    id        prefijo de los id de la página (por omisión, "circulo"); distinto
+              si hay más de un círculo en la página
+    titulo    el título del panel (por omisión, "Círculo trigonométrico")
+    tangente  false: sin la tangente (por omisión se dibujan O, Q, R, T y el
+              segmento RT = tan θ, que llega con una flecha al borde si T se sale)
+    simbolo   el nombre del ángulo (por omisión, θ)
+    seno      cómo se escribe el seno (por omisión, sen)
+
+  La página carga sus estilos con `estilos: [graficos/circulo]`. Este include
+  carga js/graficos.js, que trae JSXGraph y js/graficos/circulo-trigonometrico.js
+  cuando el gráfico está por verse; mientras tanto, y si no hay JavaScript, se
+  ve el dibujo fijo de abajo (en el ángulo inicial, 40°, el mismo de los valores del panel). El ángulo se cambia
+  arrastrando P o con el deslizador (teclado y lectores de pantalla); «−θ»
+  muestra el ángulo opuesto (paridad).
+{%- endcomment -%}
+{%- assign _id = include.id | default: "circulo" -%}
+{%- assign _t = include.simbolo | default: "θ" -%}
+{%- assign _sen = include.seno | default: "sen" -%}
+<figure class="grafico-circulo mathjax_ignore tex2jax_ignore" data-grafico="circulo-trigonometrico" data-tangente="{% if include.tangente == false %}false{% else %}true{% endif %}" data-simbolo="{{ _t }}" data-seno="{{ _sen }}" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico-circulo__lienzo">
+    <div class="grafico-circulo__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico-circulo__fijo" viewBox="-150 -140 300 280" role="img" aria-label="Círculo unitario con un ángulo {{ _t }} de 40 grados: el punto P tiene coordenadas (cos {{ _t }}, {{ _sen }} {{ _t }}); el coseno es el segmento horizontal y el seno el vertical.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="130" x2="0" y2="-130"/>
+      <circle class="circulo" cx="0" cy="0" r="100"/>
+      {%- unless include.tangente == false %}
+      <line class="guia" x1="76.6" y1="-64.28" x2="100" y2="-83.91"/>
+      <line class="tangente" x1="100" y1="0" x2="100" y2="-83.91"/>
+      <text class="texto suave" x="106" y="-50">tan {{ _t }}</text>
+      <text class="texto" x="104" y="-88">T</text>
+      <text class="texto" x="104" y="16">R</text>
+      <text class="texto" x="72" y="16">Q</text>
+      <text class="texto" x="-14" y="16">O</text>
+      {%- endunless %}
+      <path class="arco" d="M 22 0 A 22 22 0 0 0 16.85 -14.14"/>
+      <line class="radio" x1="0" y1="0" x2="76.6" y2="-64.28"/>
+      <line class="coseno" x1="0" y1="0" x2="76.6" y2="0"/>
+      <line class="seno" x1="76.6" y1="0" x2="76.6" y2="-64.28"/>
+      <circle class="punto" cx="76.6" cy="-64.28" r="5"/>
+      <text class="texto" x="30" y="-6">{{ _t }}</text>
+      <text class="texto coseno-t" x="38" y="{% if include.tangente == false %}16{% else %}32{% endif %}" text-anchor="middle">cos {{ _t }}</text>
+      <text class="texto seno-t" x="82" y="-28">{{ _sen }} {{ _t }}</text>
+      <text class="texto" x="70" y="-72">P</text>
+    </svg>
+  </div>
+
+  <div class="grafico-circulo__panel">
+    <p class="grafico-circulo__titulo" id="{{ _id }}-titulo">{{ include.titulo | default: "Círculo trigonométrico" }}</p>
+    <p class="grafico-circulo__ayuda">Arrastra el punto <i>P</i> o mueve el deslizador.</p>
+
+    <label class="grafico-circulo__control" for="{{ _id }}-angulo">
+      <span>Ángulo <i>{{ _t }}</i></span>
+      <input type="range" id="{{ _id }}-angulo" min="0" max="360" step="1" value="40" disabled>
+    </label>
+
+    <dl class="grafico-circulo__valores">
+      <div><dt><i>{{ _t }}</i></dt><dd data-valor="angulo">40° ≈ 0.698 rad</dd></div>
+      <div><dt>Cuadrante</dt><dd data-valor="cuadrante">I</dd></div>
+      <div class="seno"><dt>{{ _sen }} <i>{{ _t }}</i></dt><dd><span data-valor="sen">0.643</span><span class="signo" data-signo="sen">+</span></dd></div>
+      <div class="coseno"><dt>cos <i>{{ _t }}</i></dt><dd><span data-valor="cos">0.766</span><span class="signo" data-signo="cos">+</span></dd></div>
+      <div><dt>tan <i>{{ _t }}</i></dt><dd><span data-valor="tan">0.839</span><span class="signo" data-signo="tan">+</span></dd></div>
+      <div class="grafico-circulo__pitagoras"><dt>{{ _sen }}² <i>{{ _t }}</i> + cos² <i>{{ _t }}</i></dt><dd data-valor="pitagoras">0.413 + 0.587 = 1</dd></div>
+    </dl>
+
+    <button type="button" class="grafico-circulo__boton grafico-circulo__opuesto" aria-pressed="false" disabled>Mostrar −<i>{{ _t }}</i></button>
+    <p class="grafico-circulo__nota" data-valor="opuesto" hidden></p>
+
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

@@ -121,7 +121,6 @@ This is the official website for ASOESEM (Asociación de Estudiantes de la carre
 **`_data/settings.yml`**: Site-specific settings (142 lines)
 - Navigation menu structure
 - Logo and branding
-- Commission/committee organization (COFOMA, COCODI)
 - Social media and contact information
 
 **`Gemfile`**: Ruby dependencies (11 gems)
@@ -157,7 +156,6 @@ This is the official website for ASOESEM (Asociación de Estudiantes de la carre
 - **Blog Posts**: Markdown files in `_posts/` with YAML frontmatter
 - **Authors**: Individual author profiles with bio and articles
 - **Pages**: Static content (organization, FAQ, contact)
-- **Commissions**: COFOMA (mathematics) and COCODI (digital content)
 
 ### Post Structure
 ```yaml
@@ -169,7 +167,6 @@ date: YYYY-MM-DDTHH:MM:SS-06:00
 author: author_id
 image: '/images/image.png'
 tags: [tag1, tag2]
-commissions: [cofoma, cocodi]
 featured: true/false
 toc: true/false  # Table of contents
 ---

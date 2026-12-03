@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/39.jpg'
 tags: [didáctica]
 keywords: [cursos gratuitos, cursos en línea, MOOC, formación docente, matemática, pedagogía, universidades, Coursera]
-commissions: [cofoma]
 archive: true
 ---
 

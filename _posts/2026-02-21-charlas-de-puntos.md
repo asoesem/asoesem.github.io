@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/69.png'
 tags: [primaria, didáctica]
 keywords: [charlas de puntos, dot talks, sentido numérico, subitización, cálculo mental, primaria]
-commissions: [cofoma]
 toc: true
 ---
 

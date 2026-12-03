@@ -142,14 +142,25 @@ En estos eventos, `origen` (o el contexto) es el id del área, por ejemplo `calc
 |---|---|---|---|
 | `latex_ejemplo` | «Copiar» o «Probar» en un ejemplo completo. | `ejemplo`: id del ejemplo; `accion`: `copiar` o `probar`; `origen`: id del área | Qué ejemplos sirven, y si se copian tal cual o se adaptan. |
 
-### Probador de LaTeX (`js/latex/probador.js`)
+### TeXtico, tu ayudante de LaTeX (`js/latex/probador.js`)
+
+Desde diciembre de 2026 se llama TeXtico; los eventos conservan sus nombres (`latex_probar`, `latex_probador`) para que los informes sigan siendo comparables.
 
 | Evento | Cuándo se envía | Parámetros | Qué nos dice |
 |---|---|---|---|
-| `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `referencia` o el id del área («Probar» en una fila) | Cuánto se usa el probador y cómo se llega a él. |
-| `latex_copiar` | «Copiar como» o «Descargar». | `comando`: `probador`; `formato`: `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
+| `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `referencia`, el id del área («Probar» en una fila) o el id de un formulario, como `identidades-trigonometricas` («Probar» en una fórmula) | Cuánto se usa el probador y cómo se llega a él. |
+| `latex_copiar` | «Copiar como» (`js/latex/copiar-como.js`) o «Descargar». | `comando`: `probador`; `formato`: `codigo` (el código tal cual, el predeterminado desde diciembre de 2026), `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
 | `latex_probador` | Guardar, Guardar como, Borrar, navegar el historial o usar su lista. | `accion`: `guardar`, `guardar_como`, `borrar`, `historial` (« ‹ › »), `lista` (abrir la lista) o `lista_cargar` (cargar desde la lista); `total`: expresiones guardadas | Si el probador se usa para trabajar, no solo para mirar. |
 | `latex_comando_desconocido` | El probador encuentra un comando que no existe (una vez por comando y visita). | `comando`: el comando escrito, por ejemplo `\alfa` | Errores frecuentes y comandos que faltan. |
+
+## Formularios (`js/formulario.js`)
+
+Páginas con las fórmulas de un tema (`_includes/formulario.html`), como `/formulas/identidades-trigonometricas/`.
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_copiar` | «Copiar como» en una fórmula (el mismo componente del probador). | `comando`: `formula-<n>`, el número de la fórmula en la página; `formato`: como en el probador; `origen`: el id del formulario, por ejemplo `identidades-trigonometricas` | Qué fórmulas se copian y en qué formato. |
+| `grafico_interaccion` | El lector usa un gráfico interactivo (`js/graficos/`, en el formulario y en los artículos que lo incluyen; la página se distingue por su URL), una vez por acción y visita. | `grafico`: por ejemplo `circulo-trigonometrico`; `accion`: `arrastrar` (mueve P), `deslizar` (el deslizador) u `opuesto` (muestra −θ) | Si los gráficos se usan, y cómo. |
 
 ## Geometría con LaTeX (`js/geometria-latex.js`)
 

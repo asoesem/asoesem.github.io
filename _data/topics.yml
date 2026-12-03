@@ -18,6 +18,9 @@ cálculo:
 cursos:
   description: Experiencias y consejos para llevar los cursos de la carrera de Enseñanza de la Matemática en la UNED.
 
+demostraciones:
+  description: Demostraciones matemáticas completas, paso a paso, para quien quiere saber por qué un resultado es cierto.
+
 didáctica:
   description: Estrategias, actividades y recursos para enseñar matemática en el aula y seguir formándose como docente.
   aliases: [pedagogía]

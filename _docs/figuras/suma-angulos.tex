@@ -1,0 +1,41 @@
+% Figura «Suma de ángulos» de «Demostraciones de identidades trigonométricas
+% (parte 2)» (images/suma-angulos.png). alpha = 40, beta = 30 grados. Para regenerarla:
+%   pdflatex suma-angulos.tex
+%   pdftocairo -png -singlefile -scale-to-x 1100 -scale-to-y -1 suma-angulos.pdf suma-angulos
+\documentclass[tikz,border=8pt]{standalone}
+\input{preambulo}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[white] (-0.9,-0.9) rectangle (11.4,11.0);
+  \def\r{9.6} \def\a{40} \def\b{30}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at ({\a+\b}:\r);
+  \coordinate (Q) at (\b:\r);
+  \coordinate (R) at (\b:{\r*cos(\a)});
+  \coordinate (T) at ({\r*cos(\a+\b)},0);
+  \coordinate (S) at ({\r*cos(\a)*cos(\b)},0);
+  \coordinate (U) at (T |- R);
+  \coordinate (V) at ({\r*cos(\a)/cos(\b)},0);
+  \draw[gris, line width=0.8pt, -latex] (O) -- (\r+0.9,0) node[below, tinta] {\large$x$};
+  \draw[gris, line width=0.8pt, -latex] (O) -- (0,\r+0.6) node[left, tinta] {\large$y$};
+  \draw[gris, line width=0.8pt, dashed] (\r,0) arc (0:90:\r);
+  \fill[relleno, opacity=0.35] (O) -- (R) -- (P) -- cycle;
+  \draw[linea] (O) -- (P);
+  \draw[linea, coseno] (O) -- node[medida, below, pos=0.72] {$\cos\alpha$} (R);
+  \draw[guia, coseno!70] (R) -- (Q);
+  \draw[guia] (P) -- node[medida, above, pos=0.42] {$\sin\alpha$} (R);
+  \draw[guia] (R) -- (V);
+  \draw[guia] (U) -- (R);
+  \draw[linea] (P) -- node[medida, above, pos=0.6] {$\cos\beta\sin\alpha$} (U) -- (T);
+  \draw[guia] (R) -- node[medida, below, pos=0.5] {$\cos\alpha\sin\beta$} (S);
+  \recto{P}{R}{O} \recto{P}{U}{R} \recto{P}{T}{V} \recto{R}{S}{V}
+  \draw[linea] (1.4,0) arc (0:\b:1.4); \node[etiqueta] at (\b/2:1.85) {$\beta$};
+  \draw[linea] (\b:1.9) arc (\b:{\a+\b}:1.9); \node[etiqueta] at ({\b+\a/2}:2.35) {$\alpha$};
+  \draw[linea] ($(P)+(-90:1.1)$) arc (-90:{-90+\b}:1.1); \node[etiqueta] at ($(P)+({-90+\b/2}:1.5)$) {$\beta$};
+  \draw[linea] ($(R)+(-90:0.9)$) arc (-90:{-90+\b}:0.9); \node[etiqueta] at ($(R)+({-90+\b/2}:1.3)$) {$\beta$};
+  \fill[tinta] (P) circle (0.08);
+  \foreach \p/\pos in {O/below left, P/above right, Q/above right, R/right, T/below, S/below, U/left, V/below} {
+    \node[etiqueta, \pos=1pt] at (\p) {$\p$};
+  }
+\end{tikzpicture}
+\end{document}

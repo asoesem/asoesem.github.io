@@ -1,0 +1,220 @@
+# Formulario de identidades trigonométricas (/formulas/identidades-trigonometricas/).
+# Tomado del póster «Álgebra y Trigonometría» de la Comisión de Fortalecimiento
+# Matemático (páginas 4, 5 y 7).
+#
+# Lo dibuja _includes/formulario.html; la portada /formulas/ (_pages/formulas.html)
+# lista cada página con `formulario` en su front matter (ordenadas por `orden`).
+# Campos generales:
+#   tema      el área, encima del título en la portada (p. ej. Trigonometría)
+#   muestra   una fórmula representativa, dibujada en la tarjeta de la portada
+# Campos de cada sección:
+#   id        ancla de la sección (#id) y su enlace en el índice
+#   titulo    título de la sección (mayúscula solo en la primera palabra)
+#   corto     opcional: el nombre en el índice, si difiere del título
+#   grafico   opcional: un gráfico interactivo después de intro
+#             (_includes/graficos/<grafico>.html, js/graficos/<grafico>.js)
+#   intro     opcional: texto antes de las fórmulas (HTML en una línea, con
+#             fórmulas entre \(…\); no pasa por Markdown, que borraría las \)
+#   columnas  opcional: 3 para las secciones de seis o nueve fórmulas que van
+#             de tres en tres (sen, cos, tan y luego csc, sec, cot): en
+#             pantallas anchas, una fila por grupo; por omisión, 2 (en pares)
+#   formulas  lista de fórmulas, numeradas en orden en toda la página; cada
+#             una es el código que se copia, con \sin. En la página se dibuja
+#             «sen» (\operatorname{sen}), como se escribe en español.
+#   tabla     opcional, en lugar de formulas: { columnas: [...], filas: [[...]] }
+#             con LaTeX en cada celda (sin copiar)
+#   nota      opcional: texto después de las fórmulas (como intro)
+#
+# Cada fórmula debe compilar con pdflatex (amsmath) y dibujarse con MathJax.
+
+tema: Trigonometría
+muestra: '\sin^2\theta + \cos^2\theta = 1'
+
+secciones:
+  - id: razones
+    titulo: Razones trigonométricas
+    corto: Razones
+    grafico: circulo-trigonometrico
+    intro: 'Para un ángulo \(\theta\) en posición normal cuyo lado terminal pasa por el punto \((x, y)\), a una distancia \(r = \sqrt{x^2 + y^2}\) del origen. En el círculo unitario (\(r = 1\)), \(\cos\theta = x\) y \(\operatorname{sen}\theta = y\).'
+    columnas: 3
+    formulas:
+      - '\sin\theta = \frac{y}{r}'
+      - '\cos\theta = \frac{x}{r}'
+      - '\tan\theta = \frac{y}{x}'
+      - '\csc\theta = \frac{r}{y}'
+      - '\sec\theta = \frac{r}{x}'
+      - '\cot\theta = \frac{x}{y}'
+
+  - id: reciprocas
+    titulo: Identidades recíprocas
+    corto: Recíprocas
+    columnas: 3
+    formulas:
+      - '\sin\theta = \frac{1}{\csc\theta}'
+      - '\cos\theta = \frac{1}{\sec\theta}'
+      - '\tan\theta = \frac{1}{\cot\theta}'
+      - '\csc\theta = \frac{1}{\sin\theta}'
+      - '\sec\theta = \frac{1}{\cos\theta}'
+      - '\cot\theta = \frac{1}{\tan\theta}'
+      - '\sin\theta \cdot \csc\theta = 1'
+      - '\cos\theta \cdot \sec\theta = 1'
+      - '\tan\theta \cdot \cot\theta = 1'
+
+  - id: cociente
+    titulo: Identidades de cociente
+    corto: De cociente
+    formulas:
+      - '\sin\theta = \cos\theta \tan\theta'
+      - '\sin\theta = \frac{\cos\theta}{\cot\theta}'
+      - '\cos\theta = \sin\theta \cot\theta'
+      - '\cos\theta = \frac{\sin\theta}{\tan\theta}'
+      - '\tan\theta = \frac{\sin\theta}{\cos\theta}'
+      - '\cot\theta = \frac{\cos\theta}{\sin\theta}'
+
+  - id: pitagoricas
+    titulo: Identidades pitagóricas
+    corto: Pitagóricas
+    intro: 'Todas se derivan de la primera, que viene de la ecuación del círculo unitario, \(x^2 + y^2 = 1\). Dividiéndola entre \(\cos^2\theta\) o entre \(\operatorname{sen}^2\theta\) se obtienen las otras dos.'
+    columnas: 3
+    formulas:
+      - '\sin^2\theta + \cos^2\theta = 1'
+      - '1 + \tan^2\theta = \sec^2\theta'
+      - '1 + \cot^2\theta = \csc^2\theta'
+      - '\sin^2\theta = 1 - \cos^2\theta'
+      - '\cos^2\theta = 1 - \sin^2\theta'
+      - '\csc^2\theta + \sec^2\theta = \csc^2\theta \sec^2\theta'
+      - '\sin\theta = \pm\sqrt{1 - \cos^2\theta}'
+      - '\cos\theta = \pm\sqrt{1 - \sin^2\theta}'
+    nota: 'En las raíces, el signo \(\pm\) depende del cuadrante en que está \(\theta\).'
+
+  - id: paridad
+    titulo: Identidades de paridad (ángulos negativos)
+    corto: De paridad
+    intro: 'El coseno y la secante son funciones pares; las demás son impares.'
+    columnas: 3
+    formulas:
+      - '\sin(-\theta) = -\sin\theta'
+      - '\cos(-\theta) = \cos\theta'
+      - '\tan(-\theta) = -\tan\theta'
+      - '\csc(-\theta) = -\csc\theta'
+      - '\sec(-\theta) = \sec\theta'
+      - '\cot(-\theta) = -\cot\theta'
+
+  - id: periodicidad
+    titulo: Identidades de periodicidad
+    corto: De periodicidad
+    intro: 'Para cualquier entero \(k\): el seno, el coseno y sus recíprocas se repiten cada \(2\pi\) (\(360^\circ\)); la tangente y la cotangente, cada \(\pi\) (\(180^\circ\)).'
+    columnas: 3
+    formulas:
+      - '\sin(\theta + 2k\pi) = \sin\theta'
+      - '\cos(\theta + 2k\pi) = \cos\theta'
+      - '\tan(\theta + k\pi) = \tan\theta'
+      - '\csc(\theta + 2k\pi) = \csc\theta'
+      - '\sec(\theta + 2k\pi) = \sec\theta'
+      - '\cot(\theta + k\pi) = \cot\theta'
+
+  - id: signos
+    titulo: Signo de cada función según el cuadrante
+    corto: Signos por cuadrante
+    intro: 'El signo de cada función depende del cuadrante en que termina el ángulo. Cada función tiene el mismo signo que su recíproca.'
+    tabla:
+      columnas: ['Función', 'I', 'II', 'III', 'IV']
+      filas:
+        - ['\operatorname{sen}\theta,\ \csc\theta', '+', '+', '-', '-']
+        - ['\cos\theta,\ \sec\theta', '+', '-', '-', '+']
+        - ['\tan\theta,\ \cot\theta', '+', '-', '+', '-']
+
+  - id: suma-resta
+    titulo: Seno, coseno y tangente de una suma o resta de ángulos
+    corto: Suma y resta
+    formulas:
+      - '\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta'
+      - '\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta'
+      - '\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta'
+      - '\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta'
+      - '\tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}'
+      - '\tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}'
+
+  - id: angulo-doble
+    titulo: Identidades del ángulo doble
+    corto: Ángulo doble
+    formulas:
+      - '\sin(2\theta) = 2\sin\theta\cos\theta'
+      - '\sin(2\theta) = \frac{2\tan\theta}{1 + \tan^2\theta}'
+      - '\cos(2\theta) = \cos^2\theta - \sin^2\theta'
+      - '\cos(2\theta) = 2\cos^2\theta - 1'
+      - '\cos(2\theta) = 1 - 2\sin^2\theta'
+      - '\cos(2\theta) = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}'
+      - '\tan(2\theta) = \frac{2\tan\theta}{1 - \tan^2\theta}'
+
+  - id: angulo-medio
+    titulo: Identidades del ángulo medio
+    corto: Ángulo medio
+    formulas:
+      - '\sin\frac{\theta}{2} = \pm\sqrt{\frac{1 - \cos\theta}{2}}'
+      - '\cos\frac{\theta}{2} = \pm\sqrt{\frac{1 + \cos\theta}{2}}'
+      - '\tan\frac{\theta}{2} = \pm\sqrt{\frac{1 - \cos\theta}{1 + \cos\theta}}'
+      - '\tan\frac{\theta}{2} = \frac{1 - \cos\theta}{\sin\theta}'
+      - '\tan\frac{\theta}{2} = \frac{\sin\theta}{1 + \cos\theta}'
+    nota: 'El signo \(\pm\) depende del cuadrante en que está \(\frac{\theta}{2}\). Las dos últimas fórmulas de la tangente no tienen esa ambigüedad.'
+
+  - id: reduccion-potencia
+    titulo: Identidades de reducción de potencia
+    corto: Reducción de potencia
+    intro: 'Reemplazan un cuadrado por un coseno del ángulo doble: sirven, por ejemplo, para integrar \(\operatorname{sen}^2 x\) o \(\cos^2 x\).'
+    formulas:
+      - '\sin^2\theta = \frac{1 - \cos(2\theta)}{2}'
+      - '\cos^2\theta = \frac{1 + \cos(2\theta)}{2}'
+      - '\tan^2\theta = \frac{1 - \cos(2\theta)}{1 + \cos(2\theta)}'
+      - '\sin^2\theta\cos^2\theta = \frac{1 - \cos(4\theta)}{8}'
+
+  - id: producto-suma
+    titulo: De producto a suma
+    corto: Producto a suma
+    formulas:
+      - '\sin\alpha\sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right]'
+      - '\cos\alpha\cos\beta = \frac{1}{2}\left[\cos(\alpha - \beta) + \cos(\alpha + \beta)\right]'
+      - '\sin\alpha\cos\beta = \frac{1}{2}\left[\sin(\alpha + \beta) + \sin(\alpha - \beta)\right]'
+      - '\cos\alpha\sin\beta = \frac{1}{2}\left[\sin(\alpha + \beta) - \sin(\alpha - \beta)\right]'
+      - '\tan\alpha\tan\beta = \frac{\cos(\alpha - \beta) - \cos(\alpha + \beta)}{\cos(\alpha - \beta) + \cos(\alpha + \beta)}'
+      - '\tan\alpha\cot\beta = \frac{\sin(\alpha + \beta) + \sin(\alpha - \beta)}{\sin(\alpha + \beta) - \sin(\alpha - \beta)}'
+
+  - id: suma-producto
+    titulo: De suma a producto
+    corto: Suma a producto
+    formulas:
+      - '\sin\alpha + \sin\beta = 2\sin\left(\frac{\alpha + \beta}{2}\right)\cos\left(\frac{\alpha - \beta}{2}\right)'
+      - '\sin\alpha - \sin\beta = 2\cos\left(\frac{\alpha + \beta}{2}\right)\sin\left(\frac{\alpha - \beta}{2}\right)'
+      - '\cos\alpha + \cos\beta = 2\cos\left(\frac{\alpha + \beta}{2}\right)\cos\left(\frac{\alpha - \beta}{2}\right)'
+      - '\cos\alpha - \cos\beta = -2\sin\left(\frac{\alpha + \beta}{2}\right)\sin\left(\frac{\alpha - \beta}{2}\right)'
+      - '\tan\alpha + \tan\beta = \frac{\sin(\alpha + \beta)}{\cos\alpha\cos\beta}'
+      - '\tan\alpha - \tan\beta = \frac{\sin(\alpha - \beta)}{\cos\alpha\cos\beta}'
+
+  - id: cofunciones
+    titulo: Cofunciones (ángulos complementarios)
+    corto: Cofunciones
+    intro: 'Si \(\alpha + \beta = 90^\circ\), la función de uno es la cofunción del otro: el seno de un ángulo es el coseno de su complemento, y así con cada par.'
+    columnas: 3
+    formulas:
+      - '\sin(90^\circ - \theta) = \cos\theta'
+      - '\cos(90^\circ - \theta) = \sin\theta'
+      - '\tan(90^\circ - \theta) = \cot\theta'
+      - '\csc(90^\circ - \theta) = \sec\theta'
+      - '\sec(90^\circ - \theta) = \csc\theta'
+      - '\cot(90^\circ - \theta) = \tan\theta'
+    nota: 'En radianes, \(90^\circ = \frac{\pi}{2}\): por ejemplo, \(\operatorname{sen}\left(\frac{\pi}{2} - \theta\right) = \cos\theta\).'
+
+  - id: reduccion
+    titulo: Fórmulas de reducción al primer cuadrante
+    corto: Reducción
+    intro: 'Expresan la función de un ángulo de cualquier cuadrante con un ángulo agudo \(\theta\). Con \(90^\circ\) y \(270^\circ\) la función cambia a su cofunción; con \(180^\circ\) y \(360^\circ\) se conserva. El signo es el de la función original en el cuadrante del ángulo.'
+    tabla:
+      columnas: ['Ángulo', '\operatorname{sen}', '\cos', '\tan']
+      filas:
+        - ['90^\circ - \theta', '\cos\theta', '\operatorname{sen}\theta', '\cot\theta']
+        - ['90^\circ + \theta', '\cos\theta', '-\operatorname{sen}\theta', '-\cot\theta']
+        - ['180^\circ - \theta', '\operatorname{sen}\theta', '-\cos\theta', '-\tan\theta']
+        - ['180^\circ + \theta', '-\operatorname{sen}\theta', '-\cos\theta', '\tan\theta']
+        - ['270^\circ - \theta', '-\cos\theta', '-\operatorname{sen}\theta', '\cot\theta']
+        - ['270^\circ + \theta', '-\cos\theta', '\operatorname{sen}\theta', '-\cot\theta']
+        - ['360^\circ - \theta', '-\operatorname{sen}\theta', '\cos\theta', '-\tan\theta']

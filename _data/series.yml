@@ -3,11 +3,11 @@
 # Un artículo pertenece a lo sumo a una serie.
 
 identidades-trigonometricas:
-  title: Identidades trigonométricas
-  description: De dónde provienen las identidades trigonométricas más comunes, en dos partes.
+  title: Demostraciones de identidades trigonométricas
+  description: Las demostraciones de las identidades trigonométricas más comunes, en dos partes.
   posts:
-    - /articulos/identidades-trigonometricas-parte-1
-    - /articulos/identidades-trigonometricas-parte-2
+    - /articulos/demostraciones-identidades-trigonometricas-parte-1
+    - /articulos/demostraciones-identidades-trigonometricas-parte-2
 
 metodos-de-factorizacion:
   title: Métodos de factorización

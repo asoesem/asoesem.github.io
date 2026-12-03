@@ -6,7 +6,6 @@ date: 2024-01-03T00:00:00-06:00
 #author: axell
 image: '/images/111.png'
 tags: [noticias]
-commissions: [cocodi]
 #featured: true
 #comments: false
 #share: true

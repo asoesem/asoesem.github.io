@@ -1,0 +1,18 @@
+% Preámbulo común de las figuras de los artículos (ver el encabezado de cada una).
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\renewcommand{\sin}{\operatorname{sen}}
+\definecolor{tinta}{HTML}{1F2933}
+\definecolor{gris}{HTML}{6B7280}
+\definecolor{seno}{HTML}{D7191F}
+\definecolor{coseno}{HTML}{1F5FBF}
+\definecolor{relleno}{HTML}{F8CE5F}
+\tikzset{
+  linea/.style={tinta, line width=1.1pt},
+  guia/.style={tinta, line width=0.8pt, dashed},
+  recto/.style={tinta, line width=0.6pt},
+  etiqueta/.style={tinta, font=\Large},
+  medida/.style={font=\large, sloped},
+}
+% Marca de ángulo recto en el vértice #2, entre #1 y #3.
+\newcommand{\recto}[3]{\draw[recto] ($(#2)!0.28cm!(#1)$) -- ($(#2)!0.28cm!(#1)+(#2)!0.28cm!(#3)-(#2)$) -- ($(#2)!0.28cm!(#3)$);}

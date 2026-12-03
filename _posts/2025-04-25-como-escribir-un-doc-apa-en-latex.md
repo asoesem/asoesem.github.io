@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/61.png'
 tags: [latex,apa]
 keywords: [LaTeX, APA 7, apa7, clase de documento, portada, documentos académicos, bibliografía]
-commissions: [cofoma]
 toc: true
 archive: true
 featured: true

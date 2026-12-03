@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/base-10-blocks-0.jpg'
 tags: [primaria]
 keywords: [bloques de base 10, valor posicional, sentido numérico, material concreto, reagrupación, suma y resta, primaria]
-commissions: [cofoma]
 toc: true
 ---
 

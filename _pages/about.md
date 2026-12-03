@@ -27,4 +27,4 @@ Según su [Estatuto](/articulos/estatuto-oficial-asoesem), la Asociación busca,
 
 ## Cómo participar
 
-Puedes [afiliarte](/articulos/afiliacion) a la Asociación, sumarte al trabajo de la [Comisión de Fortalecimiento Matemático (COFOMA)](/cofoma/) o [escribirnos](/contacto/) con tus dudas y propuestas. También puedes seguir los temas que te interesen y encontrarlos reunidos en [Para ti](/para-ti/).
+Puedes [afiliarte](/articulos/afiliacion) a la Asociación o [escribirnos](/contacto/) con tus dudas y propuestas. También puedes seguir los temas que te interesen y encontrarlos reunidos en [Para ti](/para-ti/).

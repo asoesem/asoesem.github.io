@@ -14,7 +14,7 @@
   incluye:
     - 411 comandos en 19 categorías, por tema y por notación
     - Los más buscados, a un clic
-    - El probador de LaTeX, para armar tu fórmula y copiarla en el formato de los foros de Moodle
+    - TeXtico, tu ayudante de LaTeX, para probar tu fórmula y copiarla en el formato de los foros de Moodle
   vista: simbolos
   simbolos: ['∀', '∃', '⟺', '∫', '∑', '√', '≤', '∈', 'ℝ', 'π', '∞', '∂']
 - titulo: Geometría con LaTeX

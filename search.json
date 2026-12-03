@@ -55,6 +55,22 @@ layout: null
     "timestamp": ""
   },
   {%- endfor %}
+  {%- comment -%} Los formularios (páginas con `formulario`, _includes/formulario.html). {%- endcomment -%}
+  {%- assign formularios = site.pages | where_exp: "p", "p.formulario" %}
+  {%- for pagina in formularios %}
+  {%- assign search_img = site.data.images[pagina.image] %}
+  {
+    "title": {{ pagina.title | prepend: "Formulario: " | jsonify }},
+    "url": {{ pagina.url | relative_url | jsonify }},
+    "date": "Formularios",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ pagina.image | relative_url | jsonify }}{% endif %},
+    "description": {{ pagina.description | jsonify }},
+    "topics": "Fórmulas",
+    "keywords": {{ pagina.keywords | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  },
+  {%- endfor %}
   {%- assign areas_latex = site.data.latex.areas | where: "publicada", true %}
   {%- for a in areas_latex %}
   {
