@@ -189,10 +189,10 @@
   ejemplo_busqueda: "Por ejemplo: fracción, raíz, logaritmo, ≤"
   publicada: true
   ver_tambien:
-    titulo: Formulario de identidades trigonométricas
-    texto: Todas las identidades trigonométricas en una página (recíprocas, pitagóricas, ángulo doble, ángulo medio, suma y resta, reducción), cada una con su código para copiar.
-    url: /formulas/identidades-trigonometricas/
-    enlace: Ver el formulario
+    titulo: Formularios de precálculo
+    texto: Las fórmulas de álgebra, exponentes y logaritmos, funciones, geometría analítica y trigonometría, cada una con su código de LaTeX para copiar o probar en TeXtico.
+    url: /formulas/
+    enlace: Ver los formularios
   grupos:
     - nombre: Operaciones y números
       comandos: [Más menos, Menos más, Multiplicación (punto), Multiplicación (cruz), División, Fracción, Fracción grande, Porcentaje, Coma decimal, Decimal periódico, Aproximadamente igual, Números naturales, Números enteros, Números racionales, Números reales]

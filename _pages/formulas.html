@@ -24,17 +24,25 @@ estilos: [4-layouts/formulario]
 </div>
 
 <div class="container formularios">
-  <ul class="formularios__lista">
-    {%- for p in formularios %}
+  {%- comment -%} Agrupados por tema, en el orden de `orden`. {%- endcomment -%}
+  {%- assign tema_actual = "" %}
+  {%- for p in formularios %}
     {%- assign f = site.data.formulas[p.formulario] %}
+    {%- if f.tema != tema_actual %}
+    {%- unless forloop.first %}
+  </ul>
+    {%- endunless %}
+  <h2 class="formularios__tema-titulo">{{ f.tema }}</h2>
+  <ul class="formularios__lista">
+    {%- assign tema_actual = f.tema %}
+    {%- endif %}
     {%- assign total = 0 %}
     {%- for s in f.secciones %}{% if s.formulas %}{% assign total = total | plus: s.formulas.size %}{% endif %}{% endfor %}
     {%- assign muestra = f.muestra | replace: '\sin', '\operatorname{sen}' %}
     <li class="formularios__item">
       <a class="formularios__muestra" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">\[{{ muestra | escape }}\]</a>
       <div class="formularios__texto">
-        {%- if f.tema %}<p class="formularios__tema">{{ f.tema }}</p>{% endif %}
-        <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
         <p class="formularios__descripcion">{{ p.description }}</p>
         <p class="formularios__cuenta">{{ total }} fórmulas en {{ f.secciones.size }} secciones</p>
         <ul class="formularios__secciones" aria-label="Secciones de {{ p.title | downcase }}">
@@ -44,7 +52,7 @@ estilos: [4-layouts/formulario]
         </ul>
       </div>
     </li>
-    {%- endfor %}
+  {%- endfor %}
   </ul>
 
   <p class="formularios__nota">Vamos agregando formularios de otros temas. Si estás escribiendo con LaTeX, también te sirve la <a href="{{ '/latex/' | relative_url }}">referencia de LaTeX por área</a>.</p>

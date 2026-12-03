@@ -153,11 +153,31 @@
   justify-self: end;
 }
 
-// En el teléfono, el ícono sigue en la misma línea: solo se achica el número.
+// En el teléfono, el número y los botones van en una línea arriba y la
+// fórmula ocupa todo el ancho debajo (las largas, además, se parten en
+// líneas: ver `formulario` en _layouts/default.html).
 @media (max-width: $mobile) {
   .formula {
-    grid-template-columns: 1.8em minmax(0, 1fr) auto;
-    gap: 4px 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num acciones"
+      "vista vista";
+    gap: 0 6px;
+    padding: 4px 0 8px;
+  }
+
+  .formula__num {
+    grid-area: num;
+    text-align: left;
+  }
+
+  .formula__copiar {
+    grid-area: acciones;
+  }
+
+  .formula__vista {
+    grid-area: vista;
+    font-size: 16px;
   }
 }
 
@@ -176,6 +196,11 @@
   th,
   td {
     padding: 8px 22px;
+
+    @media (max-width: $mobile) {
+      padding: 8px 10px;
+    }
+
     background: none !important;   // sin las franjas de las tablas globales
     border-left: 0;
     border-right: 0;
@@ -249,7 +274,21 @@
   color: var(--accent-color);
 }
 
-.formularios__texto h2 {
+.formularios__tema-titulo {
+  margin: 36px 0 0;
+  font-size: 13px;
+  font-family: $article-sans-font-family;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+
+  &:first-child {
+    margin-top: 12px;
+  }
+}
+
+.formularios__texto h3 {
   margin: 0 0 6px;
   font-size: 26px;
 
@@ -390,4 +429,123 @@
     border-color: var(--border-color);
     opacity: 1;
   }
+}
+
+/* El nombre de una fórmula ({ tex, nombre } en los datos), encima de ella. */
+.formula__nombre {
+  display: block;
+  margin-top: 4px;
+  font-family: $article-sans-font-family;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--text-alt-color);
+}
+
+.formula__nombre + mjx-container[display="true"] {
+  margin-top: 2px !important;
+}
+
+/* Puntos de texto de una sección (propiedades que no son fórmulas). */
+.formulario__puntos {
+  max-width: 760px;
+  margin: 0 0 12px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.6;
+
+  li {
+    margin: 4px 0;
+  }
+}
+
+/* Figuras de una sección: una, o varias lado a lado si caben. */
+.formulario__figuras {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin: 8px 0 16px;
+}
+
+.formulario__figuras--varias {
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.formulario__figura {
+  margin: 0;
+  padding: 12px;
+  background: #fff;   // las figuras del póster son negras sobre blanco
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+
+  .formulario__figuras--varias & img {
+    max-height: 280px;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-family: $article-sans-font-family;
+    font-size: 14px;
+    text-align: center;
+    color: #4b5563;
+  }
+}
+
+/* Un ejemplo resuelto al final de una sección. */
+.formulario__ejemplo {
+  max-width: 760px;
+  margin: 14px 0 6px;
+  padding: 14px 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--background-alt-color);
+  border-radius: 8px;
+
+  p {
+    margin: 0 0 8px;
+  }
+
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+.formulario__ejemplo-titulo {
+  font-family: $article-sans-font-family;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+// Enlaces dentro de los textos de una sección.
+.formulario__intro,
+.formulario__nota,
+.formulario__puntos {
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.formulario__ejemplo-img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 12px auto 4px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 6px;
 }

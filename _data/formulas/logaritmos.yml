@@ -1,0 +1,57 @@
+# Formulario de logaritmos (/formulas/logaritmos/). Tomado del póster
+# «Álgebra y Trigonometría» (página 1), con correcciones. Los campos están
+# documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: '\log_b(xy) = \log_b x + \log_b y'
+
+secciones:
+  - id: definicion
+    titulo: Qué es un logaritmo
+    corto: Definición
+    intro: 'El logaritmo en base \(b\) de \(x\) es el exponente al que hay que elevar \(b\) para obtener \(x\): el logaritmo es la función inversa de la exponencial. La base debe ser positiva y distinta de 1, y solo tienen logaritmo los números positivos.'
+    formulas:
+      - tex: 'y = \log_b x \iff b^y = x'
+        nombre: Notación logarítmica y exponencial
+      - tex: 'b^{\log_b x} = x \quad (x > 0)'
+        nombre: La exponencial deshace el logaritmo
+      - tex: '\log_b\left(b^x\right) = x'
+        nombre: El logaritmo deshace la exponencial
+      - tex: '\log x = \log_{10} x'
+        nombre: Logaritmo común (base 10)
+      - tex: '\ln x = \log_e x'
+        nombre: Logaritmo natural (base e)
+
+  - id: leyes
+    titulo: Leyes de los logaritmos
+    corto: Leyes
+    intro: 'Sean \(b > 0\), \(b \neq 1\), \(x > 0\), \(y > 0\) y \(n\) un número real:'
+    formulas:
+      - tex: '\log_b 1 = 0'
+        nombre: Logaritmo de 1
+      - tex: '\log_b b = 1'
+        nombre: Logaritmo de la base
+      - tex: '\log_b(xy) = \log_b x + \log_b y'
+        nombre: Logaritmo de un producto
+      - tex: '\log_b\left(\frac{x}{y}\right) = \log_b x - \log_b y'
+        nombre: Logaritmo de un cociente
+      - tex: '\log_b\left(x^n\right) = n \log_b x'
+        nombre: Logaritmo de una potencia
+      - tex: '\log_b\left(b^n\right) = n'
+        nombre: Logaritmo de una potencia de la base
+      - tex: '\log_b \sqrt[n]{x} = \frac{\log_b x}{n}'
+        nombre: Logaritmo de una raíz
+      - tex: '\log_b x = \frac{\log_c x}{\log_c b}'
+        nombre: Cambio de base (c > 0, c ≠ 1)
+    nota: 'El cambio de base sirve para calcular cualquier logaritmo con una calculadora, que solo trae \(\log\) y \(\ln\): por ejemplo, \(\log_2 10 = \frac{\ln 10}{\ln 2} \approx 3.32\).'
+
+  - id: propiedades
+    titulo: Propiedades de los logaritmos
+    corto: Propiedades
+    lista:
+      - 'La <strong>base no puede ser negativa</strong>: sus potencias pares serían positivas y las impares negativas, y muchos números positivos no tendrían logaritmo.'
+      - 'Los <strong>números negativos y el cero no tienen logaritmo</strong>, porque todas las potencias de una base positiva son positivas.'
+      - 'En toda base, <strong>el logaritmo de la base es 1</strong>, porque \(b^1 = b\).'
+      - 'En toda base, <strong>el logaritmo de 1 es 0</strong>, porque \(b^0 = 1\).'
+      - 'Si la base es mayor que 1, <strong>los números mayores que 1 tienen logaritmo positivo</strong> y <strong>los números entre 0 y 1, logaritmo negativo</strong>: por ejemplo, \(\log 100 = 2\) y \(\log 0.01 = -2\).'
+      - 'Si la base está entre 0 y 1, ocurre al revés: por ejemplo, \(\log_{1/2} 8 = -3\).'

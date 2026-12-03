@@ -1,0 +1,47 @@
+{%- comment -%}
+  La recta por dos puntos (js/graficos/recta.js, con JSXGraph): el lector
+  arrastra P₁ y P₂ (o escribe sus coordenadas) y ve Δx, Δy, la pendiente, la
+  ecuación, la distancia y el punto medio. Estilos: graficos/panel (`estilos`
+  de la página). Parámetro opcional: id (por omisión "recta").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "recta" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="recta" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="La recta que pasa por P1 = (−3, −1) y P2 = (3, 3), con Δx = 6 y Δy = 4.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="-140" x2="0" y2="140"/>
+      <line class="principal" x1="-140" y1="46.7" x2="140" y2="-140"/>
+      <line class="secundario" x1="-52.5" y1="17.5" x2="52.5" y2="17.5" stroke-dasharray="5 4"/>
+      <line class="secundario" x1="52.5" y1="17.5" x2="52.5" y2="-52.5" stroke-dasharray="5 4"/>
+      <circle class="punto" cx="-52.5" cy="17.5" r="5"/>
+      <circle class="punto" cx="52.5" cy="-52.5" r="5"/>
+      <text class="texto" x="-70" y="8">P₁</text>
+      <text class="texto" x="40" y="-62">P₂</text>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">La recta por dos puntos</p>
+    <p class="grafico__ayuda">Arrastra <i>P</i>₁ y <i>P</i>₂, o escribe sus coordenadas.</p>
+
+    <div class="grafico__controles grafico__coordenadas">
+      <span class="grafico__punto"><span class="grafico__punto-nombre"><i>P</i>₁</span>
+      <label>x₁ <input type="number" step="1" min="-7" max="7" value="-3" data-coord="x1" aria-label="Abscisa de P1" disabled></label>
+      <label>y₁ <input type="number" step="1" min="-7" max="7" value="-1" data-coord="y1" aria-label="Ordenada de P1" disabled></label></span>
+      <span class="grafico__punto"><span class="grafico__punto-nombre"><i>P</i>₂</span>
+      <label>x₂ <input type="number" step="1" min="-7" max="7" value="3" data-coord="x2" aria-label="Abscisa de P2" disabled></label>
+      <label>y₂ <input type="number" step="1" min="-7" max="7" value="3" data-coord="y2" aria-label="Ordenada de P2" disabled></label></span>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-secundario"><dt>Δx, Δy</dt><dd data-valor="deltas">6, 4</dd></div>
+      <div class="is-principal"><dt>Pendiente <i>m</i></dt><dd data-valor="pendiente">4/6 = 2/3 ≈ 0.667</dd></div>
+      <div class="is-principal"><dt>Ecuación</dt><dd data-valor="ecuacion">y = (2/3)x + 1</dd></div>
+      <div><dt>Distancia</dt><dd data-valor="distancia">√52 ≈ 7.21</dd></div>
+      <div><dt>Punto medio</dt><dd data-valor="medio">(0, 1)</dd></div>
+    </dl>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

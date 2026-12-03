@@ -1,0 +1,54 @@
+\begin{tikzpicture}[scale=5]
+    % Initialize and draw the unit circle
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(1,0){R}
+    \tkzDrawCircle(O,R)
+    \tkzDrawPoint(O)
+
+    \tkzLabelPoint[right](R){$0^{\circ}, \; 360^{\circ}$}
+    \tkzDrawPoints(R)
+    \tkzDrawSegment[gray](O,R)
+
+    \tkzDefPointBy[rotation=center O angle 45](R)
+    \tkzGetPoint{A}
+    \tkzDrawPoints(A)
+    \tkzLabelPoint[above right](A){$45^{\circ}$}
+    \tkzDrawSegment[gray](O,A)
+
+    \tkzDefPointBy[rotation=center O angle 90](R)
+    \tkzGetPoint{B}
+    \tkzDrawPoints(B)
+    \tkzLabelPoint[above](B){$90^{\circ}$}
+    \tkzDrawSegment[gray](O,B)
+
+    \tkzDefPointBy[rotation=center O angle 135](R)
+    \tkzGetPoint{C}
+    \tkzDrawPoints(C)
+    \tkzLabelPoint[above left](C){$135^{\circ}$}
+    \tkzDrawSegment[gray](O,C)
+
+    \tkzDefPointBy[rotation=center O angle 180](R)
+    \tkzGetPoint{D}
+    \tkzDrawPoints(D)
+    \tkzLabelPoint[left](D){$180^{\circ}$}
+    \tkzDrawSegment[gray](O,D)
+
+    \tkzDefPointBy[rotation=center O angle 225](R)
+    \tkzGetPoint{E}
+    \tkzDrawPoints(E)
+    \tkzLabelPoint[below left](E){$225^{\circ}$}
+    \tkzDrawSegment[gray](O,E)
+
+    \tkzDefPointBy[rotation=center O angle 270](R)
+    \tkzGetPoint{F}
+    \tkzDrawPoints(F)
+    \tkzLabelPoint[below](F){$270^{\circ}$}
+    \tkzDrawSegment[gray](O,F)
+
+    \tkzDefPointBy[rotation=center O angle 315](R)
+    \tkzGetPoint{G}
+    \tkzDrawPoints(G)
+    \tkzLabelPoint[below right](G){$315^{\circ}$}
+    \tkzDrawSegment[gray](O,G)
+    
+\end{tikzpicture}

@@ -8,6 +8,8 @@
   y latex/componentes en `estilos`.
 {%- endcomment -%}
 {%- assign f = site.data.formulas[page.formulario] -%}
+{%- comment -%} «sen» en lugar de «sin», en las fórmulas y en los textos. {%- endcomment -%}
+{%- capture SEN -%}\operatorname{sen}{%- endcapture -%}
 {%- assign n = 0 -%}
 
 <nav class="formulario__indice" aria-label="Secciones del formulario">
@@ -24,21 +26,46 @@
   <section class="formulario__seccion" id="{{ s.id }}" aria-labelledby="{{ s.id }}-titulo">
     <h2 id="{{ s.id }}-titulo">{{ s.titulo }}</h2>
     {%- if s.intro %}
-    <p class="formulario__intro">{{ s.intro }}</p>
+    <p class="formulario__intro">{{ s.intro | replace: '\sin', SEN }}</p>
+    {%- endif %}
+
+    {%- if s.lista %}
+    <ul class="formulario__puntos">
+      {%- for punto in s.lista %}
+      <li>{{ punto | replace: '\sin', SEN }}</li>
+      {%- endfor %}
+    </ul>
     {%- endif %}
 
     {%- if s.grafico %}
     {% include graficos/{{ s.grafico }}.html %}
     {%- endif %}
 
+    {%- if s.imagenes %}
+    <div class="formulario__figuras{% if s.imagenes.size > 1 %} formulario__figuras--varias{% endif %}">
+      {%- for img in s.imagenes %}
+      <figure class="formulario__figura">
+        {% include responsive-image.html src=img.src alt=img.alt sizes="(max-width: 800px) 100vw, 720px" %}
+        {%- if img.pie %}
+        <figcaption>{{ img.pie | replace: '\sin', SEN }}</figcaption>
+        {%- endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
     {%- if s.formulas %}
     <ol class="formulario__lista{% if s.columnas == 3 %} formulario__lista--3{% endif %}" start="{{ n | plus: 1 }}">
-      {%- for tex in s.formulas %}
+      {%- for item in s.formulas %}
+      {%- comment -%} Cada fórmula es el código o { tex, nombre }. {%- endcomment -%}
+      {%- if item.tex %}{% assign tex = item.tex %}{% assign nombre = item.nombre %}{% else %}{% assign tex = item %}{% assign nombre = nil %}{% endif %}
       {%- assign n = n | plus: 1 %}
       {%- assign dibujo = tex | replace: '\sin', '\operatorname{sen}' %}
       <li class="formula" id="formula-{{ n }}">
         <a class="formula__num" href="#formula-{{ n }}" aria-label="Fórmula {{ n }}">{{ n }}</a>
-        <div class="formula__vista">\[{{ dibujo | escape }}\]</div>
+        <div class="formula__vista">
+          {%- if nombre %}<span class="formula__nombre">{{ nombre }}</span>{% endif -%}
+          \[{{ dibujo | escape }}\]</div>
         <span class="formula__copiar" data-tex="{{ tex | escape }}" data-dibujo="{{ dibujo | escape }}" data-num="{{ n }}"></span>
       </li>
       {%- endfor %}
@@ -73,7 +100,14 @@
     {%- endif %}
 
     {%- if s.nota %}
-    <p class="formulario__nota">{{ s.nota }}</p>
+    <p class="formulario__nota">{{ s.nota | replace: '\sin', SEN }}</p>
+    {%- endif %}
+
+    {%- if s.ejemplo %}
+    <div class="formulario__ejemplo">
+      <p class="formulario__ejemplo-titulo">Ejemplo</p>
+      {{ s.ejemplo | replace: '\sin', SEN }}
+    </div>
     {%- endif %}
   </section>
   {%- endfor %}

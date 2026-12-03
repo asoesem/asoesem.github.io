@@ -18,8 +18,13 @@
 #   columnas  opcional: 3 para las secciones de seis o nueve fórmulas que van
 #             de tres en tres (sen, cos, tan y luego csc, sec, cot): en
 #             pantallas anchas, una fila por grupo; por omisión, 2 (en pares)
+#   lista     opcional: puntos de texto (HTML en una línea, con \(…\)), para
+#             propiedades que no son fórmulas
+#   imagenes  opcional: figuras [{ src, alt, pie }] (pie: HTML en una línea)
+#   ejemplo   opcional: un ejemplo resuelto al final (HTML, puede llevar \[…\])
 #   formulas  lista de fórmulas, numeradas en orden en toda la página; cada
-#             una es el código que se copia, con \sin. En la página se dibuja
+#             una es el código que se copia, con \sin, o { tex, nombre } si
+#             la fórmula lleva un nombre arriba (p. ej. «Conmutativa»). En la página se dibuja
 #             «sen» (\operatorname{sen}), como se escribe en español.
 #   tabla     opcional, en lugar de formulas: { columnas: [...], filas: [[...]] }
 #             con LaTeX en cada celda (sin copiar)

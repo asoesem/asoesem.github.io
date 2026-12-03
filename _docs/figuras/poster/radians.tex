@@ -1,0 +1,61 @@
+\begin{tikzpicture}[scale=5]
+    % Initialize and draw the unit circle
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(1,0){R}
+    \tkzDrawCircle(O,R)
+    \tkzDrawPoint(O)
+
+    \tkzLabelPoint[right](R){$0, \; 2\pi$}
+    \tkzDrawPoints(R)
+    \tkzDrawSegment[gray](O,R)
+
+    \tkzDefPointBy[rotation=center O angle 45](R)
+    \tkzGetPoint{A}
+    \tkzDrawPoints(A)
+    \tkzLabelPoint[above right](A){$\displaystyle \frac{\pi}{4}$}
+    %\tkzLabelPoint[below left](A){\small $45^{\circ}$}
+    \tkzDrawSegment[gray](O,A)
+
+    \tkzDefPointBy[rotation=center O angle 90](R)
+    \tkzGetPoint{B}
+    \tkzDrawPoints(B)
+    \tkzLabelPoint[above](B){$\displaystyle \frac{\pi}{2}$}
+    %\tkzLabelPoint[below](B){\small $90^{\circ}$}
+    \tkzDrawSegment[gray](O,B)
+
+    \tkzDefPointBy[rotation=center O angle 135](R)
+    \tkzGetPoint{C}
+    \tkzDrawPoints(C)
+    \tkzLabelPoint[above left](C){$\displaystyle \frac{3\pi}{4}$}
+    %\tkzLabelPoint[below right](C){\small $135^{\circ}$}
+    \tkzDrawSegment[gray](O,C)
+
+    \tkzDefPointBy[rotation=center O angle 180](R)
+    \tkzGetPoint{D}
+    \tkzDrawPoints(D)
+    \tkzLabelPoint[left](D){$\displaystyle \pi$}
+    %\tkzLabelPoint[below right](C){\small $180^{\circ}$}
+    \tkzDrawSegment[gray](O,D)
+
+    \tkzDefPointBy[rotation=center O angle 225](R)
+    \tkzGetPoint{E}
+    \tkzDrawPoints(E)
+    \tkzLabelPoint[below left](E){$\displaystyle \frac{5\pi}{4}$}
+    %\tkzLabelPoint[below right](C){\small $225^{\circ}$}
+    \tkzDrawSegment[gray](O,E)
+
+    \tkzDefPointBy[rotation=center O angle 270](R)
+    \tkzGetPoint{F}
+    \tkzDrawPoints(F)
+    \tkzLabelPoint[below](F){$\displaystyle \frac{3\pi}{2}$}
+    %\tkzLabelPoint[below right](C){\small $270^{\circ}$}
+    \tkzDrawSegment[gray](O,F)
+
+    \tkzDefPointBy[rotation=center O angle 315](R)
+    \tkzGetPoint{G}
+    \tkzDrawPoints(G)
+    \tkzLabelPoint[below right](G){$\displaystyle \frac{7\pi}{4}$}
+    %\tkzLabelPoint[below right](C){\small $315^{\circ}$}
+    \tkzDrawSegment[gray](O,G)
+    
+\end{tikzpicture}

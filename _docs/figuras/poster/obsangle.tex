@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=2]
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(7,7){P}
+    \tkzDefPoint(7,0){Q}
+    \tkzDefPoint(0,7){R}
+
+    \tkzDrawSegment[gray](O,Q)
+    \tkzLabelSegment[below](O,Q){Horizontal}
+
+    \tkzDrawSegment[gray](R,P)
+    \tkzLabelSegment[above](R,P){Horizontal}
+    
+    \tkzDrawSegment[Latex-Latex,dashed](O,P)
+    \tkzLabelSegment[above,sloped](O,P){Línea de visión}
+
+    \tkzDrawSegment[gray,dashed](O,R)
+    \tkzDrawSegment[gray,dashed](P,Q)
+
+    \tkzMarkRightAngle(O,R,P)
+    \tkzMarkRightAngle(P,Q,O)
+
+    \tkzFillAngle[size=1.5,cyan!20](Q,O,P)
+    \tkzMarkAngle[size=1.5](Q,O,P)
+    \tkzLabelAngle[pos=1](Q,O,P){1\;\faEye}
+    \tkzText[blue](3.5,0.8){Ángulo de elevación}
+
+    \tkzFillAngle[size=1.5,brown!20](R,P,O)
+    \tkzMarkAngle[size=1.5](R,P,O)
+    \tkzLabelAngle[pos=1](R,P,O){2\;\faEye}
+    \tkzText[red](3.4,6.3){Ángulo de depresión}
+
+    \tkzLabelPoint[below left](O){\faMale\;$O$}
+    \tkzLabelPoint[above right](P){\faFemale\;$P$}
+
+    \tkzLabelPoints[below right](Q)
+    \tkzLabelPoints[above left](R)
+    
+\end{tikzpicture}

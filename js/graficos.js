@@ -32,7 +32,8 @@
 
   function iniciar(figura) {
     var nombre = figura.getAttribute("data-grafico");
-    Promise.all([cargar(JSXGRAPH), cargar(BASE + nombre + ".js")]).then(function () {
+    // comun.js: lo que comparten los gráficos con panel (js/graficos/comun.js).
+    Promise.all([cargar(JSXGRAPH), cargar(BASE + "comun.js"), cargar(BASE + nombre + ".js")]).then(function () {
       var f = window.AsoesemGraficos[nombre];
       if (f && window.JXG) f(figura);
     }, function () {

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=2]
+        \tkzDefPoint(0,0){O}
+        \tkzDefPoint(2,0){P}
+
+        \tkzCalcLength(O,P) \tkzGetLength{dOP}
+        \tkzDrawCircle[dashed,gray](O,P)
+        \tkzDefShiftPoint[O](90:\dOP){Q}
+        \tkzDefShiftPoint[O](225:\dOP){R}
+        \tkzDefShiftPoint[O](180:\dOP){S}
+
+        \tkzFillAngle[brown!20,size=1.5](S,O,R)
+        \tkzFillAngle[cyan!20,size=1](P,O,R)
+        \tkzLabelAngle[pos=0.4](P,O,R){$\theta$}
+        \tkzLabelAngle[pos=1.2](S,O,R){$\theta_{r}$}
+
+        \tkzDrawSegments(P,O O,R)
+        \tkzDrawSegment(O,S)
+\end{tikzpicture}

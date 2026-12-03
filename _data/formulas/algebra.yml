@@ -1,0 +1,113 @@
+# Formulario de álgebra (/formulas/algebra/): productos notables, ley de
+# signos, fracciones y propiedades de los números reales. Tomado del póster
+# «Álgebra y Trigonometría» (página 2), con correcciones. Los campos están
+# documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: '(a+b)^2 = a^2 + 2ab + b^2'
+
+secciones:
+  - id: productos-notables
+    titulo: Productos notables
+    corto: Productos notables
+    intro: 'Se usan en los dos sentidos: de izquierda a derecha para desarrollar un producto, y de derecha a izquierda para factorizar.'
+    formulas:
+      - tex: '(a+b)^2 = a^2 + 2ab + b^2'
+        nombre: Cuadrado de una suma
+      - tex: '(a-b)^2 = a^2 - 2ab + b^2'
+        nombre: Cuadrado de una diferencia
+      - tex: '(a+b)(a-b) = a^2 - b^2'
+        nombre: Suma por diferencia
+      - tex: '(x+a)(x+b) = x^2 + (a+b)x + ab'
+        nombre: Binomios con un término común
+      - tex: '(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3'
+        nombre: Cubo de una suma
+      - tex: '(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3'
+        nombre: Cubo de una diferencia
+      - tex: 'a^3 + b^3 = (a+b)(a^2 - ab + b^2)'
+        nombre: Suma de cubos
+      - tex: 'a^3 - b^3 = (a-b)(a^2 + ab + b^2)'
+        nombre: Diferencia de cubos
+      - tex: 'x^n - a^n = (x-a)(x^{n-1} + ax^{n-2} + \cdots + a^{n-1})'
+        nombre: Diferencia de potencias iguales
+      - tex: 'x^n + a^n = (x+a)(x^{n-1} - ax^{n-2} + \cdots + a^{n-1})'
+        nombre: Suma de potencias iguales (n impar)
+    nota: 'La diferencia de potencias iguales vale para todo entero \(n \geq 1\); la suma, solo si \(n\) es impar (los signos del segundo factor se alternan).'
+
+  - id: signos
+    titulo: Ley de signos
+    corto: Ley de signos
+    intro: 'Para cualesquiera números reales \(a\) y \(b\) (con \(b \neq 0\) en los cocientes):'
+    formulas:
+      - 'a(-b) = -(ab)'
+      - '(-a)b = -(ab)'
+      - '(-a)(-b) = ab'
+      - '-(-a) = a'
+      - '\frac{a}{-b} = \frac{-a}{b} = -\frac{a}{b}'
+      - '\frac{-a}{-b} = \frac{a}{b}'
+
+  - id: fracciones
+    titulo: Operaciones con fracciones
+    corto: Fracciones
+    intro: 'Para números reales cualesquiera, con los denominadores distintos de cero:'
+    formulas:
+      - tex: '\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}'
+        nombre: Suma
+      - tex: '\frac{a}{b} - \frac{c}{d} = \frac{ad - bc}{bd}'
+        nombre: Resta
+      - tex: '\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}'
+        nombre: Producto
+      - tex: '\frac{a/b}{c/d} = \frac{a}{b} \cdot \frac{d}{c} = \frac{ad}{bc}'
+        nombre: Cociente
+      - tex: '\frac{a/b}{c} = \frac{a}{bc}'
+        nombre: Fracción entre un número
+      - tex: '\frac{a}{b/c} = \frac{ac}{b}'
+        nombre: Número entre una fracción
+      - tex: '\frac{ac}{bc} = \frac{a}{b}'
+        nombre: Simplificación
+      - tex: '\frac{ab + ac}{a} = b + c'
+        nombre: Simplificación de una suma
+      - tex: '\frac{a-b}{c-d} = \frac{b-a}{d-c}'
+        nombre: Cambio de signo en ambos términos
+
+  - id: suma
+    titulo: Propiedades de la suma
+    corto: Suma
+    intro: 'Para cualesquiera números reales \(a\), \(b\) y \(c\):'
+    formulas:
+      - tex: 'a + b \in \mathbb{R}'
+        nombre: Cerradura
+      - tex: 'a + b = b + a'
+        nombre: Conmutativa
+      - tex: '(a + b) + c = a + (b + c)'
+        nombre: Asociativa
+      - tex: 'a + 0 = 0 + a = a'
+        nombre: Elemento neutro
+      - tex: 'a + (-a) = 0'
+        nombre: Inverso aditivo
+      - tex: 'a - b = a + (-b)'
+        nombre: Resta como suma del opuesto
+
+  - id: multiplicacion
+    titulo: Propiedades de la multiplicación
+    corto: Multiplicación
+    intro: 'Para cualesquiera números reales \(a\), \(b\) y \(c\):'
+    formulas:
+      - tex: 'a \cdot b \in \mathbb{R}'
+        nombre: Cerradura
+      - tex: 'a \cdot b = b \cdot a'
+        nombre: Conmutativa
+      - tex: '(a \cdot b) \cdot c = a \cdot (b \cdot c)'
+        nombre: Asociativa
+      - tex: 'a \cdot (b + c) = a \cdot b + a \cdot c'
+        nombre: Distributiva respecto de la suma
+      - tex: 'a \cdot 1 = 1 \cdot a = a'
+        nombre: Elemento neutro
+      - tex: 'a \cdot a^{-1} = a \cdot \frac{1}{a} = 1'
+        nombre: Inverso multiplicativo (a ≠ 0)
+      - tex: 'a \cdot 0 = 0'
+        nombre: Elemento absorbente
+      - tex: '\frac{a}{b} = a \cdot \frac{1}{b}'
+        nombre: División como producto por el inverso (b ≠ 0)
+      - tex: 'ac = bc \implies a = b'
+        nombre: Cancelación (c ≠ 0)

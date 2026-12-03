@@ -50,6 +50,11 @@
         // sen: true en el front matter: \sin se dibuja «sen», como se escribe en español.
         macros: { sin: '\\operatorname{sen}' }{% endif %}
       },
+      {%- if page.formulario %}
+      // Formularios: las fórmulas que no caben en su fila se parten en líneas
+      // (solo el dibujo; el código que se copia no cambia).
+      output: { displayOverflow: 'linebreak' },
+      {%- endif %}
       options: {
         menuOptions: {
           settings: { enrich: false, speech: false, braille: false, assistiveMml: true }
