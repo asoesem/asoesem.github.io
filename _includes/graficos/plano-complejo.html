@@ -1,0 +1,65 @@
+{%- comment -%}
+  El plano complejo (js/graficos/plano-complejo.js, con JSXGraph): el lector
+  arrastra z = a + bi (o escribe a y b) y ve el vector, sus partes real e
+  imaginaria, el módulo r y el argumento θ, y la forma polar. Un selector
+  muestra además el conjugado, la potencia zⁿ (De Moivre) o las n raíces
+  n-ésimas de z. Estilos: graficos/panel (`estilos` de la página).
+  Parámetros opcionales: id (prefijo de los id, por omisión "plano-complejo")
+  y seno (por omisión «sen»).
+{%- endcomment -%}
+{%- assign _id = include.id | default: "plano-complejo" -%}
+{%- assign _sen = include.seno | default: "sen" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="plano-complejo" data-seno="{{ _sen }}" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="El número z = −3 + 4i en el plano complejo: el punto (−3, 4), a distancia 5 del origen, con un ángulo de 126.9° desde el eje real.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="-140" x2="0" y2="140"/>
+      <line class="secundario" x1="-70" y1="0" x2="-70" y2="-93.3" stroke-dasharray="5 4"/>
+      <line class="secundario" x1="0" y1="-93.3" x2="-70" y2="-93.3" stroke-dasharray="5 4"/>
+      <line class="principal" x1="0" y1="0" x2="-70" y2="-93.3"/>
+      <path class="referencia" d="M 18 0 A 18 18 0 0 0 -10.8 -14.4"/>
+      <circle class="punto" cx="-70" cy="-93.3" r="5"/>
+      <text class="texto" x="-96" y="-100">z</text>
+      <text class="texto" x="120" y="-8">Re</text>
+      <text class="texto" x="6" y="-122">Im</text>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">El plano complejo</p>
+    <p class="grafico__ayuda">Arrastra <i>z</i> o escribe su parte real <i>a</i> y su parte imaginaria <i>b</i>.</p>
+
+    <div class="grafico__controles">
+      <div class="grafico__coordenadas">
+        <span class="grafico__punto"><span class="grafico__punto-nombre"><i>z</i></span>
+        <label><i>a</i> <input type="number" step="1" min="-5" max="5" value="-3" data-coord="a" aria-label="Parte real a" disabled></label>
+        <label><i>b</i> <input type="number" step="1" min="-5" max="5" value="4" data-coord="b" aria-label="Parte imaginaria b" disabled></label></span>
+      </div>
+      <label class="grafico__control" for="{{ _id }}-ver">
+        <span>Mostrar también</span>
+        <select id="{{ _id }}-ver" disabled>
+          <option value="nada">Solo z</option>
+          <option value="conjugado">El conjugado z̄</option>
+          <option value="potencia">La potencia zⁿ</option>
+          <option value="raices">Las raíces n-ésimas de z</option>
+        </select>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-n" data-solo-n hidden>
+        <span class="grafico__control-cabecera"><span><i>n</i></span><output data-valor="n">3</output></span>
+        <input type="range" id="{{ _id }}-n" min="2" max="6" step="1" value="3" disabled>
+      </label>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-principal"><dt>Forma binómica</dt><dd data-valor="binomica">z = −3 + 4i</dd></div>
+      <div class="is-secundario"><dt>Módulo <i>r</i> = |<i>z</i>|</dt><dd data-valor="modulo">5</dd></div>
+      <div class="is-secundario"><dt>Argumento θ</dt><dd data-valor="argumento">126.9° ≈ 2.214 rad</dd></div>
+      <div><dt>Forma polar</dt><dd data-valor="polar">5(cos 126.9° + i {{ _sen }} 126.9°)</dd></div>
+      <div data-solo-extra hidden><dt data-valor="extra-nombre"></dt><dd data-valor="extra"></dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota"></p>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>
