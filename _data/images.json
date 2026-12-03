@@ -615,6 +615,14 @@
     "small": "/images/optimized/formulas/portada-binomio-de-newton-png-480.webp",
     "large": "/images/optimized/formulas/portada-binomio-de-newton-png-1200.webp"
   },
+  "/images/formulas/portada-conjuntos.png": {
+    "sha1": "04f25bcaecf13adf3ea15cbe0d1b63a602b69e31",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-conjuntos-png-480.webp 480w, /images/optimized/formulas/portada-conjuntos-png-720.webp 720w, /images/optimized/formulas/portada-conjuntos-png-960.webp 960w, /images/optimized/formulas/portada-conjuntos-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-conjuntos-png-480.webp",
+    "large": "/images/optimized/formulas/portada-conjuntos-png-1200.webp"
+  },
   "/images/formulas/portada-desigualdades-y-valor-absoluto.png": {
     "sha1": "f2fe98235af00719675ff2a7bbebed75ff0f6462",
     "width": 1200,
@@ -670,6 +678,14 @@
     "srcset": "/images/optimized/formulas/portada-logaritmos-png-480.webp 480w, /images/optimized/formulas/portada-logaritmos-png-720.webp 720w, /images/optimized/formulas/portada-logaritmos-png-960.webp 960w, /images/optimized/formulas/portada-logaritmos-png-1200.webp 1200w",
     "small": "/images/optimized/formulas/portada-logaritmos-png-480.webp",
     "large": "/images/optimized/formulas/portada-logaritmos-png-1200.webp"
+  },
+  "/images/formulas/portada-logica.png": {
+    "sha1": "77e541a76687d5bb3c1b0fe45bb9314556e24958",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-logica-png-480.webp 480w, /images/optimized/formulas/portada-logica-png-720.webp 720w, /images/optimized/formulas/portada-logica-png-960.webp 960w, /images/optimized/formulas/portada-logica-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-logica-png-480.webp",
+    "large": "/images/optimized/formulas/portada-logica-png-1200.webp"
   },
   "/images/formulas/portada-numeros-complejos.png": {
     "sha1": "698922e4241fa16d850ea998b9446da7e0cbdc7d",

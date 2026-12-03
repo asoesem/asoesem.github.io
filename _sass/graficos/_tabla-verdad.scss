@@ -1,0 +1,135 @@
+/* La tabla de verdad interactiva (_includes/graficos/tabla-verdad.html,
+   js/graficos/tabla-verdad.js): sobre la estructura de graficos/panel, en una
+   sola columna (los controles arriba, la tabla debajo), porque la tabla puede
+   ser ancha. La página la carga con `estilos: [graficos/panel, graficos/tabla-verdad]`. */
+// Los conectivos y las operaciones (∧, ∪…) se ven pequeños en la letra del
+// sitio: la entrada, los botones y las expresiones usan una con símbolos
+// matemáticos.
+$simbolos: "STIX Two Math", "Cambria Math", "STIX Two Text", "Times New Roman", serif;
+
+.grafico--tabla-verdad {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+
+  .grafico__controles {
+    margin-bottom: 4px;
+  }
+}
+
+.tv__entrada {
+  width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-family: $simbolos;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  .grafico.is-error & {
+    border-color: var(--grafico-1);
+  }
+}
+
+.tv__teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    min-width: 40px;
+    height: 36px;
+    padding: 0 8px;
+    font: inherit;
+    font-family: $simbolos;
+    font-size: 17px;
+    color: var(--heading-font-color);
+    cursor: pointer;
+    background: var(--background-alt-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    &:hover:not(:disabled) {
+      border-color: var(--text-alt-color);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .6;
+    }
+  }
+}
+
+.tv__error {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grafico-1);
+}
+
+.tv__tabla-wrap {
+  max-width: 100%;
+  margin: 0 0 8px;
+  overflow-x: auto;
+}
+
+.grafico.is-error .tv__resultado {
+  opacity: .45;
+}
+
+.tv__tabla {
+  width: auto;
+  margin: 0;
+  font-size: 15px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  // Celdas holgadas y de un ancho mínimo parejo, para que las columnas de
+  // las letras no queden apretadas junto a las de las expresiones.
+  th,
+  td {
+    min-width: 2.8em;
+    padding: 7px 16px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+  }
+
+  // Los encabezados largos se parten en los espacios para que la tabla
+  // quepa en el teléfono.
+  th {
+    font-family: $simbolos;
+    font-weight: 600;
+    color: var(--heading-font-color);
+    background: var(--background-alt-color);
+  }
+
+  .tv__var {
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  td.tv__var {
+    font-style: normal;
+  }
+
+  .is-resultado {
+    font-weight: 700;
+    color: var(--grafico-1);
+  }
+
+  td.is-falso {
+    background: color-mix(in srgb, var(--grafico-1) 14%, transparent);
+  }
+
+  @media (max-width: $mobile) {
+    font-size: 14px;
+
+    th,
+    td {
+      min-width: 2.4em;
+      padding: 6px 9px;
+    }
+  }
+}

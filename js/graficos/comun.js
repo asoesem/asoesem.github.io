@@ -1,7 +1,8 @@
 /*
  * Lo común de los gráficos interactivos (window.AsoesemGraficosComun), para
  * los gráficos con la estructura de _sass/graficos/_panel.scss
- * (transformaciones, recta, triángulo). Lo carga js/graficos.js antes que el
+ * (transformaciones, recta, triángulo…) y de los que no usan JSXGraph (Pascal,
+ * tabla de verdad, diagrama de Venn). Lo carga js/graficos.js antes que el
  * script de cada gráfico.
  *
  * - colores(fig): los colores del sitio y del gráfico, del tema actual.
@@ -16,6 +17,16 @@
  *   desplazar la página (touch-action: none en el punto; ver _panel.scss).
  * - anunciar(el, texto): lo dice a los lectores de pantalla, sin repetir en
  *   cada paso de un arrastre.
+ * - expresion(texto, lexico, ops): lee una expresión con operadores (la tabla
+ *   de verdad, el diagrama de Venn) y devuelve su árbol, { atomo } o
+ *   { op, args }; si no se puede leer, lanza { msg } con el problema en
+ *   español. lexico: [[regex, token]] (token null: el texto tal cual);
+ *   ops: { binarios: { op: { p: precedencia, der: true si asocia a la
+ *   derecha } }, prefijos: { op: p }, postfijos: { op: p } }.
+ * - escribir(arbol, ops): la expresión con paréntesis alrededor de cada
+ *   operación que es parte de otra (salvo la misma a la izquierda de una que
+ *   asocia por la izquierda, como p ∧ q ∧ r), para leerla sin conocer la
+ *   precedencia: ¬(p ∧ q) ↔ (¬p ∨ ¬q), p → (q → r).
  */
 (function () {
   "use strict";
@@ -92,7 +103,81 @@
     el._espera = setTimeout(function () { el.textContent = t; }, 700);
   }
 
+  function expresion(texto, lexico, ops) {
+    var toks = [], i = 0, m;
+    while (i < texto.length) {
+      var resto = texto.slice(i);
+      if ((m = /^\s+/.exec(resto))) { i += m[0].length; continue; }
+      var leido = false;
+      for (var k = 0; k < lexico.length && !leido; k++) {
+        if ((m = lexico[k][0].exec(resto))) {
+          toks.push(lexico[k][1] === null ? m[0] : lexico[k][1]);
+          i += m[0].length;
+          leido = true;
+        }
+      }
+      if (!leido) throw { msg: "No reconozco el símbolo «" + texto[i] + "»." };
+    }
+    if (!toks.length) throw { msg: "Escribe una expresión." };
+    var j = 0;
+    function es(t, tipo) { return ops[tipo] && Object.prototype.hasOwnProperty.call(ops[tipo], t); }
+    function sufijos(n) {
+      while (j < toks.length && es(toks[j], "postfijos")) n = { op: toks[j++], args: [n] };
+      return n;
+    }
+    function operando() {
+      var t = toks[j];
+      if (t === undefined) throw { msg: "Falta algo después del último operador." };
+      if (es(t, "prefijos")) { j++; return { op: t, args: [nivel(ops.prefijos[t])] }; }
+      if (t === "(") {
+        j++;
+        var e = nivel(0);
+        if (toks[j] !== ")") throw { msg: "Falta cerrar un paréntesis." };
+        j++;
+        return sufijos(e);
+      }
+      if (t === ")" || es(t, "binarios") || es(t, "postfijos")) throw { msg: "Falta algo antes de «" + t + "»." };
+      j++;
+      return sufijos({ atomo: t });
+    }
+    function nivel(min) {
+      var izq = operando();
+      while (j < toks.length) {
+        var t = toks[j];
+        if (t === ")") break;
+        if (!es(t, "binarios")) throw { msg: "Falta un operador antes de «" + t + "»." };
+        var b = ops.binarios[t];
+        if (b.p < min) break;
+        j++;
+        izq = { op: t, args: [izq, nivel(b.der ? b.p : b.p + 1)] };
+      }
+      return izq;
+    }
+    var arbol = nivel(0);
+    if (j < toks.length) throw { msg: "Sobra un paréntesis de cierre." };
+    return arbol;
+  }
+
+  function escribir(n, ops) {
+    if (n.atomo !== undefined) return n.atomo;
+    var a = n.args;
+    if (a.length === 1) {
+      var s = escribir(a[0], ops);
+      var simple = a[0].atomo !== undefined || a[0].args.length === 1;
+      if (ops.postfijos && ops.postfijos[n.op] !== undefined) return (simple ? s : "(" + s + ")") + n.op;
+      return n.op + (simple ? s : "(" + s + ")");
+    }
+    var b = ops.binarios[n.op];
+    function lado(h, der) {
+      var s = escribir(h, ops);
+      if (h.atomo !== undefined || h.args.length === 1) return s;
+      return h.op !== n.op || der || b.der ? "(" + s + ")" : s;
+    }
+    return lado(a[0], false) + " " + n.op + " " + lado(a[1], true);
+  }
+
   window.AsoesemGraficosComun = {
+    expresion: expresion, escribir: escribir,
     colores: colores, tablero: tablero, ejes: ejes, texto: texto, evento: evento,
     alCambiarTema: alCambiarTema, num: num, anunciar: anunciar, tactil: tactil
   };

@@ -1,0 +1,114 @@
+/* El diagrama de Venn interactivo (_includes/graficos/diagrama-venn.html,
+   js/graficos/diagrama-venn.js): sobre la estructura de graficos/panel, un
+   SVG con el universal y dos o tres círculos en lugar del lienzo de
+   JSXGraph. Los controles de texto comparten los estilos de la tabla de
+   verdad (.tv__error). La página lo carga con
+   `estilos: [graficos/panel, graficos/venn]`. */
+// Los conectivos y las operaciones (∧, ∪…) se ven pequeños en la letra del
+// sitio: la entrada, los botones y las expresiones usan una con símbolos
+// matemáticos.
+$simbolos: "STIX Two Math", "Cambria Math", "STIX Two Text", "Times New Roman", serif;
+
+.venn__lienzo {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.venn {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venn__universo {
+  fill: none;
+  stroke: var(--text-alt-color);
+  stroke-width: 1.5;
+}
+
+.venn__region {
+  fill: var(--grafico-1);
+  fill-opacity: .45;
+}
+
+.venn__borde {
+  fill: none;
+  stroke: var(--heading-font-color);
+  stroke-width: 2;
+}
+
+.venn__nombre {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: var(--heading-font-color);
+
+  &--u {
+    font-size: 16px;
+    fill: var(--text-alt-color);
+  }
+}
+
+.venn__entrada {
+  width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-family: $simbolos;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  .grafico.is-error & {
+    border-color: var(--grafico-1);
+  }
+}
+
+.venn__teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    min-width: 40px;
+    height: 36px;
+    padding: 0 8px;
+    font: inherit;
+    font-family: $simbolos;
+    font-size: 17px;
+    color: var(--heading-font-color);
+    cursor: pointer;
+    background: var(--background-alt-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    &:hover:not(:disabled) {
+      border-color: var(--text-alt-color);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .6;
+    }
+  }
+}
+
+.tv__error {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grafico-1);
+}
+
+.grafico--venn .grafico__valores dd {
+  font-family: $simbolos;
+}
+
+.grafico--venn.is-error .venn {
+  opacity: .45;
+}

@@ -1,0 +1,271 @@
+# Formulario de teoría de conjuntos y relaciones (/formulas/conjuntos/):
+# notación, subconjuntos, conjunto potencia, operaciones, sus propiedades,
+# cardinalidad, producto cartesiano, familias de conjuntos, relaciones
+# binarias y sus propiedades, y relaciones de equivalencia y de orden. Sigue
+# las fichas del autor para el curso Lógica y Teoría de Conjuntos de la UNED,
+# con sus errores corregidos (disjuntos es A ∩ B = ∅; ⊆ no es «subconjunto
+# propio»; el conjunto cociente es el conjunto de las clases, no su unión; la
+# divisibilidad no es antisimétrica en ℤ), y las definiciones contrastadas con
+# el capítulo 1 de «Book of Proof» (R. Hammack), con textos y ejemplos
+# propios. ℕ = {1, 2, 3, …}, como en las fichas y en ese libro. Los campos
+# están documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Lógica y conjuntos
+muestra: '\overline{A \cup B} = \overline{A} \cap \overline{B}'
+
+secciones:
+  - id: notacion
+    titulo: Conjuntos, pertenencia y notación
+    corto: Notación
+    intro: 'Un <strong>conjunto</strong> es una colección de objetos, sus <strong>elementos</strong>. Lo determinan solo sus elementos, sin importar el orden ni las repeticiones: \(\{1, 2, 3\} = \{3, 1, 2, 1\}\).'
+    formulas:
+      - tex: 'a \in A'
+        nombre: a pertenece a A
+      - tex: 'a \notin A'
+        nombre: a no pertenece a A
+      - tex: 'A = \{1, 3, 5, 7, 9\}'
+        nombre: Por extensión (la lista de sus elementos)
+      - tex: 'A = \{\, x \in \mathbb{N} : x \text{ es impar y } x < 10 \,\}'
+        nombre: Por comprensión (una propiedad de sus elementos)
+      - tex: '\emptyset = \{\,\}'
+        nombre: Conjunto vacío
+      - tex: '|A| = n(A) = \#A'
+        nombre: Cardinalidad (el número de elementos)
+      - tex: '\mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R} \subseteq \mathbb{C}'
+        nombre: Conjuntos numéricos
+      - tex: '\mathbb{I} = \mathbb{R} - \mathbb{Q}'
+        nombre: Los irracionales
+    nota: 'En la notación por comprensión, «:», «|» y «/» se leen «tal que». Aquí \(\mathbb{N} = \{1, 2, 3, \ldots\}\), como en el curso de la UNED y en muchos libros; otros incluyen el 0. Un conjunto es <strong>finito</strong> si tiene \(n\) elementos para algún entero \(n \ge 0\), e <strong>infinito</strong> si no lo es.'
+    ejemplo: '<p>\(B = \{\, 2k + 1 : k \in \mathbb{Z},\ 0 \le k \le 3 \,\} = \{1, 3, 5, 7\}\), así que \(|B| = 4\). El conjunto \(\{\emptyset, \{1, 2\}\}\) tiene 2 elementos: el vacío y el conjunto \(\{1, 2\}\). Y \(\{\emptyset\}\) no es vacío: tiene un elemento.</p>'
+
+  - id: subconjuntos
+    titulo: Subconjuntos e igualdad
+    corto: Subconjuntos
+    formulas:
+      - tex: 'A \subseteq B \iff \forall x\,(x \in A \to x \in B)'
+        nombre: A es subconjunto de B (inclusión)
+      - tex: 'A \not\subseteq B \iff \exists x\,(x \in A \land x \notin B)'
+        nombre: A no es subconjunto de B
+      - tex: 'A = B \iff A \subseteq B \land B \subseteq A'
+        nombre: Igualdad de conjuntos
+      - tex: 'A \subsetneq B \iff A \subseteq B \land A \neq B'
+        nombre: Subconjunto propio (inclusión estricta)
+      - tex: '\emptyset \subseteq A, \quad A \subseteq A'
+        nombre: Para todo conjunto A
+      - tex: 'A \subseteq B \land B \subseteq C \Rightarrow A \subseteq C'
+        nombre: Transitividad
+    nota: 'No confundas \(\in\) con \(\subseteq\): \(1 \in \{1, 2\}\) y \(\{1\} \subseteq \{1, 2\}\), pero \(1 \not\subseteq \{1, 2\}\). El símbolo \(\subset\) es ambiguo: en unos textos significa subconjunto propio (como \(\subsetneq\)) y en otros, cualquier subconjunto (como \(\subseteq\)). Para demostrar que dos conjuntos son iguales, se demuestran las dos inclusiones.'
+
+  - id: potencia
+    titulo: Conjunto potencia
+    corto: Conjunto potencia
+    formulas:
+      - tex: '\mathcal{P}(A) = \{\, X : X \subseteq A \,\}'
+        nombre: Conjunto potencia (o de partes) de A
+      - tex: '|\mathcal{P}(A)| = 2^{|A|}'
+        nombre: Si A es finito
+    ejemplo: '<p>Los subconjuntos de \(\{a, b, c\}\) son \(\emptyset\), \(\{a\}\), \(\{b\}\), \(\{c\}\), \(\{a, b\}\), \(\{a, c\}\), \(\{b, c\}\) y \(\{a, b, c\}\): \(\mathcal{P}(\{a, b, c\})\) tiene \(2^3 = 8\) elementos. Para todo conjunto \(A\), \(\emptyset \in \mathcal{P}(A)\) y \(A \in \mathcal{P}(A)\); por ejemplo, \(\mathcal{P}(\emptyset) = \{\emptyset\}\) tiene \(2^0 = 1\) elemento.</p>'
+
+  - id: operaciones
+    titulo: Operaciones con conjuntos
+    corto: Operaciones
+    grafico: diagrama-venn
+    intro: 'Con \(U\), el <strong>conjunto universal</strong> (o referencial), que contiene a todos los conjuntos de los que se habla:'
+    formulas:
+      - tex: 'A \cup B = \{\, x : x \in A \lor x \in B \,\}'
+        nombre: Unión
+      - tex: 'A \cap B = \{\, x : x \in A \land x \in B \,\}'
+        nombre: Intersección
+      - tex: 'A - B = \{\, x : x \in A \land x \notin B \,\}'
+        nombre: Diferencia (también A ∖ B)
+      - tex: '\overline{A} = U - A = \{\, x \in U : x \notin A \,\}'
+        nombre: Complemento (también A′ o Aᶜ)
+      - tex: 'A \mathbin{\triangle} B = (A - B) \cup (B - A)'
+        nombre: Diferencia simétrica
+      - tex: 'A \mathbin{\triangle} B = (A \cup B) - (A \cap B)'
+        nombre: Diferencia simétrica
+      - tex: 'A \cap B = \emptyset'
+        nombre: A y B son disjuntos
+      - tex: 'A - B = A \cap \overline{B}'
+        nombre: La diferencia con el complemento
+    nota: 'Cada operación corresponde a un conectivo lógico: la unión a \(\lor\), la intersección a \(\land\), el complemento a \(\neg\) y la diferencia simétrica a \(\veebar\). Por eso sus propiedades son las mismas leyes del <a href="/formulas/logica/#leyes">álgebra de proposiciones</a>. El complemento de \(A\) respecto de un conjunto \(B\) que lo contiene es \(B - A\).'
+
+  - id: propiedades
+    titulo: Propiedades de las operaciones
+    corto: Propiedades
+    intro: 'Como en la lógica, vienen en pares duales: se pasa de una a la otra cambiando \(\cup\) por \(\cap\) y \(\emptyset\) por \(U\), y viceversa.'
+    formulas:
+      - tex: 'A \cup A = A'
+        nombre: Idempotencia
+      - tex: 'A \cap A = A'
+        nombre: Idempotencia
+      - tex: 'A \cup B = B \cup A'
+        nombre: Conmutativa
+      - tex: 'A \cap B = B \cap A'
+        nombre: Conmutativa
+      - tex: '(A \cup B) \cup C = A \cup (B \cup C)'
+        nombre: Asociativa
+      - tex: '(A \cap B) \cap C = A \cap (B \cap C)'
+        nombre: Asociativa
+      - tex: 'A \cup (B \cap C) = (A \cup B) \cap (A \cup C)'
+        nombre: Distributiva
+      - tex: 'A \cap (B \cup C) = (A \cap B) \cup (A \cap C)'
+        nombre: Distributiva
+      - tex: 'A \cup \emptyset = A'
+        nombre: Identidad (neutro)
+      - tex: 'A \cap U = A'
+        nombre: Identidad (neutro)
+      - tex: 'A \cup U = U'
+        nombre: Dominación
+      - tex: 'A \cap \emptyset = \emptyset'
+        nombre: Dominación
+      - tex: 'A \cup \overline{A} = U'
+        nombre: Complemento
+      - tex: 'A \cap \overline{A} = \emptyset'
+        nombre: Complemento
+      - tex: '\overline{A \cup B} = \overline{A} \cap \overline{B}'
+        nombre: De Morgan
+      - tex: '\overline{A \cap B} = \overline{A} \cup \overline{B}'
+        nombre: De Morgan
+      - tex: 'A \cup (A \cap B) = A'
+        nombre: Absorción
+      - tex: 'A \cap (A \cup B) = A'
+        nombre: Absorción
+      - tex: '\overline{\overline{A}} = A'
+        nombre: Doble complemento
+      - tex: '\overline{U} = \emptyset, \quad \overline{\emptyset} = U'
+        nombre: Complementos del universal y del vacío
+      - tex: 'A - (B \cup C) = (A - B) \cap (A - C)'
+        nombre: De Morgan con la diferencia
+      - tex: 'A - (B \cap C) = (A - B) \cup (A - C)'
+        nombre: De Morgan con la diferencia
+      - tex: 'A \subseteq B \iff A \cup B = B \iff A \cap B = A'
+        nombre: Inclusión, unión e intersección
+      - tex: 'A - A = \emptyset, \quad A - \emptyset = A, \quad \emptyset - A = \emptyset'
+        nombre: Diferencias con A y con el vacío
+    ejemplo: '<p>Para simplificar \((A \cap B) \cup (A \cap \overline{B})\):</p>\[\begin{aligned} (A \cap B) \cup (A \cap \overline{B}) &= A \cap (B \cup \overline{B}) \quad \text{distributiva} \\ &= A \cap U \quad \text{complemento} \\ &= A \quad \text{identidad} \end{aligned}\]'
+
+  - id: cardinalidad
+    titulo: Cardinalidad e inclusión y exclusión
+    corto: Cardinalidad
+    intro: 'Para conjuntos finitos, el número de elementos de una unión se obtiene sumando y restando las intersecciones, para no contar dos veces un mismo elemento (principio de inclusión y exclusión):'
+    formulas:
+      - tex: '|A \cup B| = |A| + |B| - |A \cap B|'
+        nombre: Dos conjuntos
+      - tex: '|A \cup B| = |A| + |B|'
+        nombre: Si A y B son disjuntos
+      - tex: '\begin{aligned} |A \cup B \cup C| = {} & |A| + |B| + |C| \\ & - |A \cap B| - |A \cap C| \\ & - |B \cap C| + |A \cap B \cap C| \end{aligned}'
+        nombre: Tres conjuntos
+      - tex: '|A - B| = |A| - |A \cap B|'
+        nombre: Diferencia
+      - tex: '|\overline{A}| = |U| - |A|'
+        nombre: Complemento
+      - tex: '|A \times B| = |A| \cdot |B|'
+        nombre: Producto cartesiano
+    ejemplo: '<p>De 40 estudiantes, 25 llevan Cálculo (\(C\)), 18 llevan Lógica (\(L\)) y 7 llevan los dos. Llevan al menos uno \(|C \cup L| = 25 + 18 - 7 = 36\), así que \(40 - 36 = 4\) no llevan ninguno, y \(|C - L| = 25 - 7 = 18\) llevan solo Cálculo.</p>'
+
+  - id: producto-cartesiano
+    titulo: Producto cartesiano
+    corto: Producto cartesiano
+    formulas:
+      - tex: 'A \times B = \{\, (a, b) : a \in A \land b \in B \,\}'
+        nombre: Producto cartesiano de A y B
+      - tex: '(a, b) = (c, d) \iff a = c \land b = d'
+        nombre: Igualdad de pares ordenados
+      - tex: 'A \times (B \cup C) = (A \times B) \cup (A \times C)'
+        nombre: Distributiva sobre la unión
+      - tex: 'A \times (B \cap C) = (A \times B) \cap (A \times C)'
+        nombre: Distributiva sobre la intersección
+      - tex: 'A \times (B - C) = (A \times B) - (A \times C)'
+        nombre: Distributiva sobre la diferencia
+      - tex: 'A \times \emptyset = \emptyset \times A = \emptyset'
+        nombre: Con el vacío
+      - tex: '\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}'
+        nombre: El plano cartesiano
+      - tex: 'A^n = A \times A \times \cdots \times A'
+        nombre: Producto de n factores (n-tuplas)
+    nota: 'En general, \(A \times B \neq B \times A\), porque \((1, 2) \neq (2, 1)\): son iguales solo si \(A = B\) o si uno de los dos es vacío.'
+    ejemplo: '<p>Si \(A = \{1, 2\}\) y \(B = \{a, b, c\}\), entonces \(A \times B = \{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\}\), con \(2 \cdot 3 = 6\) pares. En el plano, \([1, 3] \times [0, 2]\) es un cuadrado con su interior, y \(\mathbb{R} \times \{1\}\) es la recta horizontal \(y = 1\).</p>'
+
+  - id: familias
+    titulo: Uniones e intersecciones de familias de conjuntos
+    corto: Familias
+    intro: 'Para una familia de conjuntos \(A_\alpha\), uno por cada índice \(\alpha\) de un conjunto \(I\) no vacío (finito, como \(\{1, 2, \ldots, n\}\), o infinito, como \(\mathbb{N}\)):'
+    formulas:
+      - tex: '\bigcup_{i=1}^{n} A_i = A_1 \cup A_2 \cup \cdots \cup A_n'
+        nombre: Unión de n conjuntos
+      - tex: '\bigcap_{i=1}^{n} A_i = A_1 \cap A_2 \cap \cdots \cap A_n'
+        nombre: Intersección de n conjuntos
+      - tex: '\bigcup_{\alpha \in I} A_\alpha = \{\, x : x \in A_\alpha \text{ para algún } \alpha \in I \,\}'
+        nombre: Unión de una familia
+      - tex: '\bigcap_{\alpha \in I} A_\alpha = \{\, x : x \in A_\alpha \text{ para todo } \alpha \in I \,\}'
+        nombre: Intersección de una familia
+      - tex: '\overline{\bigcup_{\alpha \in I} A_\alpha} = \bigcap_{\alpha \in I} \overline{A_\alpha}'
+        nombre: De Morgan para familias
+      - tex: '\overline{\bigcap_{\alpha \in I} A_\alpha} = \bigcup_{\alpha \in I} \overline{A_\alpha}'
+        nombre: De Morgan para familias
+    ejemplo: '<p>Sea \(A_n = \left[\frac{1}{n}, 2\right]\) para cada \(n \in \mathbb{N}\): \(A_1 = [1, 2]\), \(A_2 = \left[\frac{1}{2}, 2\right]\), \(A_3 = \left[\frac{1}{3}, 2\right]\)… Cada uno contiene al anterior, así que \(\bigcap_{n \in \mathbb{N}} A_n = [1, 2]\) y \(\bigcup_{n \in \mathbb{N}} A_n = (0, 2]\): todo \(x\) con \(0 &lt; x \le 2\) está en algún \(A_n\), pero el 0 no está en ninguno.</p>'
+
+  - id: relaciones
+    titulo: Relaciones binarias
+    corto: Relaciones
+    intro: 'Una <strong>relación</strong> \(R\) de \(A\) en \(B\) es un subconjunto de \(A \times B\); si \(A = B\), se dice que es una relación en \(A\).'
+    formulas:
+      - tex: 'R \subseteq A \times B'
+        nombre: Relación de A en B
+      - tex: 'a \mathrel{R} b \iff (a, b) \in R'
+        nombre: a está relacionado con b
+      - tex: 'D_R = \{\, a \in A : \exists b \in B,\ (a, b) \in R \,\}'
+        nombre: Dominio
+      - tex: 'A_R = \{\, b \in B : \exists a \in A,\ (a, b) \in R \,\}'
+        nombre: Ámbito (también rango, recorrido o imagen)
+      - tex: 'R^{-1} = \{\, (b, a) : (a, b) \in R \,\}'
+        nombre: Relación inversa, de B en A
+      - tex: 'S \circ R = \{\, (a, c) : \exists b,\ a \mathrel{R} b \land b \mathrel{S} c \,\}'
+        nombre: Composición (R de A en B, S de B en C)
+    nota: 'Una <a href="/formulas/funciones/">función</a> \(f\colon A \to B\) es una relación de \(A\) en \(B\) en la que cada \(a \in A\) está relacionado con exactamente un \(b \in B\). La composición \(S \circ R\) es una relación de \(A\) en \(C\): primero se aplica \(R\) y luego \(S\).'
+    ejemplo: '<p>En \(A = \{1, 2, 3, 4\}\), la relación «\(a\) divide a \(b\) y \(a \neq b\)» es \(R = \{(1, 2), (1, 3), (1, 4), (2, 4)\}\). Su dominio es \(\{1, 2\}\), su ámbito \(\{2, 3, 4\}\) y su inversa \(R^{-1} = \{(2, 1), (3, 1), (4, 1), (4, 2)\}\), «\(a\) es múltiplo de \(b\) y \(a \neq b\)».</p>'
+
+  - id: propiedades-relaciones
+    titulo: Propiedades de las relaciones
+    corto: Propiedades de las relaciones
+    intro: 'Sea \(R\) una relación en un conjunto \(A\). Se dice que \(R\) es:'
+    formulas:
+      - tex: '\forall x \in A,\ x \mathrel{R} x'
+        nombre: Reflexiva
+      - tex: '\forall x, y \in A,\ x \mathrel{R} y \to y \mathrel{R} x'
+        nombre: Simétrica
+      - tex: '\forall x, y \in A,\ (x \mathrel{R} y \land y \mathrel{R} x) \to x = y'
+        nombre: Antisimétrica
+      - tex: '\forall x, y, z \in A,\ (x \mathrel{R} y \land y \mathrel{R} z) \to x \mathrel{R} z'
+        nombre: Transitiva
+    tabla:
+      columnas: ['\text{En } \mathbb{Z}', '\mathrel{<}', '\le', '\mid', '\neq', '\equiv_n']
+      filas:
+        - ['\text{Reflexiva}', '\text{no}', '\text{sí}', '\text{sí}', '\text{no}', '\text{sí}']
+        - ['\text{Simétrica}', '\text{no}', '\text{no}', '\text{no}', '\text{sí}', '\text{sí}']
+        - ['\text{Antisimétrica}', '\text{sí}', '\text{sí}', '\text{no}', '\text{no}', '\text{no}']
+        - ['\text{Transitiva}', '\text{sí}', '\text{sí}', '\text{sí}', '\text{no}', '\text{sí}']
+    nota: 'En la tabla, \(\equiv_n\) es la congruencia módulo \(n\) (ver abajo). Antisimétrica no es lo contrario de simétrica: la igualdad es las dos cosas, y \(\{(1, 2), (2, 1), (1, 3)\}\) en \(\{1, 2, 3\}\) no es ninguna de las dos. La divisibilidad (\(a \mid b\) si \(b = ac\) para algún entero \(c\)) no es antisimétrica en \(\mathbb{Z}\), porque \(2 \mid -2\) y \(-2 \mid 2\), pero sí lo es en \(\mathbb{N}\).'
+
+  - id: equivalencia-orden
+    titulo: Relaciones de equivalencia y de orden
+    corto: Equivalencia y orden
+    lista:
+      - 'Una relación en \(A\) es de <strong>equivalencia</strong> si es reflexiva, simétrica y transitiva.'
+      - 'Es de <strong>orden parcial</strong> si es reflexiva, antisimétrica y transitiva, y de <strong>orden total</strong> si además dos elementos cualesquiera son comparables: \(x \mathrel{R} y\) o \(y \mathrel{R} x\).'
+    formulas:
+      - tex: '[a] = \{\, x \in A : x \mathrel{R} a \,\}'
+        nombre: Clase de equivalencia de a (también ā)
+      - tex: 'A/R = \{\, [a] : a \in A \,\}'
+        nombre: Conjunto cociente (el conjunto de las clases)
+      - tex: '[a] = [b] \iff a \mathrel{R} b'
+        nombre: Dos clases son iguales…
+      - tex: '[a] \neq [b] \Rightarrow [a] \cap [b] = \emptyset'
+        nombre: …o disjuntas
+      - tex: 'a \equiv b \pmod{n} \iff n \mid (a - b)'
+        nombre: Congruencia módulo n
+      - tex: '\mathbb{Z}/{\equiv_n} = \{[0], [1], \ldots, [n - 1]\}'
+        nombre: Las n clases de la congruencia módulo n
+    nota: 'Las clases de equivalencia forman una <strong>partición</strong> de \(A\): ninguna es vacía, dos distintas no tienen elementos en común y su unión es \(A\). La relación \(\le\) en \(\mathbb{R}\) es un orden total; la inclusión \(\subseteq\) entre los subconjuntos de un conjunto es un orden parcial que no es total, porque \(\{1\}\) y \(\{2\}\) no son comparables.'
+    ejemplo: '<p>En \(\mathbb{Z}\), la congruencia módulo 3 tiene tres clases: \([0] = \{\ldots, -3, 0, 3, 6, \ldots\}\), \([1] = \{\ldots, -2, 1, 4, 7, \ldots\}\) y \([2] = \{\ldots, -1, 2, 5, 8, \ldots\}\). Como \(14 - 2 = 12\) es múltiplo de 3, \(14 \equiv 2 \pmod{3}\) y \([14] = [2]\).</p>'
