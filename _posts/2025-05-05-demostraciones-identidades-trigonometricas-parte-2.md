@@ -8,7 +8,6 @@ author: edalorzo
 image: '/images/150.png'
 tags: [trigonometría, demostraciones]
 keywords: [identidades trigonométricas, suma de ángulos, diferencia de ángulos, seno, coseno, demostración geométrica]
-commissions: [cofoma]
 toc: true
 sen: true
 archive: true

@@ -32,12 +32,6 @@ menu_settings:
       url: "/latex/"
     - title: "Fórmulas"
       url: "/formulas/"
-    - title: "Comisiones"
-      submenu:
-      - url: "/cofoma/"
-        title: "COFOMA"
-      - url: "/cocodi/"
-        title: "COCODI"
     - title: "Consultas"
       submenu:
       - url: "/organizacion/"

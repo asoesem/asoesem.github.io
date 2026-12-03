@@ -21,3 +21,13 @@
 - from: /articulos/identidades-trigonometricas-parte-2
   to: /articulos/demostraciones-identidades-trigonometricas-parte-2
   title: Demostraciones de identidades trigonométricas (parte 2)
+
+# Las comisiones COFOMA y COCODI ya no existen (diciembre de 2026): sus
+# páginas listaban artículos, que siguen en el blog.
+- from: /cofoma/
+  to: /blog/
+  title: Blog
+
+- from: /cocodi/
+  to: /blog/
+  title: Blog

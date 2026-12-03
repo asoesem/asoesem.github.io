@@ -9,7 +9,6 @@ author: edalorzo
 image: '/images/147.png'
 tags: [precálculo, factorización]
 keywords: [cambio de variable, sustitución, polinomios bicuadrados, factorización de polinomios, diferencia de cuadrados, ejercicios resueltos]
-commissions: [cofoma]
 archive: true
 toc: true
 practice: /recursos/practica-factorizacion/#cambio-de-variable

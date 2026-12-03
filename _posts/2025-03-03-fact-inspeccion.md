@@ -9,7 +9,6 @@ author: edalorzo
 image: '/images/145.png'
 tags: [precálculo, factorización]
 keywords: [factorización por inspección, trinomio de segundo grado, método ac, suma y producto, factorización por agrupación, ejercicios resueltos]
-commissions: [cofoma]
 archive: true
 toc: true
 practice: /recursos/practica-factorizacion/#inspeccion

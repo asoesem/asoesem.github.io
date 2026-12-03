@@ -11,7 +11,6 @@ author: edalorzo
 image: '/images/42.jpg'
 tags: [latex]
 keywords: [LaTeX en Moodle, fórmulas en foros, foros de consulta UNED, MathJax, delimitadores de LaTeX, cancelar términos en LaTeX, aligned]
-commissions: [cofoma]
 toc: true
 archive: true
 ---

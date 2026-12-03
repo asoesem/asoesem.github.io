@@ -8,7 +8,6 @@ author: edalorzo
 image: '/images/149.png'
 tags: [trigonometría, demostraciones]
 keywords: [identidades trigonométricas, círculo unitario, identidades pitagóricas, ángulo doble, reducción de potencia, demostraciones]
-commissions: [cofoma]
 toc: true
 sen: true
 estilos: [graficos/circulo]

@@ -7,7 +7,6 @@ author: axell
 image: '/images/110.jpg'
 tags: [noticias]
 keywords: [ASOESEM, plan de trabajo, modelo de competencias, innovación, I semestre 2024, UNED]
-commissions: [cocodi]
 ---
 
 ## Presidencia da a conocer el enfoque de trabajo de la ASOESEM UNED para el I semestre 2024

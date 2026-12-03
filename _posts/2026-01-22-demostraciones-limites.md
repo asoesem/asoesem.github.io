@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/67.png'
 tags: [cálculo, demostraciones]
 keywords: [límites, definición épsilon-delta, demostraciones, épsilon, delta, cálculo diferencial, ejemplos resueltos]
-commissions: [cofoma]
 toc: true
 featured: true
 ---

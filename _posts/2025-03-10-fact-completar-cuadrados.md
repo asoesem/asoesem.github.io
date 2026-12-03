@@ -9,7 +9,6 @@ author: edalorzo
 image: '/images/146.png'
 tags: [precálculo, factorización]
 keywords: [completar cuadrados, trinomio cuadrado perfecto, diferencia de cuadrados, factores irracionales, factorización de polinomios, ejercicios resueltos]
-commissions: [cofoma]
 archive: true
 toc: true
 practice: /recursos/practica-factorizacion/#completar-cuadrados

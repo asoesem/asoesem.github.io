@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/55.png'
 tags: [noticias]
 keywords: [proyectos comunitarios, activación comunitaria, divulgación matemática, concurso de pósteres, blog, ASOESEM]
-commissions: [cofoma]
 toc: true
 ---
 

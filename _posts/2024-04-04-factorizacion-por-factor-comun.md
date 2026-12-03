@@ -11,7 +11,6 @@ author: axell
 image: '/images/144.png'
 tags: [precálculo, factorización]
 keywords: [factor común, factorización de polinomios, máximo común divisor, propiedad distributiva, factorización por agrupación, ejercicios resueltos]
-commissions: [cofoma]
 archive: true
 toc: true
 practice: /recursos/practica-factorizacion/#factor-comun

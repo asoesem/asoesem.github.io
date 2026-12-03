@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/54.png'
 tags: [cursos]
 keywords: [geometría euclídea, 03420, curso UNED, evaluación, consejos, solucionarios, libros recomendados]
-commissions: [cofoma]
 toc: true
 archive: true
 ---

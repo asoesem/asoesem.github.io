@@ -7,7 +7,6 @@ author: edalorzo
 image: '/images/70.png'
 tags: [secundaria,primaria]
 keywords: [charlas numéricas, number talks, sentido numérico, cálculo mental, estrategias, primaria, secundaria]
-commissions: [cofoma]
 toc: true
 ---
 

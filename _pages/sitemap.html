@@ -80,7 +80,7 @@ permalink: /mapa-del-sitio/
     </section>
 
     {% for item in site.data.settings.menu_settings.menu_items %}
-    {%- if item.submenu and item.title != "Comisiones" and item.title != "Consultas" -%}
+    {%- if item.submenu and item.title != "Consultas" -%}
     <section class="site-map__group">
       <h2 class="site-map__heading">{{ item.title }}</h2>
       <ul>

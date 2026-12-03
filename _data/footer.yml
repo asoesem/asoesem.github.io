@@ -6,7 +6,6 @@ columns:
       - { title: "Organización", url: "/organizacion/" }
       - { title: "Afiliación", url: "/articulos/afiliacion" }
       - { title: "Preguntas frecuentes", url: "/preguntas-frecuentes/" }
-      - { title: "COFOMA", url: "/cofoma/" }
   - title: Documentos
     links:
       - { title: "Estatuto", url: "/articulos/estatuto-oficial-asoesem" }
@@ -33,7 +32,7 @@ bottom_links:
 
 # Mapa del sitio (/mapa-del-sitio/): páginas que no se listan aunque sigan en
 # el menú, y enlaces de la columna "Más".
-sitemap_exclude: ["/cocodi/"]
+sitemap_exclude: []
 sitemap_more:
   - { title: "Autores", url: "/autores/" }
   - { title: "RSS", url: "/feed.xml" }

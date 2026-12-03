@@ -11,7 +11,6 @@ author: edalorzo
 image: '/images/148.png'
 tags: [precálculo, factorización]
 keywords: [división sintética, regla de Ruffini, teorema del residuo, teorema del factor, teorema de las raíces racionales, factorización de polinomios]
-commissions: [cofoma]
 toc: true
 practice: /recursos/practica-factorizacion/#division-sintetica
 archive: true
