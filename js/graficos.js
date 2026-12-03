@@ -1,5 +1,6 @@
 /*
- * Gráficos interactivos ([data-grafico="<nombre>"]): carga JSXGraph y el
+ * Gráficos interactivos ([data-grafico="<nombre>"]): carga JSXGraph (salvo
+ * con data-sin-jsxgraph) y el
  * script del gráfico (js/graficos/<nombre>.js) solo cuando el gráfico está
  * por entrar en pantalla, para que quien no llega hasta él no los descargue.
  * Cada script se registra en window.AsoesemGraficos[<nombre>] = function (figura).
@@ -32,10 +33,15 @@
 
   function iniciar(figura) {
     var nombre = figura.getAttribute("data-grafico");
+    // Un gráfico hecho con HTML (data-sin-jsxgraph, como el triángulo de
+    // Pascal) no descarga JSXGraph.
+    var sinJsx = figura.hasAttribute("data-sin-jsxgraph");
     // comun.js: lo que comparten los gráficos con panel (js/graficos/comun.js).
-    Promise.all([cargar(JSXGRAPH), cargar(BASE + "comun.js"), cargar(BASE + nombre + ".js")]).then(function () {
+    var scripts = [cargar(BASE + "comun.js"), cargar(BASE + nombre + ".js")];
+    if (!sinJsx) scripts.unshift(cargar(JSXGRAPH));
+    Promise.all(scripts).then(function () {
       var f = window.AsoesemGraficos[nombre];
-      if (f && window.JXG) f(figura);
+      if (f && (sinJsx || window.JXG)) f(figura);
     }, function () {
       // Sin conexión con el CDN: queda el dibujo fijo.
       figura.classList.add("is-sin-grafico");

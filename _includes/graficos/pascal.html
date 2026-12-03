@@ -1,0 +1,45 @@
+{%- comment -%}
+  El triángulo de Pascal (js/graficos/pascal.js, sin JSXGraph): el lector
+  elige la fila n con el deslizador (de 0 a 10) y ve el desarrollo de
+  (a + b)ⁿ, o de (a − b)ⁿ, y la suma de la fila; al tocar un número, se
+  marcan los dos de arriba que lo forman (regla de Pascal). Mientras el
+  script no carga (o si no carga), queda el triángulo fijo hasta la fila 6.
+  Estilos: graficos/panel y graficos/pascal (`estilos` de la página).
+  Parámetro opcional: id (prefijo de los id, por omisión "pascal").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "pascal" -%}
+{%- assign _filas = "1|1 1|1 2 1|1 3 3 1|1 4 6 4 1|1 5 10 10 5 1|1 6 15 20 15 6 1" | split: "|" -%}
+<figure class="grafico grafico--pascal mathjax_ignore tex2jax_ignore" data-grafico="pascal" data-sin-jsxgraph aria-labelledby="{{ _id }}-titulo">
+  <div class="pascal" data-pascal>
+    {%- for fila in _filas %}
+    <div class="pascal__fila{% if forloop.last %} is-elegida{% endif %}">
+      {%- assign _nums = fila | split: " " -%}
+      {%- for x in _nums %}<span class="pascal__celda{% if forloop.parentloop.last and forloop.index0 == 2 %} is-elegido{% endif %}{% if forloop.parentloop.index0 == 5 and forloop.index0 > 0 and forloop.index0 < 3 %} is-sumando{% endif %}">{{ x }}</span>{% endfor -%}
+    </div>
+    {%- endfor %}
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">El triángulo de Pascal</p>
+    <p class="grafico__ayuda">Elige la fila con el deslizador y toca un número para ver de qué dos números sale.</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-n">
+        <span class="grafico__control-cabecera"><span>Fila <i>n</i></span><output data-valor="n">6</output></span>
+        <input type="range" id="{{ _id }}-n" min="0" max="10" step="1" value="6" disabled>
+      </label>
+      <label class="pascal__resta" for="{{ _id }}-resta">
+        <input type="checkbox" id="{{ _id }}-resta" disabled> <span>Con resta: (<i>a</i> − <i>b</i>)<sup><i>n</i></sup></span>
+      </label>
+    </div>
+
+    <p class="pascal__desarrollo" data-valor="desarrollo">(<i>a</i> + <i>b</i>)<sup>6</sup> = <i>a</i><sup>6</sup> + 6<i>a</i><sup>5</sup><i>b</i> + 15<i>a</i><sup>4</sup><i>b</i><sup>2</sup> + 20<i>a</i><sup>3</sup><i>b</i><sup>3</sup> + 15<i>a</i><sup>2</sup><i>b</i><sup>4</sup> + 6<i>a</i><i>b</i><sup>5</sup> + <i>b</i><sup>6</sup></p>
+    <dl class="grafico__valores">
+      <div><dt>Suma de la fila</dt><dd data-valor="suma">64 = 2<sup>6</sup></dd></div>
+      <div class="is-principal"><dt>Número elegido</dt><dd data-valor="elegido"><span class="pascal__binom" aria-hidden="true"><span>6</span><span>2</span></span><span class="screen-reader-text">6 en 2</span> = 15</dd></div>
+      <div class="is-secundario"><dt>Sale de</dt><dd data-valor="regla">5 + 10</dd></div>
+    </dl>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

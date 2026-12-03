@@ -615,6 +615,14 @@
     "small": "/images/optimized/formulas/portada-algebra-png-480.webp",
     "large": "/images/optimized/formulas/portada-algebra-png-1200.webp"
   },
+  "/images/formulas/portada-binomio-de-newton.png": {
+    "sha1": "319365814e890f23df55a462284c8e849f95533b",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-binomio-de-newton-png-480.webp 480w, /images/optimized/formulas/portada-binomio-de-newton-png-720.webp 720w, /images/optimized/formulas/portada-binomio-de-newton-png-960.webp 960w, /images/optimized/formulas/portada-binomio-de-newton-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-binomio-de-newton-png-480.webp",
+    "large": "/images/optimized/formulas/portada-binomio-de-newton-png-1200.webp"
+  },
   "/images/formulas/portada-desigualdades-y-valor-absoluto.png": {
     "sha1": "f2fe98235af00719675ff2a7bbebed75ff0f6462",
     "width": 1200,

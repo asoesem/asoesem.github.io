@@ -160,7 +160,7 @@ Páginas con las fórmulas de un tema (`_includes/formulario.html`), como `/form
 | Evento | Cuándo se envía | Parámetros | Qué nos dice |
 |---|---|---|---|
 | `latex_copiar` | «Copiar como» en una fórmula (el mismo componente del probador). | `comando`: `formula-<n>`, el número de la fórmula en la página; `formato`: como en el probador; `origen`: el id del formulario, por ejemplo `identidades-trigonometricas` | Qué fórmulas se copian y en qué formato. |
-| `grafico_interaccion` | El lector usa un gráfico interactivo (`js/graficos/`, en el formulario y en los artículos que lo incluyen; la página se distingue por su URL), una vez por acción y visita. | `grafico`: `circulo-trigonometrico`, `transformaciones`, `recta` o `triangulo`; `accion`: `arrastrar` (mueve un punto), `deslizar` (un deslizador), `escribir` (una coordenada), `funcion` (cambia la función base) u `opuesto` (muestra −θ) | Si los gráficos se usan, y cómo. |
+| `grafico_interaccion` | El lector usa un gráfico interactivo (`js/graficos/`, en el formulario y en los artículos que lo incluyen; la página se distingue por su URL), una vez por acción y visita. | `grafico`: `circulo-trigonometrico`, `transformaciones`, `recta`, `triangulo` o `pascal`; `accion`: `arrastrar` (mueve un punto), `deslizar` (un deslizador), `escribir` (una coordenada), `funcion` (cambia la función base), `opuesto` (muestra −θ), `elegir` (toca un número del triángulo de Pascal) o `signo` (cambia a (a − b)ⁿ) | Si los gráficos se usan, y cómo. |
 
 ## Geometría con LaTeX (`js/geometria-latex.js`)
 
