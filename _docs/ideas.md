@@ -25,14 +25,24 @@ Cuando una idea se implemente o se descarte, quítala de aquí (y, si se descart
 
 - **El probador en `/latex/` y en los artículos con el tema `latex`.** Hoy solo está en las áreas y en la referencia. Retomarla si los datos muestran que el probador se usa: si `latex_probar` y `latex_probador` aparecen con frecuencia y no solo `origen: escribir`.
 - **Botón «Probar» en los bloques de código de los artículos** de LaTeX (el de Moodle, el de APA): abrir una fórmula del artículo en el probador. Depende de la idea anterior.
+- **Las expresiones de TeXtico en «Para ti»:** una sección de `/para-ti/` con el historial del probador (`asoesem.latex.historial`), donde el lector pueda ver, editar, borrar y abrir en TeXtico sus expresiones guardadas.
 - **Autocompletado en el probador:** escribir `\para` y que sugiera `\forall (para todo)`, a partir de los nombres y sinónimos de `comandos.yml`.
 - **Comandos de LaTeX para el curso de Física:** un área como las de matemática (`_data/latex/areas.yml`), con unidades, vectores, derivadas respecto del tiempo, notación de física y ejemplos completos (por ejemplo, con el paquete `siunitx` para las unidades). Necesita comandos nuevos en `comandos.yml`.
-- **Más formularios:** el póster «Álgebra y Trigonometría» ya está completo en nueve formularios (`/formulas/`). Siguen otros temas (derivadas e integrales de tabla, geometría, probabilidad) y los otros pósteres. Gráficos que podrían sumarse: la exponencial y el logaritmo con un deslizador para la base, el plano complejo, las cónicas con sus parámetros.
 - **Gráficas de funciones con LaTeX y tkz-fct:** una galería como Geometría con LaTeX (tkz-euclide), con los diagramas de tkz-fct que sirvieron en el curso de Cálculo: gráficas de funciones, asíntotas, áreas bajo la curva, rectas tangentes. Se puede reutilizar casi todo: la página, el panel con el código, «Abrir en Overleaf», «Descargar .tex» y el script que compila los ejemplos y genera sus imágenes (`_scripts/geometria_latex.py`).
 - **Compilar con TeXLive.net y un laboratorio interactivo:** compilar un documento completo, no solo una fórmula con MathJax.
 - **Un editor de documentos LaTeX en línea.**
 - **Una plantilla APA para Overleaf,** que acompañe al artículo «Cómo escribir un documento APA en LaTeX».
 - **Revisar qué versión de MathJax usan los foros de la UNED:** el probador anterior mostraba una advertencia sobre `\require`; confirmar que lo que el probador da por bueno también funciona en Moodle.
+
+## Formularios
+
+Hay 14 formularios en `/formulas/` (diciembre de 2026): el póster «Álgebra y Trigonometría», funciones, función lineal y cuadrática, binomio de Newton, lógica y conjuntos.
+
+- **Un formulario de cálculo diferencial:** límites, continuidad, derivadas de tabla, reglas de derivación (producto, cociente, cadena), derivada implícita, aplicaciones (rectas tangentes, máximos y mínimos, concavidad). Puede apoyarse en el artículo del curso de Cálculo Diferencial de la UNED (`_posts/2026-01-31-calculo-diferencial.md`) y en el de demostraciones de límites.
+- **Más formularios:** otros temas (integrales de tabla, geometría, probabilidad) y los otros pósteres. Gráficos que podrían sumarse: la exponencial y el logaritmo con un deslizador para la base, las cónicas con sus parámetros.
+- **Navegar entre formularios y artículos relacionados:** desde cada formulario, enlaces a los formularios del mismo tema (o que lo complementan: lógica ↔ conjuntos, funciones ↔ función lineal y cuadrática) y a los artículos del sitio sobre ese tema, por ejemplo con un campo `relacionados` en los datos del formulario. Hoy solo algunos tienen la caja del final (`formulario__ver`) y enlaces sueltos en las notas.
+- **Guardar formularios en «Para ti»:** que el lector guarde un formulario como guarda un artículo (`asoesem.guardados` y la pestaña «Guardados» de `/para-ti/`).
+- **Buscar en los formularios y marcar los favoritos:** con más formularios cuesta encontrar el que se busca. Una búsqueda en el índice `/formulas/` (por título, sección y nombre de fórmula, ignorando tildes como la de las áreas de LaTeX) y una estrella para marcar favoritos, que se muestren primero en el índice.
 
 ## Geometría con LaTeX
 
@@ -53,13 +63,16 @@ Cuando una idea se implemente o se descarte, quítala de aquí (y, si se descart
 
 Recursos independientes en `recursos/` (ver «Resources» en `CLAUDE.md`).
 
-- **Tablas de verdad:** el lector escribe una proposición (por ejemplo, `(p → q) ∧ ¬q`) y obtiene su tabla de verdad, si es tautología o contradicción, y el código de LaTeX de la tabla para copiar. Se complementa con el área de LaTeX de Lógica.
-- **Diagramas de Venn:** el lector define conjuntos (por extensión o con operaciones como `A ∪ (B ∩ C)`) y ve el diagrama de Venn con la región sombreada, para dos y tres conjuntos.
+- **Tablas de verdad y diagramas de Venn como recursos propios:** ya existen como gráficos en los formularios de lógica y conjuntos (`tabla-verdad`, `diagrama-venn`). Faltaría, si se usan: copiar el código de LaTeX de la tabla de verdad, y definir los conjuntos por extensión (`A = {1, 2, 3}`) para ver sus elementos en cada región.
+- **Una calculadora científica básica:** operaciones, potencias y raíces, trigonométricas (en grados y radianes), logaritmos, memoria e historial, para los lectores que resuelven ejercicios en el sitio.
 
 ## El sitio
 
 - **Fórmulas anchas en el teléfono:** algunas fórmulas centradas con `aligned` (por ejemplo, en `demostraciones-identidades-trigonometricas-parte-1`) miden el doble del ancho de la pantalla y su primera fila queda fuera de la vista. Opciones: el salto de línea automático de MathJax 4 para fórmulas centradas (`displayOverflow: 'linebreak'`), un desplazamiento horizontal visible, o reescribirlas en más líneas.
 - **El organigrama de `/organizacion/` como diagrama Mermaid** en lugar de la imagen `images/125.png` (`_pages/organization.md`): se puede editar como texto cuando cambie la Junta Directiva, se ve nítido en cualquier pantalla y se adapta al modo oscuro. El sitio ya carga Mermaid (`jekyll-mermaid`).
+
+- **Conectar los artículos de un mismo tema:** hay artículos sobre los mismos temas que no se enlazan entre sí. Revisarlos por tema y agregar enlaces en el texto, o una serie (`_data/series.yml`) donde tengan un orden de lectura.
+- **Más artículos en «Sigue leyendo»:** la sección del final del artículo (`_includes/more-from-topic.html`) parece tener espacio para mostrar más artículos.
 
 ## Google Analytics
 
