@@ -17,6 +17,6 @@ portada numeros-complejos "Álgebra" '$i^2 = -1$\\[18pt]$(a+bi)(c+di) = (ac-bd) 
 portada binomio-de-newton "Álgebra" '$(x+y)^n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$\\[18pt]$\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$\\[18pt]$\dbinom{n}{k} + \dbinom{n}{k+1} = \dbinom{n+1}{k+1}$\\[18pt]$n! = n \cdot (n-1)!$'
 portada funcion-lineal "Funciones" '$f(x) = mx + b$\\[18pt]$m = \dfrac{y_2 - y_1}{x_2 - x_1}$\\[18pt]$\left(-\dfrac{b}{m},\, 0\right)$\\[18pt]$m_1 \cdot m_2 = -1$'
 portada funcion-cuadratica "Funciones" '$f(x) = ax^2 + bx + c$\\[18pt]$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$\\[18pt]$V = \left(-\dfrac{b}{2a},\, -\dfrac{\Delta}{4a}\right)$\\[18pt]$\Delta = b^2 - 4ac$'
-portada funciones "Funciones" '$y = f(x - h) + k$\\[18pt]$y = c\,f(x)$\\[18pt]$y = -f(x)$\\[18pt]$y = f(-x)$'
+portada funciones "Funciones" '$f\colon A \to B$\\[18pt]$f(-x) = f(x)$\\[18pt]$(f \circ g)(x) = f(g(x))$\\[18pt]$f^{-1}(f(x)) = x$'
 portada geometria-analitica "Geometría analítica" '$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$\\[18pt]$m = \dfrac{y_2 - y_1}{x_2 - x_1}$\\[18pt]$y - y_1 = m(x - x_1)$\\[18pt]$\dfrac{(x-h)^2}{a^2} + \dfrac{(y-k)^2}{b^2} = 1$'
 portada trigonometria "Trigonometría" '$\pi \text{ rad} = 180^\circ$\\[18pt]$\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$\\[18pt]$c^2 = a^2 + b^2 - 2ab\cos\gamma$\\[18pt]$\theta_r = \pi - \theta$'

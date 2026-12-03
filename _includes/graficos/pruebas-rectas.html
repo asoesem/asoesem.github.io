@@ -1,0 +1,67 @@
+{%- comment -%}
+  Las pruebas de la recta vertical y de la recta horizontal
+  (js/graficos/pruebas-rectas.js, con JSXGraph): el lector elige una gráfica
+  (funciones como x², x³, |x|, √x, 1/x o sen x, y dos relaciones que no son
+  funciones) y mueve una recta vertical y una horizontal; se ven sus cortes
+  con la gráfica, y el panel dice si es función, si es inyectiva, su paridad,
+  su dominio y su ámbito. Estilos: graficos/panel (`estilos` de la página).
+  Parámetros opcionales: id (por omisión "pruebas-rectas") y seno («sen»).
+{%- endcomment -%}
+{%- assign _id = include.id | default: "pruebas-rectas" -%}
+{%- assign _sen = include.seno | default: "sen" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="pruebas-rectas" data-seno="{{ _sen }}" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="La parábola y = x² con la recta vertical x = 2, que la corta en un punto, y la recta horizontal y = 1, que la corta en dos.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="-140" x2="0" y2="140"/>
+      <polyline class="principal" points="-56,-134.4 -46.7,-93.3 -37.3,-59.7 -28,-33.6 -18.7,-14.9 -9.3,-3.7 0,0 9.3,-3.7 18.7,-14.9 28,-33.6 37.3,-59.7 46.7,-93.3 56,-134.4"/>
+      <line class="secundario" x1="46.7" y1="-140" x2="46.7" y2="140"/>
+      <line class="referencia" x1="-140" y1="-23.3" x2="140" y2="-23.3"/>
+      <circle class="punto" cx="46.7" cy="-93.3" r="4"/>
+      <circle class="punto" cx="-23.3" cy="-23.3" r="4"/>
+      <circle class="punto" cx="23.3" cy="-23.3" r="4"/>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">Las pruebas de la recta vertical y horizontal</p>
+    <p class="grafico__ayuda">Elige una gráfica y mueve las dos rectas (arrastra sus puntos sobre los ejes o usa los deslizadores).</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-grafica">
+        <span>Gráfica</span>
+        <select id="{{ _id }}-grafica" disabled>
+          <option value="cuadrado">y = x²</option>
+          <option value="cubo">y = x³</option>
+          <option value="absoluto">y = |x|</option>
+          <option value="raiz">y = √x</option>
+          <option value="reciproca">y = 1/x</option>
+          <option value="seno">y = {{ _sen }} x</option>
+          <option value="circunferencia">x² + y² = 9 (relación)</option>
+          <option value="parabola-x">x = y² (relación)</option>
+        </select>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-a">
+        <span class="grafico__control-cabecera"><span>Recta vertical <i>x</i> = <i>a</i></span><output data-valor="a">2</output></span>
+        <input type="range" id="{{ _id }}-a" min="-5" max="5" step="0.25" value="2" data-recta="a" disabled>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-b">
+        <span class="grafico__control-cabecera"><span>Recta horizontal <i>y</i> = <i>b</i></span><output data-valor="b">1</output></span>
+        <input type="range" id="{{ _id }}-b" min="-5" max="5" step="0.25" value="1" data-recta="b" disabled>
+      </label>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-secundario"><dt>Cortes con <i>x</i> = <i>a</i></dt><dd data-valor="cortes-v">1</dd></div>
+      <div><dt>Cortes con <i>y</i> = <i>b</i></dt><dd data-valor="cortes-h">2</dd></div>
+      <div class="is-principal"><dt>¿Es función?</dt><dd data-valor="funcion">Sí</dd></div>
+      <div class="is-principal"><dt>¿Es inyectiva?</dt><dd data-valor="inyectiva">No</dd></div>
+      <div><dt>Paridad</dt><dd data-valor="paridad">par</dd></div>
+      <div><dt>Dominio y ámbito</dt><dd data-valor="dominio">ℝ y [0, +∞)</dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota"></p>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>
