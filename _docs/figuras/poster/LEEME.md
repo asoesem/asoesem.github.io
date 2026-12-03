@@ -17,3 +17,9 @@ tamaño en el póster para que el texto se lea en una página web:
 | ambiguous1 | caso-ambiguo |
 | ambiguous3 | caso-ambiguo-ejemplo |
 | radians, degrees | circulo-radianes, circulo-grados |
+| triglines-2, triglines-3, triglines-4 | lineas-trigonometricas-2, -3, -4 |
+| cofunc-0 | cofunciones |
+
+Las figuras radian1 y radian2 del póster no se usan: dibujaban el ángulo de un
+radián de casi 90° (mide unos 57,3°). La reemplaza `_docs/figuras/radian.tex`
+(images/formulas/radian.png).

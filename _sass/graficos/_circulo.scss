@@ -47,6 +47,12 @@
 }
 
 .grafico-circulo__tablero {
+  // En el teléfono: deslizar sobre el fondo del gráfico desplaza la página
+  // (pan-y); los puntos arrastrables declaran touch-action: none (tactil() en
+  // js/graficos/comun.js) y el navegador combina ambos, así que tocar un punto
+  // lo arrastra. El !important le gana al estilo que pone JSXGraph, que cambia
+  // touch-action dentro del toque, cuando ya es tarde para ese gesto.
+  touch-action: pan-y !important;
   overflow: hidden;
   border: 0 !important;
   border-radius: 0 !important;

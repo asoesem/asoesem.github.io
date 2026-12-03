@@ -1,0 +1,65 @@
+\begin{tikzpicture}[scale=1]
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(6,0){E}
+    
+    \tkzDrawCircle[dashed,gray](O,E)
+
+    \tkzCalcLength(O,E) \tkzGetLength{dOE}
+    
+    \tkzDefShiftPoint[O](90:\dOE){N}
+    \tkzDefShiftPoint[O](180:\dOE){W}
+    \tkzDefShiftPoint[O](270:\dOE){S}
+
+    \tkzDefShiftPoint[O](210:\dOE){B1}
+    \tkzDefShiftPoint[O](30:\dOE){B2}
+
+    % Tangente & Cotangente
+    \tkzDefLine[tangent at=E](O) \tkzGetPoint{t}
+    \tkzDefLine[tangent at=N](O) \tkzGetPoint{c}
+
+    \tkzInterLL(N,c)(O,B1) \tkzGetPoint{P}
+    \tkzInterLL(E,t)(O,B2) \tkzGetPoint{Q}
+    
+    %Seno
+    \tkzDefLine[perpendicular=through B1,K=-1](O,W) \tkzGetPoint{s}
+    \tkzInterLL(O,W)(B1,s) \tkzGetPoint{A}
+
+    % Dibujar los 4 cuadrantes
+    \tkzDrawSegment(O,E)
+    \tkzDrawSegment(O,N)
+    \tkzDrawSegment(O,W)
+    \tkzDrawSegment(O,S)
+
+    %Angulo principal
+    \tkzPicAngle[draw=black,->,angle radius=1cm](E,O,B1)
+    \tkzText(-0.5,1.5){$\theta$}
+
+    \tkzDrawSegment(O,B1)
+
+    % Cotangente
+    \tkzDrawSegment[dim={$\cot \theta_{3}$,10pt,},style={teal}](N,P)
+    % Cosecante
+    \tkzDrawSegment[dim={$\csc \theta_{3}$,-10pt,},style={sloped,blue}](O,P)
+     % Secante
+    \tkzDrawSegment[dim={$\sec \theta_{3}$,10pt,},style={sloped,red,dashed}](O,Q)
+    % Seno
+    \tkzDrawSegment[dim={$\sin \theta_{3}$,-10pt,},style={sloped,blue}](A,B1) 
+    % Coseno
+    \tkzDrawSegment[dim={$\cos \theta_{3}$,-10pt,},style={red}](O,A)
+    % Tangente
+    \tkzDrawSegment[dim={$\tan \theta_{3}$,-10pt,},style={sloped,teal}](E,Q)
+
+    % Nombrar puntos
+    \tkzDrawPoints[size=3](N,O,P,E,Q,A,B1)
+    \tkzLabelPoint[above left](N){$R$}
+    \tkzLabelPoints[below right](O)
+    \tkzLabelPoints[right](P)
+    
+    \tkzLabelPoint[right](E){$D$}
+    \tkzLabelPoint[above right](Q){$C$}
+    
+    \tkzLabelPoints[above left](A)
+    \tkzLabelPoint[below left](B1){$B$}
+\end{tikzpicture}
+
+

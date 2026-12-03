@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=1]
+    
+    \tkzDefPoint(0,0){O}
+    \tkzDefPoint(10,0){R}
+    \tkzDrawArc[rotate,dashed,gray](O,R)(90)
+
+    \tkzCalcLength(O,R) \tkzGetLength{dOR}
+    \tkzDefPoint(0,\dOR){D}
+    \tkzDefShiftPoint[O](30:\dOR){P1}
+    \tkzDefShiftPoint[O](60:\dOR){P2}
+    \tkzDefShiftPoint[O](90:\dOR){S}
+    
+    \tkzDrawSegment[-Latex,add=0.1 and 0.2](O,R)
+    \tkzDrawSegment[-Latex,add=0.1 and 0.2](O,S)
+
+    \tkzLabelPoint[below left](O){$O$}
+
+    \tkzDrawSegment(O,P1)
+    \tkzDrawSegment(O,P2)
+
+    \tkzLabelSegment[above](O,P1){$r$}
+    \tkzLabelSegment[above](O,P2){$r$}
+    
+    \tkzDrawPoints(P1,P2)
+    \tkzLabelPoint[above,right](P1){$P(x,y)$}
+    \tkzLabelPoint[above,right](P2){$P'(x',y')$}
+
+    \tkzDefLine[perpendicular=through P1,K=-1](O,R)
+    \tkzGetPoint{p1} 
+
+    \tkzDefLine[perpendicular=through P2,K=-1](O,R)
+    \tkzGetPoint{p2}
+
+    \tkzInterLL(O,R)(P1,p1) \tkzGetPoint{Q1}
+    \tkzInterLL(O,R)(P2,p2) \tkzGetPoint{Q2}
+
+    \tkzDrawSegment[dashed](P1,Q1)
+    \tkzDrawSegment[dashed](P2,Q2)
+
+    \tkzFillAngle[size=2,cyan!20](R,O,P1)
+    \tkzMarkAngle[size=2](R,O,P1)
+    \tkzLabelAngle[pos=2.5](R,O,P1){$\alpha$}
+
+    \tkzFillAngle[size=1,brown!20](R,O,P2)
+    \tkzMarkAngle[size=1](R,O,P2)
+    \tkzLabelAngle[pos=1.5](P1,O,P2){$\beta$}
+
+    \tkzFillAngle[brown!20,size=2](O,P1,Q1)
+    \tkzMarkAngle[size=2](O,P1,Q1)
+    \tkzLabelAngle[pos=1.4](O,P1,Q1){$\beta$}
+
+    \tkzFillAngle[cyan!10,size=2](O,P2,Q2)
+    \tkzMarkAngle[size=2](O,P2,Q2)
+    \tkzLabelAngle[pos=1.4](O,P2,Q2){$\alpha$}
+
+    \tkzMarkRightAngle[size=0.5](P1,Q1,O)
+    \tkzMarkRightAngle[size=0.5](P2,Q2,O)
+    
+\end{tikzpicture}

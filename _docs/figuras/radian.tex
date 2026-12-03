@@ -1,0 +1,26 @@
+% Figura «Un radián» del formulario de trigonometría
+% (images/formulas/radian.png): el ángulo central cuyo arco mide lo mismo que
+% el radio, dibujado a su tamaño real (180/π ≈ 57,3°). Reemplaza las figuras
+% radian1 y radian2 del póster, que dibujaban el ángulo de casi 90°.
+%   pdflatex radian.tex && pdftocairo -png -singlefile -r 220 radian.pdf radian
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\r{3}
+  \pgfmathsetmacro{\ang}{180/pi}
+  \draw[gray] (0,0) circle (\r);
+  \fill[cyan!15] (0,0) -- (\r,0) arc (0:\ang:\r) -- cycle;
+  \draw[thick] (\r,0) -- (0,0) -- (\ang:\r);
+  \draw[red, line width=2.2pt] (\r,0) arc (0:\ang:\r);
+  \draw (0.8,0) arc (0:\ang:0.8);
+  \node at ({\ang/2}:1.25) {$1\ \text{rad}$};
+  \node[below] at ({\r/2},0) {$r$};
+  \node[above left] at ($(0,0)!0.5!(\ang:\r)$) {$r$};
+  \node[red, right] at ({\ang/2}:{\r+0.05}) {$s = r$};
+  \fill (0,0) circle (1.5pt);
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

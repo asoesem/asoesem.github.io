@@ -39,6 +39,7 @@
       V.A = board.create("point", [pos.Ax, pos.Ay], punto);
       V.B = board.create("point", [pos.Bx, pos.By], punto);
       V.C = board.create("point", [pos.Cx, pos.Cy], punto);
+      G.tactil(V.A); G.tactil(V.B); G.tactil(V.C);
       board.create("polygon", [V.A, V.B, V.C], { fillColor: C.c1, fillOpacity: 0.08, highlight: false, fixed: true, vertices: { visible: false }, borders: { strokeColor: C.c2, strokeWidth: 3, highlight: false, fixed: true } });
       // Los ángulos interiores, con su arco.
       [["A", "B", "C", "α"], ["B", "C", "A", "β"], ["C", "A", "B", "γ"]].forEach(function (t) {

@@ -12,6 +12,8 @@
  * - evento(nombre, accion): grafico_interaccion, una vez por acción y visita.
  * - alCambiarTema(fn): llama a fn cuando cambia el tema claro u oscuro.
  * - num(x, decimales): el número con signo menos tipográfico y sin ceros de más.
+ * - tactil(punto): el punto se arrastra con el dedo aunque el tablero deje
+ *   desplazar la página (touch-action: none en el punto; ver _panel.scss).
  * - anunciar(el, texto): lo dice a los lectores de pantalla, sin repetir en
  *   cada paso de un arrastre.
  */
@@ -80,6 +82,11 @@
     return (r < 0 ? "−" : "") + String(Math.abs(r));
   }
 
+  function tactil(P) {
+    if (P && P.rendNode) P.rendNode.style.touchAction = "none";
+    return P;
+  }
+
   function anunciar(el, t) {
     clearTimeout(el._espera);
     el._espera = setTimeout(function () { el.textContent = t; }, 700);
@@ -87,6 +94,6 @@
 
   window.AsoesemGraficosComun = {
     colores: colores, tablero: tablero, ejes: ejes, texto: texto, evento: evento,
-    alCambiarTema: alCambiarTema, num: num, anunciar: anunciar
+    alCambiarTema: alCambiarTema, num: num, anunciar: anunciar, tactil: tactil
   };
 })();

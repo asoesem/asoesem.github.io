@@ -9,7 +9,7 @@ secciones:
   - id: potencia
     titulo: Qué es una potencia
     corto: Potencia
-    intro: 'Elevar una base \(b\) a un exponente natural \(n\) es multiplicar la base por sí misma \(n\) veces:'
+    intro: 'En la potencia \(b^n\), \(b\) es la <strong>base</strong> y \(n\) el <strong>exponente</strong>. Elevar la base a un exponente natural \(n\) es multiplicarla por sí misma \(n\) veces:'
     formulas:
       - 'b^n = \underbrace{b \cdot b \cdot b \cdots b}_{n \text{ veces}}'
 
@@ -64,7 +64,7 @@ secciones:
   - id: radicales
     titulo: Qué es una raíz
     corto: Raíz
-    intro: 'La raíz enésima de \(a\) es el número \(b\) que, elevado a la \(n\), da \(a\). Si \(n\) es par, se piden \(a \geq 0\) y \(b \geq 0\); si \(n\) es impar, \(a\) y \(b\) pueden ser cualquier número real. La radicación y la potenciación del mismo índice se anulan, y una raíz es una potencia de exponente \(\frac{1}{n}\):'
+    intro: 'En la raíz \(\sqrt[n]{a}\), \(n\) es el <strong>índice</strong>, \(a\) el <strong>radicando</strong> (o subradical) y \(\sqrt{\ }\) el <strong>radical</strong>. La raíz enésima de \(a\) es el número \(b\) que, elevado a la \(n\), da \(a\). Si \(n\) es par, se piden \(a \geq 0\) y \(b \geq 0\); si \(n\) es impar, \(a\) y \(b\) pueden ser cualquier número real. La radicación y la potenciación del mismo índice se anulan, y una raíz es una potencia de exponente \(\frac{1}{n}\):'
     formulas:
       - '\sqrt[n]{a} = b \iff b^n = a'
       - '\left(\sqrt[n]{a}\right)^n = a'
