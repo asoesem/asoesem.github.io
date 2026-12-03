@@ -16,11 +16,11 @@
 \]</div>
   <pre class="latex-ejemplo__codigo"><code>{{ include.tex | escape }}</code></pre>
   <div class="latex-ejemplo__botones">
-    <button type="button" class="cmd-accion cmd-accion--principal" data-accion="copiar">
-      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta">Copiar</span>
+    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="copiar" aria-label="Copiar el ejemplo {{ include.titulo | escape }}" title="Copiar el código">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta" aria-hidden="true">Copiar</span>
     </button>
-    <button type="button" class="cmd-accion" data-accion="probar">
-      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg><span class="etiqueta">Probar</span>
+    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="probar" aria-label="Probar el ejemplo {{ include.titulo | escape }} en TeXtico" title="Probar en TeXtico">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg>
     </button>
   </div>
 </article>

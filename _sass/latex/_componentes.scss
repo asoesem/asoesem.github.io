@@ -225,13 +225,65 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 .cmd-fila__acciones {
   grid-area: acciones;
   display: flex;
-  gap: 6px;
+  gap: 2px;
 }
 
 // «Copiar» y «✓ Copiado» caben en el mismo ancho: al copiar, nada se mueve.
 .cmd-accion[data-accion="copiar"] {
   justify-content: center;
   min-width: 7.5em;
+}
+
+// Solo el ícono (filas de comandos y ejemplos, como en los formularios):
+// gris hasta pasar el mouse o enfocarlo; «Copiado» flota a su izquierda,
+// sin mover nada. Su nombre está en aria-label y title.
+.cmd-accion--icono,
+.cmd-accion--icono[data-accion="copiar"] {
+  position: relative;
+  justify-content: center;
+  width: 34px;
+  min-width: 0;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  color: var(--text-alt-color);
+  background: none;
+  border-color: transparent;
+  opacity: .75;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--heading-font-color);
+    border-color: var(--border-color);
+    opacity: 1;
+  }
+
+  &.is-copiado {
+    color: var(--accent-color);
+    background: none;
+    border-color: transparent;
+    opacity: 1;
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 4px);
+    display: none;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--accent-color);
+    border-radius: 4px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &.is-copiado .etiqueta {
+    display: block;
+  }
 }
 
 // Entornos (tablas, matrices): el dibujo, debajo del nombre.
@@ -251,29 +303,22 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
 }
 
+// En el teléfono, los íconos van junto al código.
 @media (max-width: $mobile) {
   .cmd-fila,
   .cmd-fila--bloque {
-    grid-template-columns: minmax(48px, max-content) minmax(0, 1fr);
+    grid-template-columns: minmax(48px, max-content) minmax(0, 1fr) auto;
     grid-template-areas:
-      "simbolo nombre"
-      "codigo codigo"
-      "acciones acciones";
-    gap: 8px 12px;
+      "simbolo nombre nombre"
+      "codigo codigo acciones";
+    gap: 8px 8px;
   }
 
   .cmd-fila--bloque {
     grid-template-areas:
-      "nombre nombre"
-      "simbolo simbolo"
-      "codigo codigo"
-      "acciones acciones";
-  }
-
-  // Debajo del código y alineados con él, a la izquierda: se leen en el
-  // mismo orden que la fila y no quedan bajo el botón fijo del probador.
-  .cmd-fila__acciones {
-    justify-content: flex-start;
+      "nombre nombre nombre"
+      "simbolo simbolo simbolo"
+      "codigo codigo acciones";
   }
 }
 
@@ -349,9 +394,9 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
 .latex-ejemplo__botones {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 6px;
 }
 
 @keyframes latex-sube {

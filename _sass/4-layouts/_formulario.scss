@@ -1,4 +1,4 @@
-/* Formularios (_includes/formulario.html): fórmulas numeradas por sección,
+/* Formularios (_includes/formulario.html): las fórmulas por sección,
    cada una con «Copiar como» (latex/componentes). */
 
 .formulario-pagina {
@@ -108,11 +108,15 @@
   }
 }
 
+// Cada fórmula: su nombre (si lo tiene) y los botones en una línea, y la
+// fórmula debajo, con todo el ancho; sin nombre, la fórmula y los botones
+// en la misma línea (si no cabe, js/formulario.js la pasa a la otra forma).
 .formula {
   display: grid;
-  grid-template-columns: 2.2em minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "vista acciones";
   align-items: center;
-  gap: 4px 10px;
+  gap: 0 10px;
   margin: 0;
   padding: 6px 0;
   border-bottom: 1px solid var(--border-color);
@@ -123,21 +127,16 @@
   }
 }
 
-.formula__num {
-  font-family: $article-sans-font-family;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-alt-color);
-  text-align: right;
-
-  &:hover {
-    color: var(--accent-color);
-  }
+.formula--con-nombre,
+.formula--ancha {
+  grid-template-areas:
+    "nombre acciones"
+    "vista vista";
 }
 
 // Las fórmulas largas se desplazan dentro de su celda, no la página.
 .formula__vista {
+  grid-area: vista;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -147,37 +146,31 @@
     margin: 6px 0 !important;
     text-align: left !important;
   }
+
+  .formula--con-nombre &,
+  .formula--ancha & {
+    mjx-container[display="true"] {
+      margin-top: 0 !important;
+    }
+  }
 }
 
 .formula__copiar {
+  grid-area: acciones;
   justify-self: end;
 }
 
-// En el teléfono, el número y los botones van en una línea arriba y la
-// fórmula ocupa todo el ancho debajo (las largas, además, se parten en
-// líneas: ver `formulario` en _layouts/default.html).
+// En el teléfono, la fórmula un poco más pequeña (como el texto que la
+// rodea): así caben en una línea las largas, como las de potencias iguales.
+// Las que aun así no caben se parten en líneas (ver `formulario` en
+// _layouts/default.html).
 @media (max-width: $mobile) {
   .formula {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "num acciones"
-      "vista vista";
-    gap: 0 6px;
-    padding: 4px 0 8px;
-  }
-
-  .formula__num {
-    grid-area: num;
-    text-align: left;
-  }
-
-  .formula__copiar {
-    grid-area: acciones;
+    padding: 4px 0 6px;
   }
 
   .formula__vista {
-    grid-area: vista;
-    font-size: 16px;
+    font-size: 14px;
   }
 }
 
@@ -433,6 +426,7 @@
 
 /* El nombre de una fórmula ({ tex, nombre } en los datos), encima de ella. */
 .formula__nombre {
+  grid-area: nombre;
   display: block;
   margin-top: 4px;
   font-family: $article-sans-font-family;
@@ -440,10 +434,6 @@
   font-weight: 700;
   letter-spacing: .02em;
   color: var(--text-alt-color);
-}
-
-.formula__nombre + mjx-container[display="true"] {
-  margin-top: 2px !important;
 }
 
 /* Puntos de texto de una sección (propiedades que no son fórmulas). */
