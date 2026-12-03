@@ -15,8 +15,10 @@
 #   popular   Posición en «Los más buscados» (de Search Console).
 #   mathjax   false si MathJax (foros, Moodle) no lo reconoce; el ejemplo
 #             debe dibujarse igual.
-#   uso       Un ejemplo de uso completo, para el panel de detalles.
-#   relacionados  Nombres de otros comandos, para el panel de detalles.
+#   uso       Un ejemplo de uso completo.
+#   relacionados  Nombres de otros comandos.
+#             (nota, uso y relacionados se conservan, pero hoy ninguna página
+#             los muestra.)
 #   bloque    true para entornos y ejemplos de varias líneas: se copian tal
 #             cual, sin delimitadores, y ocupan una tarjeta ancha.
 #

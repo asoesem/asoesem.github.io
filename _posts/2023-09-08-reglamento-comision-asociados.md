@@ -88,4 +88,4 @@ Las faltas o sanciones de los miembros de la comisión de asociados de la ASOESE
 
 [Regresar al índice](#toc)
 
-[1]:/artículos/estatuto-oficial-asoesem
+[1]:/articulos/estatuto-oficial-asoesem

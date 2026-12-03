@@ -1,6 +1,6 @@
 /*
  * Núcleo de los componentes de LaTeX (window.LatexNucleo): lo que comparten
- * la lista de comandos, la ficha, los ejemplos y el probador.
+ * la lista de comandos, los ejemplos y el probador.
  *
  * - normalizar(texto): minúsculas, sin tildes ni espacios de más.
  * - coincide(palabras, formas): búsqueda en singular o plural y por el

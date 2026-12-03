@@ -9,7 +9,7 @@
  *   y se ajusta al espacio que deja el teclado). Los elementos [data-latex-atajo]
  *   muestran la combinación del sistema del lector, y los
  *   [data-latex-con-teclado] se esconden en pantallas solo táctiles.
- * - «Probar» (en una lista, una ficha o un ejemplo) reemplaza lo que hay en
+ * - «Probar» (en una lista o un ejemplo) reemplaza lo que hay en
  *   el editor; si eso no estaba guardado, se ofrece «Deshacer». «Copiar»
  *   nunca cambia el editor.
  * - Historial (js/latex/historial.js): Guardar (actualiza la expresión del
@@ -940,8 +940,6 @@
       // En Mac, ⌥ + P escribe «π»: dentro de un campo de texto se respeta.
       if (esMac && esEditable(e.target)) return;
       e.preventDefault();
-      // Con la ficha abierta (modal), el probador quedaría detrás.
-      if (window.LatexFicha) window.LatexFicha.cerrar(true);
       alternar("atajo");
     }
   });
