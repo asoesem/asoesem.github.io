@@ -97,6 +97,17 @@
   list-style: none;
 }
 
+// De tres en tres (sen, cos, tan / csc, sec, cot): una fila por grupo en
+// pantallas anchas; si no caben tres, una columna (nunca dos, que mezclarían
+// los grupos).
+.formulario__lista--3 {
+  grid-template-columns: 1fr;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .formula {
   display: grid;
   grid-template-columns: 2.2em minmax(0, 1fr) auto;

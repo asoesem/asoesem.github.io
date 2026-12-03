@@ -15,6 +15,9 @@
 #             (_includes/graficos/<grafico>.html, js/graficos/<grafico>.js)
 #   intro     opcional: texto antes de las fórmulas (HTML en una línea, con
 #             fórmulas entre \(…\); no pasa por Markdown, que borraría las \)
+#   columnas  opcional: 3 para las secciones de seis o nueve fórmulas que van
+#             de tres en tres (sen, cos, tan y luego csc, sec, cot): en
+#             pantallas anchas, una fila por grupo; por omisión, 2 (en pares)
 #   formulas  lista de fórmulas, numeradas en orden en toda la página; cada
 #             una es el código que se copia, con \sin. En la página se dibuja
 #             «sen» (\operatorname{sen}), como se escribe en español.
@@ -33,6 +36,7 @@ secciones:
     corto: Razones
     grafico: circulo-trigonometrico
     intro: 'Para un ángulo \(\theta\) en posición normal cuyo lado terminal pasa por el punto \((x, y)\), a una distancia \(r = \sqrt{x^2 + y^2}\) del origen. En el círculo unitario (\(r = 1\)), \(\cos\theta = x\) y \(\operatorname{sen}\theta = y\).'
+    columnas: 3
     formulas:
       - '\sin\theta = \frac{y}{r}'
       - '\cos\theta = \frac{x}{r}'
@@ -44,6 +48,7 @@ secciones:
   - id: reciprocas
     titulo: Identidades recíprocas
     corto: Recíprocas
+    columnas: 3
     formulas:
       - '\sin\theta = \frac{1}{\csc\theta}'
       - '\cos\theta = \frac{1}{\sec\theta}'
@@ -59,32 +64,34 @@ secciones:
     titulo: Identidades de cociente
     corto: De cociente
     formulas:
-      - '\tan\theta = \frac{\sin\theta}{\cos\theta}'
-      - '\cot\theta = \frac{\cos\theta}{\sin\theta}'
       - '\sin\theta = \cos\theta \tan\theta'
+      - '\sin\theta = \frac{\cos\theta}{\cot\theta}'
       - '\cos\theta = \sin\theta \cot\theta'
       - '\cos\theta = \frac{\sin\theta}{\tan\theta}'
-      - '\sin\theta = \frac{\cos\theta}{\cot\theta}'
+      - '\tan\theta = \frac{\sin\theta}{\cos\theta}'
+      - '\cot\theta = \frac{\cos\theta}{\sin\theta}'
 
   - id: pitagoricas
     titulo: Identidades pitagóricas
     corto: Pitagóricas
     intro: 'Todas se derivan de la primera, que viene de la ecuación del círculo unitario, \(x^2 + y^2 = 1\). Dividiéndola entre \(\cos^2\theta\) o entre \(\operatorname{sen}^2\theta\) se obtienen las otras dos.'
+    columnas: 3
     formulas:
       - '\sin^2\theta + \cos^2\theta = 1'
       - '1 + \tan^2\theta = \sec^2\theta'
       - '1 + \cot^2\theta = \csc^2\theta'
       - '\sin^2\theta = 1 - \cos^2\theta'
       - '\cos^2\theta = 1 - \sin^2\theta'
+      - '\csc^2\theta + \sec^2\theta = \csc^2\theta \sec^2\theta'
       - '\sin\theta = \pm\sqrt{1 - \cos^2\theta}'
       - '\cos\theta = \pm\sqrt{1 - \sin^2\theta}'
-      - '\csc^2\theta + \sec^2\theta = \csc^2\theta \sec^2\theta'
     nota: 'En las raíces, el signo \(\pm\) depende del cuadrante en que está \(\theta\).'
 
   - id: paridad
     titulo: Identidades de paridad (ángulos negativos)
     corto: De paridad
     intro: 'El coseno y la secante son funciones pares; las demás son impares.'
+    columnas: 3
     formulas:
       - '\sin(-\theta) = -\sin\theta'
       - '\cos(-\theta) = \cos\theta'
@@ -97,6 +104,7 @@ secciones:
     titulo: Identidades de periodicidad
     corto: De periodicidad
     intro: 'Para cualquier entero \(k\): el seno, el coseno y sus recíprocas se repiten cada \(2\pi\) (\(360^\circ\)); la tangente y la cotangente, cada \(\pi\) (\(180^\circ\)).'
+    columnas: 3
     formulas:
       - '\sin(\theta + 2k\pi) = \sin\theta'
       - '\cos(\theta + 2k\pi) = \cos\theta'
@@ -186,6 +194,7 @@ secciones:
     titulo: Cofunciones (ángulos complementarios)
     corto: Cofunciones
     intro: 'Si \(\alpha + \beta = 90^\circ\), la función de uno es la cofunción del otro: el seno de un ángulo es el coseno de su complemento, y así con cada par.'
+    columnas: 3
     formulas:
       - '\sin(90^\circ - \theta) = \cos\theta'
       - '\cos(90^\circ - \theta) = \sin\theta'

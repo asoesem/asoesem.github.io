@@ -32,7 +32,7 @@
     {%- endif %}
 
     {%- if s.formulas %}
-    <ol class="formulario__lista" start="{{ n | plus: 1 }}">
+    <ol class="formulario__lista{% if s.columnas == 3 %} formulario__lista--3{% endif %}" start="{{ n | plus: 1 }}">
       {%- for tex in s.formulas %}
       {%- assign n = n | plus: 1 %}
       {%- assign dibujo = tex | replace: '\sin', '\operatorname{sen}' %}
