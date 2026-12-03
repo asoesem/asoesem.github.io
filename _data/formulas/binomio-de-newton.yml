@@ -1,0 +1,101 @@
+# Formulario del binomio de Newton (/formulas/binomio-de-newton/): factorial,
+# binomio de Newton, coeficientes binomiales, triángulo de Pascal, sus
+# propiedades y el coeficiente multinomial. Las fórmulas siguen el capítulo
+# «The binomial formula and binomial coefficients» del Schaum's Mathematical
+# Handbook of Formulas and Tables (Spiegel, Lipschutz y Liu), con las
+# condiciones que le faltan (n ≥ 1, n ≥ 2) y los subíndices de la fórmula
+# multinomial corregidos; los textos y los ejemplos son propios. Los campos
+# están documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Álgebra
+muestra: '(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k'
+
+secciones:
+  - id: factorial
+    titulo: Factorial
+    corto: Factorial
+    intro: 'El factorial de un entero positivo \(n\), que se escribe \(n!\) y se lee «\(n\) factorial», es el producto de todos los enteros de 1 a \(n\). Cuenta de cuántas maneras se pueden ordenar \(n\) objetos distintos.'
+    formulas:
+      - tex: 'n! = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1'
+        nombre: Definición
+      - tex: '0! = 1'
+        nombre: Factorial de cero
+      - tex: 'n! = n \cdot (n-1)!'
+        nombre: Definición recursiva (n ≥ 1)
+    nota: 'Por ejemplo, \(3! = 6\), \(5! = 5 \cdot 4! = 5 \cdot 24 = 120\) y \(10! = 3\,628\,800\). El factorial crece muy rápido, así que al dividir factoriales conviene simplificar antes de multiplicar: \(\frac{9!}{7!} = 9 \cdot 8 = 72\).'
+
+  - id: binomio
+    titulo: Binomio de Newton
+    corto: Binomio de Newton
+    intro: 'El binomio de Newton (o teorema del binomio) da el desarrollo de \((x+y)^n\) para cualquier entero positivo \(n\). El desarrollo tiene \(n+1\) términos: los exponentes de \(x\) bajan de \(n\) a 0, los de \(y\) suben de 0 a \(n\), y en cada término suman \(n\).'
+    formulas:
+      - tex: '(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k'
+        nombre: Binomio de Newton
+      - tex: '(x+y)^n = x^n + nx^{n-1}y + \frac{n(n-1)}{2!}x^{n-2}y^2 + \cdots'
+        nombre: Los primeros términos (el último es yⁿ)
+      - tex: '(x-y)^n = \sum_{k=0}^{n} (-1)^k \binom{n}{k} x^{n-k} y^k'
+        nombre: Con resta (los signos se alternan)
+      - tex: 'T_{k+1} = \binom{n}{k} x^{n-k} y^k'
+        nombre: Término general (el término k + 1)
+    ejemplo: '<p>Para desarrollar \((2x - 3)^4\), se toma \(2x\) en lugar de \(x\) y \(-3\) en lugar de \(y\), con los coeficientes de la fila 4 del triángulo de Pascal (1, 4, 6, 4, 1):</p>\[\begin{aligned}(2x-3)^4 &= (2x)^4 + 4(2x)^3(-3) + 6(2x)^2(-3)^2 + 4(2x)(-3)^3 + (-3)^4\\ &= 16x^4 - 96x^3 + 216x^2 - 216x + 81\end{aligned}\]<p>Con el término general se obtiene un solo término sin desarrollar todo: en \((x+2)^8\), el término con \(x^5\) es el de \(k = 3\), \(T_4 = \binom{8}{3} x^5 \cdot 2^3 = 56 \cdot 8\, x^5 = 448x^5\).</p>'
+
+  - id: coeficientes
+    titulo: Coeficientes binomiales
+    corto: Coeficientes binomiales
+    intro: 'Los coeficientes del desarrollo son los coeficientes binomiales \(\binom{n}{k}\), que se leen «\(n\) en \(k\)» (también se escriben \(C(n, k)\) o \({}_nC_k\)). Cuentan de cuántas maneras se pueden elegir \(k\) objetos de entre \(n\), sin importar el orden: son las combinaciones de \(n\) en \(k\).'
+    formulas:
+      - tex: '\binom{n}{k} = \frac{n!}{k!\,(n-k)!}'
+        nombre: Con factoriales
+      - tex: '\binom{n}{k} = \frac{n(n-1)(n-2)\cdots(n-k+1)}{k!}'
+        nombre: Para calcularlo a mano
+      - tex: '\binom{n}{k} = \binom{n}{n-k}'
+        nombre: Simetría
+      - tex: '\binom{n}{0} = \binom{n}{n} = 1'
+        nombre: Los extremos
+    nota: 'En la forma para calcular a mano, el numerador y el denominador tienen \(k\) factores cada uno: \(\binom{8}{3} = \frac{8 \cdot 7 \cdot 6}{1 \cdot 2 \cdot 3} = 56\). Con la simetría se elige el \(k\) más pequeño: \(\binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2} = 190\).'
+
+  - id: pascal
+    titulo: Triángulo de Pascal
+    corto: Triángulo de Pascal
+    grafico: pascal
+    intro: 'Los coeficientes binomiales forman el triángulo de Pascal: la fila \(n\) (empezando en la fila 0) tiene los coeficientes de \((a+b)^n\). Cada fila empieza y termina en 1, y cada número interior es la suma de los dos que tiene encima. Esa propiedad es la regla de Pascal:'
+    formulas:
+      - tex: '\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}'
+        nombre: Regla de Pascal
+
+  - id: propiedades
+    titulo: Propiedades de los coeficientes binomiales
+    corto: Propiedades
+    intro: 'Sumas que aparecen al contar y al demostrar por inducción. Cada una vale para todo entero \(n \geq 0\), salvo que se indique otra condición.'
+    formulas:
+      - tex: '\binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \cdots + \binom{n}{n} = 2^n'
+        nombre: Suma de una fila
+      - tex: '\binom{n}{0} - \binom{n}{1} + \binom{n}{2} - \cdots + (-1)^n \binom{n}{n} = 0'
+        nombre: Suma alternada (n ≥ 1)
+      - tex: '\binom{n}{0} + \binom{n}{2} + \binom{n}{4} + \cdots = 2^{n-1}'
+        nombre: Suma de los lugares pares (n ≥ 1)
+      - tex: '\binom{n}{1} + \binom{n}{3} + \binom{n}{5} + \cdots = 2^{n-1}'
+        nombre: Suma de los lugares impares (n ≥ 1)
+      - tex: '\binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2 = \binom{2n}{n}'
+        nombre: Suma de los cuadrados
+      - tex: '\sum_{k=0}^{p} \binom{m}{k} \binom{n}{p-k} = \binom{m+n}{p}'
+        nombre: Identidad de Vandermonde
+      - tex: '1\binom{n}{1} + 2\binom{n}{2} + 3\binom{n}{3} + \cdots + n\binom{n}{n} = n\,2^{n-1}'
+        nombre: Suma ponderada
+      - tex: '1\binom{n}{1} - 2\binom{n}{2} + 3\binom{n}{3} - \cdots + (-1)^{n+1} n\binom{n}{n} = 0'
+        nombre: Suma ponderada alternada (n ≥ 2)
+      - tex: '\sum_{i=0}^{m} \binom{n+i}{n} = \binom{n+m+1}{n+1}'
+        nombre: Suma en diagonal (palo de hockey)
+    nota: 'La suma de una fila sale del binomio de Newton con \(x = y = 1\), y la suma alternada, con \(x = 1\) e \(y = -1\). La suma en diagonal, \(\binom{n}{n} + \binom{n+1}{n} + \cdots + \binom{n+m}{n}\), se ve en el triángulo de Pascal: los números de una diagonal, desde su 1, suman el número que está abajo y a un lado del último.'
+
+  - id: multinomial
+    titulo: Coeficiente multinomial
+    corto: Multinomial
+    intro: 'Generaliza el coeficiente binomial a más de dos grupos. Si \(n_1, n_2, \ldots, n_r\) son enteros no negativos con \(n_1 + n_2 + \cdots + n_r = n\), el coeficiente multinomial cuenta de cuántas maneras se pueden repartir \(n\) objetos en \(r\) grupos con esos tamaños. Con él se desarrolla la potencia de una suma de \(r\) términos:'
+    formulas:
+      - tex: '\binom{n}{n_1, n_2, \ldots, n_r} = \frac{n!}{n_1!\, n_2! \cdots n_r!}'
+        nombre: Coeficiente multinomial
+      - tex: '(x_1 + \cdots + x_r)^n = \sum \binom{n}{n_1, \ldots, n_r} x_1^{n_1} \cdots x_r^{n_r}'
+        nombre: Fórmula multinomial
+    nota: 'La suma recorre todas las listas \(n_1, n_2, \ldots, n_r\) de enteros no negativos que suman \(n\). Con \(r = 2\) es el binomio de Newton, porque \(\binom{n}{k,\, n-k} = \binom{n}{k}\).'
+    ejemplo: '<p>En \((a + b + c)^6\), el coeficiente de \(a^2 b c^3\) es</p>\[\binom{6}{2, 1, 3} = \frac{6!}{2!\,1!\,3!} = \frac{720}{2 \cdot 1 \cdot 6} = 60\]<p>Con \(n = 2\) se recupera un desarrollo conocido: \((a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc\), donde cada 2 es \(\binom{2}{1, 1, 0} = \frac{2!}{1!\,1!\,0!}\).</p>'

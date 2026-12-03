@@ -1,0 +1,120 @@
+/* El triángulo de Pascal (_includes/graficos/pascal.html, js/graficos/pascal.js):
+   sobre la estructura de graficos/panel, el triángulo de números en lugar del
+   lienzo de JSXGraph. La página lo carga con `estilos: [graficos/panel, graficos/pascal]`. */
+.pascal {
+  --pascal-celda: 40px;
+
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 200px;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.pascal__fila {
+  display: flex;
+  justify-content: center;
+  border-radius: 6px;
+
+  &.is-elegida {
+    background: var(--background-alt-color);
+  }
+}
+
+.pascal__celda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pascal-celda);
+  height: 30px;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-font-color);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  // Los números del triángulo fijo (antes de que cargue el script) no son botones.
+  span#{&} {
+    cursor: default;
+  }
+
+  button#{&} {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--border-color);
+    }
+  }
+
+  .pascal__fila.is-elegida & {
+    font-weight: 700;
+  }
+
+  &.is-elegido {
+    color: #fff;
+    background: var(--grafico-1);
+    border-color: var(--grafico-1);
+  }
+
+  &.is-sumando {
+    color: var(--grafico-2);
+    border-color: var(--grafico-2);
+  }
+}
+
+:root[dark] .pascal__celda.is-elegido {
+  color: #111;
+}
+
+.pascal__resta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent-color);
+  }
+}
+
+// El desarrollo de (a + b)ⁿ: corta la línea donde haga falta.
+.pascal__desarrollo {
+  margin: 0 0 12px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  color: var(--heading-font-color);
+
+  sup {
+    font-size: 70%;
+  }
+}
+
+// Un coeficiente binomial en HTML: n arriba de k, entre paréntesis.
+.pascal__binom {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 2px 0;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 1.1;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-radius: 8px;
+}
+
+.grafico--pascal.is-sin-grafico .pascal__resta {
+  display: none;
+}
