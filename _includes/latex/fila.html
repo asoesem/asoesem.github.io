@@ -2,8 +2,8 @@
   Una fila de la lista de comandos de LaTeX (js/latex/lista.js).
   Parámetro: c (un comando de _data/latex/comandos.yml).
   Debajo del nombre: sinónimos, avisos (paquete, MathJax) y la nota breve.
-  Siempre los mismos verbos: «Copiar» copia el código y «Probar» lo abre
-  en el probador.
+  Siempre los mismos verbos, como íconos (igual que en los formularios):
+  «Copiar» copia el código y «Probar» lo abre en TeXtico.
 {%- endcomment -%}
 {%- assign _c = include.c -%}
 {%- assign _id = _c.nombre | slugify: "latin" -%}
@@ -26,11 +26,11 @@
   </div>
   <pre class="cmd-fila__codigo"><code>{{ _c.codigo | escape }}</code></pre>
   <div class="cmd-fila__acciones">
-    <button type="button" class="cmd-accion" data-accion="copiar">
-      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta">Copiar</span><span class="screen-reader-text"> {{ _c.nombre }}</span>
+    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="copiar" aria-label="Copiar {{ _c.nombre | escape }}" title="Copiar el código">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta" aria-hidden="true">Copiar</span>
     </button>
-    <button type="button" class="cmd-accion" data-accion="probar">
-      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg><span class="etiqueta">Probar</span><span class="screen-reader-text"> {{ _c.nombre }} en el probador</span>
+    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="probar" aria-label="Probar {{ _c.nombre | escape }} en TeXtico" title="Probar en TeXtico">
+      <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg>
     </button>
   </div>
 </li>

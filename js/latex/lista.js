@@ -198,13 +198,20 @@
     return svg;
   }
 
-  function accion(nombre, etiqueta, icon, extra) {
-    var b = el("button", "cmd-accion");
+  // Un botón de ícono (como en _includes/latex/fila.html): su nombre va en
+  // aria-label y title; la etiqueta solo se ve al confirmar («Copiado»).
+  function accion(nombre, icon, aria, titulo, etiqueta) {
+    var b = el("button", "cmd-accion cmd-accion--icono");
     b.type = "button";
     b.dataset.accion = nombre;
+    b.setAttribute("aria-label", aria);
+    b.title = titulo;
     b.appendChild(icono(icon));
-    b.appendChild(el("span", "etiqueta", etiqueta));
-    b.appendChild(el("span", "screen-reader-text", extra));
+    if (etiqueta) {
+      var e = el("span", "etiqueta", etiqueta);
+      e.setAttribute("aria-hidden", "true");
+      b.appendChild(e);
+    }
     return b;
   }
 
@@ -236,8 +243,8 @@
     pre.appendChild(el("code", null, c.codigo));
     li.appendChild(pre);
     var acc = el("div", "cmd-fila__acciones");
-    acc.appendChild(accion("copiar", "Copiar", "copiar", " " + c.nombre));
-    acc.appendChild(accion("probar", "Probar", "probar", " " + c.nombre + " en TeXtico"));
+    acc.appendChild(accion("copiar", "copiar", "Copiar " + c.nombre, "Copiar el código", "Copiar"));
+    acc.appendChild(accion("probar", "probar", "Probar " + c.nombre + " en TeXtico", "Probar en TeXtico"));
     li.appendChild(acc);
     return li;
   }

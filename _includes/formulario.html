@@ -1,7 +1,8 @@
 {%- comment -%}
-  Un formulario: las fórmulas de un tema, por secciones, cada una dibujada y
-  con «Copiar como» (js/latex/copiar-como.js) y «Probar», que la abre en el
-  probador de LaTeX (js/latex/probador.js). Los datos están en
+  Un formulario: las fórmulas de un tema, por secciones, cada una dibujada
+  (sin número: el id formula-<n> solo sirve de ancla y para Analytics), con
+  su nombre si lo tiene, «Copiar» (js/latex/copiar-como.js, el código tal
+  cual) y «Probar», que la abre en TeXtico (js/latex/probador.js). Los datos están en
   _data/formulas/<page.formulario>.yml (el encabezado del archivo documenta
   los campos). El código que se copia usa \sin; la página dibuja «sen».
   Parámetros: ninguno; usa page.formulario. Estilos: 4-layouts/formulario
@@ -55,21 +56,21 @@
     {%- endif %}
 
     {%- if s.formulas %}
-    <ol class="formulario__lista{% if s.columnas == 3 %} formulario__lista--3{% endif %}" start="{{ n | plus: 1 }}">
+    <ul class="formulario__lista{% if s.columnas == 3 %} formulario__lista--3{% endif %}">
       {%- for item in s.formulas %}
       {%- comment -%} Cada fórmula es el código o { tex, nombre }. {%- endcomment -%}
       {%- if item.tex %}{% assign tex = item.tex %}{% assign nombre = item.nombre %}{% else %}{% assign tex = item %}{% assign nombre = nil %}{% endif %}
       {%- assign n = n | plus: 1 %}
       {%- assign dibujo = tex | replace: '\sin', '\operatorname{sen}' %}
-      <li class="formula" id="formula-{{ n }}">
-        <a class="formula__num" href="#formula-{{ n }}" aria-label="Fórmula {{ n }}">{{ n }}</a>
-        <div class="formula__vista">
-          {%- if nombre %}<span class="formula__nombre">{{ nombre }}</span>{% endif -%}
-          \[{{ dibujo | escape }}\]</div>
-        <span class="formula__copiar" data-tex="{{ tex | escape }}" data-dibujo="{{ dibujo | escape }}" data-num="{{ n }}"></span>
+      <li class="formula{% if nombre %} formula--con-nombre{% endif %}" id="formula-{{ n }}">
+        {%- if nombre %}
+        <span class="formula__nombre">{{ nombre }}</span>
+        {%- endif %}
+        <div class="formula__vista">\[{{ dibujo | escape }}\]</div>
+        <span class="formula__copiar" data-tex="{{ tex | escape }}" data-dibujo="{{ dibujo | escape }}" data-num="{{ n }}" data-etiqueta="{% if nombre %}{{ nombre | escape }}{% else %}{{ s.titulo | escape }}, fórmula {{ forloop.index }}{% endif %}"></span>
       </li>
       {%- endfor %}
-    </ol>
+    </ul>
     {%- endif %}
 
     {%- if s.tabla %}

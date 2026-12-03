@@ -22,7 +22,7 @@
 #             propiedades que no son fórmulas
 #   imagenes  opcional: figuras [{ src, alt, pie }] (pie: HTML en una línea)
 #   ejemplo   opcional: un ejemplo resuelto al final (HTML, puede llevar \[…\])
-#   formulas  lista de fórmulas, numeradas en orden en toda la página; cada
+#   formulas  lista de fórmulas (sin número en la página; su id formula-<n> se cuenta en toda la página); cada
 #             una es el código que se copia, con \sin, o { tex, nombre } si
 #             la fórmula lleva un nombre arriba (p. ej. «Conmutativa»). En la página se dibuja
 #             «sen» (\operatorname{sen}), como se escribe en español.
