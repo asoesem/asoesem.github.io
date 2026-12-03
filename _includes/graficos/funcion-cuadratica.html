@@ -1,0 +1,69 @@
+{%- comment -%}
+  La función cuadrática f(x) = ax² + bx + c (js/graficos/funcion-cuadratica.js,
+  con JSXGraph): deslizadores para a, b y c; se ven la parábola, el vértice,
+  el eje de simetría, las raíces y el corte con el eje y, y en el panel la
+  forma canónica, el discriminante, el ámbito y la monotonía. Un selector
+  marca sobre el eje x la solución de una inecuación (> 0, ≥ 0, < 0, ≤ 0).
+  Estilos: graficos/panel (`estilos` de la página). Parámetro opcional: id
+  (por omisión "funcion-cuadratica").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "funcion-cuadratica" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="funcion-cuadratica" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="La parábola y = x² − 2x − 3, cóncava hacia arriba, con vértice en (1, −4), eje de simetría x = 1 y raíces −1 y 3.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="-140" x2="0" y2="140"/>
+      <line class="referencia" x1="20" y1="-140" x2="20" y2="140"/>
+      <polyline class="principal" points="-58.0,-224.2 -54.0,-193.8 -50.0,-165.0 -46.0,-137.8 -42.0,-112.2 -38.0,-88.2 -34.0,-65.8 -30.0,-45.0 -26.0,-25.8 -22.0,-8.2 -18.0,7.8 -14.0,22.2 -10.0,35.0 -6.0,46.2 -2.0,55.8 2.0,63.8 6.0,70.2 10.0,75.0 14.0,78.2 18.0,79.8 22.0,79.8 26.0,78.2 30.0,75.0 34.0,70.2 38.0,63.8 42.0,55.8 46.0,46.2 50.0,35.0 54.0,22.2 58.0,7.8 62.0,-8.2 66.0,-25.8 70.0,-45.0 74.0,-65.8 78.0,-88.2 82.0,-112.2 86.0,-137.8 90.0,-165.0 94.0,-193.8 98.0,-224.2"/>
+      <circle class="punto" cx="20" cy="80" r="4"/>
+      <circle class="punto" cx="-20" cy="0" r="4"/>
+      <circle class="punto" cx="60" cy="0" r="4"/>
+      <text class="texto" x="28" y="98">V</text>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">La función <i>f</i>(<i>x</i>) = <i>ax</i>² + <i>bx</i> + <i>c</i></p>
+    <p class="grafico__ayuda">Mueve los deslizadores y mira cómo cambian el vértice, el eje de simetría y las raíces.</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-a">
+        <span class="grafico__control-cabecera"><span><i>a</i>: concavidad y abertura</span><output data-valor="a">1</output></span>
+        <input type="range" id="{{ _id }}-a" min="-3" max="3" step="0.25" value="1" data-parametro="a" disabled>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-b">
+        <span class="grafico__control-cabecera"><span><i>b</i></span><output data-valor="b">−2</output></span>
+        <input type="range" id="{{ _id }}-b" min="-6" max="6" step="0.5" value="-2" data-parametro="b" disabled>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-c">
+        <span class="grafico__control-cabecera"><span><i>c</i>: corte con el eje <i>y</i></span><output data-valor="c">−3</output></span>
+        <input type="range" id="{{ _id }}-c" min="-6" max="6" step="0.5" value="-3" data-parametro="c" disabled>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-inecuacion">
+        <span>Resolver la inecuación</span>
+        <select id="{{ _id }}-inecuacion" disabled>
+          <option value="">Ninguna</option>
+          <option value="&gt;">f(x) &gt; 0</option>
+          <option value="≥">f(x) ≥ 0</option>
+          <option value="&lt;">f(x) &lt; 0</option>
+          <option value="≤">f(x) ≤ 0</option>
+        </select>
+      </label>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-principal"><dt>Forma canónica</dt><dd data-valor="canonica">f(x) = (x − 1)² − 4</dd></div>
+      <div class="is-principal"><dt>Vértice</dt><dd data-valor="vertice">(1, −4): mínimo</dd></div>
+      <div class="is-secundario"><dt>Eje de simetría</dt><dd data-valor="eje">x = 1</dd></div>
+      <div><dt>Discriminante Δ</dt><dd data-valor="discriminante">16: dos raíces reales</dd></div>
+      <div><dt>Raíces</dt><dd data-valor="raices">x₁ = −1, x₂ = 3</dd></div>
+      <div><dt>Corte con el eje <i>y</i></dt><dd data-valor="corte-y">(0, −3)</dd></div>
+      <div><dt>Ámbito</dt><dd data-valor="ambito">[−4, +∞)</dd></div>
+      <div><dt>Monotonía</dt><dd data-valor="monotonia">decrece en (−∞, 1], crece en [1, +∞)</dd></div>
+      <div class="is-principal" data-solo-inecuacion hidden><dt>Solución</dt><dd data-valor="solucion"></dd></div>
+    </dl>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

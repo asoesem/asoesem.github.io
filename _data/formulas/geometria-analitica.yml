@@ -29,10 +29,12 @@ secciones:
         nombre: Forma pendiente-intersección
       - tex: 'y - y_1 = m(x - x_1)'
         nombre: Forma punto-pendiente
-      - tex: 'ax + by = c'
+      - tex: 'Ax + By = C'
+        nombre: Forma estándar
+      - tex: 'Ax + By + C = 0'
         nombre: Forma general
-      - tex: 'y = -\frac{a}{b}x + \frac{c}{b}'
-        nombre: La forma general despejada (b ≠ 0)
+      - tex: 'y = -\frac{A}{B}x + \frac{C}{B}'
+        nombre: La forma estándar despejada (B ≠ 0)
       - tex: 'x = x_1'
         nombre: Recta vertical (sin pendiente)
     nota: 'La recta horizontal \(y = b\) tiene pendiente 0; la vertical \(x = x_1\) no tiene pendiente definida, porque \(\Delta x = 0\).'

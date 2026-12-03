@@ -145,6 +145,26 @@
   display: none;
 }
 
+// Una casilla de verificación con su texto (p. ej. «Restringir el dominio»).
+.grafico__casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent-color);
+  }
+}
+
+.grafico__coordenadas[hidden] {
+  display: none;
+}
+
 .grafico__control-cabecera {
   display: flex;
   justify-content: space-between;

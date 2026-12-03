@@ -1,0 +1,99 @@
+# Formulario de la función cuadrática (/formulas/funcion-cuadratica/). Sigue
+# las notas del autor para el curso Álgebra y funciones de la UNED, sin
+# demostraciones y con sus errores corregidos (con h > 0, a(x − h)² + k se
+# desplaza a la derecha; la forma canónica lleva x + b/(2a); la abertura
+# depende de |a|; con Δ = 0 hay una sola raíz, doble). La fórmula general, el
+# discriminante y la suma y el producto de las raíces venían del póster
+# «Álgebra y Trigonometría». Los campos están documentados en
+# _data/formulas/identidades-trigonometricas.yml.
+
+tema: Funciones y geometría analítica
+muestra: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+
+secciones:
+  - id: definicion
+    titulo: Función cuadrática
+    corto: Definición
+    intro: 'Una función cuadrática tiene la forma \(f(x) = ax^2 + bx + c\), con \(a\), \(b\) y \(c\) reales y \(a \neq 0\). \(a\) es el coeficiente principal (el del término cuadrático), \(b\) el del término lineal y \(c\) el término independiente. Su gráfica es una parábola con eje vertical. Se puede escribir de tres formas:'
+    formulas:
+      - tex: 'f(x) = ax^2 + bx + c'
+        nombre: Forma general
+      - tex: 'f(x) = a(x - h)^2 + k'
+        nombre: Forma canónica (vértice en (h, k))
+      - tex: 'f(x) = a(x - x_1)(x - x_2)'
+        nombre: Forma factorizada (raíces reales x₁ y x₂)
+
+  - id: vertice
+    titulo: Vértice y eje de simetría
+    corto: Vértice
+    intro: 'El vértice es el punto más bajo de la parábola si \(a > 0\) (un mínimo) o el más alto si \(a < 0\) (un máximo). La recta vertical que pasa por él es el eje de simetría: los puntos a la misma distancia del eje tienen la misma imagen. Mueve los deslizadores para ver cómo cambian:'
+    grafico: funcion-cuadratica
+    formulas:
+      - tex: 'h = -\frac{b}{2a}'
+        nombre: Abscisa del vértice
+      - tex: 'k = f(h) = -\frac{\Delta}{4a} = c - \frac{b^2}{4a}'
+        nombre: Ordenada del vértice (Δ = b² − 4ac)
+      - tex: 'x = -\frac{b}{2a}'
+        nombre: Eje de simetría
+      - tex: 'f(h + t) = f(h - t)'
+        nombre: Simetría respecto del eje
+      - tex: 'f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a}'
+        nombre: Forma canónica a partir de la general
+    nota: 'Si la parábola corta al eje \(x\) en \(x_1\) y \(x_2\), el eje de simetría pasa por su punto medio: \(h = \frac{x_1 + x_2}{2}\).'
+
+  - id: concavidad
+    titulo: Concavidad y abertura
+    corto: Concavidad
+    lista:
+      - 'Si \(a > 0\), la parábola es <strong>cóncava hacia arriba</strong> (abre hacia arriba); si \(a < 0\), es <strong>cóncava hacia abajo</strong>.'
+      - 'Cuanto mayor es \(|a|\), más <strong>cerrada</strong> es la parábola; cuanto menor es \(|a|\), más <strong>abierta</strong>. Comparada con \(y = x^2\), es más cerrada si \(|a| > 1\) y más abierta si \(|a| < 1\).'
+      - 'En la forma canónica, \(h\) desplaza la parábola en horizontal (a la derecha si \(h > 0\), a la izquierda si \(h < 0\)) y \(k\) la desplaza en vertical (hacia arriba si \(k > 0\), hacia abajo si \(k < 0\)).'
+
+  - id: intersecciones
+    titulo: Intersecciones con los ejes y fórmula general
+    corto: Intersecciones
+    intro: 'La parábola corta al eje \(y\) en \((0, c)\). Los cortes con el eje \(x\) son las soluciones de \(ax^2 + bx + c = 0\), que da la fórmula general; el discriminante \(\Delta\) dice cuántas hay:'
+    formulas:
+      - tex: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+        nombre: Fórmula general
+      - tex: '\Delta = b^2 - 4ac'
+        nombre: Discriminante
+      - tex: 'x_1 + x_2 = -\frac{b}{a}'
+        nombre: Suma de las raíces
+      - tex: 'x_1 \cdot x_2 = \frac{c}{a}'
+        nombre: Producto de las raíces
+    lista:
+      - 'Si \(\Delta > 0\), hay dos soluciones reales distintas: la parábola corta al eje \(x\) en dos puntos.'
+      - 'Si \(\Delta = 0\), hay una sola solución real (una raíz doble): el vértice está sobre el eje \(x\).'
+      - 'Si \(\Delta < 0\), no hay soluciones reales (son dos complejos conjugados): la parábola no toca el eje \(x\).'
+
+  - id: ambito-monotonia
+    titulo: Dominio, ámbito y monotonía
+    corto: Ámbito y monotonía
+    intro: 'El dominio es \(\mathbb{R}\). El ámbito (rango o recorrido) empieza o termina en la ordenada del vértice, y la función cambia de crecer a decrecer en el eje de simetría, \(x = h\):'
+    tabla:
+      columnas: ['', 'Ámbito', 'Decrece en', 'Crece en']
+      filas:
+        - ['a > 0', '\left[-\dfrac{\Delta}{4a}, +\infty\right)', '(-\infty, h]', '[h, +\infty)']
+        - ['a < 0', '\left(-\infty, -\dfrac{\Delta}{4a}\right]', '[h, +\infty)', '(-\infty, h]']
+
+  - id: inecuaciones
+    titulo: Inecuaciones de segundo grado
+    corto: Inecuaciones
+    intro: 'Para resolver \(ax^2 + bx + c > 0\) (o con \(\geq\), \(<\), \(\leq\)) se buscan las raíces y se mira en qué tramos la parábola queda por encima o por debajo del eje \(x\). Con \(a > 0\) y raíces reales \(x_1 < x_2\):'
+    formulas:
+      - tex: 'ax^2 + bx + c > 0 \iff x < x_1 \text{ o } x > x_2'
+        nombre: Mayor que cero (fuera de las raíces)
+      - tex: 'ax^2 + bx + c < 0 \iff x_1 < x < x_2'
+        nombre: Menor que cero (entre las raíces)
+    lista:
+      - 'Con \(\geq\) o \(\leq\), las raíces también son soluciones (los intervalos se cierran).'
+      - 'Si \(\Delta = 0\) (raíz doble \(x_1\)), con \(a > 0\) la expresión es positiva para todo \(x \neq x_1\) y nunca es negativa.'
+      - 'Si \(\Delta < 0\), con \(a > 0\) la expresión es positiva para todo \(x\): \(> 0\) se cumple siempre y \(< 0\), nunca.'
+      - 'Si \(a < 0\), conviene multiplicar la inecuación por \(-1\), que invierte el signo de desigualdad, y aplicar las reglas anteriores.'
+    ejemplo: '<p>Para \(x^2 - x - 6 \leq 0\): las raíces de \(x^2 - x - 6 = 0\) son \(x_1 = -2\) y \(x_2 = 3\), y como \(a = 1 > 0\) la parábola queda por debajo del eje entre ellas. La solución es \(-2 \leq x \leq 3\), es decir, el intervalo \([-2, 3]\). En el gráfico de arriba se ve con \(a = 1\), \(b = -1\), \(c = -6\) y la inecuación \(\leq 0\).</p>'
+
+  - id: transformaciones
+    titulo: La parábola como transformación de y = x²
+    corto: Transformaciones
+    intro: 'La forma canónica \(a(x - h)^2 + k\) es la parábola \(y = x^2\) estirada o comprimida por \(a\) (y reflejada si \(a < 0\)), desplazada \(h\) unidades en horizontal y \(k\) en vertical. Lo mismo vale para cualquier función: todas las transformaciones están en el <a href="/formulas/funciones/">formulario de transformaciones de funciones</a>.'
