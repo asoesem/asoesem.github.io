@@ -138,6 +138,13 @@
   }
 }
 
+// Controles y valores que el gráfico muestra solo a veces (atributo hidden):
+// display: grid o flex no debe ganarle.
+.grafico__control[hidden],
+.grafico__valores > div[hidden] {
+  display: none;
+}
+
 .grafico__control-cabecera {
   display: flex;
   justify-content: space-between;

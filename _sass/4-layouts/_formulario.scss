@@ -255,6 +255,14 @@
   color: var(--heading-font-color);
   background: var(--background-alt-color);
   border-radius: 8px;
+
+  // Una muestra alta (como la suma del binomio de Newton) no debe mostrar
+  // barras de desplazamiento: la tarjeta ya recorta lo que sobra.
+  mjx-container[display="true"] {
+    max-width: 100%;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
 }
 
 .formularios__tema {

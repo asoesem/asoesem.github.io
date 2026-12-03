@@ -1,6 +1,10 @@
-# Formulario de números complejos (/formulas/numeros-complejos/). Tomado del
-# póster «Álgebra y Trigonometría» (página 3), con correcciones. Los campos
-# están documentados en _data/formulas/identidades-trigonometricas.yml.
+# Formulario de números complejos (/formulas/numeros-complejos/). Las cuatro
+# primeras secciones vienen del póster «Álgebra y Trigonometría» (página 3),
+# con correcciones; el plano complejo, la forma polar, De Moivre y las raíces
+# siguen el capítulo «Complex numbers» del Schaum's Mathematical Handbook of
+# Formulas and Tables, con textos y ejemplos propios (De Moivre se enuncia
+# para n entero: con exponentes no enteros la potencia tiene varios valores).
+# Los campos están documentados en _data/formulas/identidades-trigonometricas.yml.
 
 tema: Álgebra
 muestra: 'i^2 = -1'
@@ -56,3 +60,49 @@ secciones:
         nombre: Módulo
       - tex: 'z \cdot \overline{z} = |z|^2'
         nombre: Módulo y conjugado
+
+  - id: forma-polar
+    titulo: Plano complejo y forma polar
+    corto: Forma polar
+    intro: 'Cada número complejo \(z = a + bi\) es un punto \((a, b)\) del plano complejo (o diagrama de Argand): el eje horizontal es el eje real y el vertical, el imaginario. También es el vector que va del origen a ese punto. Su longitud es el módulo \(r = |z|\), y el ángulo que forma con el eje real positivo es el argumento \(\theta\). Con ellos se escribe la forma polar, también llamada trigonométrica:'
+    grafico: plano-complejo
+    formulas:
+      - tex: 'z = r(\cos\theta + i\sin\theta)'
+        nombre: Forma polar (o trigonométrica)
+      - tex: 'r = |z| = \sqrt{a^2 + b^2}'
+        nombre: Módulo
+      - tex: 'a = r\cos\theta, \quad b = r\sin\theta'
+        nombre: De la forma polar a la binómica
+      - tex: '\tan\theta = \frac{b}{a} \quad (a \neq 0)'
+        nombre: Argumento
+    nota: 'El argumento debe quedar en el cuadrante del punto \((a, b)\). Para \(z = -3 + 4i\), la calculadora da \(\tan^{-1}\left(\frac{4}{-3}\right) \approx -53.13^\circ\), pero el punto está en el segundo cuadrante, así que \(\theta = 180^\circ - 53.13^\circ = 126.87^\circ\). El argumento se puede cambiar por cualquier otro que difiera en un múltiplo de \(360^\circ\) (o de \(2\pi\)).'
+
+  - id: producto-cociente-polar
+    titulo: Producto y cociente en forma polar
+    corto: Producto y cociente polar
+    intro: 'Si \(z_1 = r_1(\cos\theta_1 + i\sin\theta_1)\) y \(z_2 = r_2(\cos\theta_2 + i\sin\theta_2)\), al multiplicar se multiplican los módulos y se suman los argumentos; al dividir, se dividen los módulos y se restan los argumentos:'
+    formulas:
+      - tex: 'z_1 z_2 = r_1 r_2 [\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)]'
+        nombre: Producto
+      - tex: '\frac{z_1}{z_2} = \frac{r_1}{r_2} [\cos(\theta_1 - \theta_2) + i\sin(\theta_1 - \theta_2)]'
+        nombre: Cociente (z₂ ≠ 0)
+    nota: 'Por eso multiplicar por \(i = \cos 90^\circ + i\sin 90^\circ\) gira un número \(90^\circ\) en sentido antihorario, sin cambiar su módulo: \(i(3 + 2i) = -2 + 3i\).'
+
+  - id: de-moivre
+    titulo: Teorema de De Moivre
+    corto: De Moivre
+    intro: 'Al aplicar el producto \(n\) veces con el mismo número, el módulo se eleva a la \(n\) y el argumento se multiplica por \(n\). Vale para todo entero \(n\) (también negativo, si \(z \neq 0\)):'
+    formulas:
+      - tex: '[r(\cos\theta + i\sin\theta)]^n = r^n(\cos n\theta + i\sin n\theta)'
+        nombre: Teorema de De Moivre
+    ejemplo: '<p>Para calcular \((1 + i)^8\) sin desarrollar ocho factores: \(r = \sqrt{1^2 + 1^2} = \sqrt{2}\) y \(\theta = 45^\circ\), así que</p>\[(1 + i)^8 = \left(\sqrt{2}\right)^8 (\cos 360^\circ + i\sin 360^\circ) = 16(1 + 0i) = 16\]'
+
+  - id: raices
+    titulo: Raíces de un número complejo
+    corto: Raíces
+    intro: 'Todo número complejo \(z = r(\cos\theta + i\sin\theta)\) distinto de 0 tiene exactamente \(n\) raíces \(n\)-ésimas, que se obtienen con \(k = 0, 1, \ldots, n - 1\) (otros valores de \(k\) repiten las mismas):'
+    formulas:
+      - tex: 'w_k = \sqrt[n]{r}\left(\cos\frac{\theta + 2k\pi}{n} + i\sin\frac{\theta + 2k\pi}{n}\right)'
+        nombre: Raíces n-ésimas
+    nota: 'Las \(n\) raíces tienen el mismo módulo, \(\sqrt[n]{r}\), y sus argumentos están separados por \(\frac{2\pi}{n}\) (\(\frac{360^\circ}{n}\)): son los vértices de un polígono regular centrado en el origen. En el gráfico de arriba se ven con «Las raíces n-ésimas de z».'
+    ejemplo: '<p>Las raíces cúbicas de 8: \(r = 8\) y \(\theta = 0\), así que \(\sqrt[3]{8} = 2\) y los argumentos son \(0^\circ\), \(120^\circ\) y \(240^\circ\):</p>\[w_0 = 2, \qquad w_1 = 2(\cos 120^\circ + i\sin 120^\circ) = -1 + \sqrt{3}\,i, \qquad w_2 = -1 - \sqrt{3}\,i\]<p>Forman un triángulo equilátero, y cada una cumple \(w^3 = 8\).</p>'
