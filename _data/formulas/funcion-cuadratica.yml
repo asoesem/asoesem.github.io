@@ -96,4 +96,4 @@ secciones:
   - id: transformaciones
     titulo: La parábola como transformación de y = x²
     corto: Transformaciones
-    intro: 'La forma canónica \(a(x - h)^2 + k\) es la parábola \(y = x^2\) estirada o comprimida por \(a\) (y reflejada si \(a < 0\)), desplazada \(h\) unidades en horizontal y \(k\) en vertical. Lo mismo vale para cualquier función: todas las transformaciones están en el <a href="/formulas/funciones/">formulario de transformaciones de funciones</a>.'
+    intro: 'La forma canónica \(a(x - h)^2 + k\) es la parábola \(y = x^2\) estirada o comprimida por \(a\) (y reflejada si \(a < 0\)), desplazada \(h\) unidades en horizontal y \(k\) en vertical. Lo mismo vale para cualquier función: todas las transformaciones están en la <a href="/formulas/funciones/#transformaciones">introducción a las funciones</a>.'

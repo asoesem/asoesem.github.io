@@ -1,14 +1,114 @@
-# Formulario de transformaciones de funciones (/formulas/funciones/): cómo se
-# desplaza, estira o refleja la gráfica de y = f(x). Tomado del póster «Álgebra
-# y Trigonometría» (página 3), con correcciones. La función afín y la
-# cuadrática, que estaban aquí, tienen ahora su propio formulario
-# (funcion-lineal.yml y funcion-cuadratica.yml). Los campos están documentados
-# en _data/formulas/identidades-trigonometricas.yml.
+# Formulario de introducción a las funciones (/formulas/funciones/): conceptos,
+# dominio máximo, gráfica, monotonía y extremos, paridad, asíntotas de
+# funciones racionales, transformaciones, funciones inyectivas, sobreyectivas
+# y biyectivas, operaciones y composición, y la función inversa. Sigue las
+# notas del autor para el curso Álgebra y funciones de la UNED, sin
+# demostraciones y con sus errores corregidos (una función puede ser de
+# muchos a uno; la gráfica puede cruzar una asíntota horizontal; no todo cero
+# del denominador da una asíntota vertical; c·f(x) con c > 1 estira). Las
+# transformaciones vienen del póster «Álgebra y Trigonometría». Los campos
+# están documentados en _data/formulas/identidades-trigonometricas.yml.
 
 tema: Funciones y geometría analítica
-muestra: 'y = a\,f(x - h) + k'
+muestra: '(f \circ g)(x) = f(g(x))'
 
 secciones:
+  - id: conceptos
+    titulo: Qué es una función
+    corto: Conceptos
+    intro: 'Una función \(f\) de un conjunto \(A\) en un conjunto \(B\) asigna a cada elemento \(x\) de \(A\) exactamente un elemento \(f(x)\) de \(B\). Dos valores de \(x\) pueden tener la misma imagen (en \(f(x) = x^2\), \(f(2) = f(-2) = 4\)), pero un mismo \(x\) no puede tener dos.'
+    formulas:
+      - tex: 'f\colon A \to B'
+        nombre: f es una función de A en B
+      - tex: 'x \mapsto f(x)'
+        nombre: A cada x le corresponde f(x)
+      - tex: 'A_f = \{\, f(x) : x \in A \,\}'
+        nombre: Ámbito (el conjunto de las imágenes)
+    lista:
+      - '<strong>Dominio</strong> (\(A\)): los valores que puede tomar \(x\), la <strong>variable independiente</strong>.'
+      - '<strong>Codominio</strong> (\(B\)): el conjunto donde están los resultados, los valores de \(y = f(x)\), la <strong>variable dependiente</strong>.'
+      - '<strong>Ámbito</strong> (también rango o recorrido): los elementos del codominio que sí son imagen de algún \(x\). Está contenido en el codominio, pero no siempre es igual a él.'
+      - 'Si \(f(a) = b\), \(b\) es la <strong>imagen</strong> de \(a\) y \(a\) es una <strong>preimagen</strong> de \(b\). La expresión que da \(f(x)\), como \(x + \frac{1}{2}\), es el <strong>criterio</strong> de la función.'
+    ejemplo: '<p>Sea \(f\) la función de \(\{1, 2, 3, \ldots\}\) en \(\mathbb{Q}\) con criterio \(f(x) = x + \frac{1}{2}\). La imagen de 2 es \(f(2) = \frac{5}{2}\), y la preimagen de \(\frac{7}{2}\) es 3. El codominio es \(\mathbb{Q}\), pero el ámbito es solo \(\left\{\frac{3}{2}, \frac{5}{2}, \frac{7}{2}, \ldots\right\}\): el 0, por ejemplo, no es imagen de ningún \(x\).</p>'
+
+  - id: dominio-maximo
+    titulo: Dominio máximo
+    corto: Dominio máximo
+    intro: 'Cuando solo se da el criterio, el dominio es el dominio máximo: todos los números reales para los que \(f(x)\) está definida. Depende del tipo de expresión (\(P\) y \(Q\) son polinomios):'
+    formulas:
+      - tex: 'D_f = \mathbb{R}'
+        nombre: Polinomial, f(x) = aₙxⁿ + ⋯ + a₁x + a₀
+      - tex: 'D_f = \mathbb{R} - \{\, x : Q(x) = 0 \,\}'
+        nombre: Racional, f(x) = P(x)/Q(x) (sin los ceros del denominador)
+      - tex: 'D_f = \{\, x : P(x) \geq 0 \,\}'
+        nombre: Radical de índice par, f(x) = ⁿ√P(x)
+      - tex: 'D_f = \mathbb{R}'
+        nombre: Radical de índice impar, f(x) = ⁿ√P(x)
+    ejemplo: '<p>Cuando se combinan, se aplican todas las condiciones a la vez. En</p>\[f(x) = \frac{2x - 4}{\sqrt[5]{3x - 6}}\]<p>la raíz quinta está definida para todo \(x\), pero está en el denominador, que no puede ser 0: \(3x - 6 \neq 0\), así que \(D_f = \mathbb{R} - \{2\}\). En</p>\[g(x) = \frac{4x}{\sqrt[4]{-3x - 6}}\]<p>la raíz cuarta pide \(-3x - 6 \geq 0\), y por estar en el denominador no puede valer 0: \(-3x - 6 > 0\), es decir, \(x < -2\). Entonces \(D_g = (-\infty, -2)\).</p>'
+
+  - id: grafica
+    titulo: Gráfica, prueba de la recta vertical e intersecciones
+    corto: Gráfica
+    intro: 'El gráfico de \(f\) es el conjunto de los pares \((x, f(x))\), y su gráfica, el dibujo de esos puntos en el plano cartesiano. Como cada \(x\) tiene una sola imagen, ninguna recta vertical corta la gráfica de una función en más de un punto: es la <strong>prueba de la recta vertical</strong>. La prueba de la recta horizontal, más abajo, dice si la función es inyectiva. Compruébalas aquí:'
+    grafico: pruebas-rectas
+    formulas:
+      - tex: 'G_f = \{\, (x, f(x)) : x \in D_f \,\}'
+        nombre: Gráfico de f
+      - tex: '(x_0, 0) \text{ con } f(x_0) = 0'
+        nombre: Cortes con el eje x (los ceros de f)
+      - tex: '(0, f(0))'
+        nombre: Corte con el eje y (si 0 está en el dominio)
+    nota: 'La gráfica puede cortar el eje \(x\) en ninguno, uno o muchos puntos, pero al eje \(y\) lo corta a lo sumo en uno. En el plano, el eje \(x\) contiene el dominio y el eje \(y\) el codominio; el ámbito son los valores de \(y\) que la gráfica alcanza.'
+
+  - id: monotonia-extremos
+    titulo: Crecimiento, decrecimiento y extremos
+    corto: Monotonía y extremos
+    intro: 'Sea \(I\) un intervalo del dominio. Para todo par de valores \(x_1\) y \(x_2\) de \(I\):'
+    formulas:
+      - tex: 'x_1 < x_2 \implies f(x_1) < f(x_2)'
+        nombre: f es creciente en I
+      - tex: 'x_1 < x_2 \implies f(x_1) > f(x_2)'
+        nombre: f es decreciente en I
+      - tex: 'f(a) \geq f(x) \text{ para todo } x \in D_f'
+        nombre: Máximo absoluto f(a), en el punto (a, f(a))
+      - tex: 'f(a) \leq f(x) \text{ para todo } x \in D_f'
+        nombre: Mínimo absoluto f(a), en el punto (a, f(a))
+    lista:
+      - 'Una función es <strong>monótona</strong> en un intervalo si en él solo crece o solo decrece: por ejemplo, toda recta \(y = mx + b\) con \(m \neq 0\).'
+      - 'Un <strong>máximo relativo</strong> (o local) es el mayor valor de \(f\) cerca de un punto, aunque haya valores mayores en otra parte; igual con el <strong>mínimo relativo</strong>. Los máximos y mínimos se llaman <strong>extremos</strong>.'
+      - 'Donde una función continua pasa de crecer a decrecer hay un máximo relativo, y donde pasa de decrecer a crecer, un mínimo relativo. En ese punto no crece ni decrece, y se puede incluir en el intervalo de crecimiento o en el de decrecimiento: \(x^2\) decrece en \((-\infty, 0]\) y crece en \([0, +\infty)\).'
+
+  - id: paridad
+    titulo: Funciones pares e impares
+    corto: Paridad
+    intro: 'La paridad se define cuando el dominio es simétrico respecto del 0 (si contiene a \(x\), contiene a \(-x\)). Una función puede ser par, impar o ninguna de las dos:'
+    formulas:
+      - tex: 'f(-x) = f(x)'
+        nombre: Par (gráfica simétrica respecto del eje y)
+      - tex: 'f(-x) = -f(x)'
+        nombre: Impar (gráfica simétrica respecto del origen)
+    ejemplo: '<p>\(f(x) = x^4 - 4x^2\) es par, porque \(f(-x) = (-x)^4 - 4(-x)^2 = x^4 - 4x^2 = f(x)\). \(g(x) = x^3 - 2x\) es impar, porque \(g(-x) = -x^3 + 2x = -(x^3 - 2x) = -g(x)\). Y \(h(x) = x^2 + x\) no es par ni impar: \(h(-1) = 0\), mientras que \(h(1) = 2\).</p>'
+
+  - id: asintotas
+    titulo: Asíntotas de una función racional
+    corto: Asíntotas
+    intro: 'Una asíntota es una recta a la que la gráfica se acerca tanto como se quiera al alejarse hacia el infinito. Sea \(f(x) = \frac{p(x)}{q(x)}\), sin factores comunes entre \(p\) y \(q\), con \(p\) de grado \(n\) y coeficiente principal \(a_n\), y \(q\) de grado \(k\) y coeficiente principal \(b_k\):'
+    formulas:
+      - tex: 'x = c \text{ con } q(c) = 0'
+        nombre: Asíntota vertical
+      - tex: 'n < k \implies y = 0'
+        nombre: Asíntota horizontal si el grado de p es menor
+      - tex: 'n = k \implies y = \frac{a_n}{b_k}'
+        nombre: Asíntota horizontal si los grados son iguales
+      - tex: 'n = k + 1 \implies y = mx + b'
+        nombre: Asíntota oblicua (mx + b es el cociente de p ÷ q)
+    lista:
+      - 'Si \(n > k + 1\), no hay asíntota horizontal ni oblicua.'
+      - 'Los ceros del denominador dan asíntotas verticales solo si no anulan también al numerador. En \(\frac{x^2 - 1}{x - 1} = x + 1\) (con \(x \neq 1\)), \(x = 1\) es un hueco en la gráfica, no una asíntota: por eso hay que simplificar primero.'
+      - 'La gráfica nunca cruza una asíntota vertical, pero sí puede cruzar una horizontal u oblicua: \(\frac{x}{x^2 + 1}\) vale 0 en \(x = 0\) y tiene la asíntota \(y = 0\).'
+      - 'Una función racional tiene a lo sumo una asíntota horizontal u oblicua, la misma hacia \(-\infty\) y hacia \(+\infty\). Puede tener cualquier número de asíntotas verticales (\(\tan x\), que no es racional, tiene infinitas).'
+    ejemplo: '<p>\(f(x) = \frac{2x^2 + 1}{x^2 - 4}\) tiene asíntotas verticales \(x = 2\) y \(x = -2\) (los ceros de \(x^2 - 4\), que no anulan el numerador) y, como los grados son iguales, la horizontal \(y = \frac{2}{1} = 2\). En \(g(x) = \frac{x^2 + 1}{x - 1}\), el grado del numerador supera en uno al del denominador; al dividir,</p>\[\frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1}\]<p>así que la asíntota oblicua es \(y = x + 1\), y la vertical, \(x = 1\).</p>'
+
   - id: transformaciones
     titulo: Transformaciones de funciones
     corto: Transformaciones
@@ -32,3 +132,65 @@ secciones:
       - tex: 'y = f(-x)'
         nombre: Se refleja respecto del eje y
     nota: 'Las transformaciones se combinan: \(y = a\,f(x - h) + k\) estira por \(a\) (y refleja si \(a < 0\)), desplaza \(h\) unidades en horizontal y \(k\) en vertical. Con \(f(x) = x^2\), es la forma canónica de la parábola. Las funciones más usadas tienen su propio formulario: la <a href="/formulas/funcion-lineal/">función lineal</a> y la <a href="/formulas/funcion-cuadratica/">función cuadrática</a>.'
+
+  - id: inyectiva-sobreyectiva
+    titulo: Funciones inyectivas, sobreyectivas y biyectivas
+    corto: Inyectiva y sobreyectiva
+    intro: 'Sea \(f\colon A \to B\):'
+    formulas:
+      - tex: 'f(x_1) = f(x_2) \implies x_1 = x_2'
+        nombre: Inyectiva (cada imagen tiene una sola preimagen)
+      - tex: '\forall y \in B,\ \exists x \in A : f(x) = y'
+        nombre: Sobreyectiva (todo y de B es imagen de algún x)
+      - tex: 'A_f = B'
+        nombre: Sobreyectiva, en otras palabras
+    lista:
+      - 'Una función es <strong>biyectiva</strong> si es inyectiva y sobreyectiva a la vez: cada elemento de \(B\) es imagen de exactamente un elemento de \(A\).'
+      - '<strong>Prueba de la recta horizontal:</strong> si alguna recta horizontal corta la gráfica en más de un punto, la función no es inyectiva (en el gráfico de arriba se ve con \(y = x^2\), \(y = |x|\) y \(y = \operatorname{sen} x\)).'
+      - 'Que una función sea inyectiva depende de su dominio, y que sea sobreyectiva, de su codominio. \(f(x) = x^2\) no es inyectiva en \(\mathbb{R}\) (\(f(2) = f(-2)\)), pero sí en \([0, +\infty)\); y \(f\colon \mathbb{R} \to \mathbb{R}\) no es sobreyectiva (ningún \(x\) da \(-1\)), pero sí lo es \(f\colon \mathbb{R} \to [0, +\infty)\).'
+    ejemplo: '<p>\(f(x) = 3x + 1\) es inyectiva: si \(3x_1 + 1 = 3x_2 + 1\), entonces \(3x_1 = 3x_2\) y \(x_1 = x_2\). También es sobreyectiva de \(\mathbb{R}\) en \(\mathbb{R}\): para cualquier \(y\), el valor \(x = \frac{y - 1}{3}\) cumple \(f(x) = y\). Por lo tanto, es biyectiva.</p>'
+
+  - id: operaciones
+    titulo: Operaciones y composición de funciones
+    corto: Operaciones
+    intro: 'Con dos funciones \(f\) y \(g\) se construyen otras:'
+    formulas:
+      - tex: '(f + g)(x) = f(x) + g(x)'
+        nombre: Suma
+      - tex: '(f - g)(x) = f(x) - g(x)'
+        nombre: Resta
+      - tex: '(f \cdot g)(x) = f(x) \cdot g(x)'
+        nombre: Producto
+      - tex: '\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}'
+        nombre: Cociente (g(x) ≠ 0)
+      - tex: '(f \circ g)(x) = f(g(x))'
+        nombre: Composición (f después de g)
+      - tex: 'D_{f \circ g} = \{\, x \in D_g : g(x) \in D_f \,\}'
+        nombre: Dominio de la composición
+    lista:
+      - 'El dominio de la suma, la resta y el producto es la intersección \(D_f \cap D_g\). El del cociente es esa intersección sin los valores en los que \(g(x) = 0\).'
+      - 'La composición no es conmutativa: en general \(f \circ g \neq g \circ f\). Sí es asociativa: \((f \circ g) \circ h = f \circ (g \circ h)\).'
+      - 'El ámbito de \(f \circ g\) está contenido en el ámbito de \(f\), pero no siempre es igual.'
+    ejemplo: '<p>Con \(f(x) = \sqrt{x}\) y \(g(x) = x - 1\): \((f \circ g)(x) = \sqrt{x - 1}\), cuyo dominio es \([1, +\infty)\), porque \(g(x)\) debe estar en el dominio de \(f\); en cambio, \((g \circ f)(x) = \sqrt{x} - 1\), con dominio \([0, +\infty)\). Son funciones distintas.</p>'
+
+  - id: inversa
+    titulo: Función inversa
+    corto: Inversa
+    intro: 'Una función \(f\colon A \to B\) tiene inversa si y solo si es biyectiva. Su inversa \(f^{-1}\colon B \to A\) deshace lo que hace \(f\):'
+    formulas:
+      - tex: 'y = f(x) \iff x = f^{-1}(y)'
+        nombre: Definición
+      - tex: 'f^{-1}(f(x)) = x'
+        nombre: Para todo x en A
+      - tex: 'f(f^{-1}(y)) = y'
+        nombre: Para todo y en B
+      - tex: '(f^{-1})^{-1} = f'
+        nombre: Inversa de la inversa
+      - tex: '(g \circ f)^{-1} = f^{-1} \circ g^{-1}'
+        nombre: Inversa de una composición
+    lista:
+      - 'El dominio de \(f^{-1}\) es el codominio de \(f\) (que, por ser sobreyectiva, es su ámbito), y el ámbito de \(f^{-1}\) es el dominio de \(f\).'
+      - 'Si \(f\) es inyectiva pero no sobreyectiva, basta tomar su ámbito como codominio para que tenga inversa.'
+      - 'La gráfica de \(f^{-1}\) es la de \(f\) reflejada respecto de la recta \(y = x\).'
+      - '\(f^{-1}(x)\) no es \(\frac{1}{f(x)}\): el \(-1\) indica la inversa, no el recíproco.'
+    ejemplo: '<p>Para hallar la inversa de \(f(x) = 3x + 1\), se despeja \(x\) en \(y = 3x + 1\): \(x = \frac{y - 1}{3}\). Al renombrar la variable, \(f^{-1}(x) = \frac{x - 1}{3}\). Comprobación: \(f\left(f^{-1}(x)\right) = 3 \cdot \frac{x - 1}{3} + 1 = x\).</p>'
