@@ -45,6 +45,7 @@ Cuando una idea se implemente o se descarte, quítala de aquí (y, si se descart
 - **Páginas a partir de los pósteres de los cursos de la UNED.** Hay una colección de pósteres en LaTeX con el material y las fórmulas de varios cursos de matemática. Cada uno puede convertirse en una página útil para quien lleva el curso (las fórmulas dibujadas, con su código y «Probar»), con la descarga del póster (el PDF y su fuente `.tex`). Pueden enlazarse desde el área de LaTeX del curso y desde el artículo del curso.
 - **Demostraciones:** contenido sobre cómo demostrar (directa, por contradicción, contrarrecíproca, por inducción, por casos), con plantillas para escribirlas, tomando como referencia *The Book of Proof* (Richard Hammack, de libre acceso). Se complementa con el área de LaTeX de Lógica y demostraciones.
 - **Una serie sobre división de polinomios** (división larga y sintética, teorema del residuo y del factor), como la serie de factorización, con su práctica.
+- **Versiones prácticas de los artículos formales.** Los artículos de identidades trigonométricas (partes 1 y 2) y el de demostraciones de límites están escritos para el público formal (demostraciones completas) y casi no tienen lectores, mientras que la mayoría de las visitas son del público práctico. Escribir para cada uno una versión práctica (qué dice la identidad o el límite, cómo se usa, ejemplos resueltos, errores comunes, práctica), enlazada con la formal en ambos sentidos («Ver la demostración» / «Cómo se usa»). Empezar por trigonometría, que además completa la serie de trigonometría de abajo.
 - **Una serie sobre trigonometría.** Las áreas de LaTeX ya cubren la notación; faltan los artículos.
 - **Libros recomendados:** una sección con libros por curso o por tema, y una columna de reseñas de libros.
 
@@ -57,6 +58,7 @@ Recursos independientes en `recursos/` (ver «Resources» en `CLAUDE.md`).
 
 ## El sitio
 
+- **Fórmulas anchas en el teléfono:** algunas fórmulas centradas con `aligned` (por ejemplo, en `identidades-trigonometricas-parte-1`) miden el doble del ancho de la pantalla y su primera fila queda fuera de la vista. Opciones: el salto de línea automático de MathJax 4 para fórmulas centradas (`displayOverflow: 'linebreak'`), un desplazamiento horizontal visible, o reescribirlas en más líneas.
 - **El organigrama de `/organizacion/` como diagrama Mermaid** en lugar de la imagen `images/125.png` (`_pages/organization.md`): se puede editar como texto cuando cambie la Junta Directiva, se ve nítido en cualquier pantalla y se adapta al modo oscuro. El sitio ya carga Mermaid (`jekyll-mermaid`).
 
 ## Google Analytics

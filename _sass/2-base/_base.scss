@@ -309,3 +309,14 @@ table td {
   aspect-ratio: auto;
   border-radius: 0;
 }
+
+// Referencias a ecuaciones (\eqref, \ref) dentro de una fórmula de MathJax:
+// del color de acento, para que se vean como enlaces sin subrayar la fórmula.
+mjx-container a[href] {
+  color: var(--accent-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

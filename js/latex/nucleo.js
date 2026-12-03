@@ -125,7 +125,9 @@
         var listo = function () { resolver(window.MathJax); };
         if (!document.querySelector('script[src*="mathjax"]')) {
           // La página no lo carga: misma configuración que el layout.
-          window.MathJax = { tex: { tags: "ams" }, startup: { typeset: false, ready: function () {
+          window.MathJax = { tex: { tags: "ams" },
+            options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } } },
+            startup: { typeset: false, ready: function () {
             window.MathJax.startup.defaultReady();
             window.MathJax.startup.promise.then(listo);
           } } };
