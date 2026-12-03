@@ -1,8 +1,7 @@
 {%- comment -%}
   Los componentes de LaTeX para una página: los íconos y los scripts de la
   lista de comandos, los ejemplos completos y el probador (js/latex/).
-  Parámetro opcional: ficha=true carga también la ficha de un comando
-  (js/latex/ficha.js, se abre con [data-ficha="<id>"]). Los estilos se
+  Los estilos se
   cargan con estilos: [latex/componentes] en el front matter. Va una vez por
   página, al final del contenido.
 {%- endcomment -%}
@@ -11,8 +10,5 @@
 <script src="{{ '/js/latex/historial.js' | relative_url }}" defer></script>
 <script src="{{ '/js/latex/formatos.js' | relative_url }}" defer></script>
 <script src="{{ '/js/latex/probador.js' | relative_url }}" defer></script>
-{%- if include.ficha %}
-<script src="{{ '/js/latex/ficha.js' | relative_url }}" defer></script>
-{%- endif %}
 <script src="{{ '/js/latex/lista.js' | relative_url }}" defer></script>
 <script src="{{ '/js/latex/ejemplos.js' | relative_url }}" defer></script>

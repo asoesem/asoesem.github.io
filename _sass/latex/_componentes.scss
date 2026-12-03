@@ -1,7 +1,6 @@
 /* ---------------------------------------------------------------
    Componentes de LaTeX (js/latex/*.js, _includes/latex/*.html):
-   la lista de comandos, la ficha, los ejemplos completos y el
-   probador. Una página los carga con estilos: [latex/componentes].
+   la lista de comandos, los ejemplos completos y el probador. Una página los carga con estilos: [latex/componentes].
    --------------------------------------------------------------- */
 $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -171,7 +170,6 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   min-width: 0;
 }
 
-// El nombre abre la ficha: un botón que se ve como un título con (i).
 .cmd-fila__titulo {
   font-size: 16px;
   font-weight: 600;
@@ -342,277 +340,8 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   margin-top: 12px;
 }
 
-/* ---------- Ficha de un comando (<dialog>) ---------- */
-.cmd-ficha {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(480px, 100%);
-  max-width: 100%;
-  height: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  font-family: $article-sans-font-family;
-  color: var(--text-color);
-  background: var(--background-color);
-  border: 0;
-  border-left: 1px solid var(--border-color);
-  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
-
-  &[open] {
-    animation: cmd-ficha-entra .2s ease-out;
-  }
-
-  &::backdrop {
-    background: rgba(0, 0, 0, .45);
-  }
-
-  code,
-  pre {
-    font-family: $latex-mono;
-  }
-
-  @media (max-width: $mobile) {
-    inset: auto 0 0 0;
-    width: 100%;
-    height: auto;
-    max-height: 88vh;
-    max-height: 88dvh;
-    border-left: 0;
-    border-radius: 12px 12px 0 0;
-    box-shadow: 0 -8px 32px rgba(0, 0, 0, .18);
-
-    &[open] {
-      animation-name: cmd-ficha-sube;
-    }
-  }
-}
-
-@keyframes cmd-ficha-entra {
-  from { transform: translateX(40px); opacity: 0; }
-}
-
-@keyframes cmd-ficha-sube {
+@keyframes latex-sube {
   from { transform: translateY(40px); opacity: 0; }
-}
-
-.cmd-ficha__cabecera {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 16px 56px 12px 22px;
-  background: var(--background-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.cmd-ficha__atras {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 0 6px -4px;
-  padding: 2px 6px 2px 2px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--heading-font-color);
-  background: none;
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--background-alt-color);
-  }
-
-  &[hidden] {
-    display: none;
-  }
-}
-
-.cmd-ficha__temas {
-  margin: 0 0 2px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--accent-color);
-}
-
-.cmd-ficha__titulo {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.25;
-
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-color);
-  }
-}
-
-.cmd-ficha__alias {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--text-alt-color);
-}
-
-.cmd-ficha__cerrar {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  padding: 7px;
-  color: var(--heading-font-color);
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--background-alt-color);
-  }
-}
-
-.cmd-ficha__cuerpo {
-  padding: 16px 22px 28px;
-
-  h3 {
-    margin: 24px 0 8px;
-    font-family: $article-sans-font-family;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--text-alt-color);
-  }
-}
-
-.cmd-ficha__vista {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 96px;
-  margin-bottom: 12px;
-  overflow-x: auto;
-  font-size: 130%;
-  color: var(--heading-font-color);
-
-  &--uso {
-    min-height: 0;
-    font-size: 100%;
-  }
-}
-
-.cmd-ficha__codigo {
-  margin: 0;
-  padding: 8px 10px;
-  overflow-x: auto;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre;
-  color: var(--heading-font-color);
-  background: var(--background-alt-color);
-  border-radius: 4px;
-}
-
-.cmd-ficha__botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0 4px;
-}
-
-.cmd-ficha__avisos {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    margin: 0 0 6px;
-    padding: 8px 12px;
-    font-size: 14px;
-    line-height: 1.45;
-    background: var(--background-alt-color);
-    border-left: 3px solid var(--accent-color);
-    border-radius: 0 4px 4px 0;
-  }
-}
-
-.cmd-ficha__nota {
-  margin: 14px 0 0;
-  font-size: 15.5px;
-  line-height: 1.55;
-
-  &[hidden] {
-    display: none;
-  }
-
-  code {
-    font-size: 13.5px;
-  }
-}
-
-.cmd-ficha__uso[hidden],
-.cmd-ficha__relacionados[hidden] {
-  display: none;
-}
-
-.cmd-ficha__relacionados ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px 5px 8px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--heading-font-color);
-    background: var(--background-color);
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--heading-font-color);
-    }
-  }
-}
-
-.cmd-ficha__rel-simbolo {
-  display: inline-flex;
-  min-width: 20px;
-  justify-content: center;
-}
-
-.cmd-ficha__pie {
-  margin: 28px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-color);
-}
-
-.cmd-ficha__enlace {
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  color: var(--text-alt-color);
-  text-decoration: underline;
-  background: none;
-  border: 0;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--heading-font-color);
-  }
 }
 
 /* ---------- Probador (panel acoplado) ---------- */
@@ -675,7 +404,7 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   border: 1px solid var(--border-color);
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
-  animation: cmd-ficha-sube .18s ease-out;
+  animation: latex-sube .18s ease-out;
 
   &[hidden] {
     display: none;
@@ -1165,7 +894,6 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cmd-ficha[open],
   .probador {
     animation: none;
   }

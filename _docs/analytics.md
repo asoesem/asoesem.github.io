@@ -146,14 +146,10 @@ En estos eventos, `origen` (o el contexto) es el id del área, por ejemplo `calc
 
 | Evento | Cuándo se envía | Parámetros | Qué nos dice |
 |---|---|---|---|
-| `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `ficha`, `referencia` o el id del área («Probar» en una fila) | Cuánto se usa el probador y cómo se llega a él. |
+| `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `referencia` o el id del área («Probar» en una fila) | Cuánto se usa el probador y cómo se llega a él. |
 | `latex_copiar` | «Copiar como» o «Descargar». | `comando`: `probador`; `formato`: `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
 | `latex_probador` | Guardar, Guardar como, Borrar, navegar el historial o usar su lista. | `accion`: `guardar`, `guardar_como`, `borrar`, `historial` (« ‹ › »), `lista` (abrir la lista) o `lista_cargar` (cargar desde la lista); `total`: expresiones guardadas | Si el probador se usa para trabajar, no solo para mirar. |
 | `latex_comando_desconocido` | El probador encuentra un comando que no existe (una vez por comando y visita). | `comando`: el comando escrito, por ejemplo `\alfa` | Errores frecuentes y comandos que faltan. |
-
-### Ficha de un comando (`js/latex/ficha.js`)
-
-Componente opcional; ninguna página lo usa desde el rediseño de la referencia. Si se vuelve a cargar, envía `latex_detalles` (`comando`; `origen`: `lista`, `relacionado`, `enlace` o `probar`), `latex_copiar` (`origen: ficha`) y `latex_copiar_enlace` (`comando`).
 
 ## Geometría con LaTeX (`js/geometria-latex.js`)
 
@@ -176,7 +172,9 @@ Componente opcional; ninguna página lo usa desde el rediseño de la referencia.
 
 Analytics los envía sin código propio (medición mejorada): `page_view`, `session_start`, `first_visit`, `user_engagement`, `scroll` (90 % de la página), `click` (enlaces a otros sitios), `file_download`, `form_start`, `form_submit` y `view_item`.
 
-**Históricos:** `tkz_example_viewed` y `tkz_search_performed` venían del antiguo artículo de geometría euclídea con LaTeX, retirado en el PR #45. Ya no se envían.
+**Históricos (ya no se envían):**
+- `tkz_example_viewed` y `tkz_search_performed`, del antiguo artículo de geometría euclídea con LaTeX, retirado en el PR #45.
+- `latex_detalles` y `latex_copiar_enlace`, de la ficha de detalles de la referencia de comandos, retirada en el PR #53. Los valores `tarjeta` y `panel` de `origen` en `latex_copiar` también son de esa versión.
 
 ## Agregar un evento
 

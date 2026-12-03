@@ -91,3 +91,12 @@ scholar:
 
 mermaid:
   src: https://cdn.jsdelivr.net/npm/mermaid@11.6.0/dist/mermaid.min.js
+
+#------------------------------------
+# Archivos del repositorio que no se publican (Jekyll suma estos a sus
+# exclusiones por defecto: Gemfile, vendor, node_modules…). Las carpetas que
+# empiezan con _ (como _docs/) tampoco se publican.
+
+exclude:
+  - README.md
+  - CLAUDE.md
