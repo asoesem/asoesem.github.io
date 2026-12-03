@@ -536,7 +536,7 @@
     "large": "/images/optimized/formulas/caso-ambiguo-ejemplo-png-733.webp"
   },
   "/images/formulas/caso-ambiguo.png": {
-    "sha1": "526589160bff480edd09623a8e390258b2bb53dd",
+    "sha1": "609ff41bf5e88d8dc57cd1aa05845283ea67f6b0",
     "width": 733,
     "height": 580,
     "srcset": "/images/optimized/formulas/caso-ambiguo-png-480.webp 480w, /images/optimized/formulas/caso-ambiguo-png-720.webp 720w, /images/optimized/formulas/caso-ambiguo-png-733.webp 733w",
@@ -566,14 +566,6 @@
     "srcset": "/images/optimized/formulas/cofunciones-png-480.webp 480w, /images/optimized/formulas/cofunciones-png-612.webp 612w",
     "small": "/images/optimized/formulas/cofunciones-png-480.webp",
     "large": "/images/optimized/formulas/cofunciones-png-612.webp"
-  },
-  "/images/formulas/ley-de-senos.png": {
-    "sha1": "ec77d1a20c697d5a273a570d2fb6f9f55636c104",
-    "width": 571,
-    "height": 554,
-    "srcset": "/images/optimized/formulas/ley-de-senos-png-480.webp 480w, /images/optimized/formulas/ley-de-senos-png-571.webp 571w",
-    "small": "/images/optimized/formulas/ley-de-senos-png-480.webp",
-    "large": "/images/optimized/formulas/ley-de-senos-png-571.webp"
   },
   "/images/formulas/lineas-trigonometricas-2.png": {
     "sha1": "68320f820b8db8d5dffb011145b30b63fbc74f23",

@@ -112,12 +112,8 @@ secciones:
   - id: ley-senos
     titulo: Ley de senos
     corto: Ley de senos
-    intro: 'En todo triángulo, los lados son proporcionales a los senos de los ángulos opuestos. Sirve para resolver un triángulo cuando se conocen dos ángulos y un lado, o dos lados y el ángulo opuesto a uno de ellos (el caso ambiguo, más abajo). Mueve los vértices del triángulo para comprobarla:'
+    intro: 'En todo triángulo, los lados son proporcionales a los senos de los ángulos opuestos. Sirve para resolver un triángulo cuando se conocen dos ángulos y un lado, o dos lados y el ángulo opuesto a uno de ellos (el caso ambiguo, más abajo). Cada lado se nombra con la letra minúscula del vértice opuesto (\(a\) es el lado opuesto al vértice \(A\), donde está el ángulo \(\alpha\)). Mueve los vértices del triángulo para comprobarla (también comprueba las leyes de cosenos y de tangentes):'
     grafico: triangulo
-    imagenes:
-      - src: /images/formulas/ley-de-senos.png
-        alt: 'Triángulo ABC con los lados a, b y c opuestos a los ángulos α, β y γ.'
-        pie: 'Cada lado se nombra con la letra minúscula del vértice opuesto.'
     formulas:
       - '\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}'
       - '\frac{\sin\alpha}{a} = \frac{\sin\beta}{b} = \frac{\sin\gamma}{c}'
@@ -136,14 +132,25 @@ secciones:
       - '\gamma = \cos^{-1}\left(\frac{a^2 + b^2 - c^2}{2ab}\right)'
     nota: 'Si el ángulo es recto, su coseno es 0 y la ley se reduce al teorema de Pitágoras: \(c^2 = a^2 + b^2\).'
 
+  - id: ley-tangentes
+    titulo: Ley de tangentes
+    corto: Ley de tangentes
+    intro: 'Relaciona la suma y la diferencia de dos lados con la tangente de la semisuma y de la semidiferencia de sus ángulos opuestos. Sirve, como la ley de cosenos, cuando se conocen dos lados y el ángulo comprendido entre ellos, y da directamente los otros dos ángulos. Cada fórmula vale si los dos lados son distintos:'
+    columnas: 3
+    formulas:
+      - '\frac{a+b}{a-b} = \frac{\tan\left(\dfrac{\alpha+\beta}{2}\right)}{\tan\left(\dfrac{\alpha-\beta}{2}\right)}'
+      - '\frac{b+c}{b-c} = \frac{\tan\left(\dfrac{\beta+\gamma}{2}\right)}{\tan\left(\dfrac{\beta-\gamma}{2}\right)}'
+      - '\frac{a+c}{a-c} = \frac{\tan\left(\dfrac{\alpha+\gamma}{2}\right)}{\tan\left(\dfrac{\alpha-\gamma}{2}\right)}'
+    ejemplo: '<p>Sean \(a = 7\), \(b = 3\) y \(\gamma = 60^\circ\). Los otros dos ángulos suman \(\alpha + \beta = 120^\circ\), y la ley de tangentes da su semidiferencia:</p>\[\begin{aligned}\tan\frac{\alpha-\beta}{2} &= \frac{a-b}{a+b}\tan\frac{\alpha+\beta}{2}\\ &= \frac{4}{10}\tan 60^\circ \approx 0.6928\end{aligned}\]<p>de donde \(\frac{\alpha-\beta}{2} \approx 34.72^\circ\). Como \(\frac{\alpha+\beta}{2} = 60^\circ\):</p>\[\begin{aligned}\alpha &\approx 60^\circ + 34.72^\circ = 94.72^\circ\\ \beta &\approx 60^\circ - 34.72^\circ = 25.28^\circ\end{aligned}\]<p>La ley de cosenos lo confirma: \(c^2 = 49 + 9 - 42\cos 60^\circ = 37\), así que \(c \approx 6.08\), y por la ley de senos \(\sin\beta = \frac{3\sin 60^\circ}{6.08} \approx 0.427\), el seno de \(25.28^\circ\).</p>'
+
   - id: caso-ambiguo
     titulo: El caso ambiguo (LLA)
     corto: Caso ambiguo
-    intro: 'Si se conocen dos lados y el ángulo opuesto a uno de ellos, puede haber dos triángulos, uno o ninguno: el lado \(a\), opuesto a \(\alpha\), puede cerrar el triángulo en dos puntos (\(B_1\) y \(B_2\)), en uno o en ninguno. El tercer lado sale de despejar la ley de cosenos con la fórmula general; el signo \(\pm\) da las dos soluciones, y si la raíz es negativa no hay triángulo:'
+    intro: 'Si se conocen dos lados y el ángulo opuesto a uno de ellos, puede haber dos triángulos, uno o ninguno: el lado \(a\), opuesto a \(\alpha\), puede cerrar el triángulo en dos puntos (\(B_1\) y \(B_2\)), en uno o en ninguno. En la figura, \(a_1\) y \(a_2\) son las dos posiciones posibles de ese mismo lado: miden lo mismo, \(a\). El tercer lado sale de despejar la ley de cosenos con la fórmula general; el signo \(\pm\) da las dos soluciones, y si la raíz es negativa no hay triángulo:'
     columnas: 3
     imagenes:
       - src: /images/formulas/caso-ambiguo.png
-        alt: 'Triángulo con el lado b y el ángulo α en A: el lado a, opuesto a α, corta la base en dos puntos, B1 y B2.'
+        alt: 'Triángulo con el lado b y el ángulo α en A: el lado a, opuesto a α, puede cortar la base en dos puntos, B1 y B2; sus dos posiciones se rotulan a1 y a2.'
     formulas:
       - 'c = b\cos\alpha \pm \sqrt{a^2 - b^2\sin^2\alpha}'
       - 'a = c\cos\beta \pm \sqrt{b^2 - c^2\sin^2\beta}'

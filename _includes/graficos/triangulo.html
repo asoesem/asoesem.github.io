@@ -1,5 +1,5 @@
 {%- comment -%}
-  Un triángulo para comprobar las leyes de senos y de cosenos
+  Un triángulo para comprobar las leyes de senos, de cosenos y de tangentes
   (js/graficos/triangulo.js, con JSXGraph): el lector arrastra los vértices A,
   B y C (o escribe sus coordenadas) y ve los lados a, b y c, los ángulos α, β
   y γ, las razones a/sen α, b/sen β y c/sen γ (siempre iguales) y la ley de
@@ -26,7 +26,7 @@
   </div>
 
   <div class="grafico__panel">
-    <p class="grafico__titulo" id="{{ _id }}-titulo">Leyes de senos y de cosenos</p>
+    <p class="grafico__titulo" id="{{ _id }}-titulo">Leyes de senos, cosenos y tangentes</p>
     <p class="grafico__ayuda">Arrastra los vértices <i>A</i>, <i>B</i> y <i>C</i>, o escribe sus coordenadas: las razones de la ley de senos siempre coinciden.</p>
 
     <div class="grafico__controles grafico__coordenadas">
@@ -48,6 +48,7 @@
       <div class="is-principal"><dt><i>b</i>/{{ _sen }} <i>β</i></dt><dd data-valor="razon-b"></dd></div>
       <div class="is-principal"><dt><i>c</i>/{{ _sen }} <i>γ</i></dt><dd data-valor="razon-c"></dd></div>
       <div><dt><i>a</i>² y <i>b</i>² + <i>c</i>² − 2<i>bc</i> cos <i>α</i></dt><dd data-valor="cosenos"></dd></div>
+      <div><dt>(<i>a</i> + <i>b</i>)/(<i>a</i> − <i>b</i>) y tan ½(<i>α</i> + <i>β</i>)/tan ½(<i>α</i> − <i>β</i>)</dt><dd data-valor="tangentes"></dd></div>
     </dl>
     <p class="grafico__nota" data-valor="nota"></p>
     <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
