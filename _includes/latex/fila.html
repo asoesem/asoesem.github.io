@@ -1,6 +1,7 @@
 {%- comment -%}
   Una fila de la lista de comandos de LaTeX (js/latex/lista.js).
   Parámetro: c (un comando de _data/latex/comandos.yml).
+  Debajo del nombre: sinónimos, avisos (paquete, MathJax) y la nota breve.
   Siempre los mismos verbos: «Copiar» copia el código y «Probar» lo abre
   en el probador.
 {%- endcomment -%}
@@ -18,6 +19,9 @@
     {%- endif %}
     {%- if _c.mathjax == false %}
     <span class="cmd-fila__aviso">No funciona en foros con MathJax</span>
+    {%- endif %}
+    {%- if _c.nota %}
+    <span class="cmd-fila__nota">{{ _c.nota | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
     {%- endif %}
   </div>
   <pre class="cmd-fila__codigo"><code>{{ _c.codigo | escape }}</code></pre>

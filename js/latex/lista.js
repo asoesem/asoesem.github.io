@@ -226,6 +226,11 @@
       nom.appendChild(a);
     }
     if (!c.mathjax) nom.appendChild(el("span", "cmd-fila__aviso", "No funciona en foros con MathJax"));
+    if (c.nota) {
+      var nota = el("span", "cmd-fila__nota");
+      nota.innerHTML = c.nota;   // HTML generado por el sitio (comandos.json)
+      nom.appendChild(nota);
+    }
     li.appendChild(nom);
     var pre = el("pre", "cmd-fila__codigo");
     pre.appendChild(el("code", null, c.codigo));

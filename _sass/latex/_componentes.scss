@@ -183,6 +183,20 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color: var(--text-alt-color);
 }
 
+// La nota breve de comandos.yml: una aclaración, en voz baja.
+.cmd-fila__nota {
+  max-width: 46ch;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-alt-color);
+
+  code {
+    font-family: $latex-mono;
+    font-size: 12px;
+    color: var(--heading-font-color);
+  }
+}
+
 .cmd-fila__aviso {
   font-size: 12.5px;
   line-height: 1.35;

@@ -86,5 +86,17 @@ math: true
   </aside>
 </div>
 
+{%- comment -%}
+  Orden de los temas que tienen guía por área: el de los grupos del área
+  (cómo se estudia). js/latex/referencia.js ordena con esta lista; lo que no
+  está en ella va después, primero lo que tiene ese tema como principal.
+{%- endcomment %}
+<script type="application/json" id="referencia-orden">{
+  {%- for c in categorias %}{% if c.area %}{% assign a = areas | where: "id", c.area | first %}{% if a %}
+  {{ c.id | jsonify }}: [{% for g in a.grupos %}{% for n in g.comandos %}{{ n | slugify: "latin" | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  {%- endif %}{% endif %}{% endfor %}
+  "_": []
+}</script>
+
 {% include latex/componentes.html %}
 <script src="{{ '/js/latex/referencia.js' | relative_url }}" defer></script>
