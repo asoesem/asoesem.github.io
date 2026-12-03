@@ -21,13 +21,14 @@
  * 2. Compacto (listas de fórmulas): con { compacto: true }, solo el ícono de
  *    copiar, discreto, sin ▾. Su nombre y su título dicen el formato
  *    («Copiar como \(…\)») y al copiar muestra un momento «Copiado \(…\)».
- *    El formato se elige una vez para la página con el selector:
+ *    El formato se elige una vez para la página con el selector, o se fija
+ *    con { formato: "codigo" } (sin selector: siempre ese formato):
  *
  *      contenedor.appendChild(LatexCopiarComo.selector());
  *      // «Copiar en formato: [\(…\) ▾]»; elegir solo cambia el formato.
  *
- * - Los formatos son los de js/latex/formatos.js (\(…\), $…$, \[…\], $$…$$,
- *   MathML, SVG e imagen PNG).
+ * - Los formatos son los de js/latex/formatos.js: el código tal cual (el
+ *   predeterminado), \(…\), $…$, \[…\], $$…$$, MathML, SVG e imagen PNG.
  * - El formato elegido es uno para todo el sitio (localStorage
  *   asoesem.latex.probador.formato) y todos los botones y selectores de la
  *   página lo muestran al cambiarlo.
@@ -50,7 +51,7 @@
   function leer() {
     var f;
     try { f = localStorage.getItem(CLAVE); } catch (e) {}
-    return F.LISTA.some(function (x) { return x.id === f; }) ? f : "linea";
+    return F.LISTA.some(function (x) { return x.id === f; }) ? f : "codigo";   // por omisión, el código tal cual
   }
   var formato = leer();
 
@@ -65,12 +66,13 @@
   }
   // «En línea \(…\)» → «En línea <code>\(…\)</code>».
   function nombreHTML(f) {
+    if (f.id === "codigo" || f.id === "png") return escapar(f.nombre);
     var i = f.nombre.indexOf(f.corto);
     return i > 0 ? escapar(f.nombre.slice(0, i)) + "<code>" + escapar(f.corto) + "</code>" : escapar(f.nombre);
   }
-  // «\(…\)» como código, o «imagen».
+  // «\(…\)» como código, o «código» e «imagen» como texto.
   function cortoHTML(f) {
-    return f.corto === "imagen" ? "imagen" : "<code>" + escapar(f.corto) + "</code>";
+    return f.id === "codigo" || f.id === "png" ? escapar(f.corto) : "<code>" + escapar(f.corto) + "</code>";
   }
   function actualizarTodas() {
     instancias.forEach(function (inst) { inst.actualizar(); });
@@ -86,7 +88,8 @@
     menu.setAttribute("aria-label", "Copiar como");
     menu.hidden = true;
     menu.innerHTML = F.LISTA.map(function (f) {
-      return '<li role="none"' + (f.id === "png" ? ' class="copiar-como__separado"' : '') + '>' +
+      // El código solo, arriba; luego los formatos con delimitadores; la imagen, aparte.
+      return '<li role="none"' + (f.id === "png" || f.id === "linea" ? ' class="copiar-como__separado"' : '') + '>' +
         '<button type="button" role="menuitemradio" aria-checked="false" data-formato="' + f.id + '" tabindex="-1">' +
           icono("hecho") + '<span><strong>' + nombreHTML(f) + '</strong><small>' + escapar(f.nota) + '</small></span>' +
         '</button></li>';
@@ -201,7 +204,7 @@
     if (!tex || inst.copiarBtn.disabled) return;
     var dibujo = o.texDibujo ? o.texDibujo() : tex;
     // El compacto no dice el formato: lo confirma al copiar.
-    var copiado = o.compacto ? "Copiado " + datos(id).corto : "Copiado";
+    var copiado = o.compacto ? (id === "codigo" ? "Copiado" : "Copiado " + datos(id).corto) : "Copiado";
     var b = inst.copiarBtn, listo;
     if (id === "png") {
       listo = F.copiarPNG(dibujo).then(function (r) { return r === "copiado" ? "Imagen copiada" : "Descargada"; });
@@ -255,12 +258,12 @@
       elegirBtn: el.querySelector(".copiar-como__elegir"),
       motivo: "",
       actualizar: function () {
-        var b = inst.copiarBtn, f = datos(formato);
+        var b = inst.copiarBtn, f = datos(opciones.formato || formato);
         cancelarCopiado(b);
-        var nombre = "Copiar como " + f.nombre;
+        var nombre = f.id === "codigo" ? "Copiar el código LaTeX" : "Copiar como " + f.nombre;
         if (opciones.compacto) {
           b.querySelector(".etiqueta").textContent = "";
-          b.setAttribute("aria-label", (opciones.nombre ? opciones.nombre() + ": " : "") + nombre.replace("Copiar como ", "copiar como "));
+          b.setAttribute("aria-label", (opciones.nombre ? opciones.nombre() + ": " + nombre.charAt(0).toLowerCase() + nombre.slice(1) : nombre));
         } else {
           b.querySelector(".etiqueta").innerHTML = "Copiar " + cortoHTML(f);
         }
@@ -274,7 +277,7 @@
         inst.actualizar();
       }
     };
-    inst.copiarBtn.addEventListener("click", function () { copiar(inst, formato); });
+    inst.copiarBtn.addEventListener("click", function () { copiar(inst, opciones.formato || formato); });
     if (inst.elegirBtn) {
       inst.ancla = inst.copiarBtn;
       inst.alElegir = function (id) { copiar(inst, id); };   // elegir también copia

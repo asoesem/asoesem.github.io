@@ -64,4 +64,4 @@ Recursos independientes en `recursos/` (ver «Resources» en `CLAUDE.md`).
 ## Google Analytics
 
 - **Registrar como dimensiones** los parámetros que hoy no aparecen en los informes (`total`, `tipo`, `temas`, `nuevos`), si una pregunta los necesita.
-- **Revisar el formato de copia** cuando haya datos de `latex_copiar` con `origen: probador`: si muchos lectores copian con `\(…\)` para Moodle, reconsiderar que «Copiar» en las filas dé solo el código.
+- **Revisar el formato de copia** cuando haya datos de `latex_copiar`: desde diciembre de 2026, «Solo el código» es el formato predeterminado de TeXtico y el único de los formularios. Si muchos lectores cambian a `\(…\)` para Moodle, reconsiderar el predeterminado.

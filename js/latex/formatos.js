@@ -20,6 +20,7 @@
 
   // corto: lo que dice el botón «Copiar …» cuando ese formato es el elegido.
   var LISTA = [
+    { id: "codigo", nombre: "Solo el código", corto: "código", nota: "El LaTeX tal cual, sin delimitadores" },
     { id: "linea", nombre: "En línea \\(…\\)", corto: "\\(…\\)", nota: "Moodle (UNED) y documentos LaTeX" },
     { id: "dolar", nombre: "En línea $…$", corto: "$…$", nota: "Overleaf, Markdown. No funciona en Moodle" },
     { id: "display", nombre: "Centrado \\[…\\]", corto: "\\[…\\]", nota: "Moodle (UNED) y documentos LaTeX" },

@@ -20,10 +20,6 @@
   }
 }
 
-.formulario__formato {
-  margin: 0 0 14px;
-}
-
 .formulario__indice {
   display: flex;
   flex-wrap: wrap;
@@ -353,4 +349,34 @@
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--accent-color);
+}
+
+/* Los botones de cada fórmula: copiar (componente compacto) y probar, juntos. */
+.formula__copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+// «Probar», con el mismo aspecto discreto que el ícono de copiar.
+.formula__probar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--text-alt-color);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .7;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--heading-font-color);
+    border-color: var(--border-color);
+    opacity: 1;
+  }
 }

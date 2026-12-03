@@ -33,7 +33,7 @@ layout: default
   {%- comment -%} Símbolos {%- endcomment %}
   <section class="latex-area__bloque" id="simbolos" aria-labelledby="simbolos-titulo">
     <h2 id="simbolos-titulo">Símbolos</h2>
-    <p class="latex-area__atajo">Prueba cualquier fórmula en el probador: ábrelo con <span data-latex-con-teclado><kbd data-latex-atajo>Alt + P</kbd> o con </span>el botón «Probador LaTeX».</p>
+    <p class="latex-area__atajo">Prueba cualquier fórmula en TeXtico, tu ayudante de LaTeX: ábrelo con <span data-latex-con-teclado><kbd data-latex-atajo>Alt + P</kbd> o con </span>el botón «TeXtico».</p>
     {%- capture etiqueta %}Buscar en {{ area.nombre | downcase }}{% endcapture %}
     {% include latex/lista.html grupos=page.grupos contexto=area.id etiqueta=etiqueta ejemplo=area.ejemplo_busqueda %}
   </section>

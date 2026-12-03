@@ -1,9 +1,9 @@
 /*
- * Probador de LaTeX (window.LatexProbador): un panel acoplado, siempre a
+ * TeXtico, tu ayudante de LaTeX (window.LatexProbador; nació como el probador): un panel acoplado, siempre a
  * mano, para escribir una fórmula, verla dibujada (o saber qué error tiene),
  * guardarla en un historial y copiarla en el formato que haga falta.
  *
- * - Se abre y se cierra con el botón fijo «Probador LaTeX» o con Alt + P
+ * - Se abre y se cierra con el botón fijo «TeXtico» o con Alt + P
  *   (⌥ + P en Mac, salvo dentro de un campo de texto, donde escribe «π»);
  *   Esc lo cierra. No bloquea la página (en el teléfono ocupa la pantalla
  *   y se ajusta al espacio que deja el teclado). Los elementos [data-latex-atajo]
@@ -80,8 +80,9 @@
   boton.className = "probador-boton";
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "probador-latex");
-  boton.innerHTML = icono("probar", 18) + '<span>Probador LaTeX</span><kbd>' + ATAJO + '</kbd>';
-  boton.title = "Abre el probador de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
+  boton.innerHTML = icono("probar", 18) + '<span>TeXtico</span><kbd>' + ATAJO + '</kbd>';
+  boton.title = "Abre TeXtico, tu ayudante de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
+  boton.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
   boton.addEventListener("click", function () { alternar("boton"); });
 
   /* ---------- El panel (se construye la primera vez) ---------- */
@@ -92,19 +93,19 @@
   var actualId = null;     // la expresión del historial que se está editando
   var previo = null;       // lo que «Deshacer» recupera
   var compila = false;     // la última fórmula se dibujó sin errores
-  var vacioHTML = '<p class="probador__vacio">Escribe una fórmula o pulsa «Probar» en cualquier comando o ejemplo.</p>';
+  var vacioHTML = '<p class="probador__vacio">Escribe LaTeX arriba o pulsa «Probar» en cualquier comando, ejemplo o fórmula del sitio.</p>';
 
   function construir() {
     panel = document.createElement("section");
     panel.className = "probador";
     panel.id = "probador-latex";
-    panel.setAttribute("aria-label", "Probador de LaTeX");
+    panel.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
     panel.hidden = true;
     panel.innerHTML =
       '<header class="probador__cabecera">' +
-        '<h2 class="probador__titulo">Probador de LaTeX</h2>' +
+        '<h2 class="probador__titulo">TeXtico <span class="probador__subtitulo">tu ayudante de LaTeX</span></h2>' +
         '<span class="probador__atajo" aria-hidden="true">' + ATAJO + '</span>' +
-        botonIcono("probador__cerrar", "cerrar", "Cerrar el probador (Esc). Lo que escribiste se conserva.") +
+        botonIcono("probador__cerrar", "cerrar", "Cerrar TeXtico (Esc). Lo que escribiste se conserva.") +
       '</header>' +
       '<div class="probador__cuerpo">' +
         '<nav class="probador__historial" aria-label="Historial de expresiones">' +

@@ -470,6 +470,14 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-weight: 700;
 }
 
+// «TeXtico» y, al lado, qué es.
+.probador__subtitulo {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-alt-color);
+}
+
 .probador__atajo {
   padding: 1px 6px;
   font-size: 12px;

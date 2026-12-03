@@ -1,6 +1,7 @@
 {%- comment -%}
   Un formulario: las fórmulas de un tema, por secciones, cada una dibujada y
-  con «Copiar como» (js/latex/copiar-como.js). Los datos están en
+  con «Copiar como» (js/latex/copiar-como.js) y «Probar», que la abre en el
+  probador de LaTeX (js/latex/probador.js). Los datos están en
   _data/formulas/<page.formulario>.yml (el encabezado del archivo documenta
   los campos). El código que se copia usa \sin; la página dibuja «sen».
   Parámetros: ninguno; usa page.formulario. Estilos: 4-layouts/formulario
@@ -8,8 +9,6 @@
 {%- endcomment -%}
 {%- assign f = site.data.formulas[page.formulario] -%}
 {%- assign n = 0 -%}
-
-<div class="formulario__formato"></div>
 
 <nav class="formulario__indice" aria-label="Secciones del formulario">
   <p class="formulario__indice-titulo">Ir a</p>
@@ -80,9 +79,6 @@
   {%- endfor %}
 </div>
 
-{%- comment -%} «Copiar como» y lo que necesita (sin el probador). {%- endcomment %}
-{% include latex/iconos.html %}
-<script src="{{ '/js/latex/nucleo.js' | relative_url }}" defer></script>
-<script src="{{ '/js/latex/formatos.js' | relative_url }}" defer></script>
-<script src="{{ '/js/latex/copiar-como.js' | relative_url }}" defer></script>
+{%- comment -%} Los componentes de LaTeX: «Copiar como» y el probador. {%- endcomment %}
+{% include latex/componentes.html %}
 <script src="{{ '/js/formulario.js' | relative_url }}" defer></script>

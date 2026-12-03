@@ -237,7 +237,7 @@
     li.appendChild(pre);
     var acc = el("div", "cmd-fila__acciones");
     acc.appendChild(accion("copiar", "Copiar", "copiar", " " + c.nombre));
-    acc.appendChild(accion("probar", "Probar", "probar", " " + c.nombre + " en el probador"));
+    acc.appendChild(accion("probar", "Probar", "probar", " " + c.nombre + " en TeXtico"));
     li.appendChild(acc);
     return li;
   }
