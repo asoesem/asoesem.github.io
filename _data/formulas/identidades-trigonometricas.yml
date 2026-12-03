@@ -11,6 +11,8 @@
 #   id        ancla de la sección (#id) y su enlace en el índice
 #   titulo    título de la sección (mayúscula solo en la primera palabra)
 #   corto     opcional: el nombre en el índice, si difiere del título
+#   grafico   opcional: un gráfico interactivo después de intro
+#             (_includes/graficos/<grafico>.html, js/graficos/<grafico>.js)
 #   intro     opcional: texto antes de las fórmulas (HTML en una línea, con
 #             fórmulas entre \(…\); no pasa por Markdown, que borraría las \)
 #   formulas  lista de fórmulas, numeradas en orden en toda la página; cada
@@ -29,6 +31,7 @@ secciones:
   - id: razones
     titulo: Razones trigonométricas
     corto: Razones
+    grafico: circulo-trigonometrico
     intro: 'Para un ángulo \(\theta\) en posición normal cuyo lado terminal pasa por el punto \((x, y)\), a una distancia \(r = \sqrt{x^2 + y^2}\) del origen. En el círculo unitario (\(r = 1\)), \(\cos\theta = x\) y \(\operatorname{sen}\theta = y\).'
     formulas:
       - '\sin\theta = \frac{y}{r}'

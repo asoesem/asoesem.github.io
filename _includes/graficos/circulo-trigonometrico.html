@@ -1,0 +1,51 @@
+{%- comment -%}
+  Círculo trigonométrico interactivo (js/graficos/circulo-trigonometrico.js,
+  con JSXGraph, que js/graficos.js carga cuando el gráfico está por verse).
+  Mientras tanto, y si no hay JavaScript, se ve el dibujo fijo de abajo
+  (θ = 40°). El ángulo se cambia arrastrando P o con el deslizador (teclado
+  y lectores de pantalla); «−θ» muestra el ángulo opuesto (paridad).
+  Estilos: 4-layouts/formulario (.grafico-circulo).
+{%- endcomment -%}
+<figure class="grafico-circulo mathjax_ignore tex2jax_ignore" data-grafico="circulo-trigonometrico" aria-labelledby="circulo-titulo">
+  <div class="grafico-circulo__lienzo">
+    <div class="grafico-circulo__tablero" id="circulo-tablero" aria-hidden="true"></div>
+    <svg class="grafico-circulo__fijo" viewBox="-150 -140 300 280" role="img" aria-label="Círculo unitario con un ángulo θ de 40 grados: el punto P tiene coordenadas (cos θ, sen θ); el coseno es el segmento horizontal y el seno el vertical.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="130" x2="0" y2="-130"/>
+      <circle class="circulo" cx="0" cy="0" r="100"/>
+      <path class="arco" d="M 22 0 A 22 22 0 0 0 16.85 -14.14"/>
+      <line class="radio" x1="0" y1="0" x2="76.6" y2="-64.28"/>
+      <line class="coseno" x1="0" y1="0" x2="76.6" y2="0"/>
+      <line class="seno" x1="76.6" y1="0" x2="76.6" y2="-64.28"/>
+      <circle class="punto" cx="76.6" cy="-64.28" r="5"/>
+      <text class="texto" x="30" y="-6">θ</text>
+      <text class="texto coseno-t" x="38" y="16" text-anchor="middle">cos θ</text>
+      <text class="texto seno-t" x="82" y="-28">sen θ</text>
+      <text class="texto" x="82" y="-70">P</text>
+    </svg>
+  </div>
+
+  <div class="grafico-circulo__panel">
+    <p class="grafico-circulo__titulo" id="circulo-titulo">Círculo trigonométrico</p>
+    <p class="grafico-circulo__ayuda">Arrastra el punto <i>P</i> o mueve el deslizador.</p>
+
+    <label class="grafico-circulo__control" for="circulo-angulo">
+      <span>Ángulo <i>θ</i></span>
+      <input type="range" id="circulo-angulo" min="0" max="360" step="1" value="40" disabled>
+    </label>
+
+    <dl class="grafico-circulo__valores">
+      <div><dt><i>θ</i></dt><dd data-valor="angulo">40° ≈ 0.698 rad</dd></div>
+      <div><dt>Cuadrante</dt><dd data-valor="cuadrante">I</dd></div>
+      <div class="seno"><dt>sen <i>θ</i></dt><dd><span data-valor="sen">0.643</span><span class="signo" data-signo="sen">+</span></dd></div>
+      <div class="coseno"><dt>cos <i>θ</i></dt><dd><span data-valor="cos">0.766</span><span class="signo" data-signo="cos">+</span></dd></div>
+      <div><dt>tan <i>θ</i></dt><dd><span data-valor="tan">0.839</span><span class="signo" data-signo="tan">+</span></dd></div>
+      <div class="grafico-circulo__pitagoras"><dt>sen² <i>θ</i> + cos² <i>θ</i></dt><dd data-valor="pitagoras">0.413 + 0.587 = 1</dd></div>
+    </dl>
+
+    <button type="button" class="cmd-accion grafico-circulo__opuesto" aria-pressed="false" disabled>Mostrar −<i>θ</i></button>
+    <p class="grafico-circulo__nota" data-valor="opuesto" hidden></p>
+
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>

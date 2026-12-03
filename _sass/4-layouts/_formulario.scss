@@ -305,3 +305,154 @@
     text-decoration: underline;
   }
 }
+
+/* Círculo trigonométrico interactivo (_includes/graficos/circulo-trigonometrico.html,
+   js/graficos/circulo-trigonometrico.js con JSXGraph). */
+.grafico-circulo {
+  --grafico-seno: #d7191f;
+  --grafico-coseno: #1f5fbf;
+  --grafico-cuadrante: #fbf0d4;
+
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 32px;
+  margin: 8px 0 24px;
+  padding: 16px;
+  font-family: $article-sans-font-family;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+
+:root[dark] .grafico-circulo {
+  --grafico-seno: #ff6b63;
+  --grafico-coseno: #6aa5ff;
+  --grafico-cuadrante: #35321f;
+}
+
+.grafico-circulo__lienzo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 300 / 280;
+  margin: 0 auto;
+}
+
+.grafico-circulo__tablero,
+.grafico-circulo__fijo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grafico-circulo__tablero {
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+// El dibujo fijo, mientras JSXGraph carga (o si no carga).
+.grafico-circulo__fijo {
+  .eje { stroke: var(--text-alt-color); stroke-width: 1; }
+  .circulo { fill: none; stroke: var(--heading-font-color); stroke-width: 1.5; }
+  .arco, .radio { fill: none; stroke: var(--heading-font-color); stroke-width: 1.5; }
+  .coseno { stroke: var(--grafico-coseno); stroke-width: 4; }
+  .seno { stroke: var(--grafico-seno); stroke-width: 4; }
+  .punto { fill: var(--heading-font-color); }
+  .texto { font-size: 15px; fill: var(--heading-font-color); }
+  .coseno-t { fill: var(--grafico-coseno); }
+  .seno-t { fill: var(--grafico-seno); }
+}
+
+.grafico-circulo.is-listo .grafico-circulo__fijo {
+  display: none;
+}
+
+.grafico-circulo:not(.is-listo) .grafico-circulo__tablero {
+  visibility: hidden;
+}
+
+.grafico-circulo__titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading-font-color);
+}
+
+.grafico-circulo__ayuda,
+.grafico-circulo__nota {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-alt-color);
+}
+
+.grafico-circulo__nota {
+  margin: 10px 0 0;
+}
+
+.grafico-circulo__control {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input {
+    width: 100%;
+    accent-color: var(--accent-color);
+  }
+}
+
+.grafico-circulo__valores {
+  display: grid;
+  margin: 0 0 12px;
+  font-size: 15px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .seno dt { color: var(--grafico-seno); }
+  .coseno dt { color: var(--grafico-coseno); }
+
+  .signo {
+    display: inline-block;
+    min-width: 1.6em;
+    margin-left: 8px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--heading-font-color);
+    background: var(--background-alt-color);
+    border-radius: 4px;
+
+    &:empty {
+      visibility: hidden;
+    }
+  }
+}
+
+.grafico-circulo__pitagoras dd {
+  color: var(--text-alt-color);
+}

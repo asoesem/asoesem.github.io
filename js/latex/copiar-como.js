@@ -45,7 +45,7 @@
 
   var CLAVE = "asoesem.latex.probador.formato";
   var instancias = [];     // todo lo que muestra el formato: botones y selectores
-  var menu = null, abiertoPor = null;
+  var menu = null, abiertoPor = null, abiertoEn = 0;
 
   function leer() {
     var f;
@@ -120,9 +120,12 @@
     document.addEventListener("click", function (e) {
       if (!menu.hidden && !e.target.closest(".copiar-como, .copiar-como-selector") && !menu.contains(e.target)) cerrarMenu();
     });
-    // Cualquier desplazamiento (de la página o de un panel) lo cierra.
+    // Un desplazamiento (de la página o de un panel) lo cierra; si llega justo
+    // al abrirlo (la inercia de un desplazamiento anterior), solo lo reubica.
     document.addEventListener("scroll", function (e) {
-      if (!menu.hidden && !menu.contains(e.target)) cerrarMenu();
+      if (menu.hidden || menu.contains(e.target)) return;
+      if (Date.now() - abiertoEn < 300 && abiertoPor) ubicar(abiertoPor.ancla);
+      else cerrarMenu();
     }, true);
     window.addEventListener("resize", function () { cerrarMenu(); });
   }
@@ -138,6 +141,7 @@
     if (quien.elegirBtn.disabled) return;
     if (abiertoPor && abiertoPor !== quien) cerrarMenu();
     abiertoPor = quien;
+    abiertoEn = Date.now();
     opciones().forEach(function (b) { b.setAttribute("aria-checked", b.dataset.formato === formato ? "true" : "false"); });
     menu.hidden = false;
     quien.elegirBtn.setAttribute("aria-expanded", "true");

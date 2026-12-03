@@ -28,6 +28,11 @@
     <p class="formulario__intro">{{ s.intro }}</p>
     {%- endif %}
 
+    {%- if s.grafico %}
+    {%- assign hay_graficos = true %}
+    {% include graficos/{{ s.grafico }}.html %}
+    {%- endif %}
+
     {%- if s.formulas %}
     <ol class="formulario__lista" start="{{ n | plus: 1 }}">
       {%- for tex in s.formulas %}
@@ -82,3 +87,6 @@
 <script src="{{ '/js/latex/formatos.js' | relative_url }}" defer></script>
 <script src="{{ '/js/latex/copiar-como.js' | relative_url }}" defer></script>
 <script src="{{ '/js/formulario.js' | relative_url }}" defer></script>
+{%- if hay_graficos %}
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>
+{%- endif %}

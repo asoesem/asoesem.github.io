@@ -158,6 +158,7 @@ Páginas con las fórmulas de un tema (`_includes/formulario.html`), como `/form
 | Evento | Cuándo se envía | Parámetros | Qué nos dice |
 |---|---|---|---|
 | `latex_copiar` | «Copiar como» en una fórmula (el mismo componente del probador). | `comando`: `formula-<n>`, el número de la fórmula en la página; `formato`: como en el probador; `origen`: el id del formulario, por ejemplo `identidades-trigonometricas` | Qué fórmulas se copian y en qué formato. |
+| `grafico_interaccion` | El lector usa un gráfico interactivo (`js/graficos/`), una vez por acción y visita. | `grafico`: por ejemplo `circulo-trigonometrico`; `accion`: `arrastrar` (mueve P), `deslizar` (el deslizador) u `opuesto` (muestra −θ) | Si los gráficos se usan, y cómo. |
 
 ## Geometría con LaTeX (`js/geometria-latex.js`)
 
