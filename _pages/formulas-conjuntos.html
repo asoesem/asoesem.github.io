@@ -1,0 +1,41 @@
+---
+layout: default
+title: "Teoría de conjuntos y relaciones"
+seo_title: "Teoría de conjuntos: operaciones, propiedades, cardinalidad y relaciones"
+description: "Notación de conjuntos, subconjuntos y conjunto potencia, unión, intersección, diferencia y complemento con sus propiedades, cardinalidad, producto cartesiano, familias de conjuntos y relaciones de equivalencia y de orden, con un diagrama de Venn interactivo y su código de LaTeX para copiar."
+seo_description: "Formulario de conjuntos: unión, intersección, complemento, leyes de De Morgan, conjunto potencia, producto cartesiano y relaciones de equivalencia."
+keywords: [teoría de conjuntos, operaciones con conjuntos, propiedades de conjuntos, leyes de De Morgan, diagramas de Venn, conjunto potencia, producto cartesiano, relaciones de equivalencia]
+permalink: /formulas/conjuntos/
+formulario: conjuntos
+orden: 14
+padre: formulas
+image: '/images/formulas/portada-conjuntos.png'
+author: edalorzo
+last_modified_at: 2026-12-03T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario, graficos/panel, graficos/venn]
+---
+{%- comment -%}
+  Formulario «Teoría de conjuntos y relaciones», de las fichas del autor para Lógica y Teoría de Conjuntos (UNED).
+  Las fórmulas están en _data/formulas/conjuntos.yml; la plantilla es _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha. Con «Probar» la abres en TeXtico, tu ayudante de LaTeX, para modificarla o copiarla en otro formato (para Moodle, Word, Overleaf o una imagen).
+  </p>
+
+  {% include formulario.html %}
+
+  <aside class="formulario__ver" aria-labelledby="explicacion-titulo">
+    <p class="formulario__ver-kicker">Las mismas leyes, en la lógica</p>
+    <h2 id="explicacion-titulo">Lógica proposicional</h2>
+    <p>La unión, la intersección y el complemento se comportan como la disyunción, la conjunción y la negación. En el formulario de lógica están sus tablas de verdad, las leyes del álgebra de proposiciones y los cuantificadores que aparecen en estas definiciones.</p>
+    <ul>
+      <li><a href="{{ '/formulas/logica/' | relative_url }}">Lógica proposicional y cuantificadores</a></li>
+      <li><a href="{{ '/articulos/introduccion-a-la-logica' | relative_url }}">Introducción a la lógica</a></li>
+    </ul>
+  </aside>
+</div>

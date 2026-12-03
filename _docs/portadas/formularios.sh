@@ -20,3 +20,5 @@ portada funcion-cuadratica "Funciones" '$f(x) = ax^2 + bx + c$\\[18pt]$x = \dfra
 portada funciones "Funciones" '$f\colon A \to B$\\[18pt]$f(-x) = f(x)$\\[18pt]$(f \circ g)(x) = f(g(x))$\\[18pt]$f^{-1}(f(x)) = x$'
 portada geometria-analitica "Geometría analítica" '$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$\\[18pt]$m = \dfrac{y_2 - y_1}{x_2 - x_1}$\\[18pt]$y - y_1 = m(x - x_1)$\\[18pt]$\dfrac{(x-h)^2}{a^2} + \dfrac{(y-k)^2}{b^2} = 1$'
 portada trigonometria "Trigonometría" '$\pi \text{ rad} = 180^\circ$\\[18pt]$\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$\\[18pt]$c^2 = a^2 + b^2 - 2ab\cos\gamma$\\[18pt]$\theta_r = \pi - \theta$'
+portada logica "Lógica" '$p \to q \equiv \neg q \to \neg p$\\[18pt]$\neg(p \land q) \equiv \neg p \lor \neg q$\\[18pt]$\neg(\forall x,\ P(x)) \equiv \exists x,\ \neg P(x)$\\[18pt]$p \to q,\ p \vdash q$'
+portada conjuntos "Teoría de conjuntos" '$A \cup B = \{x : x \in A \lor x \in B\}$\\[18pt]$\overline{A \cap B} = \overline{A} \cup \overline{B}$\\[18pt]$|\mathcal{P}(A)| = 2^{|A|}$\\[18pt]$|A \cup B| = |A| + |B| - |A \cap B|$'

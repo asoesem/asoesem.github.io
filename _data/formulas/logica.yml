@@ -1,0 +1,198 @@
+# Formulario de lógica (/formulas/logica/): conectivos y tablas de verdad, la
+# condicional y sus variantes, tautologías y equivalencia lógica, las leyes del
+# álgebra de proposiciones, predicados y cuantificadores, y las reglas de
+# inferencia. Sigue las fichas del autor para el curso Lógica y Teoría de
+# Conjuntos de la UNED y su artículo «Introducción a la lógica», con las
+# definiciones contrastadas con los capítulos 1 y 2 de «Book of Proof»
+# (R. Hammack), con textos y ejemplos propios. La notación es la del
+# artículo: ¬ ∧ ∨ ⊻ → ↔, ≡ para la equivalencia, V y F. Los campos están
+# documentados en _data/formulas/identidades-trigonometricas.yml.
+
+tema: Lógica y conjuntos
+muestra: '\neg(p \land q) \equiv \neg p \lor \neg q'
+
+secciones:
+  - id: conectivos
+    titulo: Conectivos lógicos y tablas de verdad
+    corto: Conectivos
+    intro: 'Una <strong>proposición</strong> es un enunciado que es verdadero (V) o falso (F), pero no ambas cosas a la vez. Con los conectivos se forman proposiciones compuestas, cuyo valor de verdad depende solo del de sus componentes:'
+    lista:
+      - '\(\neg p\): «no \(p\)» (<strong>negación</strong>). Es verdadera cuando \(p\) es falsa.'
+      - '\(p \land q\): «\(p\) y \(q\)» (<strong>conjunción</strong>). Solo es verdadera si las dos lo son.'
+      - '\(p \lor q\): «\(p\) o \(q\)» (<strong>disyunción</strong>). Es verdadera si al menos una lo es, también si lo son las dos.'
+      - '\(p \veebar q\): «o bien \(p\), o bien \(q\)» (<strong>disyunción exclusiva</strong>). Es verdadera si una lo es y la otra no.'
+      - '\(p \to q\): «si \(p\), entonces \(q\)» (<strong>condicional</strong>). Solo es falsa si \(p\) es verdadera y \(q\) falsa.'
+      - '\(p \leftrightarrow q\): «\(p\) si y solo si \(q\)» (<strong>bicondicional</strong>). Es verdadera si las dos tienen el mismo valor de verdad.'
+    tabla:
+      columnas: ['\mathit{p}', '\mathit{q}', '\neg p', 'p \land q', 'p \lor q', 'p \veebar q', 'p \to q', 'p \leftrightarrow q']
+      filas:
+        - ['\mathrm{V}', '\mathrm{V}', '\mathrm{F}', '\mathrm{V}', '\mathrm{V}', '\mathrm{F}', '\mathrm{V}', '\mathrm{V}']
+        - ['\mathrm{V}', '\mathrm{F}', '\mathrm{F}', '\mathrm{F}', '\mathrm{V}', '\mathrm{V}', '\mathrm{F}', '\mathrm{F}']
+        - ['\mathrm{F}', '\mathrm{V}', '\mathrm{V}', '\mathrm{F}', '\mathrm{V}', '\mathrm{V}', '\mathrm{V}', '\mathrm{F}']
+        - ['\mathrm{F}', '\mathrm{F}', '\mathrm{V}', '\mathrm{F}', '\mathrm{F}', '\mathrm{F}', '\mathrm{V}', '\mathrm{V}']
+    nota: 'Con \(n\) proposiciones simples, la tabla tiene \(2^n\) filas. En otros textos verás \(\sim p\) para la negación, \(\Rightarrow\) y \(\Leftrightarrow\) para la condicional y la bicondicional, \(\oplus\) para la disyunción exclusiva, y 1 y 0 en lugar de V y F. Sin paréntesis, \(\neg\) se aplica primero, luego \(\land\), luego \(\lor\) y al final \(\to\) y \(\leftrightarrow\); ante la duda, usa paréntesis.'
+
+  - id: condicional
+    titulo: La condicional y sus variantes
+    corto: Condicional
+    intro: 'En \(p \to q\), \(p\) es el <strong>antecedente</strong> (o hipótesis) y \(q\) el <strong>consecuente</strong> (o conclusión). Si el antecedente es falso, la condicional es verdadera, sea cual sea \(q\) (verdad vacua). Formas de leer \(p \to q\) y \(p \leftrightarrow q\):'
+    lista:
+      - '«Si \(p\), entonces \(q\)», «\(q\) si \(p\)», «\(q\) siempre que \(p\)», «\(p\) implica \(q\)».'
+      - '«\(p\) solo si \(q\)»: si \(q\) no ocurre, \(p\) tampoco.'
+      - '«\(p\) es condición <strong>suficiente</strong> para \(q\)» y «\(q\) es condición <strong>necesaria</strong> para \(p\)». Ser un cuadrado es suficiente para ser un rectángulo; ser un rectángulo es necesario para ser un cuadrado.'
+      - '\(p \leftrightarrow q\): «\(p\) si y solo si \(q\)», «\(p\) es condición necesaria y suficiente para \(q\)».'
+    formulas:
+      - tex: 'q \to p'
+        nombre: Recíproca (o conversa)
+      - tex: '\neg p \to \neg q'
+        nombre: Inversa
+      - tex: '\neg q \to \neg p'
+        nombre: Contrapositiva (o contrarrecíproca)
+      - tex: 'p \to q \equiv \neg q \to \neg p'
+        nombre: La condicional equivale a su contrapositiva
+      - tex: 'q \to p \equiv \neg p \to \neg q'
+        nombre: La recíproca equivale a la inversa
+      - tex: 'p \to q \equiv \neg p \lor q'
+        nombre: La condicional como disyunción
+      - tex: '\neg(p \to q) \equiv p \land \neg q'
+        nombre: Negación de la condicional
+      - tex: 'p \leftrightarrow q \equiv (p \to q) \land (q \to p)'
+        nombre: La bicondicional, condicional en los dos sentidos
+      - tex: '\neg(p \leftrightarrow q) \equiv p \veebar q'
+        nombre: Negación de la bicondicional
+      - tex: 'p \veebar q \equiv (p \lor q) \land \neg(p \land q)'
+        nombre: Disyunción exclusiva
+      - tex: '(p \land q) \to r \equiv p \to (q \to r)'
+        nombre: Exportación
+    nota: 'Una condicional y su recíproca pueden tener valores de verdad distintos: «si es un cuadrado, es un rectángulo» es verdadera, pero «si es un rectángulo, es un cuadrado» no. Por eso, para demostrar \(p \to q\) se puede demostrar su contrapositiva, pero no su recíproca.'
+
+  - id: tautologias
+    titulo: Tautologías, contradicciones y equivalencia lógica
+    corto: Tautologías
+    grafico: tabla-verdad
+    intro: 'Según su tabla de verdad, una proposición compuesta es una <strong>tautología</strong> si es verdadera en todas las filas, una <strong>contradicción</strong> si es falsa en todas y una <strong>contingencia</strong> si es verdadera en unas y falsa en otras. Aquí, V representa una proposición siempre verdadera, y F, una siempre falsa.'
+    formulas:
+      - tex: 'p \lor \neg p \equiv V'
+        nombre: Una tautología (tercero excluido)
+      - tex: 'p \land \neg p \equiv F'
+        nombre: Una contradicción
+      - tex: 'A \equiv B \iff A \leftrightarrow B \text{ es una tautología}'
+        nombre: Equivalencia lógica
+      - tex: 'A \Rightarrow B \iff A \to B \text{ es una tautología}'
+        nombre: Implicación lógica
+    nota: 'Dos proposiciones son equivalentes (\(\equiv\)) si tienen la misma tabla de verdad: una puede reemplazar a la otra en cualquier razonamiento. \(\equiv\) y \(\Rightarrow\) no son conectivos, sino afirmaciones sobre dos proposiciones. Algunos textos llaman <em>falacia</em> a la contradicción, pero esa palabra suele reservarse para un razonamiento inválido (ver las reglas de inferencia).'
+
+  - id: leyes
+    titulo: Leyes del álgebra de proposiciones
+    corto: Leyes
+    intro: 'Cada ley permite reemplazar una proposición por otra equivalente. Vienen en pares: la de la derecha resulta de cambiar en la de la izquierda \(\lor\) por \(\land\) y V por F, y viceversa (son <strong>duales</strong>).'
+    formulas:
+      - tex: 'p \lor p \equiv p'
+        nombre: Idempotencia
+      - tex: 'p \land p \equiv p'
+        nombre: Idempotencia
+      - tex: 'p \lor q \equiv q \lor p'
+        nombre: Conmutativa
+      - tex: 'p \land q \equiv q \land p'
+        nombre: Conmutativa
+      - tex: '(p \lor q) \lor r \equiv p \lor (q \lor r)'
+        nombre: Asociativa
+      - tex: '(p \land q) \land r \equiv p \land (q \land r)'
+        nombre: Asociativa
+      - tex: 'p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)'
+        nombre: Distributiva
+      - tex: 'p \land (q \lor r) \equiv (p \land q) \lor (p \land r)'
+        nombre: Distributiva
+      - tex: 'p \lor F \equiv p'
+        nombre: Identidad (neutro)
+      - tex: 'p \land V \equiv p'
+        nombre: Identidad (neutro)
+      - tex: 'p \lor V \equiv V'
+        nombre: Dominación
+      - tex: 'p \land F \equiv F'
+        nombre: Dominación
+      - tex: 'p \lor \neg p \equiv V'
+        nombre: Complemento
+      - tex: 'p \land \neg p \equiv F'
+        nombre: Complemento
+      - tex: '\neg(p \lor q) \equiv \neg p \land \neg q'
+        nombre: De Morgan
+      - tex: '\neg(p \land q) \equiv \neg p \lor \neg q'
+        nombre: De Morgan
+      - tex: 'p \lor (p \land q) \equiv p'
+        nombre: Absorción
+      - tex: 'p \land (p \lor q) \equiv p'
+        nombre: Absorción
+      - tex: 'p \lor (\neg p \land q) \equiv p \lor q'
+        nombre: Absorción con la negación
+      - tex: 'p \land (\neg p \lor q) \equiv p \land q'
+        nombre: Absorción con la negación
+      - tex: '\neg\neg p \equiv p'
+        nombre: Doble negación (involución)
+      - tex: '\neg V \equiv F, \quad \neg F \equiv V'
+        nombre: Negación de las constantes
+    ejemplo: '<p>Para simplificar \(\neg(p \to q) \lor q\), se reemplaza cada parte por una equivalente:</p>\[\begin{aligned} \neg(p \to q) \lor q &\equiv (p \land \neg q) \lor q \quad \text{negación de la condicional} \\ &\equiv q \lor (p \land \neg q) \quad \text{conmutativa} \\ &\equiv (q \lor p) \land (q \lor \neg q) \quad \text{distributiva} \\ &\equiv (q \lor p) \land V \quad \text{complemento} \\ &\equiv p \lor q \quad \text{identidad y conmutativa} \end{aligned}\]'
+
+  - id: cuantificadores
+    titulo: Predicados y cuantificadores
+    corto: Cuantificadores
+    intro: 'Un <strong>predicado</strong> \(P(x)\) es un enunciado cuyo valor de verdad depende de una variable \(x\), que toma valores en un dominio o universo \(X\): «\(x\) es par» no es verdadero ni falso hasta que se sabe quién es \(x\). Un cuantificador lo convierte en una proposición:'
+    formulas:
+      - tex: '\forall x \in X,\ P(x)'
+        nombre: Universal, «para todo x en X, P(x)»
+      - tex: '\exists x \in X,\ P(x)'
+        nombre: Existencial, «existe al menos un x en X tal que P(x)»
+      - tex: '\exists!\, x \in X,\ P(x)'
+        nombre: Existencial único, «existe un único x en X tal que P(x)»
+      - tex: '\neg\bigl(\forall x \in X,\ P(x)\bigr) \equiv \exists x \in X,\ \neg P(x)'
+        nombre: Negación del universal
+      - tex: '\neg\bigl(\exists x \in X,\ P(x)\bigr) \equiv \forall x \in X,\ \neg P(x)'
+        nombre: Negación del existencial
+      - tex: '\neg\bigl(\forall x\ \exists y,\ P(x, y)\bigr) \equiv \exists x\ \forall y,\ \neg P(x, y)'
+        nombre: Negación con varios cuantificadores
+      - tex: '\neg\bigl(\forall x,\ P(x) \to Q(x)\bigr) \equiv \exists x,\ P(x) \land \neg Q(x)'
+        nombre: Negación de una condicional (un contraejemplo)
+      - tex: '\forall x,\ \bigl(P(x) \land Q(x)\bigr) \equiv \forall x,\ P(x) \land \forall x,\ Q(x)'
+        nombre: El universal se distribuye sobre la conjunción
+      - tex: '\exists x,\ \bigl(P(x) \lor Q(x)\bigr) \equiv \exists x,\ P(x) \lor \exists x,\ Q(x)'
+        nombre: El existencial se distribuye sobre la disyunción
+      - tex: '\exists y\ \forall x,\ P(x, y) \Rightarrow \forall x\ \exists y,\ P(x, y)'
+        nombre: Orden de los cuantificadores (no vale la recíproca)
+    lista:
+      - '<strong>Cuantificador universal implícito</strong>: si \(P(x)\) y \(Q(x)\) son predicados sobre \(x \in X\), una condicional como «si \(x\) es múltiplo de 4, entonces \(x\) es par» se entiende como \(\forall x \in X,\ \bigl(P(x) \to Q(x)\bigr)\), aunque no lleve el \(\forall\).'
+      - 'Del mismo modo, \(\forall x \in X,\ Q(x)\) se puede escribir \(x \in X \to Q(x)\).'
+    nota: 'Dos cuantificadores del mismo tipo se pueden intercambiar, pero no uno universal con uno existencial: \(\forall x \in \mathbb{R}\ \exists y \in \mathbb{R},\ y > x\) («para cada número hay uno mayor») es verdadera, y \(\exists y \in \mathbb{R}\ \forall x \in \mathbb{R},\ y > x\) («hay un número mayor que todos») es falsa. El universal no se distribuye sobre la disyunción, ni el existencial sobre la conjunción: \(\exists x,\ \bigl(P(x) \land Q(x)\bigr)\) implica \(\exists x,\ P(x) \land \exists x,\ Q(x)\), pero no al revés.'
+    ejemplo: '<p>Para negar «para todo número real \(x\), si \(x^2 > 9\), entonces \(x > 3\)»:</p>\[\neg\bigl(\forall x \in \mathbb{R},\ x^2 > 9 \to x > 3\bigr) \equiv \exists x \in \mathbb{R},\ x^2 > 9 \land x \le 3\]<p>La negación es verdadera, porque \(x = -4\) cumple \(16 > 9\) y \(-4 \le 3\): es un <strong>contraejemplo</strong>, y la afirmación original es falsa.</p>'
+
+  - id: inferencia
+    titulo: Argumentos y reglas de inferencia
+    corto: Inferencia
+    intro: 'Un argumento con premisas \(p_1, p_2, \ldots, p_n\) y conclusión \(q\) se escribe \(p_1, p_2, \ldots, p_n \vdash q\), o con las premisas en columna y una raya que se lee «por lo tanto» (\(\therefore\)). Es <strong>válido</strong> si la conclusión es verdadera siempre que todas las premisas lo son; es decir, si \((p_1 \land p_2 \land \cdots \land p_n) \to q\) es una tautología.'
+    columnas: 3
+    formulas:
+      - tex: '\begin{array}{l} p \to q \\ p \\ \hline \therefore q \end{array}'
+        nombre: Modus ponens
+      - tex: '\begin{array}{l} p \to q \\ \neg q \\ \hline \therefore \neg p \end{array}'
+        nombre: Modus tollens
+      - tex: '\begin{array}{l} p \to q \\ q \to r \\ \hline \therefore p \to r \end{array}'
+        nombre: Silogismo hipotético
+      - tex: '\begin{array}{l} p \lor q \\ \neg p \\ \hline \therefore q \end{array}'
+        nombre: Silogismo disyuntivo
+      - tex: '\begin{array}{l} p \\ q \\ \hline \therefore p \land q \end{array}'
+        nombre: Conjunción
+      - tex: '\begin{array}{l} p \land q \\ \hline \therefore p \end{array}'
+        nombre: Simplificación
+      - tex: '\begin{array}{l} p \\ \hline \therefore p \lor q \end{array}'
+        nombre: Adición
+      - tex: '\begin{array}{l} p \lor q \\ \neg p \lor r \\ \hline \therefore q \lor r \end{array}'
+        nombre: Resolución
+      - tex: '\begin{array}{l} p \to r \\ q \to r \\ p \lor q \\ \hline \therefore r \end{array}'
+        nombre: Prueba por casos
+      - tex: '\begin{array}{l} p \to q \\ r \to s \\ p \lor r \\ \hline \therefore q \lor s \end{array}'
+        nombre: Dilema constructivo
+      - tex: '\begin{array}{l} \neg p \to (r \land \neg r) \\ \hline \therefore p \end{array}'
+        nombre: Reducción al absurdo
+      - tex: '\begin{array}{l} p \to q \\ q \to p \\ \hline \therefore p \leftrightarrow q \end{array}'
+        nombre: Bicondicional
+    nota: 'Un argumento válido puede tener premisas falsas; si además todas son verdaderas, el argumento es <strong>sólido</strong> y su conclusión es verdadera. Dos razonamientos inválidos (falacias) frecuentes son <strong>afirmar el consecuente</strong>, \(p \to q,\ q \vdash p\), y <strong>negar el antecedente</strong>, \(p \to q,\ \neg p \vdash \neg q\): en los dos, la fila con \(p\) falsa y \(q\) verdadera hace verdaderas las premisas y falsa la conclusión.'
+    ejemplo: '<p>Sean \(p\): «\(n\) es múltiplo de 6», \(q\): «\(n\) es múltiplo de 3» y \(r\): «la suma de las cifras de \(n\) es múltiplo de 3». De las premisas \(p \to q\) y \(q \to r\) se sigue \(p \to r\) (silogismo hipotético). Si además \(n = 126\), que es múltiplo de 6 (\(p\)), por modus ponens se concluye \(r\): la suma de sus cifras, 9, es múltiplo de 3.</p>'

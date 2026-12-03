@@ -1,0 +1,86 @@
+{%- comment -%}
+  Diagrama de Venn interactivo (js/graficos/diagrama-venn.js, sin JSXGraph):
+  el lector elige una operación (unión, intersección, diferencia, complemento,
+  diferencia simétrica, las leyes de De Morgan y las distributivas) o escribe
+  la suya con A, B y C, U, ∅ y los botones ∪ ∩ − △ ′ (o + * - ^ ' en el
+  teclado). Se sombrean las regiones que forman el resultado (con dos o tres
+  conjuntos, según la expresión) y el panel la traduce a lógica (x ∈ A ∨ x ∈ B).
+  Mientras el script no carga (o si no carga), queda el dibujo fijo de A ∩ B.
+  Estilos: graficos/panel y graficos/venn (`estilos` de la página).
+  Parámetro opcional: id (prefijo de los id, por omisión "venn").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "venn" -%}
+<figure class="grafico grafico--venn mathjax_ignore tex2jax_ignore" data-grafico="diagrama-venn" data-sin-jsxgraph data-id="{{ _id }}" aria-labelledby="{{ _id }}-titulo">
+  <div class="venn__lienzo">
+    <svg class="venn" viewBox="0 0 320 240" role="img" aria-labelledby="{{ _id }}-descripcion" data-venn>
+      <title id="{{ _id }}-descripcion">Diagrama de Venn de A ∩ B: dos círculos, A y B, dentro del rectángulo U, con sombreada solo la parte común a los dos.</title>
+      <defs>
+        <clipPath id="{{ _id }}-fijo-a"><circle cx="125" cy="120" r="72"/></clipPath>
+      </defs>
+      <rect class="venn__universo" x="6" y="6" width="308" height="228" rx="8"/>
+      <circle class="venn__region" cx="195" cy="120" r="72" clip-path="url(#{{ _id }}-fijo-a)"/>
+      <circle class="venn__borde" cx="125" cy="120" r="72"/>
+      <circle class="venn__borde" cx="195" cy="120" r="72"/>
+      <text class="venn__nombre" x="58" y="58">A</text>
+      <text class="venn__nombre" x="262" y="58">B</text>
+      <text class="venn__nombre venn__nombre--u" x="20" y="28">U</text>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">Diagrama de Venn</p>
+    <p class="grafico__ayuda">Elige una operación o escribe la tuya con <i>A</i>, <i>B</i> y <i>C</i> y los botones (en el teclado también sirven <kbd>+</kbd> <kbd>*</kbd> <kbd>-</kbd> <kbd>^</kbd> <kbd>'</kbd>). Se sombrea el resultado.</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-ejemplo">
+        <span>Operación</span>
+        <select id="{{ _id }}-ejemplo" disabled>
+          <option value="" disabled>Tu expresión</option>
+          <option value="A ∪ B" data-nota="Los elementos que están en A, en B o en los dos.">A ∪ B: unión</option>
+          <option value="A ∩ B" data-nota="Los elementos que están a la vez en A y en B." selected>A ∩ B: intersección</option>
+          <option value="A − B" data-nota="Los elementos de A que no están en B; es lo mismo que A ∩ B′.">A − B: diferencia</option>
+          <option value="A △ B" data-nota="Los elementos que están en uno solo de los dos: (A − B) ∪ (B − A).">A △ B: diferencia simétrica</option>
+          <option value="A′" data-nota="Todo lo que está en el universal U, pero no en A.">A′: complemento</option>
+          <option value="(A ∪ B)′" data-nota="Ley de De Morgan: compárala con A′ ∩ B′, que sombrea la misma región.">(A ∪ B)′: De Morgan</option>
+          <option value="A′ ∩ B′" data-nota="Ley de De Morgan: la misma región que (A ∪ B)′, lo que no está en ninguno.">A′ ∩ B′: De Morgan</option>
+          <option value="(A ∩ B)′" data-nota="Ley de De Morgan: compárala con A′ ∪ B′.">(A ∩ B)′: De Morgan</option>
+          <option value="A′ ∪ B′" data-nota="Ley de De Morgan: la misma región que (A ∩ B)′, todo menos lo común.">A′ ∪ B′: De Morgan</option>
+          <option value="A ∩ (B ∪ C)" data-nota="Distributiva: compárala con (A ∩ B) ∪ (A ∩ C).">A ∩ (B ∪ C): distributiva</option>
+          <option value="(A ∩ B) ∪ (A ∩ C)" data-nota="Distributiva: la misma región que A ∩ (B ∪ C).">(A ∩ B) ∪ (A ∩ C): distributiva</option>
+          <option value="A ∪ (B ∩ C)" data-nota="Distributiva: compárala con (A ∪ B) ∩ (A ∪ C).">A ∪ (B ∩ C): distributiva</option>
+          <option value="(A ∪ B) ∩ (A ∪ C)" data-nota="Distributiva: la misma región que A ∪ (B ∩ C).">(A ∪ B) ∩ (A ∪ C): distributiva</option>
+          <option value="A ∩ B ∩ C" data-nota="Lo común a los tres conjuntos.">A ∩ B ∩ C</option>
+          <option value="(A ∪ B) − C" data-nota="Lo que está en A o en B, pero no en C.">(A ∪ B) − C</option>
+          <option value="A △ B △ C" data-nota="Los elementos que están en uno solo de los tres o en los tres (en un número impar de ellos).">A △ B △ C</option>
+        </select>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-expresion">
+        <span>Expresión</span>
+        <input type="text" class="venn__entrada" id="{{ _id }}-expresion" value="A ∩ B" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" disabled>
+      </label>
+      <div class="venn__teclas" role="group" aria-label="Escribir un símbolo">
+        <button type="button" data-tecla="A" disabled><i>A</i></button>
+        <button type="button" data-tecla="B" disabled><i>B</i></button>
+        <button type="button" data-tecla="C" disabled><i>C</i></button>
+        <button type="button" data-tecla="∪" aria-label="unión (∪)" title="unión" disabled>∪</button>
+        <button type="button" data-tecla="∩" aria-label="intersección (∩)" title="intersección" disabled>∩</button>
+        <button type="button" data-tecla="−" aria-label="diferencia (−)" title="diferencia" disabled>−</button>
+        <button type="button" data-tecla="△" aria-label="diferencia simétrica (△)" title="diferencia simétrica" disabled>△</button>
+        <button type="button" data-tecla="′" aria-label="complemento (′)" title="complemento" disabled>′</button>
+        <button type="button" data-tecla="(" aria-label="abrir paréntesis" disabled>(</button>
+        <button type="button" data-tecla=")" aria-label="cerrar paréntesis" disabled>)</button>
+        <button type="button" data-tecla="borrar" aria-label="Borrar el símbolo anterior" title="Borrar" disabled>⌫</button>
+      </div>
+    </div>
+    <p class="tv__error" data-valor="error" role="status" hidden></p>
+
+    <dl class="grafico__valores">
+      <div class="is-principal"><dt>Se lee</dt><dd data-valor="lectura">A ∩ B</dd></div>
+      <div class="is-secundario"><dt>En lógica</dt><dd data-valor="logica">x ∈ A ∧ x ∈ B</dd></div>
+      <div><dt>Regiones sombreadas</dt><dd data-valor="regiones">1 de 4</dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota">Los elementos que están a la vez en A y en B.</p>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

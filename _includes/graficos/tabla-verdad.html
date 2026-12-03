@@ -1,0 +1,80 @@
+{%- comment -%}
+  Tabla de verdad interactiva (js/graficos/tabla-verdad.js, sin JSXGraph): el
+  lector elige un ejemplo (leyes, reglas de inferencia, una falacia) o escribe
+  su proposición con las letras p, q, r y s, con los botones de los
+  conectivos o con el teclado (~ & | -> <->). Se ve la tabla con una columna
+  por cada parte de la proposición y si es una tautología, una contradicción
+  o una contingencia. Mientras el script no carga (o si no carga), queda la
+  tabla fija de la ley de De Morgan.
+  Estilos: graficos/panel y graficos/tabla-verdad (`estilos` de la página).
+  Parámetro opcional: id (prefijo de los id, por omisión "tabla-verdad").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "tabla-verdad" -%}
+<figure class="grafico grafico--tabla-verdad mathjax_ignore tex2jax_ignore" data-grafico="tabla-verdad" data-sin-jsxgraph aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">Tabla de verdad</p>
+    <p class="grafico__ayuda">Elige un ejemplo o escribe tu proposición con las letras <i>p</i>, <i>q</i>, <i>r</i> y <i>s</i> y los botones de los conectivos (en el teclado también sirven <kbd>~</kbd> <kbd>&amp;</kbd> <kbd>|</kbd> <kbd>-&gt;</kbd> <kbd>&lt;-&gt;</kbd>).</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-ejemplo">
+        <span>Ejemplo</span>
+        <select id="{{ _id }}-ejemplo" disabled>
+          <option value="" disabled>Tu proposición</option>
+          <option value="¬(p ∧ q) ↔ (¬p ∨ ¬q)" data-nota="Ley de De Morgan: como la bicondicional es una tautología, ¬(p ∧ q) ≡ ¬p ∨ ¬q." selected>De Morgan</option>
+          <option value="(p → q) ↔ (¬q → ¬p)" data-nota="Una condicional y su contrapositiva siempre tienen el mismo valor de verdad.">Contrapositiva</option>
+          <option value="(p → q) ↔ (q → p)" data-nota="Una condicional y su recíproca no son equivalentes: difieren cuando p y q tienen distinto valor.">Condicional y recíproca</option>
+          <option value="(p → q) ↔ (¬p ∨ q)" data-nota="La condicional equivale a «no p, o q»: solo es falsa con p verdadera y q falsa.">Condicional como disyunción</option>
+          <option value="p ∨ ¬p" data-nota="Tercero excluido: una proposición o su negación siempre es verdadera.">Tercero excluido</option>
+          <option value="p ∧ ¬p" data-nota="Una proposición y su negación nunca son verdaderas a la vez.">Contradicción</option>
+          <option value="((p → q) ∧ p) → q" data-nota="Modus ponens: el argumento p → q, p ⊢ q es válido porque esta condicional es una tautología.">Modus ponens</option>
+          <option value="((p → q) ∧ ¬q) → ¬p" data-nota="Modus tollens: el argumento p → q, ¬q ⊢ ¬p es válido.">Modus tollens</option>
+          <option value="((p → q) ∧ q) → p" data-nota="Afirmar el consecuente es una falacia: con p falsa y q verdadera, las premisas son verdaderas y la conclusión falsa.">Afirmar el consecuente</option>
+          <option value="((p → q) ∧ (q → r)) → (p → r)" data-nota="Silogismo hipotético: con tres letras, la tabla tiene 2³ = 8 filas.">Silogismo hipotético</option>
+          <option value="(p ∨ (q ∧ r)) ↔ ((p ∨ q) ∧ (p ∨ r))" data-nota="La disyunción se distribuye sobre la conjunción.">Distributiva</option>
+          <option value="¬(p ↔ q) ↔ (p ⊻ q)" data-nota="Negar una bicondicional da la disyunción exclusiva: verdadera cuando p y q difieren.">Negación de la bicondicional</option>
+          <option value="(p ∧ q) → r" data-nota="Una contingencia: solo es falsa si p y q son verdaderas y r es falsa.">Una contingencia</option>
+        </select>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-expresion">
+        <span>Proposición</span>
+        <input type="text" class="tv__entrada" id="{{ _id }}-expresion" value="¬(p ∧ q) ↔ (¬p ∨ ¬q)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled>
+      </label>
+      <div class="tv__teclas" role="group" aria-label="Escribir un símbolo">
+        <button type="button" data-tecla="p" disabled><i>p</i></button>
+        <button type="button" data-tecla="q" disabled><i>q</i></button>
+        <button type="button" data-tecla="r" disabled><i>r</i></button>
+        <button type="button" data-tecla="s" disabled><i>s</i></button>
+        <button type="button" data-tecla="¬" aria-label="no (¬)" title="no" disabled>¬</button>
+        <button type="button" data-tecla="∧" aria-label="y (∧)" title="y" disabled>∧</button>
+        <button type="button" data-tecla="∨" aria-label="o (∨)" title="o" disabled>∨</button>
+        <button type="button" data-tecla="⊻" aria-label="o bien (⊻)" title="o bien" disabled>⊻</button>
+        <button type="button" data-tecla="→" aria-label="si… entonces (→)" title="si… entonces" disabled>→</button>
+        <button type="button" data-tecla="↔" aria-label="si y solo si (↔)" title="si y solo si" disabled>↔</button>
+        <button type="button" data-tecla="(" aria-label="abrir paréntesis" disabled>(</button>
+        <button type="button" data-tecla=")" aria-label="cerrar paréntesis" disabled>)</button>
+        <button type="button" data-tecla="borrar" aria-label="Borrar el símbolo anterior" title="Borrar" disabled>⌫</button>
+      </div>
+    </div>
+    <p class="tv__error" data-valor="error" role="status" hidden></p>
+  </div>
+
+  <div class="tv__resultado">
+    <div class="tv__tabla-wrap" tabindex="0" role="region" aria-label="Tabla de verdad">
+      <table class="tv__tabla" data-tabla>
+        <thead><tr><th scope="col" class="tv__var">p</th><th scope="col" class="tv__var">q</th><th scope="col">p ∧ q</th><th scope="col">¬(p ∧ q)</th><th scope="col">¬p</th><th scope="col">¬q</th><th scope="col">¬p ∨ ¬q</th><th scope="col" class="is-resultado">¬(p ∧ q) ↔ (¬p ∨ ¬q)</th></tr></thead>
+        <tbody>
+          <tr><td class="tv__var">V</td><td class="tv__var">V</td><td>V</td><td>F</td><td>F</td><td>F</td><td>F</td><td class="is-resultado">V</td></tr>
+          <tr><td class="tv__var">V</td><td class="tv__var">F</td><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td class="is-resultado">V</td></tr>
+          <tr><td class="tv__var">F</td><td class="tv__var">V</td><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td class="is-resultado">V</td></tr>
+          <tr><td class="tv__var">F</td><td class="tv__var">F</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td><td class="is-resultado">V</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="grafico__valores">
+      <div class="is-principal"><dt>Resultado</dt><dd data-valor="tipo">Tautología: verdadera en las 4 filas</dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota">Ley de De Morgan: como la bicondicional es una tautología, ¬(p ∧ q) ≡ ¬p ∨ ¬q.</p>
+  </div>
+  <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>
