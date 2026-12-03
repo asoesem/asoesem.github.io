@@ -30,6 +30,8 @@ menu_settings:
       url: "/recursos/planificador/"
     - title: "LaTeX"
       url: "/latex/"
+    - title: "Fórmulas"
+      url: "/formulas/"
     - title: "Comisiones"
       submenu:
       - url: "/cofoma/"

@@ -804,7 +804,10 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   margin-top: 10px;
 }
 
-.probador__copiar-como {
+/* ---------- «Copiar como» (js/latex/copiar-como.js) ----------
+   Un botón que copia en el formato elegido y ▾ para elegir otro. El menú es
+   uno por página, colgado de <body>, y flota junto al botón que lo abrió. */
+.copiar-como {
   position: relative;
   display: inline-flex;
 
@@ -813,24 +816,100 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     font-weight: 500;
   }
 
-  .probador__copiar {
+  .copiar-como__copiar {
     border-radius: 6px 0 0 6px;
   }
 
-  .probador__elegir {
+  .copiar-como__elegir {
+    margin-left: -1px;
     padding: 5px 7px;
-    border-left: 1px solid rgba(255, 255, 255, .35);
     border-radius: 0 6px 6px 0;
+  }
+
+  .cmd-accion--principal.copiar-como__elegir {
+    margin-left: 0;
+    border-left: 1px solid rgba(255, 255, 255, .35);
   }
 }
 
-.probador__menu {
-  position: fixed;   // js/latex/probador.js lo ubica junto al botón
-  z-index: 61;
+// Compacto (listas de fórmulas): solo el ícono, gris hasta pasar el mouse
+// o enfocarlo. «Copiado \(…\)» flota a su izquierda, sin mover nada.
+.copiar-como--compacto .copiar-como__copiar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--text-alt-color);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .7;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--heading-font-color);
+    border-color: var(--border-color);
+    opacity: 1;
+  }
+
+  &.is-copiado {
+    color: var(--accent-color);
+    opacity: 1;
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 4px);
+    display: none;
+    padding: 3px 8px;
+    font-family: $article-sans-font-family;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--accent-color);
+    border-radius: 4px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &.is-copiado .etiqueta {
+    display: block;
+  }
+}
+
+// El selector de formato de una página con botones compactos.
+.copiar-como-selector {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: $article-sans-font-family;
+  font-size: 14px;
+
+  .copiar-como-selector__texto {
+    color: var(--text-alt-color);
+  }
+
+  .etiqueta code {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.copiar-como__menu {
+  position: fixed;   // js/latex/copiar-como.js lo ubica junto al botón
+  z-index: 210;      // sobre el probador, también a pantalla completa
   width: 300px;
   max-width: calc(100vw - 32px);
   margin: 0;
   padding: 4px;
+  font-family: $article-sans-font-family;
   list-style: none;
   background: var(--background-color);
   border: 1px solid var(--border-color);
@@ -896,7 +975,7 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
 }
 
-.probador__menu-separado {
+.copiar-como__separado {
   margin-top: 4px !important;
   padding-top: 4px;
   border-top: 1px solid var(--border-color);

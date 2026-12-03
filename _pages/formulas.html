@@ -1,0 +1,51 @@
+---
+layout: default
+title: Fórmulas
+seo_title: "Formularios de matemáticas: fórmulas de trigonometría y precálculo"
+description: "Las fórmulas que más se necesitan, por tema, en una página cada uno: dibujadas, numeradas y con su código de LaTeX para copiar."
+seo_description: "Formularios de matemáticas por tema: identidades trigonométricas y más, con cada fórmula lista para copiar en LaTeX, para Moodle, Word u Overleaf."
+keywords: [formulario de matemáticas, fórmulas de trigonometría, fórmulas de precálculo, identidades trigonométricas, fórmulas en LaTeX]
+permalink: /formulas/
+image: '/images/62.png'
+author: edalorzo
+last_modified_at: 2026-12-02T12:00:00-06:00
+estilos: [4-layouts/formulario]
+---
+{%- comment -%}
+  Portada de los formularios: una tarjeta por cada página con `formulario`
+  en su front matter, ordenadas por `orden`. Cada tarjeta sale de los datos
+  del formulario (_data/formulas/<id>.yml): tema, muestra, cuántas fórmulas
+  tiene y sus secciones. Agregar un formulario no requiere tocar esta página.
+{%- endcomment -%}
+{%- assign formularios = site.pages | where_exp: "p", "p.formulario" | sort: "orden" -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formularios">
+  <ul class="formularios__lista">
+    {%- for p in formularios %}
+    {%- assign f = site.data.formulas[p.formulario] %}
+    {%- assign total = 0 %}
+    {%- for s in f.secciones %}{% if s.formulas %}{% assign total = total | plus: s.formulas.size %}{% endif %}{% endfor %}
+    {%- assign muestra = f.muestra | replace: '\sin', '\operatorname{sen}' %}
+    <li class="formularios__item">
+      <a class="formularios__muestra" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">\[{{ muestra | escape }}\]</a>
+      <div class="formularios__texto">
+        {%- if f.tema %}<p class="formularios__tema">{{ f.tema }}</p>{% endif %}
+        <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+        <p class="formularios__descripcion">{{ p.description }}</p>
+        <p class="formularios__cuenta">{{ total }} fórmulas en {{ f.secciones.size }} secciones</p>
+        <ul class="formularios__secciones" aria-label="Secciones de {{ p.title | downcase }}">
+          {%- for s in f.secciones %}
+          <li><a href="{{ p.url | relative_url }}#{{ s.id }}">{{ s.corto | default: s.titulo }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="formularios__nota">Vamos agregando formularios de otros temas. Si estás escribiendo con LaTeX, también te sirve la <a href="{{ '/latex/' | relative_url }}">referencia de LaTeX por área</a>.</p>
+</div>

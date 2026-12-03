@@ -1,0 +1,35 @@
+---
+layout: default
+title: Identidades trigonométricas
+seo_title: "Identidades trigonométricas: formulario completo"
+description: "Todas las identidades trigonométricas en una página: recíprocas, pitagóricas, de ángulo doble, ángulo medio, suma y resta, y más, con su código de LaTeX para copiar."
+seo_description: "Formulario de identidades trigonométricas: recíprocas, pitagóricas, ángulo doble, ángulo medio, suma y resta, producto a suma y reducción, listas para copiar."
+keywords: [identidades trigonométricas, formulario de trigonometría, identidades pitagóricas, ángulo doble, ángulo medio, fórmulas de reducción, seno y coseno, precálculo]
+permalink: /formulas/identidades-trigonometricas/
+formulario: identidades-trigonometricas
+orden: 1
+padre: formulas
+image: '/images/62.png'
+author: edalorzo
+last_modified_at: 2026-12-02T12:00:00-06:00
+estilos: [latex/componentes, 4-layouts/formulario]
+---
+{%- comment -%}
+  Formulario de identidades trigonométricas, del póster «Álgebra y
+  Trigonometría». Las fórmulas están en
+  _data/formulas/identidades-trigonometricas.yml; la plantilla es
+  _includes/formulario.html.
+{%- endcomment -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container formulario-pagina">
+  <p class="formulario__aviso">
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha, en el formato que elijas abajo (para Moodle, Word, Overleaf o un documento). ¿Quieres saber por qué son ciertas? Las demostraciones están en
+    <a href="{{ '/articulos/identidades-trigonometricas-parte-1' | relative_url }}">Identidades trigonométricas (parte 1)</a> y
+    <a href="{{ '/articulos/identidades-trigonometricas-parte-2' | relative_url }}">(parte 2)</a>.
+  </p>
+
+  {% include formulario.html %}
+</div>

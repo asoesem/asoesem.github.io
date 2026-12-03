@@ -14,6 +14,8 @@ archive: true
 
 En la enseñanza tradicional, las identidades trigonométricas suelen presentarse a los estudiantes como fórmulas a memorizar, sin detenerse en el razonamiento geométrico o histórico que las sustenta. Sin embargo, estas relaciones no surgieron de manera arbitraria, más bien tienen un origen común en la interpretación de la circunferencia unitaria y en las demostraciones clásicas basadas en triángulos inscritos. Explorar el génesis de cada identidad no solo clarifica su sentido, sino que convierte el aprendizaje en un proceso lógico de derivación. De este modo, como estudiantes, y también como docentes, podremos generar identidades nuevas a partir de unas pocas relaciones elementales, reduciendo la dependencia de la memorización y fomentando una comprensión más profunda y flexible de su origen y su aplicación.
 
+*¿Solo necesitas las fórmulas? Están todas, listas para copiar, en el [formulario de identidades trigonométricas]({{ site.baseurl }}/formulas/identidades-trigonometricas/).*
+
 En este segundo artículo exploraremos dos demostraciones para las identididades trigonométricas de suma y diferencia de dos ángulos.
 
 ## Suma de ángulos

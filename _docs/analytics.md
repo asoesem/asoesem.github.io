@@ -147,9 +147,17 @@ En estos eventos, `origen` (o el contexto) es el id del área, por ejemplo `calc
 | Evento | Cuándo se envía | Parámetros | Qué nos dice |
 |---|---|---|---|
 | `latex_probar` | Se abre el probador o se carga algo en él. | `origen`: `boton` (botón fijo), `atajo` (Alt + P), `escribir` (primera vez que se escribe en la visita), `ejemplo`, `referencia` o el id del área («Probar» en una fila) | Cuánto se usa el probador y cómo se llega a él. |
-| `latex_copiar` | «Copiar como» o «Descargar». | `comando`: `probador`; `formato`: `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
+| `latex_copiar` | «Copiar como» (`js/latex/copiar-como.js`) o «Descargar». | `comando`: `probador`; `formato`: `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
 | `latex_probador` | Guardar, Guardar como, Borrar, navegar el historial o usar su lista. | `accion`: `guardar`, `guardar_como`, `borrar`, `historial` (« ‹ › »), `lista` (abrir la lista) o `lista_cargar` (cargar desde la lista); `total`: expresiones guardadas | Si el probador se usa para trabajar, no solo para mirar. |
 | `latex_comando_desconocido` | El probador encuentra un comando que no existe (una vez por comando y visita). | `comando`: el comando escrito, por ejemplo `\alfa` | Errores frecuentes y comandos que faltan. |
+
+## Formularios (`js/formulario.js`)
+
+Páginas con las fórmulas de un tema (`_includes/formulario.html`), como `/formulas/identidades-trigonometricas/`.
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `latex_copiar` | «Copiar como» en una fórmula (el mismo componente del probador). | `comando`: `formula-<n>`, el número de la fórmula en la página; `formato`: como en el probador; `origen`: el id del formulario, por ejemplo `identidades-trigonometricas` | Qué fórmulas se copian y en qué formato. |
 
 ## Geometría con LaTeX (`js/geometria-latex.js`)
 
