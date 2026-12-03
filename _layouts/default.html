@@ -35,14 +35,24 @@
        fórmulas desde JavaScript). -->
   {%- comment -%} math: false lo evita en páginas que muestran código de LaTeX sin fórmulas. {%- endcomment %}
   {% if page.math == false %}{% elsif page.math == true or content contains '\(' or content contains '\[' or content contains '$$' or content contains '\begin{' %}
+  {%- comment -%}
+    Configuración para que las páginas con muchas fórmulas carguen rápido
+    (ver _docs/rendimiento-mathjax.md): sin el enriquecimiento semántico, la
+    voz ni el braille de MathJax (generaban la lectura en inglés y eran el
+    80 % del tiempo), con el MathML oculto, que los lectores de pantalla leen
+    con su propia voz, en español. (El dibujado diferido, ui/lazy, se probó y se descartó: dejaba
+    fórmulas sin dibujar.)
+  {%- endcomment %}
   <script>
     MathJax = {
       tex: {
         tags: 'ams'
       },
-      svg: {
-        fontCache: 'global'
-      },
+      options: {
+        menuOptions: {
+          settings: { enrich: false, speech: false, braille: false, assistiveMml: true }
+        }
+      }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>

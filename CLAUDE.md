@@ -115,7 +115,7 @@ Google Analytics (`google_analytics` in `_data/settings.yml`) loads only in prod
 YouTube iframes (from `video_embed` or inside content) are replaced at build time by a lightweight preview (thumbnail + play button) in `_plugins/youtube_facade.rb`; `js/common.js` loads the real player on click. Embed videos as usual with a normal `<iframe src="https://www.youtube.com/embed/...">`.
 
 ### Math
-MathJax is only loaded on pages whose rendered content contains math (`\(`, `\[`, `$$`, `\begin{`). Pages that generate math from JavaScript must declare `math: true` in their front matter.
+MathJax is only loaded on pages whose rendered content contains math (`\(`, `\[`, `$$`, `\begin{`). Pages that generate math from JavaScript must declare `math: true` in their front matter. The config in `_layouts/default.html` is tuned for long articles (see `_docs/rendimiento-mathjax.md`): MathJax's enrichment, speech and braille off through `menuOptions.settings` (they generated English speech and took 80 % of the load time; `enableEnrichment` and similar options have no effect in MathJax 4) and the hidden MathML on for screen readers. Lazy typesetting (`ui/lazy`) was tried and rejected: it left formulas undrawn at random and inside scrollable tables. Equation references are styled as links (`mjx-container a[href]`). To check a page, count `mjx-container` elements without `mjx-math` after scrolling it.
 
 ## Architecture
 
