@@ -198,7 +198,10 @@ secciones:
   - id: cofunciones
     titulo: Cofunciones (ángulos complementarios)
     corto: Cofunciones
-    intro: 'Si \(\alpha + \beta = 90^\circ\), la función de uno es la cofunción del otro: el seno de un ángulo es el coseno de su complemento, y así con cada par.'
+    intro: 'Si \(\alpha + \beta = 90^\circ\), la función de uno es la cofunción del otro: el seno de un ángulo es el coseno de su complemento, y así con cada par. En la figura, \(P\) y \(P^\prime\) están a la misma distancia \(r\) del origen y los dos triángulos son congruentes, así que \(x^\prime = y\) y \(y^\prime = x\): \(\operatorname{sen}\alpha = \frac{y}{r} = \frac{x^\prime}{r} = \cos\beta\).'
+    imagenes:
+      - src: /images/formulas/cofunciones.png
+        alt: 'Dos ángulos complementarios α y β en posición normal: los puntos P(x, y) y P′(x′, y′), a la misma distancia r del origen, forman dos triángulos congruentes.'
     columnas: 3
     formulas:
       - '\sin(90^\circ - \theta) = \cos\theta'

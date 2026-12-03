@@ -12,8 +12,11 @@ secciones:
   - id: radianes
     titulo: Grados y radianes
     corto: Radianes
-    intro: 'Un radián es el ángulo central que abarca un arco de la misma longitud que el radio. Como la circunferencia mide \(2\pi r\), el radio cabe \(2\pi\) veces en ella: una vuelta completa mide \(2\pi\) radianes, o \(360^\circ\). Sean \(g\) un ángulo en grados y \(r\) el mismo ángulo en radianes:'
+    intro: 'Si en dos círculos distintos se toman ángulos centrales iguales, los arcos que abarcan son proporcionales a los radios: el cociente \(\frac{s}{r}\) entre el arco y el radio depende solo del ángulo, no del tamaño del círculo. Por eso sirve para medirlo: un ángulo mide \(\theta = \frac{s}{r}\) radianes, y un radián es el ángulo cuyo arco mide lo mismo que el radio. Como la circunferencia mide \(2\pi r\), el radio cabe \(2\pi\) veces en ella: una vuelta completa mide \(2\pi\) radianes, o \(360^\circ\). Sean \(g\) un ángulo en grados y \(r\) el mismo ángulo en radianes:'
     imagenes:
+      - src: /images/formulas/radian.png
+        alt: 'Un círculo de radio r con un ángulo central de un radián: el arco s que abarca mide lo mismo que el radio.'
+        pie: 'Un radián: el arco \(s\) mide lo mismo que el radio \(r\) (unos \(57.3^\circ\)).'
       - src: /images/formulas/circulo-radianes.png
         alt: 'Círculo con los ángulos 0, π/4, π/2, 3π/4, π, 5π/4, 3π/2 y 7π/4 radianes.'
         pie: Ángulos notables en radianes
@@ -31,6 +34,8 @@ secciones:
         nombre: De grados a radianes
       - tex: 'g = r \cdot \frac{180}{\pi}'
         nombre: De radianes a grados
+      - tex: '\theta = \frac{s}{r}'
+        nombre: Medida en radianes (arco entre radio)
       - tex: 's = r\theta'
         nombre: Longitud de un arco (θ en radianes)
 
@@ -50,6 +55,21 @@ secciones:
       - '\sec\theta = \frac{OC}{OD} = OC'
       - '\cot\theta = \frac{RP}{OR} = RP'
     nota: 'De ahí sus nombres: la tangente y la cotangente miden segmentos tangentes al círculo, y la secante, uno que lo corta.'
+
+  - id: lineas-cuadrantes
+    titulo: Líneas trigonométricas en los otros cuadrantes
+    corto: En otros cuadrantes
+    intro: 'Los mismos segmentos se construyen para ángulos que terminan en los otros cuadrantes. Su longitud es el valor absoluto de cada función; el signo depende del cuadrante, como en la <a href="/formulas/identidades-trigonometricas/#signos">tabla de signos</a>.'
+    imagenes:
+      - src: /images/formulas/lineas-trigonometricas-2.png
+        alt: 'Líneas trigonométricas de un ángulo del segundo cuadrante.'
+        pie: Segundo cuadrante
+      - src: /images/formulas/lineas-trigonometricas-3.png
+        alt: 'Líneas trigonométricas de un ángulo del tercer cuadrante.'
+        pie: Tercer cuadrante
+      - src: /images/formulas/lineas-trigonometricas-4.png
+        alt: 'Líneas trigonométricas de un ángulo del cuarto cuadrante.'
+        pie: Cuarto cuadrante
 
   - id: referencia
     titulo: Ángulos de referencia

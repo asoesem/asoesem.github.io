@@ -37,6 +37,7 @@
       var punto = { name: "", size: 6, snapToGrid: true, snapSizeX: 1, snapSizeY: 1, strokeColor: C.fondo, fillColor: C.texto, highlightFillColor: C.texto, highlightStrokeColor: C.fondo, showInfobox: false };
       P1 = board.create("point", [pos.x1, pos.y1], punto);
       P2 = board.create("point", [pos.x2, pos.y2], punto);
+      G.tactil(P1); G.tactil(P2);
       var distintos = function () { return P1.X() !== P2.X() || P1.Y() !== P2.Y(); };
       board.create("line", [P1, P2], { strokeColor: C.c1, strokeWidth: 3, fixed: true, highlight: false, visible: distintos });
       // Δx (horizontal) y Δy (vertical), punteados.

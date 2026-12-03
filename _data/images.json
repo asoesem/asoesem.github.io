@@ -559,6 +559,14 @@
     "small": "/images/optimized/formulas/circulo-radianes-png-480.webp",
     "large": "/images/optimized/formulas/circulo-radianes-png-612.webp"
   },
+  "/images/formulas/cofunciones.png": {
+    "sha1": "6167910394e50b652a8347dc85dc84c344f77f2f",
+    "width": 612,
+    "height": 601,
+    "srcset": "/images/optimized/formulas/cofunciones-png-480.webp 480w, /images/optimized/formulas/cofunciones-png-612.webp 612w",
+    "small": "/images/optimized/formulas/cofunciones-png-480.webp",
+    "large": "/images/optimized/formulas/cofunciones-png-612.webp"
+  },
   "/images/formulas/ley-de-senos.png": {
     "sha1": "ec77d1a20c697d5a273a570d2fb6f9f55636c104",
     "width": 571,
@@ -566,6 +574,30 @@
     "srcset": "/images/optimized/formulas/ley-de-senos-png-480.webp 480w, /images/optimized/formulas/ley-de-senos-png-571.webp 571w",
     "small": "/images/optimized/formulas/ley-de-senos-png-480.webp",
     "large": "/images/optimized/formulas/ley-de-senos-png-571.webp"
+  },
+  "/images/formulas/lineas-trigonometricas-2.png": {
+    "sha1": "68320f820b8db8d5dffb011145b30b63fbc74f23",
+    "width": 658,
+    "height": 639,
+    "srcset": "/images/optimized/formulas/lineas-trigonometricas-2-png-480.webp 480w, /images/optimized/formulas/lineas-trigonometricas-2-png-658.webp 658w",
+    "small": "/images/optimized/formulas/lineas-trigonometricas-2-png-480.webp",
+    "large": "/images/optimized/formulas/lineas-trigonometricas-2-png-658.webp"
+  },
+  "/images/formulas/lineas-trigonometricas-3.png": {
+    "sha1": "a5113a604532b9a2bc8e001f18080628907a6fcc",
+    "width": 812,
+    "height": 599,
+    "srcset": "/images/optimized/formulas/lineas-trigonometricas-3-png-480.webp 480w, /images/optimized/formulas/lineas-trigonometricas-3-png-720.webp 720w, /images/optimized/formulas/lineas-trigonometricas-3-png-812.webp 812w",
+    "small": "/images/optimized/formulas/lineas-trigonometricas-3-png-480.webp",
+    "large": "/images/optimized/formulas/lineas-trigonometricas-3-png-812.webp"
+  },
+  "/images/formulas/lineas-trigonometricas-4.png": {
+    "sha1": "70251dbadaf5dfac18a0a5938c7c9968bacb9307",
+    "width": 658,
+    "height": 640,
+    "srcset": "/images/optimized/formulas/lineas-trigonometricas-4-png-480.webp 480w, /images/optimized/formulas/lineas-trigonometricas-4-png-658.webp 658w",
+    "small": "/images/optimized/formulas/lineas-trigonometricas-4-png-480.webp",
+    "large": "/images/optimized/formulas/lineas-trigonometricas-4-png-658.webp"
   },
   "/images/formulas/lineas-trigonometricas.png": {
     "sha1": "d577e15eed7b9bd27565a63deb7058660923aead",
@@ -638,6 +670,14 @@
     "srcset": "/images/optimized/formulas/portada-trigonometria-png-480.webp 480w, /images/optimized/formulas/portada-trigonometria-png-720.webp 720w, /images/optimized/formulas/portada-trigonometria-png-960.webp 960w, /images/optimized/formulas/portada-trigonometria-png-1200.webp 1200w",
     "small": "/images/optimized/formulas/portada-trigonometria-png-480.webp",
     "large": "/images/optimized/formulas/portada-trigonometria-png-1200.webp"
+  },
+  "/images/formulas/radian.png": {
+    "sha1": "91d049e3f8a06794ffc24e24b5f0705a9f81005e",
+    "width": 620,
+    "height": 558,
+    "srcset": "/images/optimized/formulas/radian-png-480.webp 480w, /images/optimized/formulas/radian-png-620.webp 620w",
+    "small": "/images/optimized/formulas/radian-png-480.webp",
+    "large": "/images/optimized/formulas/radian-png-620.webp"
   },
   "/images/insignias/mt-1.png": {
     "sha1": "a95dc45fefa62dad16215a36cde095d5f27fe41b",

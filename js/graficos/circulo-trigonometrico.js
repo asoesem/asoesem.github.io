@@ -155,6 +155,9 @@
         name: "", size: 7, strokeColor: C.fondo, strokeWidth: 2, fillColor: C.texto,
         highlightFillColor: C.texto, highlightStrokeColor: C.fondo, showInfobox: false
       });
+      // Se arrastra con el dedo aunque el tablero deje desplazar la página
+      // (touch-action: pan-y en _circulo.scss).
+      if (P.rendNode) P.rendNode.style.touchAction = "none";
       P.on("drag", function () {
         var a = Math.atan2(P.Y(), P.X()) * 180 / Math.PI;
         if (a < 0) a += 360;
