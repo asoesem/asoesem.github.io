@@ -1,0 +1,62 @@
+% Portada de «Demostraciones de identidades trigonométricas (parte 1)»
+% (images/149.png). 16 x 12 cm = 4:3. Para regenerarla:
+%   pdflatex demostraciones-identidades-1.tex
+%   pdftocairo -png -singlefile -scale-to-x 1200 -scale-to-y 900 demostraciones-identidades-1.pdf 149
+% y luego python3 _scripts/optimize_images.py.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\renewcommand{\sin}{\operatorname{sen}}
+\definecolor{papel}{HTML}{FBF8F1}
+\definecolor{cuadricula}{HTML}{ECE5D5}
+\definecolor{tinta}{HTML}{1F2933}
+\definecolor{seno}{HTML}{D7191F}
+\definecolor{coseno}{HTML}{1F5FBF}
+\definecolor{tangente}{HTML}{6B7280}
+\definecolor{relleno}{HTML}{F8CE5F}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[papel] (0,0) rectangle (16,12);
+  \begin{scope}
+    \clip (0,0) rectangle (16,12);
+    \draw[cuadricula, line width=0.4pt, step=0.5] (0,0) grid (16,12);
+  \end{scope}
+  % Círculo unitario: centro (4.7, 6), radio 3.9; ángulo de 37 grados (cos = 0.8, sen = 0.6).
+  \def\r{3.9}
+  \coordinate (O) at (4.7,6);
+  \coordinate (P) at ($(O)+(0.8*\r,0.6*\r)$);
+  \coordinate (Q) at ($(O)+(0.8*\r,0)$);
+  \coordinate (R) at ($(O)+(\r,0)$);
+  \coordinate (T) at ($(O)+(\r,0.75*\r)$);
+  \fill[relleno, opacity=0.45] (O) -- (Q) -- (P) -- cycle;
+  \draw[tangente!70, line width=0.8pt, -latex] ($(O)+(-\r-0.7,0)$) -- ($(O)+(\r+1.0,0)$);
+  \draw[tangente!70, line width=0.8pt, -latex] ($(O)+(0,-\r-0.7)$) -- ($(O)+(0,\r+0.8)$);
+  \draw[tinta, line width=1.6pt] (O) circle (\r);
+  \draw[tangente, line width=1pt, dashed] (P) -- (T);
+  \draw[tangente, line width=3pt] (R) -- (T);
+  \draw[tinta, line width=1.4pt] (O) -- (P);
+  \draw[coseno, line width=3.6pt] (O) -- (Q);
+  \draw[seno, line width=3.6pt] (Q) -- (P);
+  \draw[tinta, line width=0.8pt] ($(Q)+(-0.32,0)$) -- ++(0,0.32) -- ++(0.32,0);
+  \draw[tinta, line width=1.2pt] ($(O)+(0.9,0)$) arc (0:37:0.9);
+  \node[tinta] at ($(O)+(18.5:1.3)$) {\Large$\theta$};
+  \fill[tinta] (P) circle (0.12);
+  \fill[tangente] (T) circle (0.09);
+  \node[tinta, left=6pt] at (P) {\Large$P$};
+  \node[tinta, below left=2pt] at (O) {\large$O$};
+  \node[tinta, below=3pt] at (Q) {\large$Q$};
+  \node[tinta, below right=2pt] at (R) {\large$R$};
+  \node[tinta, above right=1pt] at (T) {\large$T$};
+  \node[coseno, below=16pt] at ($(O)!0.5!(Q)$) {\Large$\cos\theta$};
+  \node[seno, left=3pt] at ($(Q)!0.55!(P)$) {\Large$\sin\theta$};
+  \node[tangente, right=4pt] at ($(R)!0.55!(T)$) {\Large$\tan\theta$};
+  % Las identidades que se demuestran.
+  \node[tinta, anchor=north west, align=left] at (10.75,9.4) {%
+    \begin{minipage}{4.6cm}\Large
+    $\sin^2\theta + \cos^2\theta = 1$\\[16pt]
+    $\sin 2\theta = 2\sin\theta\cos\theta$\\[16pt]
+    $\cos 2\theta = 1 - 2\sin^2\theta$\\[16pt]
+    $\displaystyle\tan\frac{\theta}{2} = \frac{\sin\theta}{1+\cos\theta}$
+    \end{minipage}};
+\end{tikzpicture}
+\end{document}

@@ -46,7 +46,9 @@
   <script>
     MathJax = {
       tex: {
-        tags: 'ams'
+        tags: 'ams'{% if page.sen %},
+        // sen: true en el front matter: \sin se dibuja «sen», como se escribe en español.
+        macros: { sin: '\\operatorname{sen}' }{% endif %}
       },
       options: {
         menuOptions: {

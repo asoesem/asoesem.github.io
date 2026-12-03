@@ -58,7 +58,7 @@ Recursos independientes en `recursos/` (ver «Resources» en `CLAUDE.md`).
 
 ## El sitio
 
-- **Fórmulas anchas en el teléfono:** algunas fórmulas centradas con `aligned` (por ejemplo, en `identidades-trigonometricas-parte-1`) miden el doble del ancho de la pantalla y su primera fila queda fuera de la vista. Opciones: el salto de línea automático de MathJax 4 para fórmulas centradas (`displayOverflow: 'linebreak'`), un desplazamiento horizontal visible, o reescribirlas en más líneas.
+- **Fórmulas anchas en el teléfono:** algunas fórmulas centradas con `aligned` (por ejemplo, en `demostraciones-identidades-trigonometricas-parte-1`) miden el doble del ancho de la pantalla y su primera fila queda fuera de la vista. Opciones: el salto de línea automático de MathJax 4 para fórmulas centradas (`displayOverflow: 'linebreak'`), un desplazamiento horizontal visible, o reescribirlas en más líneas.
 - **El organigrama de `/organizacion/` como diagrama Mermaid** en lugar de la imagen `images/125.png` (`_pages/organization.md`): se puede editar como texto cuando cambie la Junta Directiva, se ve nítido en cualquier pantalla y se adapta al modo oscuro. El sitio ya carga Mermaid (`jekyll-mermaid`).
 
 ## Google Analytics

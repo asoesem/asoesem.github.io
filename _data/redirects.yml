@@ -13,3 +13,11 @@
 - from: /articulos/geometria-euclidea-con-latex
   to: /geometria-latex/
   title: Geometría con LaTeX
+
+- from: /articulos/identidades-trigonometricas-parte-1
+  to: /articulos/demostraciones-identidades-trigonometricas-parte-1
+  title: Demostraciones de identidades trigonométricas (parte 1)
+
+- from: /articulos/identidades-trigonometricas-parte-2
+  to: /articulos/demostraciones-identidades-trigonometricas-parte-2
+  title: Demostraciones de identidades trigonométricas (parte 2)

@@ -1,0 +1,223 @@
+/* Círculo trigonométrico interactivo: componente reutilizable
+   (_includes/graficos/circulo-trigonometrico.html, js/graficos.js y
+   js/graficos/circulo-trigonometrico.js, con JSXGraph). Lo carga cada página
+   que lo usa con `estilos: [graficos/circulo]`. */
+.grafico-circulo {
+  --grafico-seno: #d7191f;
+  --grafico-coseno: #1f5fbf;
+  --grafico-cuadrante: #fbf0d4;
+
+  // Lado a lado si hay lugar para los dos (en un formulario); en la columna
+  // de un artículo o en el teléfono, el panel va debajo del círculo.
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 16px 32px;
+  margin: 8px 0 24px;
+  padding: 16px;
+  font-family: $article-sans-font-family;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  @media (max-width: $mobile) {
+    padding: 12px;
+  }
+}
+
+:root[dark] .grafico-circulo {
+  --grafico-seno: #ff6b63;
+  --grafico-coseno: #6aa5ff;
+  --grafico-cuadrante: #35321f;
+}
+
+.grafico-circulo__lienzo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 300 / 280;
+  margin: 0 auto;
+}
+
+.grafico-circulo__tablero,
+.grafico-circulo__fijo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grafico-circulo__tablero {
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+// El dibujo fijo, mientras JSXGraph carga (o si no carga).
+.grafico-circulo__fijo {
+  .eje { stroke: var(--text-alt-color); stroke-width: 1; }
+  .circulo { fill: none; stroke: var(--heading-font-color); stroke-width: 1.5; }
+  .arco, .radio { fill: none; stroke: var(--heading-font-color); stroke-width: 1.5; }
+  .coseno { stroke: var(--grafico-coseno); stroke-width: 4; }
+  .seno { stroke: var(--grafico-seno); stroke-width: 4; }
+  .punto { fill: var(--heading-font-color); }
+  // Un halo del color del fondo deja leer el texto aunque cruce una línea.
+  .texto { font-size: 15px; fill: var(--heading-font-color); paint-order: stroke; stroke: var(--background-color); stroke-width: 4px; stroke-linejoin: round; }
+  .coseno-t { fill: var(--grafico-coseno); }
+  .seno-t { fill: var(--grafico-seno); }
+}
+
+.grafico-circulo__fijo .tangente { stroke: var(--text-alt-color); stroke-width: 2; }
+.grafico-circulo__fijo .guia { stroke: var(--text-alt-color); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+.grafico-circulo__fijo .suave { fill: var(--text-alt-color); }
+
+// Si JSXGraph no carga (sin conexión con el CDN), queda el dibujo fijo con sus
+// valores; los controles, que no harían nada, se ocultan.
+.grafico-circulo.is-sin-grafico {
+  .grafico-circulo__ayuda,
+  .grafico-circulo__control,
+  .grafico-circulo__boton {
+    display: none;
+  }
+}
+
+.grafico-circulo.is-listo .grafico-circulo__fijo {
+  display: none;
+}
+
+.grafico-circulo:not(.is-listo) .grafico-circulo__tablero {
+  visibility: hidden;
+}
+
+.grafico-circulo__titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading-font-color);
+}
+
+.grafico-circulo__ayuda,
+.grafico-circulo__nota {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-alt-color);
+}
+
+.grafico-circulo__nota {
+  margin: 10px 0 0;
+}
+
+.grafico-circulo__control {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input {
+    width: 100%;
+    accent-color: var(--accent-color);
+  }
+}
+
+.grafico-circulo__valores {
+  display: grid;
+  margin: 0 0 12px;
+  font-size: 15px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .seno dt { color: var(--grafico-seno); }
+  .coseno dt { color: var(--grafico-coseno); }
+
+  .signo {
+    display: inline-block;
+    min-width: 1.6em;
+    margin-left: 8px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--heading-font-color);
+    background: var(--background-alt-color);
+    border-radius: 4px;
+
+    &:empty {
+      visibility: hidden;
+    }
+  }
+}
+
+.grafico-circulo__pitagoras dd {
+  color: var(--text-alt-color);
+}
+
+// El botón «Mostrar −θ», con el estilo de los botones del sitio, sin
+// depender de los componentes de LaTeX.
+.grafico-circulo__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-font-color);
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--heading-font-color);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--heading-font-color);
+    background: var(--background-alt-color);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: .5;
+  }
+}
+
+// Dentro de un artículo: que la tipografía y los márgenes del texto no lo alteren.
+.post__content .grafico-circulo {
+  margin: 24px 0 28px;
+
+  p,
+  dl {
+    font-family: $article-sans-font-family;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+@media print {
+  .grafico-circulo__control,
+  .grafico-circulo__ayuda,
+  .grafico-circulo__boton {
+    display: none;
+  }
+}

@@ -3,11 +3,15 @@
  * script del gráfico (js/graficos/<nombre>.js) solo cuando el gráfico está
  * por entrar en pantalla, para que quien no llega hasta él no los descargue.
  * Cada script se registra en window.AsoesemGraficos[<nombre>] = function (figura).
+ * Lo carga el include de cada gráfico (_includes/graficos/), aunque haya varios.
  */
 (function () {
   "use strict";
   var JSXGRAPH = "https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.12.2/jsxgraphcore.js";
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/graficos\.js.*$/, "graficos/");
+  // Cada include de un gráfico trae este script: solo corre una vez.
+  if (window.AsoesemGraficosCargador) return;
+  window.AsoesemGraficosCargador = true;
   var figuras = document.querySelectorAll("[data-grafico]");
   if (!figuras.length) return;
   window.AsoesemGraficos = window.AsoesemGraficos || {};

@@ -1,0 +1,75 @@
+% Portada de «Demostraciones de identidades trigonométricas (parte 2)»
+% (images/150.png): la construcción de la suma de ángulos, con alpha = 35 y
+% beta = 22 grados. 16 x 12 cm = 4:3. Para regenerarla:
+%   pdflatex demostraciones-identidades-2.tex
+%   pdftocairo -png -singlefile -scale-to-x 1200 -scale-to-y 900 demostraciones-identidades-2.pdf 150
+% y luego python3 _scripts/optimize_images.py.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\renewcommand{\sin}{\operatorname{sen}}
+\definecolor{papel}{HTML}{FBF8F1}
+\definecolor{cuadricula}{HTML}{ECE5D5}
+\definecolor{tinta}{HTML}{1F2933}
+\definecolor{seno}{HTML}{D7191F}
+\definecolor{coseno}{HTML}{1F5FBF}
+\definecolor{gris}{HTML}{6B7280}
+\definecolor{relleno}{HTML}{F8CE5F}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[papel] (0,0) rectangle (16,12);
+  \begin{scope}
+    \clip (0,0) rectangle (16,12);
+    \draw[cuadricula, line width=0.4pt, step=0.5] (0,0) grid (16,12);
+  \end{scope}
+  \def\r{9.4}
+  \def\a{35}  % alpha
+  \def\b{22}  % beta
+  \coordinate (O) at (1.1,0.9);
+  \coordinate (P) at ($(O)+({\a+\b}:\r)$);            % en el ángulo alpha + beta
+  \coordinate (Q) at ($(O)+(\b:\r)$);                 % en el ángulo beta
+  \coordinate (R) at ($(O)+(\b:{\r*cos(\a)})$);       % pie de la perpendicular desde P a OQ
+  \coordinate (T) at ($(O)+({\r*cos(\a+\b)},0)$);     % pie desde P al eje x
+  \coordinate (S) at ($(O)+({\r*cos(\a)*cos(\b)},0)$);% pie desde R al eje x
+  \coordinate (U) at (T |- R);                        % en PT, a la altura de R
+  \coordinate (V) at ($(O)+({\r/cos(\b)*cos(\a)},0)$);% la recta PR corta al eje x
+  % Triángulos
+  \fill[relleno, opacity=0.45] (O) -- (R) -- (P) -- cycle;
+  \fill[coseno, opacity=0.12] (O) -- (S) -- (R) -- cycle;
+  \fill[seno, opacity=0.12] (P) -- (U) -- (R) -- cycle;
+  % Ejes y arco del círculo unitario
+  \draw[gris!70, line width=0.8pt, -latex] (O) -- ($(O)+(\r+1.6,0)$);
+  \draw[gris!70, line width=0.8pt, -latex] (O) -- ($(O)+(0,10.6)$);
+  \draw[gris, line width=1pt, dashed] ($(O)+(\r,0)$) arc (0:90:\r);
+  % Construcción
+  \draw[tinta, line width=1.4pt] (O) -- (P);
+  \draw[tinta, line width=1.4pt] (O) -- (Q);
+  \draw[tinta, line width=1pt, dashed] (P) -- (V);
+  \draw[tinta, line width=1pt, dashed] (U) -- (R);
+  \draw[seno, line width=3.2pt] (P) -- (U);
+  \draw[seno, line width=3.2pt] (U) -- (T);
+  \draw[coseno, line width=3.2pt] (O) -- (T);
+  \draw[tinta, line width=1.2pt] (R) -- (S);
+  % Ángulos rectos
+  \draw[tinta, line width=0.7pt] ($(T)+(-0.3,0)$) -- ++(0,0.3) -- ++(0.3,0);
+  \draw[tinta, line width=0.7pt] ($(S)+(-0.3,0)$) -- ++(0,0.3) -- ++(0.3,0);
+  \draw[tinta, line width=0.7pt] ($(U)+(0.3,0)$) -- ++(0,0.3) -- ++(-0.3,0);
+  \draw[tinta, line width=0.7pt] ($(R)!0.32cm!(O)$) -- ($(R)!0.32cm!(O)+(R)!0.32cm!(P)-(R)$) -- ($(R)!0.32cm!(P)$);
+  % Ángulos alpha y beta
+  \draw[tinta, line width=1.2pt] ($(O)+(1.6,0)$) arc (0:\b:1.6);
+  \node[tinta] at ($(O)+({\b/2}:2.05)$) {\Large$\beta$};
+  \draw[tinta, line width=1.2pt] ($(O)+(\b:2.6)$) arc (\b:{\a+\b}:2.6);
+  \node[tinta] at ($(O)+({\b+\a/2}:3.05)$) {\Large$\alpha$};
+  \draw[tinta, line width=1.2pt] ($(P)+(-90:1.1)$) arc (-90:{-90+\b}:1.1);
+  \node[tinta] at ($(P)+({-90+\b/2}:1.5)$) {\large$\beta$};
+  % Puntos
+  \fill[tinta] (P) circle (0.11);
+  \foreach \p/\pos in {O/below left, P/above, Q/above right, R/right, T/below, S/below, U/left, V/below} {
+    \node[tinta, \pos=2pt] at (\p) {\large$\p$};
+  }
+  % Las identidades que se demuestran
+  \node[tinta, anchor=north east, align=right] at (15.5,11.3) {%
+    \Large$\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$\\[14pt]
+    \Large$\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$};
+\end{tikzpicture}
+\end{document}

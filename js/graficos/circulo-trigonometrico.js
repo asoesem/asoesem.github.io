@@ -26,6 +26,11 @@
     var ang = Number(rango.value) || 0;   // en grados, de 0 a 360
     var opuesto = false;
     var board = null, P = null, delOpuesto = [];
+    // Opciones del include: la tangente (O, Q, R, T y RT = tan θ), el nombre
+    // del ángulo y cómo se escribe el seno.
+    var TAN = fig.getAttribute("data-tangente") === "true";
+    var T = fig.getAttribute("data-simbolo") || "θ";
+    var SEN = fig.getAttribute("data-seno") || "sen";
 
     function rad() { return ang * Math.PI / 180; }
     function c() { return Math.cos(rad()); }
@@ -58,8 +63,10 @@
       var fijo = { fixed: true, highlight: false, point1: { visible: false }, point2: { visible: false } };
       function att(o) { var r = {}; Object.keys(fijo).forEach(function (k) { r[k] = fijo[k]; }); Object.keys(o).forEach(function (k) { r[k] = o[k]; }); return r; }
       function texto(x, y, t, color, extra) {
+        // Con un halo del color del fondo, el texto se lee aunque cruce una línea.
         var o = { fixed: true, highlight: false, display: "internal", fontSize: 15, strokeColor: color,
-          anchorX: "middle", anchorY: "middle", cssStyle: "font-family: inherit" };
+          anchorX: "middle", anchorY: "middle",
+          cssStyle: "font-family: inherit; paint-order: stroke; stroke: " + C.fondo + "; stroke-width: 4px; stroke-linejoin: round" };
         if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
         return board.create("text", [x, y, t], o);
       }
@@ -76,13 +83,44 @@
       board.create("arrow", [[0, -1.35], [0, 1.35]], att({ strokeColor: C.suave, strokeWidth: 1 }));
       texto(1.4, -0.09, "x", C.suave, { fontSize: 13 });
       texto(0.08, 1.3, "y", C.suave, { fontSize: 13 });
-      function lejos(g) { return function () { var d = Math.abs(((ang - g) % 360 + 540) % 360 - 180); return d > 20; }; }
-      texto(1.1, -0.1, "1", C.suave, { fontSize: 13, visible: lejos(0) });
+      // Las marcas de los ejes se ocultan cuando P (o P′, si se ve −θ) pasa encima.
+      function dist(a, g) { return Math.abs(((a - g) % 360 + 540) % 360 - 180); }
+      function lejos(g) { return function () { return dist(ang, g) > 20 && (!opuesto || dist(-ang, g) > 20); }; }
+      if (!TAN) texto(1.1, -0.1, "1", C.suave, { fontSize: 13, visible: lejos(0) });
       texto(-1.12, -0.1, "−1", C.suave, { fontSize: 13, visible: lejos(180) });
       texto(0.1, 1.1, "1", C.suave, { fontSize: 13, visible: lejos(90) });
       texto(0.14, -1.1, "−1", C.suave, { fontSize: 13, visible: lejos(270) });
       var O = board.create("point", [0, 0], { visible: false, fixed: true });
       var circulo = board.create("circle", [O, 1], { fixed: true, highlight: false, strokeColor: C.texto, strokeWidth: 1.5, hasInnerPoints: false });
+
+      // La tangente: T es donde la recta OP corta a la tangente al círculo en
+      // R = (1, 0), así que RT = tan θ. Solo si cabe en el dibujo.
+      if (TAN) {
+        // tan θ existe salvo en 90° y 270°. Si T cae fuera del dibujo, RT llega
+        // hasta el borde con una flecha (la recta sigue) y OT, hasta el borde
+        // en su dirección; T y su etiqueta solo se ven si caben.
+        var BORDE = 1.3;
+        var existe = function () { return Math.abs(c()) > 1e-9; };
+        var tanv = function () { return existe() ? s() / c() : 0; };
+        var cabe = function () { return existe() && Math.abs(tanv()) <= BORDE; };
+        var sale = function () { return existe() && !cabe(); };
+        var tn = function () { var t = tanv(); return Math.max(-BORDE, Math.min(BORDE, t)); };   // hasta el borde
+        var arriba = function () { return tn() >= 0 ? 1 : -1; };
+        // OT: de O hacia T; si T se sale, hasta donde la recta cruza el borde.
+        var otX = function () { var t = Math.abs(tanv()); return cabe() || t < 1e-9 ? 1 : BORDE / t; };
+        var otY = function () { return cabe() ? tanv() : arriba() * BORDE; };
+        board.create("segment", [[0, 0], [otX, otY]], att({ strokeColor: C.suave, strokeWidth: 1, dash: 2, visible: existe }));
+        board.create("segment", [[1, 0], [1, tn]], att({ strokeColor: C.suave, strokeWidth: 3, visible: cabe }));
+        board.create("segment", [[1, 0], [1, tn]], att({ strokeColor: C.suave, strokeWidth: 3, lastArrow: { type: 2, size: 5 }, visible: sale }));
+        board.create("point", [1, tn], { fixed: true, highlight: false, size: 3, name: "", strokeColor: C.suave, fillColor: C.suave, showInfobox: false, visible: cabe });
+        // En ángulos pequeños, las etiquetas junto a R se encimarían: solo quedan P y R.
+        texto(1.08, function () { return tn() + 0.09 * arriba(); }, "T", C.texto, { visible: function () { return cabe() && Math.abs(tn()) > 0.15; } });
+        texto(1.06, function () { return tn() / 2; }, "tan " + T, C.suave, { anchorX: "left", visible: function () { return existe() && Math.abs(tn()) > 0.25; } });
+        texto(1.08, function () { return -0.1 * arriba(); }, "R", C.texto, { visible: function () { return !(opuesto && Math.abs(s()) < 0.25); } });
+        texto(-0.08, function () { return s() >= 0 ? -0.1 : 0.1; }, "O", C.texto);
+        texto(function () { return c() - (c() >= 0 ? 0.06 : -0.06); }, function () { return s() >= 0 ? -0.1 : 0.1; }, "Q", C.texto,
+          { visible: function () { return Math.abs(c()) > 0.15 && Math.abs(s()) > 0.15; } });
+      }
 
       // −θ: el ángulo opuesto (paridad), punteado.
       var punteado = { dash: 2, strokeWidth: 2 };
@@ -98,13 +136,19 @@
       // θ, el radio, el coseno y el seno.
       board.create("curve", [function (t) { return 0.22 * Math.cos(t); }, function (t) { return 0.22 * Math.sin(t); }, 0, rad],
         { strokeColor: C.texto, strokeWidth: 1.5, fixed: true, highlight: false });
-      texto(function () { return 0.34 * Math.cos(rad() / 2); }, function () { return 0.34 * Math.sin(rad() / 2); }, "θ", C.texto, { visible: function () { return ang >= 12; } });
+      texto(function () { return 0.34 * Math.cos(rad() / 2); }, function () { return 0.34 * Math.sin(rad() / 2); }, T, C.texto, { visible: function () { return ang >= 12; } });
       board.create("segment", [[0, 0], [c, s]], att({ strokeColor: C.texto, strokeWidth: 1.5 }));
       board.create("segment", [[0, 0], [c, 0]], att({ strokeColor: C.coseno, strokeWidth: 4 }));
       board.create("segment", [[c, 0], [c, s]], att({ strokeColor: C.seno, strokeWidth: 4 }));
-      texto(function () { return c() / 2; }, function () { return s() >= 0 ? -0.11 : 0.11; }, "cos θ", C.coseno, { visible: function () { return Math.abs(c()) > 0.2; } });
-      texto(function () { return c() + (c() >= 0 ? 0.26 : -0.26); }, function () { return s() / 2; }, "sen θ", C.seno, { visible: function () { return Math.abs(s()) > 0.2; } });
-      texto(function () { return 1.14 * c(); }, function () { return 1.14 * s(); }, "P", C.texto);
+      var bajo = TAN ? 0.25 : 0.11;   // con la tangente, debajo de O, Q y R
+      texto(function () { return c() / 2; }, function () { return s() >= 0 ? -bajo : bajo; }, "cos " + T, C.coseno, { visible: function () { return Math.abs(c()) > 0.2; } });
+      // Con la tangente, el seno va por dentro del triángulo (afuera chocaría
+      // con «tan θ» o con P).
+      texto(function () { return TAN ? c() - (c() >= 0 ? 0.2 : -0.2) : c() + (c() >= 0 ? 0.26 : -0.26); }, function () { return s() / 2; }, SEN + " " + T, C.seno, { visible: function () { return Math.abs(s()) > 0.2; } });
+      // Con la tangente, si P está a la derecha, la recta OT pasa por P: su
+      // etiqueta se corre hacia el eje y, lejos de RT.
+      function giroP() { return TAN && c() > 0 ? (s() >= 0 ? 0.2 : -0.2) : 0; }
+      texto(function () { return 1.14 * Math.cos(rad() + giroP()); }, function () { return 1.14 * Math.sin(rad() + giroP()); }, "P", C.texto);
 
       // P: se arrastra sobre el círculo.
       P = board.create("glider", [c(), s(), circulo], {
@@ -158,13 +202,13 @@
       var nota = fig.querySelector('[data-valor="opuesto"]');
       nota.hidden = !opuesto;
       if (opuesto) {
-        nota.textContent = "−θ = −" + ang + "°: cos(−θ) = " + num(cs) + " = cos θ y sen(−θ) = " + num(-sn) + " = −sen θ. El coseno es par; el seno, impar.";
+        nota.textContent = "−" + T + " = −" + ang + "°: cos(−" + T + ") = " + num(cs) + " = cos " + T + " y " + SEN + "(−" + T + ") = " + num(-sn) + " = −" + SEN + " " + T + ". El coseno es par; el seno, impar.";
       }
       rango.setAttribute("aria-valuetext", ang + " grados");
       clearTimeout(espera);
       espera = setTimeout(function () {
         var pal = function (x) { var g = signo(x); return g === "+" ? "positivo" : g === "−" ? "negativo" : "cero"; };
-        anuncio.textContent = "θ = " + ang + " grados, " + (q ? "cuadrante " + ROMANOS[q] : "sobre un eje") +
+        anuncio.textContent = T + " = " + ang + " grados, " + (q ? "cuadrante " + ROMANOS[q] : "sobre un eje") +
           ": seno " + pal(sn) + ", coseno " + pal(cs) + (tanDef ? ", tangente " + (signo(sn / cs) === "+" ? "positiva" : signo(sn / cs) === "−" ? "negativa" : "cero") : ", tangente no definida") + ".";
       }, 600);
     }
@@ -193,7 +237,7 @@
     opuestoBtn.addEventListener("click", function () {
       opuesto = !opuesto;
       opuestoBtn.setAttribute("aria-pressed", String(opuesto));
-      opuestoBtn.innerHTML = (opuesto ? "Ocultar" : "Mostrar") + " −<i>θ</i>";
+      opuestoBtn.innerHTML = (opuesto ? "Ocultar" : "Mostrar") + " −<i>" + T + "</i>";
       mostrarOpuesto();
       board.update();
       mostrarValores();

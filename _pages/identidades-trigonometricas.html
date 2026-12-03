@@ -12,7 +12,7 @@ padre: formulas
 image: '/images/62.png'
 author: edalorzo
 last_modified_at: 2026-12-02T12:00:00-06:00
-estilos: [latex/componentes, 4-layouts/formulario]
+estilos: [latex/componentes, 4-layouts/formulario, graficos/circulo]
 ---
 {%- comment -%}
   Formulario de identidades trigonométricas, del póster «Álgebra y
@@ -26,10 +26,18 @@ estilos: [latex/componentes, 4-layouts/formulario]
 
 <div class="container formulario-pagina">
   <p class="formulario__aviso">
-    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha, en el formato que elijas abajo (para Moodle, Word, Overleaf o un documento). ¿Quieres saber por qué son ciertas? Las demostraciones están en
-    <a href="{{ '/articulos/identidades-trigonometricas-parte-1' | relative_url }}">Identidades trigonométricas (parte 1)</a> y
-    <a href="{{ '/articulos/identidades-trigonometricas-parte-2' | relative_url }}">(parte 2)</a>.
+    Copia el código de LaTeX de cualquier fórmula con el botón a su derecha, en el formato que elijas abajo (para Moodle, Word, Overleaf o un documento).
   </p>
 
   {% include formulario.html %}
+
+  <aside class="formulario__ver" aria-labelledby="demostraciones-titulo">
+    <p class="formulario__ver-kicker">¿Por qué son ciertas?</p>
+    <h2 id="demostraciones-titulo">Demostraciones de identidades trigonométricas</h2>
+    <p>De dónde sale cada una de estas identidades, deducida paso a paso a partir del círculo unitario: las pitagóricas, las de ángulo doble, reducción de potencia y ángulo medio en la primera parte, y el seno y el coseno de una suma o una diferencia en la segunda.</p>
+    <ul>
+      <li><a href="{{ '/articulos/demostraciones-identidades-trigonometricas-parte-1' | relative_url }}">Demostraciones de identidades trigonométricas (parte 1)</a></li>
+      <li><a href="{{ '/articulos/demostraciones-identidades-trigonometricas-parte-2' | relative_url }}">Demostraciones de identidades trigonométricas (parte 2)</a></li>
+    </ul>
+  </aside>
 </div>
