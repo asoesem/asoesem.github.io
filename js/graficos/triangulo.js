@@ -4,7 +4,8 @@
  * (ajustados a medias unidades) o se escriben. Lados: a = BC, b = CA, c = AB;
  * ángulos: α en A, β en B, γ en C. El panel muestra que a/sen α = b/sen β =
  * c/sen γ (es el diámetro de la circunferencia circunscrita) y que
- * a² = b² + c² − 2bc cos α.
+ * a² = b² + c² − 2bc cos α, y la ley de tangentes,
+ * (a + b)/(a − b) = tan ½(α + β)/tan ½(α − β).
  * Analytics: grafico_interaccion {grafico: triangulo, accion: arrastrar | escribir}.
  */
 (function () {
@@ -90,7 +91,7 @@
       var degenerado = area2() < 1e-9;
       v("lados").textContent = G.num(a, 2) + ", " + G.num(b, 2) + ", " + G.num(c, 2);
       if (degenerado) {
-        ["angulos", "razon-a", "razon-b", "razon-c", "cosenos"].forEach(function (n) { v(n).textContent = "—"; });
+        ["angulos", "razon-a", "razon-b", "razon-c", "cosenos", "tangentes"].forEach(function (n) { v(n).textContent = "—"; });
         v("nota").textContent = "Los tres vértices están alineados: no forman un triángulo.";
         G.anunciar(v("anuncio"), v("nota").textContent);
         return;
@@ -102,6 +103,9 @@
       v("razon-b").textContent = G.num(b / Math.sin(be), 3);
       v("razon-c").textContent = G.num(c / Math.sin(ga), 3);
       v("cosenos").textContent = G.num(a * a, 2) + " = " + G.num(b * b + c * c - 2 * b * c * Math.cos(al), 2);
+      // Ley de tangentes: con a = b (y α = β) los dos cocientes dividen entre 0.
+      v("tangentes").textContent = Math.abs(a - b) < 1e-9 ? "a = b: no se aplica" :
+        G.num((a + b) / (a - b), 3) + " = " + G.num(Math.tan((al + be) / 2) / Math.tan((al - be) / 2), 3);
       v("nota").textContent = "Los ángulos suman " + G.num((al + be + ga) * 180 / Math.PI, 1) + "°. Las tres razones son el diámetro de la circunferencia que pasa por A, B y C.";
       G.anunciar(v("anuncio"), "Lados " + v("lados").textContent + ". Ángulos " + v("angulos").textContent + ". a entre " + SEN + " alfa: " + v("razon-a").textContent + ".");
     }

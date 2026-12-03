@@ -1,3 +1,5 @@
+% Las dos posiciones del lado a se rotulan a_1 y a_2 (miden lo mismo, a)
+% para que no parezcan un mismo segmento; en el póster ambas decían a.
 \begin{tikzpicture}[scale=1.5]
     \tkzDefPoints{
         0  /0  /A,
@@ -14,8 +16,8 @@
     \tkzDrawSegment[dashed](B,D)
     \tkzDrawSegment[dashed](C,D)
     \tkzLabelSegment[above left](A,D){$b$}
-    \tkzLabelSegment[above left](B,D){$a$}
-    \tkzLabelSegment[above right](C,D){$a$}
+    \tkzLabelSegment[above left](B,D){$a_1$}
+    \tkzLabelSegment[above right](C,D){$a_2$}
 
     \tkzLabelPoints[below left](A)
     \tkzLabelPoint[below](B){$B_1$}
