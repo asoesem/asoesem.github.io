@@ -11,14 +11,15 @@
 #             principal.
 #   paquete   Paquete que hace falta además de amsmath y amssymb, que la
 #             página supone cargados.
-#   nota      Aclaración breve (Markdown en una línea).
+#   nota      Aclaración breve (Markdown en una línea); se ve en la fila del
+#             comando, debajo de sus sinónimos.
 #   popular   Posición en «Los más buscados» (de Search Console).
 #   mathjax   false si MathJax (foros, Moodle) no lo reconoce; el ejemplo
 #             debe dibujarse igual.
 #   uso       Un ejemplo de uso completo.
 #   relacionados  Nombres de otros comandos.
-#             (nota, uso y relacionados se conservan, pero hoy ninguna página
-#             los muestra.)
+#             (uso y relacionados se conservan, pero hoy ninguna página los
+#             muestra.)
 #   bloque    true para entornos y ejemplos de varias líneas: se copian tal
 #             cual, sin delimitadores, y ocupan una tarjeta ancha.
 #

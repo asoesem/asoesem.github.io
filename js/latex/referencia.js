@@ -4,7 +4,9 @@
  *
  * - Categorías («Por tema» y «Por notación»): sin búsqueda, se ven los
  *   comandos de la categoría elegida; «Los más buscados» los ordena por
- *   `popular`. Al escribir, se busca en todos.
+ *   `popular`, los temas con guía por los grupos de su área, y en todas,
+ *   primero lo que tiene esa categoría como principal. Al escribir, se busca
+ *   en todos.
  * - Una línea con la guía por área del tema elegido (data-area).
  * - Direcciones: ?cat=… (y nombres viejos de `antes`) eligen la categoría;
  *   #<comando> lleva a su fila y la resalta.
@@ -37,12 +39,27 @@
 
   function boton(v) { return botones.filter(function (b) { return b.dataset.vista === v; })[0]; }
 
-  // Ordena: por `popular` en «Los más buscados», y si no, como en los datos.
+  // El orden de los temas con guía por área (los grupos del área).
+  var ordenArea = {};
+  try { ordenArea = JSON.parse(document.getElementById("referencia-orden").textContent); } catch (e) {}
+
+  // Posición de una fila en la vista v: en «Los más buscados», por
+  // `popular`; en un tema con guía, el orden de su área; después (y en las
+  // categorías de notación), primero los comandos cuya categoría principal
+  // es v y luego los que la tienen como secundaria, cada uno en el orden de
+  // los datos.
+  function rango(li, v) {
+    if (v === "populares") return (+li.dataset.popular || 999) * 1000 + li._orden;
+    var enArea = ordenArea[v] ? ordenArea[v].indexOf(li.dataset.id) : -1;
+    if (enArea >= 0) return enArea;
+    var principal = li.dataset.temas.split(" ")[0] === v ? 0 : 1;
+    return 100000 + principal * 10000 + li._orden;
+  }
+
   function ordenar() {
-    var orden = filas.slice().sort(vista === "populares"
-      ? function (a, b) { return (+a.dataset.popular || 999) - (+b.dataset.popular || 999) || a._orden - b._orden; }
-      : function (a, b) { return a._orden - b._orden; });
-    orden.forEach(function (li) { lista.appendChild(li); });
+    filas.slice()
+      .sort(function (a, b) { return rango(a, vista) - rango(b, vista); })
+      .forEach(function (li) { lista.appendChild(li); });
   }
 
   function encabezado() {

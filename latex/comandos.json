@@ -6,12 +6,14 @@ permalink: /latex/comandos.json
   Todos los comandos de la referencia de LaTeX (_data/latex/comandos.yml),
   para los componentes que los necesitan sin estar en la página: «En otras
   áreas» del buscador y las sugerencias del probador (js/latex/nucleo.js →
-  comandos()). Sin nota, uso ni relacionados: ninguna página los muestra.
+  comandos()). Con la nota (en HTML), que se ve en cada fila; sin uso ni
+  relacionados, que ninguna página muestra.
 {%- endcomment -%}
 {
 "categorias": { {%- for k in site.data.latex.categorias %}{{ k.id | jsonify }}: {{ k.nombre | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor -%} },
 "comandos": [
 {%- for c in site.data.latex.comandos %}
+  {%- capture nota %}{% if c.nota %}{{ c.nota | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}{% endcapture %}
   {
     "id": {{ c.nombre | slugify: "latin" | jsonify }},
     "nombre": {{ c.nombre | jsonify }},
@@ -22,7 +24,8 @@ permalink: /latex/comandos.json
     "temas": {{ c.temas | jsonify }},
     "paquete": {{ c.paquete | default: "" | jsonify }},
     "mathjax": {% if c.mathjax == false %}false{% else %}true{% endif %},
-    "bloque": {% if c.bloque %}true{% else %}false{% endif %}
+    "bloque": {% if c.bloque %}true{% else %}false{% endif %},
+    "nota": {{ nota | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]
