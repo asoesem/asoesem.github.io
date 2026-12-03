@@ -1,0 +1,58 @@
+{%- comment -%}
+  La función lineal f(x) = mx + b (js/graficos/funcion-lineal.js, con
+  JSXGraph): deslizadores para m y b; se ven la recta, el triángulo de la
+  razón de cambio (Δx = 1, Δy = m), el ángulo de inclinación y las
+  intersecciones con los ejes, y en el panel la monotonía. Con la casilla, el
+  dominio se restringe a [k, r] y se ve su ámbito. Estilos: graficos/panel
+  (`estilos` de la página). Parámetro opcional: id (por omisión "funcion-lineal").
+{%- endcomment -%}
+{%- assign _id = include.id | default: "funcion-lineal" -%}
+<figure class="grafico mathjax_ignore tex2jax_ignore" data-grafico="funcion-lineal" aria-labelledby="{{ _id }}-titulo">
+  <div class="grafico__lienzo">
+    <div class="grafico__tablero" id="{{ _id }}-tablero" aria-hidden="true"></div>
+    <svg class="grafico__fijo" viewBox="-140 -140 280 280" role="img" aria-label="La recta y = 2x − 3: corta al eje y en (0, −3) y al eje x en (1.5, 0); por cada unidad que avanza x, sube 2.">
+      <line class="eje" x1="-140" y1="0" x2="140" y2="0"/>
+      <line class="eje" x1="0" y1="-140" x2="0" y2="140"/>
+      <line class="principal" x1="-35" y1="140" x2="105" y2="-140"/>
+      <line class="secundario" x1="0" y1="70" x2="23.3" y2="70" stroke-dasharray="5 4"/>
+      <line class="secundario" x1="23.3" y1="70" x2="23.3" y2="23.3" stroke-dasharray="5 4"/>
+      <circle class="punto" cx="0" cy="70" r="4"/>
+      <circle class="punto" cx="35" cy="0" r="4"/>
+    </svg>
+  </div>
+
+  <div class="grafico__panel">
+    <p class="grafico__titulo" id="{{ _id }}-titulo">La función <i>f</i>(<i>x</i>) = <i>mx</i> + <i>b</i></p>
+    <p class="grafico__ayuda">Mueve los deslizadores: el triángulo muestra que, por cada unidad que avanza <i>x</i>, <i>y</i> cambia <i>m</i>.</p>
+
+    <div class="grafico__controles">
+      <label class="grafico__control" for="{{ _id }}-m">
+        <span class="grafico__control-cabecera"><span><i>m</i>: pendiente</span><output data-valor="m">2</output></span>
+        <input type="range" id="{{ _id }}-m" min="-4" max="4" step="0.25" value="2" data-parametro="m" disabled>
+      </label>
+      <label class="grafico__control" for="{{ _id }}-b">
+        <span class="grafico__control-cabecera"><span><i>b</i>: ordenada en el origen</span><output data-valor="b">−3</output></span>
+        <input type="range" id="{{ _id }}-b" min="-5" max="5" step="0.5" value="-3" data-parametro="b" disabled>
+      </label>
+      <label class="grafico__casilla" for="{{ _id }}-restringir">
+        <input type="checkbox" id="{{ _id }}-restringir" disabled> <span>Restringir el dominio a [<i>k</i>, <i>r</i>]</span>
+      </label>
+      <div class="grafico__coordenadas" data-solo-dominio hidden>
+        <label><i>k</i> <input type="number" step="0.5" min="-6" max="6" value="-1" data-extremo="k" aria-label="Extremo izquierdo k del dominio" disabled></label>
+        <label><i>r</i> <input type="number" step="0.5" min="-6" max="6" value="3" data-extremo="r" aria-label="Extremo derecho r del dominio" disabled></label>
+      </div>
+    </div>
+
+    <dl class="grafico__valores">
+      <div class="is-principal"><dt>Criterio</dt><dd data-valor="criterio">f(x) = 2x − 3</dd></div>
+      <div class="is-secundario"><dt>Pendiente</dt><dd data-valor="pendiente">2: creciente</dd></div>
+      <div><dt>Inclinación α</dt><dd data-valor="angulo">63.4°</dd></div>
+      <div><dt>Corte con el eje <i>y</i></dt><dd data-valor="corte-y">(0, −3)</dd></div>
+      <div><dt>Corte con el eje <i>x</i></dt><dd data-valor="corte-x">(1.5, 0)</dd></div>
+      <div><dt>Dominio y ámbito</dt><dd data-valor="ambito">ℝ y ℝ</dd></div>
+    </dl>
+    <p class="grafico__nota" data-valor="nota">Si x aumenta 1, y aumenta 2.</p>
+    <p class="screen-reader-text" aria-live="polite" data-valor="anuncio"></p>
+  </div>
+</figure>
+<script src="{{ '/js/graficos.js' | relative_url }}" defer></script>

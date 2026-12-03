@@ -1,65 +1,18 @@
-# Formulario de funciones (/formulas/funciones/): función afín, cuadrática y
-# transformaciones. Tomado del póster «Álgebra y Trigonometría» (página 3),
-# con correcciones. Los campos están documentados en
-# _data/formulas/identidades-trigonometricas.yml.
+# Formulario de transformaciones de funciones (/formulas/funciones/): cómo se
+# desplaza, estira o refleja la gráfica de y = f(x). Tomado del póster «Álgebra
+# y Trigonometría» (página 3), con correcciones. La función afín y la
+# cuadrática, que estaban aquí, tienen ahora su propio formulario
+# (funcion-lineal.yml y funcion-cuadratica.yml). Los campos están documentados
+# en _data/formulas/identidades-trigonometricas.yml.
 
 tema: Funciones y geometría analítica
-muestra: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+muestra: 'y = a\,f(x - h) + k'
 
 secciones:
-  - id: afin
-    titulo: Función afín, lineal y constante
-    corto: Función afín
-    intro: 'Una función \(f\) es afín si \(f(x) = mx + b\), con \(m\) y \(b\) reales: su gráfica es una recta de pendiente \(m\) que corta al eje \(y\) en \((0, b)\) y, si \(m \neq 0\), al eje \(x\) en \(\left(-\frac{b}{m}, 0\right)\). Si \(b = 0\) se llama lineal y pasa por el origen; si \(m = 0\), es constante y su gráfica es horizontal.'
-    formulas:
-      - tex: 'f(x) = mx + b'
-        nombre: Función afín
-      - tex: 'f(x) = mx'
-        nombre: Función lineal
-      - tex: 'f(x) = b'
-        nombre: Función constante
-      - tex: '\left(-\frac{b}{m},\, 0\right)'
-        nombre: Corte con el eje x (m ≠ 0)
-    nota: 'Las formas de la ecuación de una recta, la pendiente y las rectas paralelas y perpendiculares están en el <a href="/formulas/geometria-analitica/">formulario de geometría analítica</a>.'
-
-  - id: cuadratica
-    titulo: Función cuadrática
-    corto: Función cuadrática
-    intro: 'Una función cuadrática es \(f(x) = ax^2 + bx + c\), con \(a \neq 0\). Su gráfica es una parábola, cóncava hacia arriba si \(a > 0\) y hacia abajo si \(a < 0\), con su vértice en \((h, k)\):'
-    formulas:
-      - tex: 'f(x) = ax^2 + bx + c'
-        nombre: Forma general
-      - tex: 'f(x) = a(x - h)^2 + k'
-        nombre: Forma canónica (vértice en (h, k))
-      - tex: 'h = -\frac{b}{2a}'
-        nombre: Abscisa del vértice y eje de simetría
-      - tex: 'k = f(h) = c - \frac{b^2}{4a}'
-        nombre: Ordenada del vértice
-      - tex: 'f(x) = a(x - x_1)(x - x_2)'
-        nombre: Forma factorizada (raíces x₁ y x₂)
-
-  - id: formula-general
-    titulo: Fórmula general de la ecuación cuadrática
-    corto: Fórmula general
-    intro: 'Las soluciones de \(ax^2 + bx + c = 0\), con \(a \neq 0\), son:'
-    formulas:
-      - tex: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
-        nombre: Fórmula general
-      - tex: '\Delta = b^2 - 4ac'
-        nombre: Discriminante
-      - tex: 'x_1 + x_2 = -\frac{b}{a}'
-        nombre: Suma de las raíces
-      - tex: 'x_1 \cdot x_2 = \frac{c}{a}'
-        nombre: Producto de las raíces
-    lista:
-      - 'Si \(\Delta > 0\), la ecuación tiene dos soluciones reales distintas (la parábola corta dos veces al eje \(x\)).'
-      - 'Si \(\Delta = 0\), tiene una única solución real (el vértice está sobre el eje \(x\)).'
-      - 'Si \(\Delta < 0\), no tiene soluciones reales (las dos soluciones son números complejos conjugados).'
-
   - id: transformaciones
     titulo: Transformaciones de funciones
     corto: Transformaciones
-    intro: 'A partir de la gráfica de \(y = f(x)\) se obtienen otras desplazándola, estirándola o reflejándola. Sea \(c > 0\):'
+    intro: 'A partir de la gráfica de \(y = f(x)\) se obtienen otras desplazándola, estirándola o reflejándola, sea cual sea la función: una recta, una parábola, un valor absoluto, una raíz o un seno. Sea \(c > 0\):'
     grafico: transformaciones
     formulas:
       - tex: 'y = f(x) + c'
@@ -78,4 +31,4 @@ secciones:
         nombre: Se refleja respecto del eje x
       - tex: 'y = f(-x)'
         nombre: Se refleja respecto del eje y
-    nota: 'Las transformaciones se combinan: \(y = a\,f(x - h) + k\) estira por \(a\) (y refleja si \(a < 0\)), desplaza \(h\) unidades en horizontal y \(k\) en vertical. Con \(f(x) = x^2\), es la forma canónica de la parábola.'
+    nota: 'Las transformaciones se combinan: \(y = a\,f(x - h) + k\) estira por \(a\) (y refleja si \(a < 0\)), desplaza \(h\) unidades en horizontal y \(k\) en vertical. Con \(f(x) = x^2\), es la forma canónica de la parábola. Las funciones más usadas tienen su propio formulario: la <a href="/formulas/funcion-lineal/">función lineal</a> y la <a href="/formulas/funcion-cuadratica/">función cuadrática</a>.'

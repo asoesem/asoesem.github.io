@@ -631,8 +631,24 @@
     "small": "/images/optimized/formulas/portada-exponentes-y-radicales-png-480.webp",
     "large": "/images/optimized/formulas/portada-exponentes-y-radicales-png-1200.webp"
   },
+  "/images/formulas/portada-funcion-cuadratica.png": {
+    "sha1": "4fafc64c1c2bc5e7bca357878eb0051b2caec614",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-funcion-cuadratica-png-480.webp 480w, /images/optimized/formulas/portada-funcion-cuadratica-png-720.webp 720w, /images/optimized/formulas/portada-funcion-cuadratica-png-960.webp 960w, /images/optimized/formulas/portada-funcion-cuadratica-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-funcion-cuadratica-png-480.webp",
+    "large": "/images/optimized/formulas/portada-funcion-cuadratica-png-1200.webp"
+  },
+  "/images/formulas/portada-funcion-lineal.png": {
+    "sha1": "e8cce8a3ba7d7e11f6a0063f6517317073b37b17",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/images/optimized/formulas/portada-funcion-lineal-png-480.webp 480w, /images/optimized/formulas/portada-funcion-lineal-png-720.webp 720w, /images/optimized/formulas/portada-funcion-lineal-png-960.webp 960w, /images/optimized/formulas/portada-funcion-lineal-png-1200.webp 1200w",
+    "small": "/images/optimized/formulas/portada-funcion-lineal-png-480.webp",
+    "large": "/images/optimized/formulas/portada-funcion-lineal-png-1200.webp"
+  },
   "/images/formulas/portada-funciones.png": {
-    "sha1": "6fe08c7bdf3eb79600b1c546cfd182944ea6d05c",
+    "sha1": "ee1eabb9df1a0eb4600ba36fae5347b6bb779c6f",
     "width": 1200,
     "height": 900,
     "srcset": "/images/optimized/formulas/portada-funciones-png-480.webp 480w, /images/optimized/formulas/portada-funciones-png-720.webp 720w, /images/optimized/formulas/portada-funciones-png-960.webp 960w, /images/optimized/formulas/portada-funciones-png-1200.webp 1200w",

@@ -1,0 +1,124 @@
+# Formulario de la función lineal (afín) (/formulas/funcion-lineal/). Sigue las
+# notas del autor para el curso Álgebra y funciones de la UNED (función afín),
+# sin demostraciones y con sus errores corregidos (la pendiente es Δy/Δx; con
+# m = 0 el ámbito es {b}, no ℝ). La pendiente entre dos puntos, las formas de
+# la ecuación de la recta y las rectas paralelas y perpendiculares también
+# están en geometria-analitica.yml. Los campos están documentados en
+# _data/formulas/identidades-trigonometricas.yml.
+
+tema: Funciones y geometría analítica
+muestra: 'f(x) = mx + b'
+
+secciones:
+  - id: definicion
+    titulo: Función afín, lineal y constante
+    corto: Definición
+    intro: 'Una función de la forma \(f(x) = mx + b\), con \(m\) y \(b\) números reales, se llama <strong>función afín</strong>; muchos libros la llaman simplemente <strong>función lineal</strong>, y así se suele buscar. Su criterio es un polinomio de grado 1 (si \(m \neq 0\)) y su gráfica es una recta.'
+    formulas:
+      - tex: 'f(x) = mx + b'
+        nombre: Función afín (m es la pendiente; b, la ordenada en el origen)
+      - tex: 'f(x) = mx \quad (m \neq 0)'
+        nombre: Función lineal en sentido estricto (b = 0)
+      - tex: 'f(x) = b'
+        nombre: Función constante (m = 0)
+    lista:
+      - 'Cuando se distingue entre ambas, la <strong>función lineal</strong> es el caso \(b = 0\): su gráfica pasa por el origen y es <strong>impar</strong>, \(f(-x) = -f(x)\), es decir, simétrica respecto del origen.'
+      - 'La <strong>función constante</strong> tiene como gráfica una recta horizontal: todas las imágenes valen \(b\).'
+
+  - id: imagen-preimagen
+    titulo: Imagen y preimagen
+    corto: Imagen y preimagen
+    intro: 'La imagen de un número \(k\) se obtiene sustituyendo \(x = k\) en el criterio; la preimagen de un número \(q\) es el valor de \(x\) cuya imagen es \(q\), y se obtiene resolviendo \(mx + b = q\):'
+    formulas:
+      - tex: 'f(k) = mk + b'
+        nombre: Imagen de k
+      - tex: 'x = \frac{q - b}{m} \quad (m \neq 0)'
+        nombre: Preimagen de q
+    ejemplo: '<p>Con \(f(x) = 3x - 5\): la imagen de 4 es \(f(4) = 3 \cdot 4 - 5 = 7\), y la preimagen de 10 es \(x = \frac{10 - (-5)}{3} = 5\), porque \(f(5) = 10\).</p>'
+
+  - id: pendiente
+    titulo: Pendiente y ordenada en el origen
+    corto: Pendiente
+    intro: 'La pendiente \(m\) es la razón de cambio de la función: cada vez que \(x\) aumenta una unidad, \(y\) cambia \(m\) unidades (aumenta si \(m > 0\), disminuye si \(m < 0\)). También es la tangente del ángulo de inclinación \(\alpha\) que forma la recta con el semieje \(x\) positivo. Mueve los deslizadores para verlo:'
+    grafico: funcion-lineal
+    formulas:
+      - tex: 'm = \frac{y_2 - y_1}{x_2 - x_1} = \frac{\Delta y}{\Delta x}'
+        nombre: Pendiente entre dos puntos (x₁ ≠ x₂)
+      - tex: 'f(x + 1) - f(x) = m'
+        nombre: Razón de cambio
+      - tex: 'm = \tan\alpha'
+        nombre: Pendiente e inclinación
+      - tex: 'b = y_1 - mx_1'
+        nombre: Ordenada en el origen, dada la pendiente y un punto
+    nota: 'La distancia y el punto medio están en el <a href="/formulas/geometria-analitica/">formulario de geometría analítica</a>, con un gráfico de la recta que pasa por dos puntos.'
+
+  - id: formas
+    titulo: Formas de la ecuación de la recta
+    corto: Formas de la ecuación
+    intro: 'Una misma recta se puede escribir de varias formas, y cada una sirve para algo distinto. La pendiente-intersección también se llama pendiente-ordenada al origen. En la estándar y la general, \(A\), \(B\) y \(C\) son números reales, con \(A\) y \(B\) no ambos cero:'
+    formulas:
+      - tex: 'y = mx + b'
+        nombre: Forma pendiente-intersección
+      - tex: 'y - y_1 = m(x - x_1)'
+        nombre: Forma punto-pendiente
+      - tex: 'Ax + By = C'
+        nombre: Forma estándar
+      - tex: 'Ax + By + C = 0'
+        nombre: Forma general
+      - tex: 'm = -\frac{A}{B}, \quad b = \frac{C}{B} \quad (B \neq 0)'
+        nombre: Pendiente y ordenada desde la forma estándar
+      - tex: 'm = -\frac{A}{B}, \quad b = -\frac{C}{B} \quad (B \neq 0)'
+        nombre: Pendiente y ordenada desde la forma general
+    nota: 'La pendiente-intersección muestra directamente la pendiente y el corte con el eje \(y\): es la que se usa para graficar. La punto-pendiente sirve cuando se conocen la pendiente y un punto (o dos puntos, calculando antes la pendiente). La estándar y la general se escriben, por costumbre, con coeficientes enteros y \(A\) positivo; además admiten las rectas verticales (\(B = 0\)), como \(x = 3\), que no son funciones.'
+
+  - id: intersecciones
+    titulo: Intersecciones con los ejes
+    corto: Intersecciones
+    intro: 'La intersección con el eje \(y\) es la imagen de 0; la intersección con el eje \(x\) es la preimagen de 0, el cero de la función:'
+    formulas:
+      - tex: '(0,\, b)'
+        nombre: Con el eje y
+      - tex: '\left(-\frac{b}{m},\, 0\right) \quad (m \neq 0)'
+        nombre: Con el eje x
+    nota: 'Si \(m = 0\) y \(b \neq 0\), la recta es horizontal y no corta al eje \(x\); si \(m = 0\) y \(b = 0\), es el propio eje \(x\).'
+
+  - id: monotonia
+    titulo: Crecimiento y decrecimiento
+    corto: Monotonía
+    intro: 'El signo de la pendiente decide si la función crece o decrece en todo su dominio:'
+    formulas:
+      - tex: 'm > 0 \implies f \text{ es creciente}'
+        nombre: Creciente
+      - tex: 'm < 0 \implies f \text{ es decreciente}'
+        nombre: Decreciente
+      - tex: 'm = 0 \implies f \text{ es constante}'
+        nombre: Constante
+    nota: 'Cuanto mayor es \(|m|\), más empinada es la recta: \(y = 3x\) sube más rápido que \(y = \frac{1}{2}x\).'
+
+  - id: dominio-ambito
+    titulo: Dominio y ámbito
+    corto: Dominio y ámbito
+    intro: 'El criterio \(mx + b\) está definido para todo número real, así que el dominio máximo es \(\mathbb{R}\); entonces el ámbito (también llamado rango o recorrido) es \(\mathbb{R}\) si \(m \neq 0\), y \(\{b\}\) si \(m = 0\). Si el dominio se restringe a un intervalo \([k, r]\), el ámbito va de la imagen de un extremo a la del otro:'
+    tabla:
+      columnas: ['Pendiente', 'Dominio', 'Ámbito']
+      filas:
+        - ['m > 0', '[k, r]', '[mk + b,\ mr + b]']
+        - ['m < 0', '[k, r]', '[mr + b,\ mk + b]']
+        - ['m = 0', '[k, r]', '\{b\}']
+    nota: 'Con un intervalo abierto o semiabierto, el ámbito se abre en el mismo extremo: por ejemplo, si \(m > 0\) y el dominio es \((k, r]\), el ámbito es \((mk + b,\ mr + b]\). Con \(m < 0\) los extremos se intercambian porque la función decrece.'
+
+  - id: paralelas-perpendiculares
+    titulo: Rectas paralelas y perpendiculares
+    corto: Paralelas y perpendiculares
+    intro: 'Sean dos rectas no verticales con pendientes \(m_1\) y \(m_2\):'
+    formulas:
+      - tex: 'm_1 = m_2'
+        nombre: Paralelas
+      - tex: 'm_1 \cdot m_2 = -1'
+        nombre: Perpendiculares
+    nota: 'Por ejemplo, \(y = 2x + 1\) es paralela a \(y = 2x - 3\) y perpendicular a \(y = -\frac{1}{2}x + 4\), porque \(2 \cdot \left(-\frac{1}{2}\right) = -1\).'
+
+  - id: ejemplos
+    titulo: Ejemplos de cada forma
+    corto: Ejemplos
+    ejemplo: '<p><strong>Pendiente-intersección.</strong> La recta de pendiente \(-2\) que corta al eje \(y\) en 5 es</p>\[y = -2x + 5\]<p>Es decreciente y corta al eje \(x\) en \(\left(\frac{5}{2}, 0\right)\).</p><p><strong>Punto-pendiente.</strong> La recta de pendiente 3 que pasa por \((-1, 4)\) es</p>\[y - 4 = 3(x + 1)\]<p>y, al despejar \(y\), queda en la forma pendiente-intersección: \(y = 3x + 7\).</p><p><strong>Punto-pendiente con dos puntos.</strong> Por \((1, 2)\) y \((4, 8)\), primero se calcula la pendiente y luego se usa uno de los puntos:</p>\[m = \frac{8 - 2}{4 - 1} = 2, \qquad y - 2 = 2(x - 1)\]<p>es decir, \(y = 2x\).</p><p><strong>Estándar.</strong> Para escribir \(y = \frac{3}{4}x - 2\) en forma estándar, se multiplica por 4 y se pasan los términos con \(x\) e \(y\) a la izquierda:</p>\[4y = 3x - 8 \implies 3x - 4y = 8\]<p><strong>General.</strong> En \(6x + 2y - 10 = 0\), \(A = 6\), \(B = 2\) y \(C = -10\):</p>\[m = -\frac{6}{2} = -3, \qquad b = -\frac{-10}{2} = 5\]<p>así que es la recta \(y = -3x + 5\).</p><p><strong>Una misma recta en las cuatro formas:</strong></p>\[\begin{aligned} y &= 2x - 1 \\ y - 3 &= 2(x - 2) \\ 2x - y &= 1 \\ 2x - y - 1 &= 0 \end{aligned}\]'
