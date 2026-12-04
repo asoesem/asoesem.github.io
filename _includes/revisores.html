@@ -1,0 +1,35 @@
+{%- comment -%}
+  «Revisado por …» en la firma de artículos y páginas (issue #79): las
+  personas de `revisores` en el front matter (usernames de _authors/), con
+  enlaces a sus perfiles, unidas con comas y «y», en el orden del front matter
+  (la convención: se agrega al final, en el orden de aprobación). Con más de
+  3, js/common.js muestra las 3 primeras y el botón «y N más», que despliega
+  el resto en el mismo renglón (sin JavaScript se ven todas). _plugins/revisores.rb avisa si alguna no existe. Estilos: .post-byline__revisores (4-layouts/post).
+{%- endcomment -%}
+{%- if page.revisores and page.revisores.size > 0 -%}
+{%- assign _personas = "" | split: "" -%}
+{%- for r in page.revisores -%}
+{%- assign _p = site.authors | where: 'username', r | first -%}
+{%- if _p %}{% assign _personas = _personas | push: _p %}{% endif -%}
+{%- endfor -%}
+{%- if _personas.size > 0 %}
+{%- comment -%} Hasta 3, todos; con más, los 3 primeros y «y N más», que despliega el resto en el mismo lugar. {%- endcomment -%}
+{%- assign _max = 3 -%}
+<div class="post-byline__revisores">Revisado por {% if _personas.size <= _max -%}
+{%- for _p in _personas -%}
+{%- if forloop.index > 1 %}{% if forloop.last %} y {% else %}, {% endif %}{% endif -%}
+<a href="{{ _p.url | relative_url }}">{{ _p.name }}</a>
+{%- endfor -%}
+{%- else -%}
+{%- assign _resto = _personas.size | minus: _max -%}
+{%- for _p in _personas limit: _max -%}
+{%- if forloop.index > 1 %}, {% endif %}<a href="{{ _p.url | relative_url }}">{{ _p.name }}</a>
+{%- endfor -%}
+<span class="post-byline__resto" data-revisores-resto>
+{%- for _p in _personas offset: _max -%}
+{%- if forloop.last %} y {% else %}, {% endif %}<a href="{{ _p.url | relative_url }}">{{ _p.name }}</a>
+{%- endfor -%}
+</span> <button type="button" class="post-byline__mas" data-revisores-mas hidden>y {{ _resto }} más</button>
+{%- endif -%}</div>
+{%- endif -%}
+{%- endif -%}

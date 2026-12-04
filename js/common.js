@@ -312,6 +312,25 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
+  // «Revisado por» con más de 3 revisores (_includes/revisores.html): se ocultan
+  // los demás y aparece «y N más», que los muestra en el mismo renglón. Sin
+  // JavaScript se ven todos.
+  ======================= */
+  document.querySelectorAll("[data-revisores-resto]").forEach((resto) => {
+    const mas = resto.nextElementSibling;
+    if (!mas || !mas.hasAttribute("data-revisores-mas")) return;
+    resto.hidden = true;
+    mas.hidden = false;
+    mas.addEventListener("click", () => {
+      resto.hidden = false;
+      mas.remove();
+      const primero = resto.querySelector("a");
+      if (primero) primero.focus();
+    });
+  });
+
+
+  /* =======================
   // Compartir
   // En pantallas táctiles, el menú nativo del sistema; si no, un cuadro con
   // enlaces simples a las redes (sin scripts de terceros).
