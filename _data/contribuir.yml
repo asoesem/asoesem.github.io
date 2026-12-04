@@ -1,0 +1,10 @@
+# El formulario de contribuciones (Google Forms de la cuenta de la asociación;
+# _docs/insignias.md, issue #74). Mientras `formulario` esté vacío, el sitio no
+# muestra los botones para contribuir (/insignias/ dice que estará disponible
+# pronto).
+#   formulario  la URL del formulario (la de «obtener vínculo previamente
+#               completado», sin los valores de los campos)
+#   campos      los identificadores entry.NNNN de los campos que el sitio
+#               prellena (#74): pagina, fragmento
+formulario: ''
+campos: {}

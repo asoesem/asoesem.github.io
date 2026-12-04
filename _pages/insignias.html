@@ -1,0 +1,153 @@
+---
+layout: default
+title: "Insignias para quienes contribuyen"
+seo_title: "Insignias de ASOESEM: revisa el contenido y obtén reconocimiento"
+description: "Ayúdanos a que el contenido de ASOESEM sea correcto: corrige erratas, revisa la matemática, propón ejemplos o escribe artículos, y recibe crédito en la página e insignias digitales verificables."
+seo_description: "Revisa el contenido de ASOESEM y obtén insignias digitales verificables (Open Badges) por corregir, revisar la matemática, proponer ejemplos o escribir artículos."
+keywords: [insignias digitales, Open Badges, revisión por pares, colaborar con ASOESEM, contribuciones, revisión matemática]
+permalink: /insignias/
+estilos: [4-layouts/insignias]
+---
+{%- comment -%}
+  El catálogo de insignias y las reglas de contribución (_docs/insignias.md,
+  issue #73). Los datos están en _data/insignias.yml; el formulario, en
+  _data/contribuir.yml (sin él, no se muestra el botón «Contribuir»). Cada
+  insignia abre su detalle en un diálogo (js/insignias.js); /insignias/#<id>
+  lo abre directamente, y es el criteria.id de su definición en Open Badges.
+{%- endcomment -%}
+{%- assign datos = site.data.insignias -%}
+{%- assign formulario = site.data.contribuir.formulario -%}
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container insignias-pagina">
+  <section class="insignias__intro" aria-labelledby="por-que">
+    <h2 id="por-que">Ayúdanos a que el contenido sea correcto</h2>
+    <p>Cada artículo, formulario y recurso de ASOESEM lo leen estudiantes y docentes que confían en que es correcto. Si encuentras un error, revisas la matemática de una página, propones un ejemplo o escribes un artículo, mejoras el sitio para todos, y te lo reconocemos:</p>
+    <ul class="insignias__beneficios">
+      <li><strong>Crédito en la página.</strong> Tu nombre aparece en «Revisado por», junto al autor.</li>
+      <li><strong>Un perfil público</strong> con tus contribuciones y tus insignias.</li>
+      <li><strong>Insignias digitales verificables</strong> (Open Badges), que puedes mostrar en LinkedIn o en tu mochila de insignias de Moodle.</li>
+    </ul>
+    <p class="insignias__acciones">
+      {%- if formulario != "" %}
+      <a class="insignias__boton" href="{{ formulario }}" target="_blank" rel="noopener" data-contribuir="insignias">Contribuir</a>
+      {%- endif %}
+      <a class="insignias__enlace" href="#como-contribuir">Cómo contribuir</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="catalogo">
+    <h2 id="catalogo">Las insignias</h2>
+    <p class="insignias__nota">Toca una insignia para ver exactamente cómo se obtiene.</p>
+    <ul class="insignias__catalogo">
+      {%- for b in datos.insignias %}
+      <li>
+        <button type="button" class="insignia-tarjeta" data-insignia="{{ b.id }}" aria-haspopup="dialog">
+          <img src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="" width="160" height="160" loading="lazy">
+          <span class="insignia-tarjeta__nombre">{{ b.nombre }}</span>
+          <span class="insignia-tarjeta__criterio">{% if b.tipo == "trayectoria" %}De trayectoria{% else %}{{ b.requiere.cantidad }} {% if b.requiere.cantidad == 1 %}contribución{% else %}contribuciones{% endif %} de nivel {{ b.requiere.nivel }}{% endif %}</span>
+        </button>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="niveles">
+    <h2 id="niveles">Los niveles de contribución</h2>
+    <p class="insignias__nota">Cada aporte aprobado e integrado al sitio es una contribución, de uno de estos cuatro niveles.</p>
+    <div class="insignias__niveles">
+      {%- for n in datos.niveles %}
+      <article class="nivel" id="nivel-{{ n.nivel }}" aria-labelledby="nivel-{{ n.nivel }}-titulo">
+        <h3 id="nivel-{{ n.nivel }}-titulo"><span class="nivel__numero">Nivel {{ n.nivel }}</span> {{ n.nombre }}</h3>
+        <p>{{ n.resumen }}</p>
+        <p class="nivel__subtitulo">Califica</p>
+        <ul class="nivel__lista nivel__lista--si">
+          {%- for x in n.califica %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+        <p class="nivel__subtitulo">No califica</p>
+        <ul class="nivel__lista nivel__lista--no">
+          {%- for x in n.no_califica %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+        <p class="nivel__subtitulo">Ejemplos</p>
+        <ul class="nivel__lista nivel__lista--ejemplo">
+          {%- for x in n.ejemplos %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+        {%- if n.nota %}<p class="nivel__nota">{{ n.nota }}</p>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="reglas">
+    <h2 id="reglas">Cómo se cuentan las contribuciones</h2>
+    <ul class="insignias__reglas">
+      {%- for r in datos.reglas %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="como-contribuir">
+    <h2 id="como-contribuir">Cómo contribuir</h2>
+    <ol class="insignias__pasos">
+      <li><strong>Envía tu aporte</strong> con el formulario de contribuciones: llega con la página donde estabas, y solo tienes que describir el error o tu propuesta. Toma menos de 3 minutos.{% if formulario == "" %} <em>El formulario estará disponible muy pronto.</em>{% endif %}</li>
+      <li><strong>Lo revisamos cada dos semanas.</strong> Si dejaste tu correo, te respondemos: si se aprobó, en qué nivel; si no, por qué.</li>
+      <li><strong>Cuando se integra al sitio, cuenta.</strong> Tu nombre aparece en la página y en tu perfil, y la contribución suma para tus insignias.</li>
+      <li><strong>Al cumplir el criterio de una insignia, te la otorgamos</strong> y te enviamos por correo su enlace de verificación y cómo agregarla a LinkedIn o a Moodle.</li>
+    </ol>
+    {%- if formulario != "" %}
+    <p class="insignias__acciones"><a class="insignias__boton" href="{{ formulario }}" target="_blank" rel="noopener" data-contribuir="insignias">Contribuir</a></p>
+    {%- endif %}
+  </section>
+
+  <section aria-labelledby="preguntas">
+    <h2 id="preguntas">Preguntas frecuentes</h2>
+    <div class="insignias__preguntas">
+      <details>
+        <summary>¿Necesito ser estudiante de la UNED?</summary>
+        <p>No. Cualquier lector puede contribuir. Si eres estudiante de la Universidad Estatal a Distancia (UNED) de Costa Rica y nos das tu correo institucional, tu perfil lo indicará.</p>
+      </details>
+      <details>
+        <summary>¿Qué datos piden y qué se publica?</summary>
+        <p>Pedimos tu nombre tal como quieres que aparezca en los créditos y un correo para responderte; tu ORCID o tu LinkedIn son opcionales. Se publican tu nombre, tus contribuciones aprobadas (la página, la fecha y un resumen breve) y tus insignias. <strong>Tu correo nunca se publica</strong>: la insignia solo guarda una versión cifrada (un <em>hash</em>), que permite comprobar que es tuya.</p>
+      </details>
+      <details>
+        <summary>¿Puedo avisar de un error sin dar mi nombre?</summary>
+        <p>Sí. Lo corregimos igual, pero sin tu nombre la contribución no suma para ninguna insignia.</p>
+      </details>
+      <details>
+        <summary>¿Qué es una insignia digital verificable?</summary>
+        <p>Una imagen con datos que siguen el estándar <a href="https://www.1edtech.org/standards/open-badges" target="_blank" rel="noopener">Open Badges</a>: quién la otorga, a quién, cuándo, por qué y con qué evidencia. Cada insignia tiene una página en asoesem.org donde cualquiera puede comprobar que es auténtica.</p>
+      </details>
+      <details>
+        <summary>¿Cómo la muestro en LinkedIn o en Moodle?</summary>
+        <p>Cuando la recibas, su página de verificación tendrá un botón para agregarla a la sección «Licencias y certificaciones» de LinkedIn, y la imagen de la insignia se puede importar en una mochila de insignias compatible con Open Badges, como la que se conecta a Moodle. Con la insignia te enviamos las instrucciones paso a paso.</p>
+      </details>
+      <details>
+        <summary>¿Cómo dejo de aparecer en el sitio?</summary>
+        <p>Escríbenos a <a href="mailto:asoesem@uned.ac.cr">asoesem@uned.ac.cr</a>. Quitamos tu perfil y tu nombre de los créditos, y revocamos tus insignias.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<dialog class="insignia-dialogo">
+  <div class="insignia-dialogo__cabecera">
+    <p class="insignia-dialogo__kicker">Insignia de ASOESEM</p>
+    <button type="button" class="insignia-dialogo__cerrar" data-cerrar aria-label="Cerrar">{% include icon.html name="close-outline" %}</button>
+  </div>
+  {%- for b in datos.insignias %}
+  <section class="insignia-detalle" id="{{ b.id }}" data-detalle="{{ b.id }}" hidden>
+    <img class="insignia-detalle__imagen" src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="Insignia {{ b.nombre }}" width="180" height="180" loading="lazy">
+    <h2 class="insignia-detalle__nombre" id="{{ b.id }}-titulo">{{ b.nombre }}</h2>
+    <p class="insignia-detalle__tipo">{% if b.tipo == "trayectoria" %}Insignia de trayectoria{% else %}Insignia por contribuciones de nivel {{ b.requiere.nivel }}{% endif %}</p>
+    <p>{{ b.descripcion }}</p>
+    <h3>Cómo se obtiene</h3>
+    <p>{{ b.criterio }}</p>
+    <h3>Evidencia</h3>
+    <p>{{ b.evidencia }}</p>
+    <p class="insignia-detalle__enlace">{% if b.requiere.nivel %}<a href="#nivel-{{ b.requiere.nivel }}" data-cerrar>Qué cuenta como contribución de nivel {{ b.requiere.nivel }}</a>{% else %}<a href="#reglas" data-cerrar>Cómo se cuentan las contribuciones</a>{% endif %}</p>
+  </section>
+  {%- endfor %}
+</dialog>
+<script src="{{ '/js/insignias.js' | relative_url }}" defer></script>
