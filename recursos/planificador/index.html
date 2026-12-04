@@ -58,6 +58,12 @@
             </details>
         </div>
 
+        <!-- Aviso al cargar un avance desde un enlace o un respaldo, con «Deshacer». -->
+        <div id="aviso-avance" class="aviso aviso--avance" role="status" hidden>
+            <p id="aviso-avance-texto"></p>
+            <button type="button" class="boton" data-llevar="deshacer">Deshacer</button>
+        </div>
+
         <!-- Avance compacto: visible en todas las pestañas. -->
         <div id="resumen-avance" class="resumen">
             <p class="resumen__texto"><strong id="approved-credits-count">0</strong> de <span id="total-credits">0</span> créditos · <span id="approved-courses-count">0</span> <span id="approved-courses-label">cursos aprobados</span> <span class="resumen__pct" id="credits-percent">0 %</span></p>
@@ -101,6 +107,24 @@
                         <p id="primer-uso-cuenta" class="primer-uso__cuenta" aria-live="polite"></p>
                         <button type="button" class="boton boton--principal" data-primer-uso="fin">Ver mi matrícula</button>
                     </div>
+
+                    <details class="llevar">
+                        <summary><span data-icono="desplegar"></span>Llevar tu avance a otro dispositivo</summary>
+                        <div class="llevar__contenido">
+                            <p>Tu avance se guarda solo en este navegador. Para verlo en tu teléfono o en otra computadora, abre allí este enlace; solo lleva tu plan y los códigos de los cursos que aprobaste.</p>
+                            <div class="llevar__acciones">
+                                <button type="button" class="boton boton--principal" data-llevar="copiar">Copiar el enlace</button>
+                                <button type="button" class="boton" data-llevar="compartir" hidden>Compartir el enlace</button>
+                            </div>
+                            <p>También puedes guardar un respaldo en un archivo y cargarlo después.</p>
+                            <div class="llevar__acciones">
+                                <button type="button" class="boton" data-llevar="descargar">Descargar respaldo</button>
+                                <label class="boton" for="cargar-respaldo">Cargar respaldo</label>
+                                <input type="file" id="cargar-respaldo" accept=".json,application/json" class="visualmente-oculto">
+                            </div>
+                            <p class="llevar__nota" id="llevar-estado" role="status"></p>
+                        </div>
+                    </details>
                 </div>
 
                 <div id="malla-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-malla" tabindex="0">
@@ -158,6 +182,18 @@
     </div>
     <h3 id="modal-credential-name" class="ficha__nombre"></h3>
     <div id="modal-credential-rules" class="credencial-reglas"></div>
+  </div>
+</dialog>
+
+<!-- Confirmación antes de reemplazar el avance con uno que llega de un enlace o un respaldo. -->
+<dialog id="importar-modal" class="dialogo" aria-labelledby="importar-titulo" aria-describedby="importar-texto">
+  <div class="dialogo__cuerpo">
+    <h3 id="importar-titulo" class="dialogo__titulo">¿Reemplazar tu avance?</h3>
+    <p id="importar-texto" class="dialogo__texto"></p>
+    <div class="dialogo__acciones">
+        <button type="button" class="boton" data-importar="conservar" autofocus>Conservar el mío</button>
+        <button type="button" class="boton boton--oscuro" data-importar="reemplazar">Reemplazar</button>
+    </div>
   </div>
 </dialog>
 

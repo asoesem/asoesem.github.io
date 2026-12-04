@@ -224,6 +224,23 @@
         };
     }
 
+    /*
+     * Llevar el avance a otro dispositivo, sin servidor: el plan y los códigos
+     * aprobados (todos de 5 dígitos) en un texto corto, «B2-0346300709…», que
+     * va en el enlace después de #avance= o en un archivo de respaldo.
+     */
+    function codificarAvance(planId, codigos) {
+        return `${planId}-${[...codigos].sort().join('')}`;
+    }
+
+    /** { plan, codigos } si el texto es válido para estos datos; si no, null. */
+    function leerAvance(texto, datos) {
+        const m = /^([A-Za-z0-9]+)-((?:\d{5})*)$/.exec(String(texto || '').trim());
+        if (!m || !datos.programs.some(p => p.id === m[1])) return null;
+        const codigos = (m[2].match(/\d{5}/g) || []).filter(c => datos.courseCatalog[c]);
+        return { plan: m[1], codigos: [...new Set(codigos)] };
+    }
+
     function crear(DB) {
         const curso = codigo => DB.courseCatalog[codigo];
         const plan = id => DB.programs.find(p => p.id === id);
@@ -636,6 +653,7 @@
     return {
         crear, textoDisponibilidad, seOfreceEn, urlOrientaciones, cursosDeElectiva,
         proximaMatricula, siguientePeriodo, nombrePeriodo, semestreDe, seOfreceEnPeriodo,
-        cuatrimestresHastaOferta, textoOferta, fechasMatricula, textoFechas, avisoFechas
+        cuatrimestresHastaOferta, textoOferta, fechasMatricula, textoFechas, avisoFechas,
+        codificarAvance, leerAvance
     };
 });
