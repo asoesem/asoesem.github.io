@@ -68,24 +68,26 @@ math: true
     <h2 id="escribir">2. Escribir una fórmula</h2>
     <ul>
       <li><strong>Escribe solo el código,</strong> sin delimitadores como <code>\(…\)</code> o <code>$…$</code>: Euclidio los agrega al copiar, según el formato que elijas.</li>
-      <li><strong>Se dibuja mientras escribes.</strong> Debajo del código aparece la fórmula tal como se verá en un foro con MathJax. Cuando no hay errores, Euclidio lo confirma: «Se ve bien: así aparecerá en un foro con MathJax».</li>
+      <li><strong>Te sugiere comandos mientras escribes.</strong> Escribe <code>\</code> y las primeras letras de un comando: aparece una lista con su símbolo, su código y su nombre. Muestra los comandos que empiezan con esas letras (<code>\for</code> → <code>\forall</code>, <code>\fr</code> → <code>\frac</code>). Si ninguno empieza así, los busca por su nombre en español (<code>\raiz</code> → <code>\sqrt</code>, <code>\alfa</code> → <code>\alpha</code>). Elige con las flechas y pulsa <kbd>Enter</kbd> o <kbd>Tab</kbd>, o tócalo; <kbd>Esc</kbd> cierra la lista. Al insertarlo, queda seleccionado su primer argumento (la <code>a</code> de <code>\frac{a}{b}</code>) para que escribas encima. Escribir solo <code>\</code> muestra los comandos más buscados.</li>
+      <li><strong>Se dibuja mientras escribes.</strong> Debajo del código aparece la fórmula tal como se verá en un foro con MathJax. Cuando no hay errores, Euclidio te lo confirma: «¡Se ve bien! Así aparecerá en un foro con MathJax».</li>
       <li><strong>Hasta 3 000 caracteres y 50 niveles anidados</strong> (llaves dentro de llaves). Si te acercas al límite, te avisa; para fórmulas más largas, divídelas en varias.</li>
       <li><strong>Entornos de varias líneas:</strong> puedes escribir <code>\begin{aligned}…\end{aligned}</code>, <code>\begin{cases}…\end{cases}</code> o matrices, y también <code>align</code> o <code>equation</code> completos.</li>
     </ul>
     {% include euclidio-practica.html titulo="Una fórmula con fracciones y raíces" texto="Ábrela, cambia el 4 por un 2 y mira cómo cambia el dibujo." tex="x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}" %}
+    {% include euclidio-practica.html titulo="Usa las sugerencias" texto="Ábrela, escribe un espacio y \fr al final, y elige \frac con Enter (o tócalo). Queda seleccionada la «a»: escribe el numerador encima." tex="\lim_{x \to 0}" %}
   </section>
 
   <section aria-labelledby="errores">
     <h2 id="errores">3. Entender los errores</h2>
-    <p>Cuando algo no funciona, Euclidio te explica qué pasa, en español, debajo del dibujo:</p>
+    <p>Cuando algo no funciona, Euclidio te lo dice debajo del dibujo, junto a su retrato, como en una conversación: dónde está el error y cómo corregirlo.</p>
     <div class="table-wrap">
       <table class="euclidio__tabla">
         <thead><tr><th>Si escribes</th><th>Euclidio te dice</th></tr></thead>
         <tbody>
-          <tr><td><code>\alfa + \beta</code></td><td>«No existe el comando \alfa. ¿Quisiste decir \alpha (alfa)?»: sugiere el comando más parecido.</td></tr>
-          <tr><td><code>\frac{1}{2</code></td><td>«Falta cerrar una llave }.»</td></tr>
-          <tr><td><code>A \coloneqq B</code></td><td>«\coloneqq no funciona en foros con MathJax; en un documento, carga \usepackage{mathtools}.»: sirve en un documento, pero no en Moodle.</td></tr>
-          <tr><td><code>\mathscr{L}</code></td><td>«En un documento, \mathscr necesita \usepackage{mathrsfs}.»: funciona en Moodle, pero en un documento hace falta ese paquete.</td></tr>
+          <tr><td><code>\alfa + \beta</code></td><td>«Euclidio: Tienes un error en \alfa: ese comando no existe. ¿Quisiste decir \alpha (alfa)?»: te sugiere el comando más parecido.</td></tr>
+          <tr><td><code>\frac{1}{2</code></td><td>«Euclidio: Tienes un error en las llaves: falta cerrar una }.»</td></tr>
+          <tr><td><code>A \coloneqq B</code></td><td>«Euclidio: Tienes un error en \coloneqq: no funciona en foros con MathJax; en un documento, carga \usepackage{mathtools}.»: sirve en un documento, pero no en Moodle.</td></tr>
+          <tr><td><code>\mathscr{L}</code></td><td>«Euclidio: Un consejo: en un documento, \mathscr necesita \usepackage{mathrsfs}.»: funciona en Moodle, pero en un documento hace falta ese paquete.</td></tr>
         </tbody>
       </table>
     </div>
@@ -148,7 +150,11 @@ math: true
         <thead><tr><th>Qué hace</th><th>Windows y Linux</th><th>Mac</th></tr></thead>
         <tbody>
           <tr><td>Abre o cierra Euclidio</td><td><kbd>Alt + P</kbd></td><td><kbd>⌥ Opción + P</kbd> (fuera de un campo de texto, donde escribe «π»)</td></tr>
-          <tr><td>Cierra Euclidio, o la lista del historial si está abierta</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+          <tr><td>Muestra comandos sugeridos</td><td><kbd>\</kbd> y unas letras</td><td><kbd>\</kbd> y unas letras</td></tr>
+          <tr><td>Recorre las sugerencias</td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+          <tr><td>Inserta la sugerencia elegida</td><td><kbd>Enter</kbd> o <kbd>Tab</kbd></td><td><kbd>Enter</kbd> o <kbd>Tab</kbd></td></tr>
+          <tr><td>Cierra las sugerencias; si no hay, la lista del historial o Euclidio</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+          <tr><td>Deshace lo último que escribiste o insertaste</td><td><kbd>Ctrl + Z</kbd></td><td><kbd>⌘ + Z</kbd></td></tr>
           <tr><td>Guardar</td><td><kbd>Ctrl + S</kbd></td><td><kbd>⌘ + S</kbd></td></tr>
           <tr><td>Guardar como</td><td><kbd>Ctrl + Mayús + S</kbd></td><td><kbd>⌘ + ⇧ Mayús + S</kbd></td></tr>
           <tr><td>En la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos</a>, lleva al buscador</td><td><kbd>/</kbd></td><td><kbd>/</kbd></td></tr>

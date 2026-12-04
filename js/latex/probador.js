@@ -14,6 +14,7 @@
  * - «Probar» (en una lista o un ejemplo) reemplaza lo que hay en
  *   el editor; si eso no estaba guardado, se ofrece «Deshacer». «Copiar»
  *   nunca cambia el editor.
+ * - Al escribir «\» y unas letras, sugiere comandos (js/latex/autocompletar.js).
  * - Historial (js/latex/historial.js): Guardar (actualiza la expresión del
  *   historial que se está editando, o crea una), Guardar como (siempre una
  *   nueva), Borrar (la quita del historial si está guardada; si no, limpia el
@@ -99,6 +100,8 @@
   var copiar, descargarBtn, guardarBtn, guardarComoBtn;
   var actualId = null;     // la expresión del historial que se está editando
   var previo = null;       // lo que «Deshacer» recupera
+  var sugerencias = null;  // las sugerencias de comandos (js/latex/autocompletar.js)
+  var tecleando = false;   // el último cambio lo escribió el lector (no «Probar» ni el historial)
   var compila = false;     // la última fórmula se dibujó sin errores
   var vacioHTML = '<p class="probador__vacio">Escribe LaTeX arriba o pulsa «Probar» en cualquier comando, ejemplo o fórmula del sitio.</p>';
 
@@ -135,7 +138,10 @@
           botonTexto("probador__deshacer", "deshacer", "Deshacer") +
         '</div>' +
         '<div class="probador__vista" aria-hidden="true">' + vacioHTML + '</div>' +
-        '<ul class="probador__avisos" aria-live="polite"></ul>' +
+        // Lo que Euclidio te dice: su retrato y sus mensajes, como un diálogo.
+        '<div class="probador__dialogo">' + retrato(32) +
+          '<ul class="probador__avisos" aria-live="polite" aria-label="Euclidio te dice"></ul>' +
+        '</div>' +
         // Lo que actúa sobre el resultado, debajo del dibujo.
         // mathjax_ignore: que el MathJax de la página no tome \(…\) o $$…$$
         // de los nombres de los formatos por fórmulas.
@@ -165,6 +171,8 @@
     deshacerBtn = panel.querySelectorAll(".probador__deshacer");
     mostrarDeshacer(false);
     editor = panel.querySelector(".probador__editor");
+    // Sugerencias de comandos al escribir «\» (js/latex/autocompletar.js).
+    if (window.LatexAutocompletar) sugerencias = window.LatexAutocompletar.conectar(texto, { contenedor: editor, origen: "probador" });
     lista = panel.querySelector(".probador__lista");
     listaBuscar = panel.querySelector(".probador__lista-buscar");
     listaItems = panel.querySelector(".probador__lista-items");
@@ -188,6 +196,7 @@
 
     var espera = null, usado = false;
     texto.addEventListener("input", function () {
+      tecleando = true;
       guardarLocal(CLAVE_TEXTO, texto.value);
       // Hasta que se vuelva a dibujar, no se sabe si compila: no se guarda.
       compila = false;
@@ -294,6 +303,8 @@
   // Pone tex en el editor. Si lo que había no estaba guardado, «Deshacer»
   // lo recupera.
   function reemplazar(tex, id) {
+    if (sugerencias) sugerencias.cerrar();
+    tecleando = false;
     if (sinGuardar() && texto.value !== tex) ofrecerDeshacer({ texto: texto.value, id: actualId });
     else ocultarDeshacer();
     texto.value = tex.slice(0, LIMITE);
@@ -651,9 +662,17 @@
     return max;
   }
 
+  // Un mensaje de Euclidio: un globo del diálogo bajo el dibujo; el primero
+  // empieza con su nombre («Euclidio: Tienes un error en \\alfa: …»).
   function aviso(mensaje, clase) {
     var li = document.createElement("li");
     li.className = "probador__aviso" + (clase ? " probador__aviso--" + clase : "");
+    if (!avisos.firstChild) {
+      var quien = document.createElement("strong");
+      quien.className = "probador__quien";
+      quien.textContent = "Euclidio: ";
+      li.appendChild(quien);
+    }
     mensaje.split(/(\\[A-Za-z]+(?:\{[^}]*\})?|\\[^A-Za-z\s])/).forEach(function (parte, i) {
       if (i % 2) { var c = document.createElement("code"); c.textContent = parte; li.appendChild(c); }
       else if (parte) li.appendChild(document.createTextNode(parte));
@@ -662,6 +681,14 @@
   }
 
   var dibujando = false, otraVez = false;
+  // El comando a medio escribir justo antes del cursor (sin «\»), o null.
+  function escribiendo() {
+    if (!tecleando || document.activeElement !== texto || texto.selectionStart !== texto.selectionEnd) return null;
+    var m = texto.value.slice(0, texto.selectionStart).match(/(^|[^\\])\\([A-Za-z]+)$/);
+    if (!m || /^[A-Za-z]/.test(texto.value.slice(texto.selectionStart))) return null;
+    return m[2];
+  }
+
   function dibujar() {
     if (!panel) return;
     if (dibujando) { otraVez = true; return; }
@@ -675,8 +702,8 @@
       listo = Promise.resolve();
     } else if (niveles(tex) > MAX_NIVELES) {
       vista.innerHTML = vacioHTML;
-      aviso("La fórmula tiene " + niveles(tex) + " niveles anidados y el máximo es " + MAX_NIVELES +
-        ": así de profunda, el navegador no puede dibujarla. Revisa las llaves o divídela en partes.", "error");
+      aviso("Tienes un error en las llaves: la fórmula tiene " + niveles(tex) + " niveles anidados y el máximo es " + MAX_NIVELES +
+        ". Así de profunda, el navegador no puede dibujarla: revisa las llaves o divídela en partes.", "error");
       listo = Promise.resolve();
     } else {
       vista.textContent = ENTORNO.test(tex) ? tex : "\\[" + tex + "\\]";
@@ -689,29 +716,31 @@
     });
   }
 
+  // Los errores de MathJax, dichos por Euclidio: «Tienes un error en …: …».
   var ERRORES = [
-    [/^Undefined control sequence (\\\S+)/, function (m) { return "No existe el comando " + m[1] + "."; }],
-    [/^Missing argument for (\\\S+)/, function (m) { return "Falta un argumento para " + m[1] + ": revisa que tenga todas sus llaves, por ejemplo \\frac{a}{b}."; }],
-    [/^Extra open brace or missing close brace/, function () { return "Falta cerrar una llave }."; }],
-    [/^Missing close brace/, function () { return "Falta cerrar una llave }."; }],
-    [/^Extra close brace or missing open brace/, function () { return "Sobra una llave } o falta abrir una {."; }],
-    [/^Missing (\\right|\\left)|^Extra (\\right|\\left)|\\left.*\\right/, function () { return "Cada \\left necesita su \\right (usa \\right. si no quieres dibujar nada)."; }],
-    [/^Misplaced &/, function () { return "El símbolo & solo se usa dentro de entornos como aligned, cases o una matriz."; }],
-    [/^Double exponent/, function () { return "Exponente doble: usa llaves, por ejemplo x^{a^{b}}."; }],
-    [/^Double subscripts/, function () { return "Subíndice doble: usa llaves, por ejemplo x_{i_{j}}."; }],
-    [/^Unknown environment '([^']+)'/, function (m) { return "No existe el entorno " + m[1] + "."; }],
-    [/^\\begin\{([^}]+)\} ended with \\end\{([^}]+)\}/, function (m) { return "El entorno " + m[1] + " se cierra con \\end{" + m[2] + "}: los nombres deben coincidir."; }],
-    [/^Missing \\end\{([^}]+)\}|^Missing \\end/, function (m) { return "Falta \\end{" + (m[1] || "…") + "}."; }],
-    [/^Extra \\end/, function () { return "Sobra un \\end{…} sin su \\begin{…}."; }],
-    [/^Erroneous nesting|can't be used in|not allowed in/, function () { return "Ese entorno no puede ir aquí: dentro de una fórmula usa aligned en lugar de align."; }]
+    [/^Undefined control sequence (\\\S+)/, function (m) { return "Tienes un error en " + m[1] + ": ese comando no existe."; }],
+    [/^Missing argument for (\\\S+)/, function (m) { return "Tienes un error en " + m[1] + ": le falta un argumento. Revisa que tenga todas sus llaves, por ejemplo \\frac{a}{b}."; }],
+    [/^Extra open brace or missing close brace/, function () { return "Tienes un error en las llaves: falta cerrar una }."; }],
+    [/^Missing close brace/, function () { return "Tienes un error en las llaves: falta cerrar una }."; }],
+    [/^Extra close brace or missing open brace/, function () { return "Tienes un error en las llaves: sobra una } o falta abrir una {."; }],
+    [/^Missing (\\right|\\left)|^Extra (\\right|\\left)|\\left.*\\right/, function () { return "Tienes un error en \\left y \\right: cada \\left necesita su \\right (usa \\right. si no quieres dibujar nada)."; }],
+    [/^Misplaced &/, function () { return "Tienes un error en el símbolo &: solo se usa dentro de entornos como aligned, cases o una matriz."; }],
+    [/^Double exponent/, function () { return "Tienes un error en un exponente: hay dos seguidos. Usa llaves, por ejemplo x^{a^{b}}."; }],
+    [/^Double subscripts/, function () { return "Tienes un error en un subíndice: hay dos seguidos. Usa llaves, por ejemplo x_{i_{j}}."; }],
+    [/^Unknown environment '([^']+)'/, function (m) { return "Tienes un error en el entorno " + m[1] + ": ese entorno no existe."; }],
+    [/^\\begin\{([^}]+)\} ended with \\end\{([^}]+)\}/, function (m) { return "Tienes un error en el entorno " + m[1] + ": se cierra con \\end{" + m[2] + "}, y los nombres deben coincidir."; }],
+    [/^Missing \\end\{([^}]+)\}|^Missing \\end/, function (m) { return m[1] ? "Tienes un error en el entorno " + m[1] + ": falta \\end{" + m[1] + "}." : "Tienes un error en un entorno: falta su \\end{…}."; }],
+    [/^Extra \\end/, function () { return "Tienes un error en un \\end{…}: sobra, porque no tiene su \\begin{…}."; }],
+    [/^Erroneous nesting|can't be used in|not allowed in/, function () { return "Tienes un error en un entorno: no puede ir aquí. Dentro de una fórmula, usa aligned en lugar de align."; }]
   ];
+
 
   function traducir(msj) {
     for (var i = 0; i < ERRORES.length; i++) {
       var m = msj.match(ERRORES[i][0]);
       if (m) return ERRORES[i][1](m);
     }
-    return "MathJax no pudo dibujar la fórmula: " + msj;
+    return "Tienes un error en la fórmula, y MathJax no pudo dibujarla: " + msj;
   }
 
   // Lo que se sabe de los comandos (de comandos.json), para sugerir y avisar.
@@ -774,11 +803,11 @@
       var mj = r[0], s = r[1];
       var largo = texto.value.length;
       if (largo >= LIMITE) aviso("Llegaste al límite de 3 000 caracteres. Para fórmulas más largas, divídelas en varias.", "info");
-      else if (largo > LIMITE - 500) aviso("Quedan " + (LIMITE - largo) + " caracteres.", "info");
+      else if (largo > LIMITE - 500) aviso("Te quedan " + (LIMITE - largo) + " caracteres.", "info");
       if (!vista.querySelector("mjx-container")) {
         vista.innerHTML = '<p class="probador__vacio">No se puede dibujar: revisa el error.</p>';
         var abiertas = (tex.match(/(^|[^\\])\{/g) || []).length, cerradas = (tex.match(/(^|[^\\])\}/g) || []).length;
-        aviso(abiertas > cerradas ? "Falta cerrar una llave }." : "MathJax no pudo dibujar la fórmula: revisa las llaves y los delimitadores.", "error");
+        aviso(abiertas > cerradas ? "Tienes un error en las llaves: falta cerrar una }." : "Tienes un error en la fórmula: MathJax no pudo dibujarla. Revisa las llaves y los delimitadores.", "error");
         return;
       }
       var mml = mj.startup.document.getMathItemsWithin(vista)
@@ -794,14 +823,17 @@
         var cmd = m.match(/\\([A-Za-z]+)</)[1];
         if (vistos[cmd]) return;
         vistos[cmd] = true;
+        // El comando que se está escribiendo (\fr de \frac) todavía no es un error:
+        // no se avisa ni se cuenta como desconocido; las sugerencias ayudan.
+        if (cmd === escribiendo()) { hayError = true; return; }
         hayError = true;
         if (cmd in s.sinMathJax) {
-          aviso("\\" + cmd + " no funciona en foros con MathJax" +
+          aviso("Tienes un error en \\" + cmd + ": no funciona en foros con MathJax" +
             (s.sinMathJax[cmd] ? "; en un documento, carga \\usepackage{" + s.sinMathJax[cmd] + "}." : "."), "error");
           return;
         }
         var sug = sugerir(cmd, s);
-        aviso("No existe el comando \\" + cmd + "." +
+        aviso("Tienes un error en \\" + cmd + ": ese comando no existe." +
           (sug ? " ¿Quisiste decir " + sug.codigo + (sug.nombre ? " (" + sug.nombre.toLowerCase() + ")" : "") + "?" : ""), "error");
         if (!desconocidosEnviados[cmd]) {
           desconocidosEnviados[cmd] = true;
@@ -813,11 +845,11 @@
         c = c.slice(1);
         if (s.paquetes[c] && !(c in s.sinMathJax) && !avisados[s.paquetes[c]]) {
           avisados[s.paquetes[c]] = true;
-          aviso("En un documento, \\" + c + " necesita \\usepackage{" + s.paquetes[c] + "}.", "info");
+          aviso("Un consejo: en un documento, \\" + c + " necesita \\usepackage{" + s.paquetes[c] + "}.", "info");
         }
       });
       compila = !hayError;
-      if (!hayError) aviso("Se ve bien: así aparecerá en un foro con MathJax.", "ok");
+      if (!hayError) aviso("¡Se ve bien! Así aparecerá en un foro con MathJax.", "ok");
     });
   }
 
