@@ -1177,7 +1177,7 @@ function iniciarPlanificador(DB) {
             }
         }
         
-        return `http://orientacionesacademicas.uned.ac.cr/documentos/${bestYear}${bestPeriod}${courseCode}.pdf`;
+        return `https://orientacionesacademicas.uned.ac.cr/documentos/${bestYear}${bestPeriod}${courseCode}.pdf`;
     }
 
     function getAvailabilityText(availability, compact = false) {
