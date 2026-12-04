@@ -94,126 +94,35 @@ function iniciarPlanificador(DB) {
     const ESTADOS = { approved: 'aprobado', available: 'disponible', locked: 'bloqueado' };
     let cursoEnFicha = null;
 
-    function getCourse(code) {
-        return DB.courseCatalog[code];
+    // Cálculos puros en js/logica.js (probados en _pruebas/); aquí solo se
+    // les pasa el estado actual.
+    const logica = PlanificadorLogica.crear(DB);
+    const getCourse = logica.curso;
+    const getPlan = logica.plan;
+    const getAllCoursesInPlan = logica.cursosDelPlan;
+    const getElectiveCoursesGroupedByName = logica.electivasPorNombre;
+    const calculateTotalPlanCredits = logica.creditosDelPlan;
+    const getSyllabusUrl = (codigo, disponibilidad) => PlanificadorLogica.urlOrientaciones(codigo, disponibilidad);
+    const getAvailabilityText = disponibilidad => PlanificadorLogica.textoDisponibilidad(disponibilidad);
+
+    function checkPrerequisites(courseCode, planId) {
+        return logica.prerrequisitos(courseCode, planId, state.approvedCourses);
     }
 
-    function getPlan(planId) {
-        return DB.programs.find(p => p.id === planId);
-    }
-    
-    function getAllCoursesInPlan(planId) {
-        const plan = getPlan(planId);
-        if (!plan) return [];
-        const courses = new Map();
-        plan.blocks.forEach(block => {
-            block.courses.forEach(c => {
-                if (!courses.has(c.courseCode)) {
-                    courses.set(c.courseCode, getCourse(c.courseCode));
-                }
-            });
-            if (block.electives) {
-                block.electives.forEach(elective => {
-                    // Handle both old categoryRequirements and new courseRequirements structure
-                    if (elective.categoryRequirements) {
-                        elective.categoryRequirements.forEach(req => {
-                            req.availableCourses.forEach(code => {
-                                if (!courses.has(code)) {
-                                    courses.set(code, getCourse(code));
-                                }
-                            });
-                        });
-                    }
-                    
-                    if (elective.courseRequirements) {
-                        elective.courseRequirements.forEach(req => {
-                            req.availableCourses.forEach(code => {
-                                if (!courses.has(code)) {
-                                    courses.set(code, getCourse(code));
-                                }
-                            });
-                        });
-                    }
-                });
-            }
-        });
-        return Array.from(courses.values());
+    function getCourseStatus(courseCode, planId) {
+        return logica.estadoCurso(courseCode, planId, state.approvedCourses);
     }
 
-    function getElectiveCoursesGroupedByName(planId) {
-        const plan = getPlan(planId);
-        if (!plan) return {};
-        
-        const electivesByName = {};
-        
-        plan.blocks.forEach(block => {
-            if (block.electives) {
-                block.electives.forEach(elective => {
-                    if (!electivesByName[elective.name]) {
-                        electivesByName[elective.name] = {
-                            courses: new Set(),
-                            creditsRequired: elective.creditsRequired
-                        };
-                    }
-                    
-                    // Handle both old categoryRequirements and new courseRequirements structure
-                    if (elective.categoryRequirements) {
-                        elective.categoryRequirements.forEach(req => {
-                            req.availableCourses.forEach(code => {
-                                const course = getCourse(code);
-                                if (course) {
-                                    electivesByName[elective.name].courses.add(course);
-                                }
-                            });
-                        });
-                    }
-                    
-                    if (elective.courseRequirements) {
-                        elective.courseRequirements.forEach(req => {
-                            req.availableCourses.forEach(code => {
-                                const course = getCourse(code);
-                                if (course) {
-                                    electivesByName[elective.name].courses.add(course);
-                                }
-                            });
-                        });
-                    }
-                });
-            }
-        });
-        
-        // Convert Sets to Arrays for easier rendering
-        Object.keys(electivesByName).forEach(name => {
-            electivesByName[name].courses = Array.from(electivesByName[name].courses);
-        });
-        
-        return electivesByName;
+    function checkCredentialStatus(credentialId, allocatedCourses = new Map(), globalCredentialResults = null) {
+        return logica.credencial(credentialId, state.globalApprovedCourses, allocatedCourses, globalCredentialResults);
     }
 
-    function calculateTotalPlanCredits(planId) {
-        const plan = getPlan(planId);
-        if (!plan) return 0;
-        
-        let totalCredits = 0;
-        
-        plan.blocks.forEach(block => {
-            // Add credits from required courses
-            block.courses.forEach(courseInfo => {
-                const course = getCourse(courseInfo.courseCode);
-                if (course) {
-                    totalCredits += course.credits;
-                }
-            });
-            
-            // Add credits from electives (only the required amount, not all available courses)
-            if (block.electives) {
-                block.electives.forEach(elective => {
-                    totalCredits += elective.creditsRequired;
-                });
-            }
-        });
-        
-        return totalCredits;
+    function getAllCredentialStatuses(forceRefresh = false) {
+        if (!forceRefresh && state.cachedCredentialStatuses) {
+            return state.cachedCredentialStatuses;
+        }
+        state.cachedCredentialStatuses = logica.credenciales(state.globalApprovedCourses);
+        return state.cachedCredentialStatuses;
     }
 
     function saveState() {
@@ -399,200 +308,6 @@ function iniciarPlanificador(DB) {
         });
     }
     
-    function checkPrerequisites(courseCode, planId) {
-        const plan = getPlan(planId);
-        let prerequisites = null;
-        
-        for (const block of plan.blocks) {
-            const courseInfo = block.courses.find(c => c.courseCode === courseCode);
-            if (courseInfo) {
-                prerequisites = courseInfo.prerequisites;
-                break;
-            }
-        }
-
-        if (!prerequisites || prerequisites.type === 'none') {
-            return { met: true, details: [{ text: "Ninguno", met: true }] };
-        }
-
-        if (prerequisites.type === 'courses') {
-            const details = prerequisites.courses.map(reqCode => {
-                const met = state.approvedCourses.has(reqCode);
-                return { text: `${getCourse(reqCode).name} (${reqCode})`, met };
-            });
-            return { met: details.every(d => d.met), details };
-        }
-
-        if (prerequisites.type === 'blocks') {
-            let allCoursesInRequiredBlocks = [];
-            prerequisites.blocks.forEach(blockId => {
-                const requiredBlock = plan.blocks.find(b => b.id === blockId);
-                if (requiredBlock) {
-                    requiredBlock.courses.forEach(c => allCoursesInRequiredBlocks.push(c.courseCode));
-                }
-            });
-
-            const details = allCoursesInRequiredBlocks.map(reqCode => {
-                const met = state.approvedCourses.has(reqCode);
-                return { text: `${getCourse(reqCode).name} (${reqCode})`, met, block: true };
-            });
-
-            const met = details.every(d => d.met);
-            const summaryDetail = { text: `Todos los cursos de los bloques: ${prerequisites.blocks.join(', ')}`, met };
-
-            return { met, details: [summaryDetail] };
-        }
-
-        return { met: false, details: [] };
-    }
-
-    function getCourseStatus(courseCode, planId) {
-        if (state.approvedCourses.has(courseCode)) {
-            return 'approved';
-        }
-        if (checkPrerequisites(courseCode, planId).met) {
-            return 'available';
-        }
-        return 'locked';
-    }
-
-    function checkCredentialStatus(credentialId, allocatedCourses = new Map(), globalCredentialResults = null) {
-        const credential = DB.credentials[credentialId];
-        if (!credential) return { met: false, progress: 0, details: [], allocatedCourses: new Map() };
-
-        const conditions = credential.rules.conditions;
-        let totalConditions = 0;
-        let metConditions = 0;
-        let totalProgressPoints = 0;
-        let earnedProgressPoints = 0;
-        const details = [];
-        const localAllocatedCourses = new Map(allocatedCourses);
-
-        const check = (conds) => {
-            conds.forEach(condition => {
-                totalConditions++;
-                let conditionMet = false;
-                let conditionProgress = 0;
-                let detailText = "";
-                let subDetails = [];
-
-                if (condition.type === 'courses' && condition.operator === 'all') {
-                    let metCount = 0;
-                    condition.courses.forEach(c => {
-                        if (state.globalApprovedCourses.has(c)) metCount++;
-                        subDetails.push({ text: `${getCourse(c).name} (${c})`, met: state.globalApprovedCourses.has(c) });
-                    });
-                    conditionMet = metCount === condition.courses.length;
-                    conditionProgress = condition.courses.length > 0 ? metCount / condition.courses.length : 0;
-                    detailText = `Aprobar ${condition.courses.length} cursos específicos (${metCount}/${condition.courses.length})`;
-                    
-                } else if (condition.type === 'categories' && condition.operator === 'credits') {
-                    // Get available courses (approved and not already allocated)
-                    const availableCoursesInCategory = Array.from(state.globalApprovedCourses)
-                        .filter(courseCode => !localAllocatedCourses.has(courseCode))
-                        .map(getCourse)
-                        .filter(c => c.categories.some(cat => condition.categories.includes(cat)));
-                    
-                    // Sort by credits descending to optimize allocation
-                    availableCoursesInCategory.sort((a, b) => b.credits - a.credits);
-                    
-                    let creditsNeeded = condition.creditsRequired;
-                    let allocatedForThisCondition = [];
-                    
-                    // Allocate courses for this condition
-                    for (let course of availableCoursesInCategory) {
-                        if (creditsNeeded <= 0) break;
-                        allocatedForThisCondition.push(course.code);
-                        localAllocatedCourses.set(course.code, credentialId);
-                        creditsNeeded -= course.credits;
-                    }
-                    
-                    const creditsEarned = condition.creditsRequired - Math.max(0, creditsNeeded);
-                    conditionMet = creditsEarned >= condition.creditsRequired;
-                    conditionProgress = condition.creditsRequired > 0 ? Math.min(creditsEarned / condition.creditsRequired, 1) : 0;
-                    detailText = `Obtener ${condition.creditsRequired} créditos en ${condition.categories.join('/')} (${creditsEarned}/${condition.creditsRequired})`;
-                    
-                    // Add subdetails showing which courses were allocated
-                    allocatedForThisCondition.forEach(courseCode => {
-                        const course = getCourse(courseCode);
-                        subDetails.push({ 
-                            text: `${course.name} (${courseCode}) - ${course.credits} créditos`, 
-                            met: true 
-                        });
-                    });
-                    
-                } else if (condition.type === 'credentials' && condition.operator === 'all') {
-                    const dependentCredentialId = condition.credentials[0];
-                    let subCredentialStatus;
-                    
-                    // Always use global results if available to ensure consistency
-                    if (globalCredentialResults && globalCredentialResults[dependentCredentialId]) {
-                        subCredentialStatus = globalCredentialResults[dependentCredentialId];
-                    } else {
-                        // For isolated checks or when dependency hasn't been processed yet
-                        // Use a fresh allocation context to avoid interference
-                        subCredentialStatus = checkCredentialStatus(dependentCredentialId, new Map(), globalCredentialResults);
-                    }
-                    
-                    conditionMet = subCredentialStatus.met;
-                    conditionProgress = subCredentialStatus.progress / 100; // Convert to 0-1 scale
-                    detailText = `Tener la credencial ${DB.credentials[dependentCredentialId].name}`;
-                    subDetails = subCredentialStatus.details;
-                    
-                } else if (condition.type === 'courses' && condition.operator === 'credits') {
-                    const approvedElectives = Array.from(state.globalApprovedCourses)
-                        .filter(c => condition.availableCourses.includes(c));
-                    const creditsEarned = approvedElectives.reduce((sum, c) => sum + getCourse(c).credits, 0);
-                    conditionMet = creditsEarned >= condition.creditsRequired;
-                    conditionProgress = condition.creditsRequired > 0 ? Math.min(creditsEarned / condition.creditsRequired, 1) : 0;
-                    detailText = `Obtener ${condition.creditsRequired} créditos de cursos electivos (${creditsEarned}/${condition.creditsRequired})`;
-                }
-                
-                totalProgressPoints += 1;
-                earnedProgressPoints += conditionProgress;
-                
-                if(conditionMet) metConditions++;
-                details.push({ text: detailText, met: conditionMet, subDetails });
-            });
-        }
-        check(conditions);
-        
-        return {
-            met: metConditions === totalConditions,
-            progress: totalProgressPoints > 0 ? (earnedProgressPoints / totalProgressPoints) * 100 : 0,
-            details,
-            allocatedCourses: localAllocatedCourses
-        };
-    }
-
-    // Global function that manages course allocation across all credentials
-    function getAllCredentialStatuses(forceRefresh = false) {
-        if (!forceRefresh && state.cachedCredentialStatuses) {
-            return state.cachedCredentialStatuses;
-        }
-        
-        const globalAllocatedCourses = new Map();
-        const credentialResults = {};
-        
-        // Process credentials in dependency order (MT1 before MT2, etc.)
-        const credentialOrder = ['MT1', 'MT2', 'MT3', 'MT4', 'MT5', 'MT6'];
-        
-        credentialOrder.forEach(credentialId => {
-            if (DB.credentials[credentialId]) {
-                const result = checkCredentialStatus(credentialId, globalAllocatedCourses, credentialResults);
-                credentialResults[credentialId] = result;
-                
-                // Update global allocation map
-                result.allocatedCourses.forEach((credId, courseCode) => {
-                    globalAllocatedCourses.set(courseCode, credId);
-                });
-            }
-        });
-        
-        state.cachedCredentialStatuses = credentialResults;
-        return credentialResults;
-    }
-
     function renderAll() {
         // Clear cached credential statuses when rendering (courses may have changed)
         state.cachedCredentialStatuses = null;
@@ -604,25 +319,21 @@ function iniciarPlanificador(DB) {
         ui.appBody.classList.remove('hidden');
 
         const plan = getPlan(state.selectedPlanId);
-        const allCourses = getAllCoursesInPlan(state.selectedPlanId);
-
-        renderStats(allCourses);
+        renderStats();
         renderCourseChecklist(plan);
         renderCurriculumMap(plan);
-        renderAvailableCourses(allCourses);
+        renderAvailableCourses();
         renderCredentialsProgress();
         
         saveState();
     }
     
-    function renderStats(allCourses) {
-        const approvedCoursesObjects = Array.from(state.approvedCourses)
-            .map(getCourse)
-            .filter(c => c); 
-        const approvedCredits = approvedCoursesObjects.reduce((sum, course) => sum + course.credits, 0);
+    function renderStats() {
+        const approvedCount = Array.from(state.approvedCourses).filter(getCourse).length;
+        const approvedCredits = logica.creditosAprobados(state.approvedCourses);
         const totalCredits = calculateTotalPlanCredits(state.selectedPlanId);
 
-        ui.stats.approvedCourses.textContent = approvedCoursesObjects.length;
+        ui.stats.approvedCourses.textContent = approvedCount;
         ui.stats.approvedCredits.textContent = approvedCredits;
         ui.stats.totalCredits.textContent = totalCredits;
         
@@ -815,102 +526,8 @@ function iniciarPlanificador(DB) {
         ui.curriculumMap.innerHTML = html;
     }
 
-    function isElectiveGroupSatisfied(planId, blockId, electiveName) {
-        const plan = getPlan(planId);
-        const block = plan.blocks.find(b => b.id === blockId);
-        if (!block || !block.electives) return false;
-        
-        const elective = block.electives.find(e => e.name === electiveName);
-        if (!elective) return false;
-        
-        let approvedCredits = 0;
-        
-        // Check categoryRequirements
-        if (elective.categoryRequirements) {
-            elective.categoryRequirements.forEach(catReq => {
-                const approvedInCategory = Array.from(state.approvedCourses)
-                    .map(getCourse)
-                    .filter(course => 
-                        catReq.availableCourses.includes(course.code) &&
-                        course.categories.some(cat => catReq.categories.includes(cat))
-                    );
-                approvedCredits += approvedInCategory.reduce((sum, c) => sum + c.credits, 0);
-            });
-        }
-        
-        // Check courseRequirements
-        if (elective.courseRequirements) {
-            elective.courseRequirements.forEach(courseReq => {
-                const approvedElectiveCourses = Array.from(state.approvedCourses)
-                    .filter(courseCode => courseReq.availableCourses.includes(courseCode));
-                approvedCredits += approvedElectiveCourses.reduce((sum, code) => sum + getCourse(code).credits, 0);
-            });
-        }
-        
-        return approvedCredits >= elective.creditsRequired;
-    }
-
-    function getCourseElectiveInfo(courseCode, planId) {
-        const plan = getPlan(planId);
-        for (const block of plan.blocks) {
-            if (!block.electives) continue;
-            
-            for (const elective of block.electives) {
-                // Check if course is in categoryRequirements
-                if (elective.categoryRequirements) {
-                    for (const catReq of elective.categoryRequirements) {
-                        if (catReq.availableCourses && catReq.availableCourses.includes(courseCode)) {
-                            return {
-                                blockId: block.id,
-                                electiveName: elective.name,
-                                isElective: true
-                            };
-                        }
-                    }
-                }
-                
-                // Check if course is in courseRequirements
-                if (elective.courseRequirements) {
-                    for (const courseReq of elective.courseRequirements) {
-                        if (courseReq.availableCourses && courseReq.availableCourses.includes(courseCode)) {
-                            return {
-                                blockId: block.id,
-                                electiveName: elective.name,
-                                isElective: true
-                            };
-                        }
-                    }
-                }
-            }
-        }
-        return { isElective: false };
-    }
-
-    function renderAvailableCourses(allCourses) {
-        const availableCourses = allCourses.filter(course => {
-            const status = getCourseStatus(course.code, state.selectedPlanId);
-            if (status !== 'available') return false;
-            
-            // Check if this is an elective course and if its group is already satisfied
-            const electiveInfo = getCourseElectiveInfo(course.code, state.selectedPlanId);
-            if (electiveInfo.isElective) {
-                // If the elective group is already satisfied, don't show this course
-                return !isElectiveGroupSatisfied(state.selectedPlanId, electiveInfo.blockId, electiveInfo.electiveName);
-            }
-            
-            return true;
-        });
-
-            const periodMap = { q1: 'quarters', q2: 'quarters', q3: 'quarters', s1: 'semesters', s2: 'semesters' };
-            const periodNum = { q1: 1, q2: 2, q3: 3, s1: 1, s2: 2 };
-
-            const filteredCourses = state.periodFilter === 'all' 
-            ? availableCourses
-            : availableCourses.filter(course => {
-                const availability = course.availability;
-                const periodType = periodMap[state.periodFilter];
-                return availability[periodType] && availability[periodType].includes(periodNum[state.periodFilter]);
-            });
+    function renderAvailableCourses() {
+        const filteredCourses = logica.cursosDisponibles(state.selectedPlanId, state.approvedCourses, state.periodFilter);
         
         let html = '';
         if (filteredCourses.length === 0) {
@@ -967,15 +584,7 @@ function iniciarPlanificador(DB) {
     function openCourseModal(courseCode) {
         const course = getCourse(courseCode);
         const prerequisites = checkPrerequisites(course.code, state.selectedPlanId);
-        const allCoursesInPlan = getAllCoursesInPlan(state.selectedPlanId);
-        const unlocks = allCoursesInPlan.filter(c => {
-            let prereqsForC = null;
-                getPlan(state.selectedPlanId).blocks.forEach(block => {
-                const courseInfo = block.courses.find(ci => ci.courseCode === c.code);
-                if (courseInfo) prereqsForC = courseInfo.prerequisites;
-            });
-            return prereqsForC && prereqsForC.type === 'courses' && prereqsForC.courses.includes(course.code);
-        });
+        const unlocks = logica.desbloquea(course.code, state.selectedPlanId);
 
         cursoEnFicha = course.code;
         ui.courseModal.name.textContent = course.name;
@@ -1094,94 +703,6 @@ function iniciarPlanificador(DB) {
         ui.confirmModal.el.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
         ui.confirmModal.el.classList.add('opacity-0');
         setTimeout(() => ui.confirmModal.el.classList.add('hidden'), 300);
-    }
-
-    function getSyllabusUrl(courseCode, courseAvailability) {
-        const currentDate = new Date();
-        const currentYear = currentDate.getFullYear();
-        const currentMonth = currentDate.getMonth() + 1; // JavaScript months are 0-indexed
-        
-        // Check if course is offered in quarters or semesters
-        const hasQuarters = courseAvailability.quarters && courseAvailability.quarters.length > 0;
-        const hasSemesters = courseAvailability.semesters && courseAvailability.semesters.length > 0;
-        
-        let availablePeriods = [];
-        
-        if (hasQuarters) {
-            // Convert quarter numbers to period numbers (1st quarter = period 3, 2nd quarter = period 4, 3rd quarter = period 5)
-            availablePeriods = courseAvailability.quarters.map(q => q + 2);
-        } else if (hasSemesters) {
-            // Semester numbers are period numbers (1st semester = period 1, 2nd semester = period 2)
-            availablePeriods = courseAvailability.semesters;
-        } else {
-            // Default to all quarters if no availability info
-            availablePeriods = [3, 4, 5];
-        }
-        
-        // Find the most recent period where the course was offered
-        let bestYear = currentYear;
-        let bestPeriod = null;
-        
-        // Current period mapping
-        let currentPeriod;
-        if (currentMonth >= 2 && currentMonth <= 5) {
-            currentPeriod = 3; // First quarter (Feb-May)
-        } else if (currentMonth >= 6 && currentMonth <= 9) {
-            currentPeriod = 4; // Second quarter (Jun-Sep)
-        } else {
-            currentPeriod = 5; // Third quarter (Oct-Jan)
-        }
-        
-        // If we're in Jan (month 1), we're actually in the 3rd quarter of the previous academic year
-        if (currentMonth === 1) {
-            currentPeriod = 5;
-            bestYear = currentYear - 1;
-        }
-        
-        // Look for the most recent offering
-        // First, check if the course is offered in the current period
-        if (availablePeriods.includes(currentPeriod)) {
-            bestPeriod = currentPeriod;
-        } else {
-            // Find the most recent period before the current one
-            // Go backwards from current period in current year, then previous year
-            for (let yearOffset = 0; yearOffset <= 2; yearOffset++) {
-                const checkYear = bestYear - yearOffset;
-                
-                // For current year, only check periods before current period
-                // For previous years, check all periods in reverse order
-                const periodsToCheck = yearOffset === 0 
-                    ? availablePeriods.filter(p => p < currentPeriod).sort((a, b) => b - a)
-                    : [...availablePeriods].sort((a, b) => b - a);
-                
-                if (periodsToCheck.length > 0) {
-                    bestYear = checkYear;
-                    bestPeriod = periodsToCheck[0];
-                    break;
-                }
-            }
-            
-            // Fallback: if no previous offering found, use the latest period offered in current year
-            if (bestPeriod === null) {
-                bestYear = currentYear;
-                bestPeriod = Math.max(...availablePeriods);
-            }
-        }
-        
-        return `https://orientacionesacademicas.uned.ac.cr/documentos/${bestYear}${bestPeriod}${courseCode}.pdf`;
-    }
-
-    function getAvailabilityText(availability, compact = false) {
-        let text = [];
-        if (availability.quarters) {
-            const quarterText = availability.quarters.map(q => `${q}C`).join(', ');
-            text.push(quarterText);
-        }
-        if (availability.semesters) {
-            const semesterText = availability.semesters.map(s => `${s}S`).join(', ');
-            text.push(semesterText);
-        }
-        return text.join(' | ');
     }
 
     function handlePlanChange(e) {
@@ -1311,10 +832,7 @@ function iniciarPlanificador(DB) {
     function handleThemeChange() {
         // Re-render the chart with updated colors
         if (creditsChart && state.selectedPlanId) {
-            const approvedCoursesObjects = Array.from(state.approvedCourses)
-                .map(getCourse)
-                .filter(c => c); 
-            const approvedCredits = approvedCoursesObjects.reduce((sum, course) => sum + course.credits, 0);
+            const approvedCredits = logica.creditosAprobados(state.approvedCourses);
             const totalCredits = calculateTotalPlanCredits(state.selectedPlanId);
             renderCreditsChart(approvedCredits, totalCredits - approvedCredits);
         }
