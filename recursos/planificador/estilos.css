@@ -187,6 +187,149 @@ body {
 .tab-pane h2 { font-family: var(--serif); font-weight: 600 !important; color: var(--titulo) !important; }
 .tab-pane:focus-visible { outline-offset: 4px; }
 
+/* Botones como los del sitio */
+.boton {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--texto);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--titulo);
+    font: 600 15px/1.2 var(--sans);
+    cursor: pointer;
+}
+.boton:hover { background: var(--fondo-alt); }
+.boton--discreto { border-color: var(--linea); color: var(--suave); }
+.boton--discreto:hover { color: var(--titulo); border-color: var(--suave); }
+.boton--oscuro { border-color: var(--titulo); background: var(--titulo); color: var(--fondo); }
+.boton--oscuro:hover { background: var(--texto); }
+
+/* Barras de progreso (decorativas: el número va en texto al lado) */
+.barra {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--linea);
+    overflow: hidden;
+}
+.barra--grande { height: 14px; border-radius: 7px; margin: 10px 0 8px; }
+.barra__relleno {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--marino);
+    transition: width .4s ease;
+}
+.barra__relleno--lista, .barra--grande .barra__relleno { background: var(--estado-aprobado); }
+
+/* Mi avance */
+.tab-pane .avance__titulo { margin: 0 0 16px; font-size: 26px; line-height: 1.2; }
+.avance__subtitulo {
+    margin: 0 0 8px;
+    font: 600 15px/1.3 var(--sans);
+    color: var(--titulo);
+}
+.avance__resumen { display: grid; gap: 24px; margin-bottom: 32px; }
+.avance__creditos, .avance__credenciales {
+    padding: 16px;
+    border-radius: 6px;
+    background: var(--fondo-alt);
+}
+.avance__cifra { margin: 0; font-size: 17px; color: var(--suave); }
+.avance__cifra strong { font: 600 40px/1.1 var(--serif); color: var(--titulo); }
+.avance__detalle { margin: 0; font-size: 15px; color: var(--suave); }
+
+.credenciales { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.credencial {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.credencial__fila { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 15px; }
+.credencial__nombre { font-weight: 600; color: var(--titulo); text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: 3px; }
+.credencial:hover .credencial__nombre { text-decoration-color: currentColor; }
+.credencial__estado { color: var(--suave); font-variant-numeric: tabular-nums; }
+
+.avance__marcar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 16px;
+    margin-bottom: 8px;
+    border-top: 2px solid var(--titulo);
+}
+.avance__marcar .avance__subtitulo { margin: 0; font-size: 18px; }
+
+/* Lista para marcar: casillas grandes, una columna en el teléfono */
+.marcar { display: grid; gap: 8px; }
+.marcar__bloque, .marcar__grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+.marcar__bloque > legend, .marcar__grupo > legend {
+    padding: 12px 0 4px;
+    font: 600 13px/1.3 var(--sans);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--suave);
+}
+.marcar__grupo > legend { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--titulo); }
+.marcar__grupo > legend span { font-weight: 400; color: var(--suave); }
+.marcar__bloque--electivas { display: grid; gap: 4px; }
+.marcar__lista { display: grid; }
+.marcar__curso {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 12px;
+    align-items: start;
+    min-height: 44px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--linea);
+    cursor: pointer;
+}
+.marcar__curso:hover { background: var(--fondo-alt); }
+.marcar__curso input {
+    grid-row: span 2;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--estado-aprobado);
+    cursor: pointer;
+}
+.marcar__nombre { font-size: 16px; line-height: 1.35; color: var(--titulo); }
+.marcar__codigo { font-size: 13px; color: var(--suave); }
+.marcar__curso:has(input:checked) .marcar__nombre { color: var(--suave); }
+
+@media (min-width: 640px) {
+    .marcar__lista { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+@media (min-width: 900px) {
+    .avance__resumen { grid-template-columns: 2fr 3fr; align-items: start; }
+}
+
+/* Diálogos nativos */
+.dialogo {
+    width: min(440px, calc(100% - 32px));
+    padding: 0;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    background: var(--fondo);
+    color: var(--texto);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+.dialogo::backdrop { background: rgba(17, 17, 17, .55); }
+.dialogo__cuerpo { padding: 20px; }
+.dialogo__titulo { margin: 0 0 8px; font: 600 22px/1.25 var(--serif); color: var(--titulo); }
+.dialogo__texto { margin: 0 0 20px; line-height: 1.5; }
+.dialogo__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
 /* Dark mode text color overrides */
 .text-slate-800 { color: var(--color-text-primary) !important; }
 .text-slate-700 { color: var(--color-text-primary) !important; }
