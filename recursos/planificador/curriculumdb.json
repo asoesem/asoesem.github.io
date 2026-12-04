@@ -1135,7 +1135,8 @@
   "credentials": {
     "MT1": {
       "name": "MT1",
-      "descripcion": "Según el Estatuto de Servicio Civil, incluye a quienes tienen el tercer año de la carrera aprobado o una autorización provisional para enseñar en secundaria.",
+      "nivel": "Certificado de autorización",
+      "descripcion": "El certificado de autorización en la enseñanza de la matemática: la primera salida lateral.",
       "credits": 47,
       "rules": {
         "type": "and",
@@ -1173,7 +1174,8 @@
     },
     "MT2": {
       "name": "MT2",
-      "descripcion": "Según el Estatuto de Servicio Civil, incluye, entre otros, a graduados universitarios que aprobaron los estudios pedagógicos completos para la enseñanza media.",
+      "nivel": "Certificado de suficiencia",
+      "descripcion": "El certificado de suficiencia en la enseñanza de la matemática.",
       "credits": 64,
       "rules": {
         "type": "and",
@@ -1209,7 +1211,7 @@
     "MT3": {
       "name": "MT3",
       "nivel": "Profesorado",
-      "descripcion": "El título de profesor de enseñanza media (profesorado).",
+      "descripcion": "El profesorado (o certificado de aptitud superior, o diplomado) en la enseñanza de la matemática.",
       "credits": 110,
       "rules": {
         "type": "and",
@@ -1245,8 +1247,8 @@
     },
     "MT4": {
       "name": "MT4",
-      "nivel": "Profesorado y bachillerato",
-      "descripcion": "El título de profesor de enseñanza media y, además, el bachillerato en la especialidad.",
+      "nivel": "Bachillerato",
+      "descripcion": "El bachillerato en la enseñanza de la matemática.",
       "credits": 144,
       "rules": {
         "type": "and",
@@ -1285,8 +1287,8 @@
     },
     "MT5": {
       "name": "MT5",
-      "nivel": "Profesorado y licenciatura",
-      "descripcion": "El título de profesor de enseñanza media y, además, la licenciatura en la especialidad. Después viene MT6, con el doctorado.",
+      "nivel": "Licenciatura",
+      "descripcion": "La licenciatura y el bachillerato en la enseñanza de la matemática. MT6 pide, además, el profesorado en enseñanza primaria.",
       "credits": 30,
       "rules": {
         "type": "and",
