@@ -65,6 +65,7 @@ defaults:
       type: "authors"
     values:
       layout: "author"
+      estilos: [insignias/dialogo]
 
 sass:
   sass_dir: _sass

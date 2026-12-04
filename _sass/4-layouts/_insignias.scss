@@ -1,7 +1,7 @@
 /* La página de insignias (_pages/insignias.html, js/insignias.js): el
    catálogo como tarjetas, los niveles de contribución, las reglas, los pasos,
-   las preguntas frecuentes y el detalle de cada insignia en un diálogo. La
-   carga con `estilos: [4-layouts/insignias]`. */
+   las preguntas frecuentes. El detalle de cada insignia (el diálogo) está en
+   insignias/dialogo. La carga con `estilos: [4-layouts/insignias, insignias/dialogo]`. */
 
 $insignia-marino: #1B2F52;
 $insignia-oro: #F2C230;
@@ -261,103 +261,4 @@ $insignia-oro: #F2C230;
   p {
     margin: 0 0 14px;
   }
-}
-
-// El detalle de una insignia.
-.insignia-dialogo {
-  width: min(520px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  padding: 14px 24px 22px;
-  font-family: $article-sans-font-family;
-  color: var(--text-color);
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
-
-  &::backdrop {
-    background: rgba(0, 0, 0, .5);
-  }
-
-  h3 {
-    margin: 16px 0 4px;
-    font-size: 16px;
-  }
-
-  p {
-    margin: 0 0 8px;
-    font-size: 15.5px;
-    line-height: 1.55;
-  }
-
-  a {
-    color: var(--accent-color);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  @media (max-width: $mobile) {
-    padding: 12px 18px 18px;
-  }
-}
-
-.insignia-dialogo__cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.insignia-dialogo__kicker {
-  margin: 0 !important;
-  font-size: 12.5px !important;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--accent-color);
-}
-
-.insignia-dialogo__cerrar {
-  display: flex;
-  padding: 4px;
-  color: var(--heading-font-color);
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 4px;
-
-  &:hover {
-    border-color: var(--border-color);
-  }
-
-  .icon {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-.insignia-detalle__imagen {
-  display: block;
-  width: 180px;
-  height: auto;
-  margin: 4px auto 10px;
-
-  @media (max-width: $mobile) {
-    width: 140px;
-  }
-}
-
-.insignia-detalle__nombre {
-  margin: 0 0 2px;
-  font-size: 23px;
-  text-align: center;
-}
-
-.insignia-detalle__tipo {
-  font-size: 14px !important;
-  text-align: center;
-  color: var(--text-alt-color);
-}
-
-.insignia-detalle__enlace {
-  margin-top: 14px !important;
 }

@@ -1,10 +1,12 @@
 /*
- * La página de insignias (_pages/insignias.html): cada tarjeta abre el detalle
- * de su insignia en un diálogo modal (Esc o «Cerrar» lo cierran y el foco
- * vuelve a la tarjeta). /insignias/#<id> abre esa insignia al cargar, y la
- * dirección cambia a #<id> mientras el detalle está abierto, para compartirla.
- * Analytics: insignia_detalle {insignia} (el botón «Contribuir» lo mide
- * js/contribuir.js).
+ * El detalle de las insignias en un diálogo modal (_includes/insignia-dialogo.html):
+ * en el catálogo /insignias/ y en el perfil de cada persona. Cada tarjeta con
+ * data-insignia lo abre (si es un enlace, sin salir de la página); Esc o
+ * «Cerrar» lo cierran y el foco vuelve a la tarjeta. #<id> en la dirección
+ * abre esa insignia al cargar, y la dirección cambia a #<id> mientras el
+ * detalle está abierto, para compartirla.
+ * Analytics: insignia_detalle {insignia, origen: catalogo | perfil} (el botón
+ * «Contribuir» lo mide js/contribuir.js).
  */
 (function () {
   "use strict";
@@ -29,12 +31,15 @@
     if (!dialogo.open) dialogo.showModal();
     dialogo.scrollTop = 0;
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-    evento("insignia_detalle", { insignia: id });
+    evento("insignia_detalle", { insignia: id, origen: dialogo.getAttribute("data-origen") || "catalogo" });
   }
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-insignia]");
-    if (t) { abrir(t.getAttribute("data-insignia"), t); return; }
+    if (t) {
+      e.preventDefault();
+      abrir(t.getAttribute("data-insignia"), t);
+    }
   });
 
   dialogo.addEventListener("click", function (e) {
@@ -60,8 +65,8 @@
   function desdeDireccion() {
     var id = decodeURIComponent(location.hash.slice(1));
     if (!id || !existe(id)) return;
-    var catalogo = document.getElementById("catalogo");
-    if (catalogo) catalogo.scrollIntoView();
+    var lista = document.querySelector("[data-insignias-lista]");
+    if (lista) lista.scrollIntoView({ block: "center" });
     abrir(id);
   }
   window.addEventListener("hashchange", desdeDireccion);
