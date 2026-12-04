@@ -240,3 +240,32 @@ test('no recomienda electivas de un grupo ya cumplido', () => {
     assert.ok(!r.some(x => x.grupo === 'Historia'));
     assert.ok(P.recomendar('B2', aprobados(), I27).some(x => x.grupo === 'Historia'));
 });
+
+// --- Fechas de matrícula (#132) ---
+
+test('fechas de matrícula desde los datos', () => {
+    const f = L.fechasMatricula(DB, I27);
+    assert.ok(f, 'el I cuatrimestre de 2027 tiene fechas');
+    assert.equal(L.textoFechas(f), 'del 18 al 23 de enero de 2027');
+    assert.equal(L.fechasMatricula(DB, { anio: 2030, cuatrimestre: 2 }), null);
+    assert.ok(DB.matricula.formularioAutorizacion.startsWith('https://'));
+});
+
+test('el aviso cambia según la fecha de hoy', () => {
+    const f = L.fechasMatricula(DB, I27);
+    const antes = L.avisoFechas(f, new Date(2026, 11, 4));
+    assert.equal(antes.texto, 'La matrícula es del 18 al 23 de enero de 2027.');
+    assert.equal(antes.antes, true);
+    assert.equal(antes.inicio, '18 de enero');
+    const durante = L.avisoFechas(f, new Date(2027, 0, 20));
+    assert.equal(durante.antes, false);
+    assert.equal(durante.termino, false);
+    assert.equal(L.avisoFechas(f, new Date(2027, 0, 25)).texto, 'La matrícula fue del 18 al 23 de enero de 2027.');
+});
+
+test('textoFechas entre meses, entre años y de un solo día', () => {
+    const d = (a, m, dd) => ({ a, m, d: dd });
+    assert.equal(L.textoFechas({ inicio: d(2027, 5, 28), fin: d(2027, 6, 2) }), 'del 28 de mayo al 2 de junio de 2027');
+    assert.equal(L.textoFechas({ inicio: d(2026, 12, 30), fin: d(2027, 1, 4) }), 'del 30 de diciembre de 2026 al 4 de enero de 2027');
+    assert.equal(L.textoFechas({ inicio: d(2027, 9, 1), fin: d(2027, 9, 1) }), 'el 1 de septiembre de 2027');
+});
