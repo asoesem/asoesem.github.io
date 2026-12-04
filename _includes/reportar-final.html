@@ -1,0 +1,15 @@
+{%- comment -%}
+  Invitación a reportar un error, al final del contenido de artículos y
+  páginas (issue #76). Abre el formulario de contribuciones prellenado con la
+  página y el texto seleccionado (js/contribuir.js). No se muestra si
+  _data/contribuir.yml no tiene formulario ni en páginas con `reportar: false`.
+  Parámetro: origen (articulo o pagina; por omisión, pagina), para Analytics.
+  Estilos: 3-modules/reportar.
+{%- endcomment -%}
+{%- assign _formulario = site.data.contribuir.formulario -%}
+{%- if _formulario != "" and page.reportar != false %}
+<aside class="reportar-final" aria-labelledby="reportar-final-titulo">
+  <p class="reportar-final__texto"><strong id="reportar-final-titulo">¿Encontraste un error en esta página?</strong> Repórtalo en menos de 3 minutos: si se aprueba, tu nombre aparece en los créditos y suma para tus <a href="{{ '/insignias/' | relative_url }}">insignias</a>.</p>
+  <a class="reportar-final__boton" href="{{ _formulario }}" target="_blank" rel="noopener" data-contribuir="{{ include.origen | default: 'pagina' }}">{% include icon.html name="flag-outline" %}<span>Reportar un error</span><span class="screen-reader-text"> (se abre en una pestaña nueva)</span></a>
+</aside>
+{%- endif %}

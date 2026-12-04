@@ -1,0 +1,70 @@
+/* La invitación a reportar un error al final de artículos y páginas
+   (_includes/reportar-final.html): un recuadro discreto con el texto y el
+   botón, que pasa debajo del texto en el teléfono. */
+.reportar-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 760px;
+  margin: 40px 0 8px;
+  padding: 14px 18px;
+  font-family: $article-sans-font-family;
+  background: var(--background-alt-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  .post__content + &,
+  .series-box + & {
+    margin-top: 32px;
+  }
+}
+
+.reportar-final__texto {
+  flex: 1 1 320px;
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: var(--text-color);
+
+  strong {
+    color: var(--heading-font-color);
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.reportar-final__boton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading-font-color) !important;
+  text-decoration: none !important;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+
+  &:hover {
+    border-color: var(--text-alt-color);
+  }
+
+  .icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media print {
+  .reportar-final {
+    display: none;
+  }
+}
