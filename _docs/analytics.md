@@ -46,7 +46,7 @@ Un parámetro de evento solo aparece en los informes si está registrado como di
 | Acción | `accion` | Qué hizo el lector | `latex_ejemplo`, `latex_probador`, `seguir_tema`, `guardar_articulo` |
 | Archivo | `archivo` | Material descargado de la galería de geometría | `geo_descarga` |
 | Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista` |
-| Comando | `comando` | Comando de LaTeX | `latex_copiar`, `latex_comando_desconocido`, `geo_comando`, `geo_opcion` |
+| Comando | `comando` | Comando de LaTeX | `latex_copiar`, `latex_comando_desconocido`, `latex_autocompletar`, `geo_comando`, `geo_opcion` |
 | Destino | `destino` | Ruta del artículo al que navega el lector | `serie_navegar`, `mas_de_tema`, `busqueda_resultado` |
 | Ejemplo | `ejemplo` | Diagrama de geometría o ejemplo completo de LaTeX | `geo_*`, `latex_ejemplo` |
 | Formato | `formato` | Formato de copia | `latex_copiar` |
@@ -155,6 +155,7 @@ Desde diciembre de 2026 se llama Euclidio (antes, brevemente, TeXtico); los even
 | `latex_copiar` | «Copiar como» (`js/latex/copiar-como.js`) o «Descargar». | `comando`: `probador`; `formato`: `codigo` (el código tal cual, el predeterminado desde diciembre de 2026), `linea`, `dolar`, `display`, `dolares`, `mathml`, `svg`, `png` o `descargar_png`; `origen`: `probador` | Qué formatos necesitan los lectores (Moodle, Markdown, Word, imagen). |
 | `latex_probador` | Guardar, Guardar como, Borrar, navegar el historial o usar su lista. | `accion`: `guardar`, `guardar_como`, `borrar`, `historial` (« ‹ › »), `lista` (abrir la lista) o `lista_cargar` (cargar desde la lista); `total`: expresiones guardadas | Si el probador se usa para trabajar, no solo para mirar. |
 | `latex_comando_desconocido` | El probador encuentra un comando que no existe (una vez por comando y visita). | `comando`: el comando escrito, por ejemplo `\alfa` | Errores frecuentes y comandos que faltan. |
+| `latex_autocompletar` | El lector inserta un comando sugerido mientras escribe en Euclidio (`js/latex/autocompletar.js`), con Enter, Tab, un clic o un toque. | `comando`: el comando insertado (`\frac`); `origen`: `probador` | Si las sugerencias se usan y qué comandos se buscan al escribir. |
 
 ## Formularios (`js/formulario.js`)
 

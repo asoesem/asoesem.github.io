@@ -828,30 +828,75 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color: var(--text-alt-color);
 }
 
+// Lo que Euclidio te dice: su retrato y sus mensajes en globos, como un diálogo.
+.probador__dialogo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+
+  // Sin mensajes, no se ve el retrato.
+  &:not(:has(li)) {
+    display: none;
+  }
+
+  .euclidio-retrato {
+    margin-top: 2px;
+  }
+}
+
 .probador__avisos {
-  margin: 8px 0 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .probador__aviso {
-  margin: 0 0 4px;
-  padding: 5px 10px;
+  position: relative;
+  margin: 0 0 6px;
+  padding: 7px 12px;
   font-size: 13.5px;
-  line-height: 1.4;
-  border-left: 3px solid var(--border-color);
+  line-height: 1.45;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px 12px 12px 12px;
 
   code {
     font-size: 12.5px;
   }
 
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // El primer globo sale del retrato.
+  &:first-child::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: -6px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border-bottom: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    transform: rotate(45deg);
+  }
+
   &--error {
-    border-left-color: var(--accent-color);
+    border-left: 3px solid var(--accent-color);
   }
 
   &--ok {
-    border-left-color: #2e8540;
+    border-left: 3px solid #2e8540;
   }
+}
+
+.probador__quien {
+  font-weight: 700;
 }
 
 .probador__acciones {
@@ -1068,4 +1113,70 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   .latex-ejemplo__botones {
     display: none !important;
   }
+}
+
+/* ---------- Sugerencias de comandos (js/latex/autocompletar.js) ---------- */
+.probador__editor {
+  position: relative;
+}
+
+.latex-sugerencias {
+  position: absolute;
+  z-index: 5;
+  width: min(360px, 100%);
+  max-height: 264px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+
+  &[hidden] {
+    display: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, max-content) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &.is-activo {
+      background: var(--background-alt-color);
+      box-shadow: inset 3px 0 0 #F5C330;
+    }
+  }
+}
+
+.latex-sugerencias__simbolo {
+  font-size: 16px;
+  text-align: center;
+  color: var(--heading-font-color);
+}
+
+.latex-sugerencias__codigo {
+  max-width: 210px;
+  overflow: hidden;
+  font-family: $latex-mono;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--heading-font-color);
+  background: none;
+}
+
+.latex-sugerencias__nombre {
+  overflow: hidden;
+  font-family: $article-sans-font-family;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-alt-color);
 }
