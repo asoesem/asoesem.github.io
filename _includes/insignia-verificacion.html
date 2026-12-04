@@ -4,7 +4,9 @@
   entrada de _data/otorgadas.yml), page.insignia (del catálogo), page.persona,
   page.evidencia y page.aserto_url (la aserción de Open Badges). Es la dirección
   que se comparte (LinkedIn) y la que leen las billeteras. Si la insignia se
-  revocó, lo dice con su motivo. Estilos: insignias/verificacion.
+  revocó, lo dice con su motivo. «Descargar la insignia» baja la imagen
+  horneada (PNG con la aserción adentro, #85), que se importa en una mochila de
+  insignias. Estilos: insignias/verificacion.
 {%- endcomment -%}
 {%- assign o = page.otorgada -%}
 {%- assign b = page.insignia -%}
@@ -25,6 +27,11 @@
 
     <h1 class="verificacion__nombre" id="verificacion-titulo">{{ b.nombre }}</h1>
     <p class="verificacion__otorgada">Otorgada a <a href="{{ p.url | relative_url }}">{{ p.name }}</a> por ASOESEM el {{ fecha }}.</p>
+    {%- unless o.revocada %}
+    <p class="verificacion__acciones">
+      <a class="verificacion__boton" href="{{ page.imagen_horneada | relative_url }}" download="asoesem-{{ b.id }}.png">{% include icon.html name="arrow-down-outline" %}<span>Descargar la insignia</span></a>
+    </p>
+    {%- endunless %}
     <p class="verificacion__descripcion">{{ b.descripcion }}</p>
 
     <h2>Criterio</h2>
@@ -50,6 +57,6 @@
       <div><dt>Identificador</dt><dd><code>{{ o.id }}</code></dd></div>
       <div><dt>Estándar</dt><dd>Open Badges 2.0 (<a href="{{ page.aserto_url }}">aserción en JSON</a>)</dd></div>
     </dl>
-    <p class="verificacion__nota">La insignia sigue el estándar abierto <a href="https://www.1edtech.org/standards/open-badges" target="_blank" rel="noopener">Open Badges</a>: cualquier validador o mochila de insignias puede comprobar con la dirección de esta página, o la de su aserción, que ASOESEM la otorgó y que sigue vigente. El correo de quien la recibió no se publica: solo se guarda cifrado.</p>
+    <p class="verificacion__nota">La insignia sigue el estándar abierto <a href="https://www.1edtech.org/standards/open-badges" target="_blank" rel="noopener">Open Badges</a>: cualquier validador o mochila de insignias puede comprobar con la dirección de esta página, la de su aserción o la imagen descargada, que ASOESEM la otorgó y que sigue vigente. El correo de quien la recibió no se publica: solo se guarda cifrado.</p>
   </article>
 </div>

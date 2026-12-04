@@ -148,3 +148,34 @@
     background: #5c1f25;
   }
 }
+
+// «Descargar la insignia» (la imagen horneada, #85).
+.verificacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 20px !important;
+}
+
+.verificacion__tarjeta a.verificacion__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1B2F52;
+  text-decoration: none;
+  background: #F2C230;
+  border-radius: 999px;
+
+  &:hover {
+    filter: brightness(.95);
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
