@@ -23,8 +23,9 @@ function iniciarPlanificador(DB) {
         selectedPlanId: null,
         approvedCourses: new Set(), // Program-specific approved courses
         globalApprovedCourses: new Set(), // Global approved courses across all programs
-        activeTab: 'avance',
-        periodFilter: 'all',
+        activeTab: 'matricula',
+        // Periodo de «Tu matrícula»: la próxima matrícula; el estudiante puede elegir otro.
+        periodo: PlanificadorLogica.proximaMatricula(),
         cachedCredentialStatuses: null,
         curriculumFilter: {
             approved: false,
@@ -41,8 +42,8 @@ function iniciarPlanificador(DB) {
         tabPanes: document.querySelectorAll('.tab-pane'),
         coursesChecklist: document.getElementById('courses-checklist'),
         curriculumMap: document.getElementById('curriculum-map'),
-        availableCoursesList: document.getElementById('available-courses-list'),
-        periodFilterBtns: document.querySelectorAll('.period-btn'),
+        periodoSelect: document.getElementById('periodo-select'),
+        matricula: document.getElementById('matricula-contenido'),
         statusFilters: document.querySelectorAll('.status-filter'),
         
         stats: {
@@ -148,7 +149,6 @@ function iniciarPlanificador(DB) {
         allProgramsState[state.selectedPlanId] = {
             approvedCourses: Array.from(state.approvedCourses),
             activeTab: state.activeTab,
-            periodFilter: state.periodFilter,
             curriculumFilter: { ...state.curriculumFilter }
         };
         
@@ -159,6 +159,11 @@ function iniciarPlanificador(DB) {
         // Save global approved courses separately
         localStorage.setItem('academicPlannerGlobalCourses', JSON.stringify(Array.from(state.globalApprovedCourses)));
         
+    }
+
+    // «Cursos disponibles» pasó a ser «Tu matrícula» (#131).
+    function pestanaGuardada(pestana) {
+        return !pestana || pestana === 'disponibles' ? 'matricula' : pestana;
     }
 
     function loadState() {
@@ -200,8 +205,7 @@ function iniciarPlanificador(DB) {
             if (allProgramsState[state.selectedPlanId]) {
                 const programState = allProgramsState[state.selectedPlanId];
                 state.approvedCourses = new Set(programState.approvedCourses || []);
-                state.activeTab = programState.activeTab || 'avance';
-                state.periodFilter = programState.periodFilter || 'all';
+                state.activeTab = pestanaGuardada(programState.activeTab);
                 state.curriculumFilter = { ...state.curriculumFilter, ...programState.curriculumFilter };
             }
         }
@@ -215,8 +219,7 @@ function iniciarPlanificador(DB) {
             const programState = allProgramsState[planId];
             
             state.approvedCourses = new Set(programState.approvedCourses || []);
-            state.activeTab = programState.activeTab || 'avance';
-            state.periodFilter = programState.periodFilter || 'all';
+            state.activeTab = pestanaGuardada(programState.activeTab);
             state.curriculumFilter = { 
                 approved: false,
                 available: true,
@@ -227,8 +230,7 @@ function iniciarPlanificador(DB) {
         } else {
             // Reset to defaults for new program
             state.approvedCourses = new Set();
-            state.activeTab = 'avance';
-            state.periodFilter = 'all';
+            state.activeTab = 'matricula';
             state.curriculumFilter = {
                 approved: false,
                 available: true,
@@ -261,8 +263,6 @@ function iniciarPlanificador(DB) {
         const activeTab = document.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`) || ui.tabs[0];
         if (activeTab) mostrarPestana(activeTab);
         
-        // Restore period filter
-        ui.periodFilterBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.period === state.periodFilter ? 'true' : 'false'));
         
         // Restore curriculum filter checkboxes
         ui.statusFilters.forEach(casilla => {
@@ -286,7 +286,7 @@ function iniciarPlanificador(DB) {
         // posición se quedan donde estaban.
         if (!opciones.sinLista) renderCourseChecklist(plan);
         renderCurriculumMap(plan);
-        renderAvailableCourses();
+        renderMatricula();
         renderCredentialsProgress();
         
         saveState();
@@ -360,17 +360,109 @@ function iniciarPlanificador(DB) {
         ui.curriculumMap.innerHTML = html || `<p class="vacio">No hay cursos para mostrar: elige al menos un estado en «Mostrar».</p>`;
     }
 
-    function renderAvailableCourses() {
-        const cursos = logica.cursosDisponibles(state.selectedPlanId, state.approvedCourses, state.periodFilter);
-        ui.availableCoursesList.innerHTML = cursos.length === 0
-            ? '<li class="vacio">No hay cursos que coincidan con el periodo elegido. Prueba con «Todos» o revisa los cursos que marcaste como aprobados.</li>'
-            : cursos.map(course => `<li>
-                <button type="button" class="course-card disponible" data-course-code="${course.code}">
-                    <span class="disponible__nombre">${course.name}</span>
-                    <span class="disponible__datos">${course.code} · ${course.credits} créditos</span>
-                    <span class="disponible__oferta">${PlanificadorLogica.textoOferta(course.availability)}</span>
-                </button>
-            </li>`).join('');
+    const FORMULARIO_AUTORIZACION = 'https://forms.gle/mMQis2ajYxUk9MTPA';
+    const clavePeriodo = p => `${p.anio}-${p.cuatrimestre}`;
+    const mismoPeriodo = (a, b) => a.anio === b.anio && a.cuatrimestre === b.cuatrimestre;
+
+    // Las próximas cuatro matrículas, para elegir el periodo.
+    function renderPeriodos() {
+        let p = PlanificadorLogica.proximaMatricula();
+        let html = '';
+        for (let k = 0; k < 4; k++) {
+            html += `<option value="${clavePeriodo(p)}"${mismoPeriodo(p, state.periodo) ? ' selected' : ''}>${PlanificadorLogica.nombrePeriodo(p)}</option>`;
+            p = PlanificadorLogica.siguientePeriodo(p);
+        }
+        ui.periodoSelect.innerHTML = html;
+    }
+
+    // «Tu matrícula»: qué llevar en el periodo, en orden de prioridad (js/logica.js).
+    function renderMatricula() {
+        const plan = state.selectedPlanId;
+        const recs = logica.recomendar(plan, state.approvedCourses, state.periodo);
+        const prioridad = recs.filter(r => r.prioritario);
+        const otros = recs.filter(r => !r.prioritario && !r.electiva);
+        const electivas = recs.filter(r => r.electiva);
+        const esLaProxima = mismoPeriodo(state.periodo, PlanificadorLogica.proximaMatricula());
+        document.querySelector('.matricula__titulo').textContent = esLaProxima ? 'Tu próxima matrícula' : 'Tu matrícula';
+        let posicion = 0;
+
+        const creditos = lista => lista.reduce((t, r) => t + r.curso.credits, 0);
+        const resumen = lista => `${lista.length} ${lista.length === 1 ? 'curso' : 'cursos'} · ${creditos(lista)} créditos`;
+        const tarjeta = (r, seccion) => {
+            const c = r.curso;
+            posicion++;
+            // Si la razón ya dice cuándo se ofrece, no se repite.
+            const ofertaEnRazon = r.razones.some(t => t.startsWith(r.oferta));
+            const orientaciones = c.orientaciones === false ? ''
+                : ` · <a href="${getSyllabusUrl(c.code, c.availability)}" target="_blank" rel="noopener">Orientaciones</a>`;
+            return `<li class="rec rec--${seccion}">
+                <button type="button" class="course-card rec__nombre" data-course-code="${c.code}" data-seccion="${seccion}" data-posicion="${posicion}">${c.name}</button>
+                ${r.razones.length ? `<p class="rec__razon">${r.razones.join(' ')}</p>` : ''}
+                <p class="rec__datos">${c.code} · ${c.credits} créditos${ofertaEnRazon ? '' : ` · ${r.oferta}`}${orientaciones}</p>
+            </li>`;
+        };
+
+        let html = '';
+        if (!esLaProxima) {
+            html += '<p class="matricula__nota">Para un periodo posterior, supone que no llevas ningún curso antes.</p>';
+        }
+        if (state.approvedCourses.size === 0) {
+            html += `<div class="aviso">
+                <p><strong>¿Ya aprobaste cursos?</strong> Márcalos en «Mi avance» y te diremos qué te conviene matricular. Mientras tanto, esto es lo que se lleva al empezar la carrera.</p>
+                <button type="button" class="boton" data-ir-pestana="avance">Marcar mis cursos</button>
+            </div>`;
+        }
+
+        if (!recs.length) {
+            const todo = getAllCoursesInPlan(plan).filter(c => !logica.electivaDelCurso(c.code, plan).isElective)
+                .every(c => state.approvedCourses.has(c.code));
+            html += `<p class="vacio">${todo
+                ? 'Ya aprobaste todos los cursos obligatorios de tu plan.'
+                : `En el ${PlanificadorLogica.nombrePeriodo(state.periodo)} no se ofrece ningún curso que puedas llevar. Prueba con otro periodo.`}</p>`;
+            ui.matricula.innerHTML = html;
+            return;
+        }
+
+        if (prioridad.length) {
+            html += `<section class="matricula__seccion" aria-labelledby="mat-prioridad">
+                <h3 id="mat-prioridad" class="matricula__subtitulo">Prioridad <span>${resumen(prioridad)}</span></h3>
+                <p class="matricula__explica">Llévalos ahora: si los dejas para después, se atrasa tu carrera.</p>
+                <ul class="recs">${prioridad.map(r => tarjeta(r, 'prioridad')).join('')}</ul>
+            </section>`;
+        }
+        if (otros.length) {
+            html += `<section class="matricula__seccion" aria-labelledby="mat-otros">
+                <h3 id="mat-otros" class="matricula__subtitulo">${prioridad.length ? 'También puedes llevar' : 'Puedes llevar'} <span>${resumen(otros)}</span></h3>
+                <ul class="recs recs--compacta">${otros.map(r => tarjeta(r, 'tambien')).join('')}</ul>
+            </section>`;
+        }
+        // Un solo recordatorio del formulario de autorización (decisión del editor).
+        if (recs.some(r => r.autorizacion && !r.electiva)) {
+            html += `<div class="aviso aviso--autorizacion">
+                <p><strong>Antes de matricular:</strong> si vas a llevar cursos con requisitos, recuerda llenar el formulario de autorización de la carrera.</p>
+                <a class="boton" href="${FORMULARIO_AUTORIZACION}" target="_blank" rel="noopener" data-autorizacion>${icono('formulario')}Formulario de autorización</a>
+            </div>`;
+        }
+        if (electivas.length) {
+            const grupos = getElectiveCoursesGroupedByName(plan);
+            const porGrupo = {};
+            electivas.forEach(r => { (porGrupo[r.grupo] = porGrupo[r.grupo] || []).push(r); });
+            html += `<section class="matricula__seccion" aria-labelledby="mat-electivas">
+                <h3 id="mat-electivas" class="matricula__subtitulo">Electivas <span>${Object.keys(porGrupo).length} ${Object.keys(porGrupo).length === 1 ? 'grupo' : 'grupos'} por completar</span></h3>
+                ${Object.entries(porGrupo).map(([grupo, lista]) => `<details class="grupo">
+                    <summary><span>${grupo} <span class="grupo__datos">· ${grupos[grupo] ? grupos[grupo].creditsRequired : ''} créditos · ${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></span>${icono('desplegar')}</summary>
+                    <ul class="recs recs--compacta">${lista.map(r => tarjeta(r, 'electiva')).join('')}</ul>
+                </details>`).join('')}
+            </section>`;
+        }
+        ui.matricula.innerHTML = html;
+    }
+
+    function handlePeriodoChange() {
+        const [anio, cuatrimestre] = ui.periodoSelect.value.split('-').map(Number);
+        state.periodo = { anio, cuatrimestre };
+        evento('planificador_periodo', { categoria: ui.periodoSelect.value, plan: state.selectedPlanId });
+        renderMatricula();
     }
 
     function renderCredentialsProgress() {
@@ -568,19 +660,6 @@ function iniciarPlanificador(DB) {
         elegirPestana(lista[destino]);
     }
     
-    function handlePeriodFilterClick(e) {
-        const btn = e.target.closest('.period-btn');
-        if (!btn) return;
-
-        state.periodFilter = btn.dataset.period;
-        evento('planificador_periodo', { categoria: state.periodFilter, plan: state.selectedPlanId });
-        saveState(); // Save state when period filter changes
-        
-        ui.periodFilterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-
-        renderAll();
-    }
-
     function clearAllCourses() {
         openConfirmModal();
     }
@@ -624,7 +703,8 @@ function iniciarPlanificador(DB) {
         ui.coursesChecklist.addEventListener('change', handleCourseCheck);
         ui.appBody.addEventListener('click', handleTabClick);
         ui.tabList.addEventListener('keydown', handleTabKeydown);
-        ui.periodFilterBtns.forEach(btn => btn.addEventListener('click', handlePeriodFilterClick));
+        renderPeriodos();
+        ui.periodoSelect.addEventListener('change', handlePeriodoChange);
         
         // Íconos de las piezas fijas de la página
         document.querySelectorAll('[data-icono]').forEach(el => { el.innerHTML = icono(el.dataset.icono); });
@@ -636,12 +716,21 @@ function iniciarPlanificador(DB) {
             const courseCard = e.target.closest('.course-card');
             if(courseCard) {
                 const codigo = courseCard.dataset.courseCode;
+                const enMatricula = !!courseCard.closest('#matricula-tab');
                 evento('planificador_ficha', {
                     curso: codigo,
                     estado: ESTADOS[getCourseStatus(codigo, state.selectedPlanId)],
-                    origen: courseCard.closest('#curriculum-map') ? 'malla' : 'disponibles',
+                    origen: enMatricula ? 'matricula' : 'malla',
                     plan: state.selectedPlanId
                 });
+                if (enMatricula) {
+                    evento('planificador_recomendacion', {
+                        curso: codigo,
+                        categoria: courseCard.dataset.seccion,
+                        posicion: Number(courseCard.dataset.posicion),
+                        plan: state.selectedPlanId
+                    });
+                }
                 openCourseModal(codigo);
             }
 
@@ -658,6 +747,18 @@ function iniciarPlanificador(DB) {
                 openCourseModal(codigo);
             }
 
+            // «Marcar mis cursos» en «Tu matrícula» lleva a «Mi avance».
+            const irA = e.target.closest('[data-ir-pestana]');
+            if (irA) {
+                const tab = document.querySelector(`.tab-btn[data-tab="${irA.dataset.irPestana}"]`);
+                elegirPestana(tab);
+                tab.focus();
+            }
+
+            if (e.target.closest('[data-autorizacion]')) {
+                evento('planificador_autorizacion', { plan: state.selectedPlanId });
+            }
+
             const credentialItem = e.target.closest('.credential-item');
             if(credentialItem) {
                 evento('planificador_credencial', { categoria: credentialItem.dataset.credentialId, plan: state.selectedPlanId });
@@ -665,10 +766,10 @@ function iniciarPlanificador(DB) {
             }
 
             const enlace = e.target.closest('a[href]');
-            if (enlace && enlace.closest('#course-modal')) {
+            if (enlace && (enlace.closest('#course-modal') || enlace.closest('#matricula-tab'))) {
                 const orientaciones = enlace.href.match(/orientacionesacademicas\.uned\.ac\.cr\/documentos\/\d{5}(\d{5})\.pdf/);
                 if (orientaciones) {
-                    evento('planificador_orientaciones', { curso: orientaciones[1], origen: 'ficha', plan: state.selectedPlanId });
+                    evento('planificador_orientaciones', { curso: orientaciones[1], origen: enlace.closest('#matricula-tab') ? 'matricula' : 'ficha', plan: state.selectedPlanId });
                 }
             }
         });

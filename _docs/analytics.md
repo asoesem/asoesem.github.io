@@ -45,7 +45,7 @@ Un parámetro de evento solo aparece en los informes si está registrado como di
 |---|---|---|---|
 | Acción | `accion` | Qué hizo el lector | `latex_ejemplo`, `latex_probador`, `seguir_tema`, `guardar_articulo`, `planificador_curso` |
 | Archivo | `archivo` | Material descargado de la galería de geometría | `geo_descarga` |
-| Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista`, `planificador_periodo` (periodo), `planificador_credencial` (credencial) |
+| Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista`, `planificador_periodo` (periodo), `planificador_recomendacion` (sección), `planificador_credencial` (credencial) |
 | Comando | `comando` | Comando de LaTeX | `latex_copiar`, `latex_comando_desconocido`, `latex_autocompletar`, `geo_comando`, `geo_opcion` |
 | Curso | `curso` | Código de un curso de la carrera en el Planificador (por ejemplo `03421`) | `planificador_ficha`, `planificador_orientaciones`, `planificador_autorizacion` |
 | Destino | `destino` | Ruta del artículo al que navega el lector | `serie_navegar`, `mas_de_tema`, `busqueda_resultado` |
@@ -66,7 +66,7 @@ Un parámetro de evento solo aparece en los informes si está registrado como di
 |---|---|---|---|
 | Resultados de búsqueda | `resultados` | Cuántos resultados dio una búsqueda | `latex_busqueda`, `geo_busqueda` |
 
-Parámetros que se envían pero **no están registrados** (no aparecen en los informes estándar; sí en BigQuery o si se registran): `total` (`latex_probador`; en el Planificador, cursos aprobados: `planificador_visita`, `planificador_curso`, `planificador_reiniciar`), `tipo` (`serie_navegar`), `temas` y `nuevos` (`para_ti_visita`, `para_ti_abrir`). `search_term` es una dimensión propia de Analytics.
+Parámetros que se envían pero **no están registrados** (no aparecen en los informes estándar; sí en BigQuery o si se registran): `posicion` (`planificador_recomendacion`), `total` (`latex_probador`; en el Planificador, cursos aprobados: `planificador_visita`, `planificador_curso`, `planificador_reiniciar`), `tipo` (`serie_navegar`), `temas` y `nuevos` (`para_ti_visita`, `para_ti_abrir`). `search_term` es una dimensión propia de Analytics.
 
 ## Eventos clave
 
@@ -127,15 +127,16 @@ Se agregaron antes del rediseño (#122), para comparar el uso antes y después. 
 | `planificador_visita` | Al abrir el Planificador. | `plan`; `total`: cursos aprobados guardados (0 en la primera visita) | Cuántos estudiantes lo usan, cuántos vuelven con su avance y desde qué dispositivo. |
 | `planificador_plan` | Se elige otro plan de estudios. | `plan` | Qué planes se usan y si la elección confunde (cambios repetidos). |
 | `planificador_curso` | Se marca o desmarca un curso aprobado; **una vez por acción y visita**, para no contar cada casilla. | `accion`: `marcar` o `desmarcar`; `total` | Si los estudiantes registran su avance. |
-| `planificador_pestana` | Clic en una pestaña. | `pestana`: `avance`, `malla` o `disponibles` | Qué vista les sirve. |
-| `planificador_periodo` | Se filtra «Cursos disponibles» por periodo. | `categoria`: `all`, `q1`–`q3` (cuatrimestres) o `s1`–`s2` (semestres) | Para qué periodo planifican. |
-| `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `malla`, `disponibles` o `ficha` (un prerrequisito o un curso que abre, tocado dentro de otra ficha) | Qué cursos consultan y en qué estado. |
+| `planificador_pestana` | Clic en una pestaña. | `pestana`: `matricula`, `avance` o `malla` (antes de #131, `disponibles` en lugar de `matricula`) | Qué vista les sirve. |
+| `planificador_periodo` | Se elige otro periodo en «Tu matrícula». | `categoria`: año y cuatrimestre, por ejemplo `2027-2` (antes de #131 era el filtro de «Cursos disponibles»: `all`, `q1`–`q3`, `s1`–`s2`) | Si planifican más allá de la próxima matrícula. |
+| `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `matricula`, `malla` o `ficha` (un prerrequisito o un curso que abre, tocado dentro de otra ficha; antes de #131 también `disponibles`) | Qué cursos consultan y en qué estado. |
+| `planificador_recomendacion` | Se abre un curso recomendado en «Tu matrícula» (también envía `planificador_ficha`). | `curso`; `categoria`: `prioridad`, `tambien` o `electiva`; `posicion`: su lugar en la lista (1 = el primero) | Si siguen las recomendaciones y si las primeras son las que más interesan. |
 | `planificador_credencial` | Se abre el detalle de una credencial. | `categoria`: `MT1`–`MT5` | Interés en las credenciales. |
-| `planificador_orientaciones` | Clic en «Orientaciones académicas» (el PDF del curso) en la ficha. | `curso`; `origen`: `ficha` (hasta el PR de la ficha nueva también `prerrequisito` y `desbloquea`, que eran enlaces de las listas) | Si la ficha lleva a preparar el curso. |
-| `planificador_autorizacion` | Clic en el enlace al formulario de autorización. Hasta el PR #152 estaba en la ficha de cada curso que lo pedía; desde «Tu matrícula» (#131) es un solo recordatorio. | `curso` (solo en la versión de la ficha) | Si los estudiantes encuentran el formulario que la carrera exige para matricular cursos con requisitos. |
+| `planificador_orientaciones` | Clic en «Orientaciones» (el PDF del curso). | `curso`; `origen`: `ficha` o `matricula` (la tarjeta de un curso recomendado; hasta #150 también `prerrequisito` y `desbloquea`) | Si la recomendación lleva a preparar el curso. |
+| `planificador_autorizacion` | Clic en «Formulario de autorización», el recordatorio único de «Tu matrícula», que aparece si algún curso recomendado tiene requisitos (hasta el PR #152 estaba en la ficha de cada curso, con `curso`). | — | Si el recordatorio sirve. |
 | `planificador_reiniciar` | Se confirma «Reiniciar» (borra todo el avance). | `total`: cursos que se borraron | Si se borra por error o para empezar de nuevo. |
 
-Candidatos a eventos clave: `planificador_orientaciones` y `planificador_autorizacion` (el estudiante pasó de planificar a actuar).
+Candidatos a eventos clave: `planificador_recomendacion`, `planificador_orientaciones` y `planificador_autorizacion` (el estudiante pasó de planificar a actuar).
 
 ## LaTeX
 

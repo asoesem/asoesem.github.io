@@ -78,7 +78,7 @@ body {
 }
 
 /* Cabecera */
-.planificador__cabecera { margin-bottom: 20px; }
+.planificador__cabecera { margin-bottom: 16px; }
 
 .planificador__seccion {
     margin: 0 0 8px;
@@ -90,7 +90,7 @@ body {
 .planificador__cabecera h1 {
     margin: 0 0 10px;
     font-family: var(--serif);
-    font-size: clamp(30px, 7vw, 42px);
+    font-size: clamp(28px, 6vw, 42px);
     font-weight: 600;
     line-height: 1.15;
     color: var(--titulo);
@@ -519,41 +519,89 @@ html:has(dialog[open]) { overflow: hidden; }
 .ficha__regla { padding: 4px 0; }
 .credencial-reglas { font-size: 15px; }
 
-/* Cursos disponibles */
-.filtro-periodo { margin-bottom: 20px; }
-.filtro-periodo__titulo { margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--titulo); }
-.filtro-periodo__opciones { display: flex; flex-wrap: wrap; gap: 8px; }
-.opcion {
+/* Tu matrícula */
+.matricula__cabecera { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.tab-pane .matricula__titulo { margin: 0; }
+.matricula__periodo select {
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 6px 32px 6px 10px;
     border: 1px solid var(--linea);
-    border-radius: 999px;
-    background: var(--fondo);
-    color: var(--texto);
-    font-size: 15px;
+    border-radius: 4px;
+    background: var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='none' stroke='%235c6370' stroke-linecap='round' stroke-linejoin='round' stroke-width='48' d='M112 184l144 144 144-144'/%3E%3C/svg%3E") no-repeat right 10px center / 12px;
+    color: var(--titulo);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
 }
-.opcion:hover { border-color: var(--suave); }
-.opcion[aria-pressed="true"] { border-color: var(--marino); background: var(--marino); color: #fff; font-weight: 600; }
-.disponibles { display: grid; gap: 10px; list-style: none; }
-.disponibles li { display: flex; }
-.disponibles .vacio { display: block; }
-.disponible {
+.matricula { display: grid; gap: 20px; }
+.matricula__nota { font-size: 14px; color: var(--suave); }
+.matricula__subtitulo {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: 100%;
-    padding: 14px 16px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-bottom: 4px;
+    font: 600 18px/1.3 var(--sans);
+    color: var(--titulo);
+}
+.matricula__subtitulo span { font-size: 14px; font-weight: 400; color: var(--suave); }
+.matricula__explica { margin-bottom: 10px; font-size: 15px; color: var(--suave); }
+
+.aviso { padding: 14px 16px; border-left: 4px solid var(--boton); border-radius: 0 6px 6px 0; background: var(--fondo-alt); font-size: 15px; line-height: 1.45; }
+.aviso p { margin-bottom: 10px; }
+
+.recs { display: grid; gap: 10px; list-style: none; }
+.rec {
+    padding: 12px 14px 12px 16px;
     border: 1px solid var(--linea);
     border-left: 4px solid var(--estado-disponible);
     border-radius: 6px;
     background: var(--fondo);
+}
+.rec--prioridad { border-left-color: var(--rojo); }
+.rec__nombre {
+    display: block;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--titulo);
+    font: 600 17px/1.3 var(--sans);
     text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--linea);
+    text-underline-offset: 3px;
     cursor: pointer;
 }
-.disponible:hover { background: var(--fondo-alt); }
-.disponible__nombre { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--titulo); }
-.disponible__datos { font-size: 13px; color: var(--suave); }
-.disponible__oferta { font-size: 14px; color: var(--texto); }
-@media (min-width: 640px) { .disponibles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .disponibles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rec__nombre:hover { text-decoration-color: currentColor; }
+.rec__razon { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--texto); }
+.rec__datos { margin-top: 6px; font-size: 13px; color: var(--suave); }
+.rec__datos a { display: inline-block; padding: 6px 0; color: var(--titulo); font-weight: 600; }
+.recs--compacta .rec { padding-top: 10px; padding-bottom: 8px; }
+.recs--compacta .rec__nombre { font-size: 16px; }
+
+.grupo { border-top: 1px solid var(--linea); }
+.grupo:last-child { border-bottom: 1px solid var(--linea); }
+.grupo summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 0;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--titulo);
+    list-style: none;
+    cursor: pointer;
+}
+.grupo summary::-webkit-details-marker { display: none; }
+.grupo[open] summary .icono { transform: rotate(180deg); }
+.grupo__datos { font-weight: 400; color: var(--suave); font-size: 14px; }
+.grupo .recs { padding-bottom: 12px; }
+@media (min-width: 900px) {
+    .recs--compacta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
