@@ -199,7 +199,6 @@ body {
     background: var(--linea);
     overflow: hidden;
 }
-.barra--grande { height: 14px; border-radius: 7px; margin: 10px 0 8px; }
 .barra__relleno {
     display: block;
     height: 100%;
@@ -208,7 +207,7 @@ body {
     background: var(--marino);
     transition: width .4s ease;
 }
-.barra__relleno--lista, .barra--grande .barra__relleno { background: var(--estado-aprobado); }
+.barra__relleno--lista { background: var(--estado-aprobado); }
 
 /* Mi avance */
 .tab-pane .avance__titulo { margin: 0 0 16px; font-size: 26px; line-height: 1.2; }
@@ -217,15 +216,6 @@ body {
     font: 600 15px/1.3 var(--sans);
     color: var(--titulo);
 }
-.avance__resumen { display: grid; gap: 24px; margin-bottom: 32px; }
-.avance__creditos, .avance__credenciales {
-    padding: 16px;
-    border-radius: 6px;
-    background: var(--fondo-alt);
-}
-.avance__cifra { margin: 0; font-size: 17px; color: var(--suave); }
-.avance__cifra strong { font: 600 40px/1.1 var(--serif); color: var(--titulo); }
-.avance__detalle { margin: 0; font-size: 15px; color: var(--suave); }
 
 .credenciales { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .credencial {
@@ -296,9 +286,6 @@ body {
 
 @media (min-width: 640px) {
     .marcar__lista { grid-template-columns: 1fr 1fr; column-gap: 24px; }
-}
-@media (min-width: 900px) {
-    .avance__resumen { grid-template-columns: 2fr 3fr; align-items: start; }
 }
 
 /* Diálogos nativos */
@@ -695,7 +682,35 @@ html:has(dialog[open]) { overflow: hidden; }
 .primer-uso--1 .planificador__pestanas, .primer-uso--1 #tab-content { display: none; }
 .primer-uso--2 #setup-section, .primer-uso--2 .planificador__pestanas,
 .primer-uso--2 #matricula-tab, .primer-uso--2 #malla-tab,
-.primer-uso--2 #avance-tab .avance__titulo, .primer-uso--2 #avance-tab .avance__resumen,
+.primer-uso--2 #avance-tab .avance__titulo, .primer-uso--2 #avance-tab .credenciales-caja,
 .primer-uso--2 #avance-tab .avance__marcar { display: none !important; }
 .primer-uso--2 #avance-tab { display: block !important; }
 .primer-uso--2 .planificador__intro { display: none; }
+
+/* Avance compacto sobre las pestañas */
+.resumen { max-width: 640px; padding: 4px 0 12px; }
+.resumen__texto { margin-bottom: 6px; font-size: 15px; color: var(--suave); }
+.resumen__texto strong { font-size: 17px; color: var(--titulo); }
+.resumen__pct { font-variant-numeric: tabular-nums; }
+.resumen .barra__relleno { background: var(--estado-aprobado); }
+.primer-uso--1 .resumen { display: none; }
+
+/* Credenciales plegables */
+.credenciales-caja { margin-bottom: 24px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.credenciales-caja summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    font-weight: 600;
+    color: var(--titulo);
+    list-style: none;
+    cursor: pointer;
+}
+.credenciales-caja summary::-webkit-details-marker { display: none; }
+.credenciales-caja summary .icono { transform: rotate(-90deg); transition: transform .15s ease; color: var(--suave); }
+.credenciales-caja[open] summary .icono { transform: none; }
+.credenciales-caja__datos { font-weight: 400; color: var(--suave); font-size: 14px; }
+.credenciales-caja__texto { max-width: 640px; margin-bottom: 8px; font-size: 15px; line-height: 1.5; }
+.credenciales-caja .credenciales { padding-bottom: 12px; max-width: 640px; }
+.credencial__falta { display: block; margin-top: 6px; font-size: 13px; color: var(--suave); }

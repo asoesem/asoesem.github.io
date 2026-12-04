@@ -279,3 +279,16 @@ test('diferencias entre el plan de transición y el nuevo', () => {
     assert.deepEqual(d.soloA.map(c => c.code), ['03426']);
     assert.deepEqual(d.soloB.map(c => c.code), ['02223']);
 });
+
+// --- Qué falta para cada credencial (#135) ---
+
+test('cada condición pendiente de una credencial dice qué falta', () => {
+    const mt1 = DB.credentials.MT1.rules.conditions.find(c => c.type === 'courses').courses;
+    const r = P.credenciales(new Set(mt1.slice(0, 9)));
+    const faltas = r.MT1.details.map(d => d.falta);
+    assert.equal(faltas[0], `${mt1.length - 9} cursos de su lista`);
+    assert.match(faltas[1], /^\d+ créditos de Humanidades$/);
+    assert.equal(r.MT2.details[0].falta, 'la credencial MT1');
+    const completo = P.credenciales(new Set([...mt1, '00060', '00069', '05441'])).MT1;
+    assert.ok(completo.details.every(d => d.falta === ''));
+});
