@@ -37,9 +37,10 @@
     {%- assign _m = _o.fecha | date: "%-m" | minus: 1 %}
     <p class="insignia-detalle__estado is-obtenida">Obtenida{% if _o.fecha %} en {{ _meses[_m] }} de {{ _o.fecha | date: "%Y" }}{% endif %}</p>
     <p>{{ b.descripcion }}</p>
-    {%- if _p.contribuciones.size > 0 %}
+    {%- assign _ev = _p.evidencia | default: _p.contribuciones %}
+    {%- if _ev.size > 0 %}
     <h3>Evidencia</h3>
-    {% include insignia-contribuciones.html lista=_p.contribuciones %}
+    {% include insignia-contribuciones.html lista=_ev %}
     {%- endif %}
     {%- if _o.id %}
     <p class="insignia-detalle__enlace"><a href="{{ '/insignias/verificar/' | append: _o.id | append: '/' | relative_url }}">Ver la verificación de esta insignia</a></p>

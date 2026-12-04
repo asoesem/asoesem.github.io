@@ -5,8 +5,13 @@
 #   /insignias/<id>.json     la definición de cada insignia (BadgeClass), con su
 #                            imagen PNG, su criterio (/insignias/#<id> y el
 #                            texto) y sus etiquetas
-# Las aserciones de cada insignia otorgada (/insignias/otorgadas/<id>.json)
-# las genera el #84. https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/index.html
+#   /insignias/otorgadas/<uuid>.json   la aserción (Assertion) de cada insignia
+#                            otorgada (_data/otorgadas.yml, #84): el receptor
+#                            cifrado, la fecha, la evidencia y, si se revocó,
+#                            revoked y revocationReason
+#   /insignias/verificar/<uuid>/   su página de verificación, para personas
+#                            (_includes/insignia-verificacion.html)
+# https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/index.html
 require "json"
 
 module OpenBadges
@@ -67,6 +72,80 @@ module OpenBadges
           "tags" => Array(b["etiquetas"])
         }
         site.pages << OpenBadges.archivo(site, "/insignias/#{b["id"]}.json", clase)
+      end
+    end
+  end
+
+  # Las aserciones se generan cuando ya corrieron todos los generadores
+  # (antes de dibujar el sitio), porque su evidencia sale del progreso que
+  # calcula _plugins/insignias.rb.
+  Jekyll::Hooks.register :site, :pre_render do |site|
+    Aserciones.new.generar(site, site.data["insignias"] || {})
+  end
+
+  class Aserciones
+    def generar(site, datos)
+      catalogo = Array(datos["insignias"]).to_h { |b| [b["id"], b] }
+      personas = site.collections["authors"].docs.to_h { |d| [d.data["username"], d] }
+      progreso = site.data["progreso"] || {}
+      Array((site.data["otorgadas"] || {})["otorgadas"]).each do |o|
+        b = catalogo[o["insignia"]]
+        p = personas[o["persona"]]
+        unless b && p && o["id"] && o["receptor"] && o["sal"]
+          Jekyll.logger.warn "Open Badges:", "insignia otorgada incompleta o con persona o insignia inexistente: #{o.inspect}"
+          next
+        end
+        evidencia = evidencia_de(site, o, b, p, progreso)
+        fecha = o["fecha"].to_s[0, 10]
+        aserto = {
+          "@context" => CONTEXTO, "type" => "Assertion",
+          "id" => OpenBadges.absoluta(site, "/insignias/otorgadas/#{o["id"]}.json"),
+          "recipient" => { "type" => "email", "hashed" => true, "salt" => o["sal"], "identity" => o["receptor"] },
+          "badge" => OpenBadges.badge_id(site, b["id"]),
+          "issuedOn" => "#{fecha}T12:00:00-06:00",
+          "verification" => { "type" => "hosted" },
+          "evidence" => evidencia.map { |e| { "id" => e["url"], "name" => e["titulo"], "narrative" => e["narrativa"] }.compact }
+        }
+        if o["revocada"]
+          aserto["revoked"] = true
+          aserto["revocationReason"] = o["revocada"].to_s
+        end
+        site.pages << OpenBadges.archivo(site, "/insignias/otorgadas/#{o["id"]}.json", aserto)
+
+        pagina = Jekyll::PageWithoutAFile.new(site, site.source, "insignias/verificar/#{o["id"]}", "index.html")
+        pagina.content = "{% include insignia-verificacion.html %}"
+        pagina.data.merge!(
+          "layout" => "default", "title" => "#{b["nombre"]}: insignia de #{p.data["name"]}",
+          "description" => "Verificación de la insignia «#{b["nombre"]}» que ASOESEM otorgó a #{p.data["name"]}.",
+          "sitemap" => false, "reportar" => false, "estilos" => ["insignias/verificacion"],
+          "otorgada" => o.merge("fecha" => fecha), "insignia" => b, "persona" => o["persona"],
+          "aserto_url" => aserto["id"], "evidencia" => evidencia
+        )
+        site.pages << pagina
+      end
+    end
+
+    private
+
+    # La evidencia: las contribuciones que justificaron la insignia (la misma
+    # lista del perfil, hasta la fecha en que se otorgó); para la de comité, el
+    # perfil de la persona con su historial.
+    def evidencia_de(site, o, b, persona, progreso)
+      estado = ((progreso[o["persona"]] || {})["insignias"] || {})[b["id"]] || {}
+      lista = estado["evidencia"]
+      # Una insignia revocada no está entre las otorgadas del progreso: su
+      # evidencia son las contribuciones de ese nivel hasta la fecha en que se otorgó.
+      if lista.nil? && estado["contribuciones"]
+        hasta = o["fecha"].to_s[0, 10]
+        lista = estado["contribuciones"].select { |c| c["fecha"].to_s[0, 10] <= hasta }
+      end
+      if lista.nil? || lista.empty? || b["tipo"] == "trayectoria"
+        return [{ "url" => OpenBadges.absoluta(site, persona.url), "titulo" => "Perfil de #{persona.data["name"]} en ASOESEM",
+                  "narrativa" => "Historial de contribuciones aprobadas." }]
+      end
+      lista.map do |c|
+        { "url" => OpenBadges.absoluta(site, c["url"].to_s), "titulo" => c["titulo"], "narrativa" => c["resumen"],
+          "fecha" => c["fecha"] }
       end
     end
   end

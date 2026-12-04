@@ -39,7 +39,8 @@ module Insignias
 
       unicas(lista).group_by { |c| c[:persona] }.each do |persona, cs|
         resultado = { "contribuciones" => cs.size, "periodos" => cs.map { |c| c[:periodo] }.uniq.sort, "insignias" => {} }
-        tiene = ->(id) { otorgadas.any? { |o| o["persona"] == persona && o["insignia"] == id } }
+        otorgada = ->(id) { otorgadas.find { |o| o["persona"] == persona && o["insignia"] == id } }
+        tiene = ->(id) { !otorgada.(id).nil? }
 
         catalogo.reject { |b| b["tipo"] == "trayectoria" }.each do |b|
           r = b["requiere"] || {}
@@ -54,6 +55,14 @@ module Insignias
             # Las contribuciones que cuentan (o ya justificaron) la insignia, más recientes primero.
             "contribuciones" => del_nivel.sort_by { |c| c[:fecha] }.reverse.map { |c| detalle(c) }
           }
+          # La evidencia de una insignia otorgada: las contribuciones de ese
+          # nivel aprobadas hasta la fecha en que se otorgó (no las posteriores),
+          # para el perfil, la verificación y la aserción de Open Badges (#84).
+          if (o = otorgada.(b["id"]))
+            hasta = fecha_de(o["fecha"])
+            resultado["insignias"][b["id"]]["evidencia"] =
+              del_nivel.select { |c| hasta.nil? || c[:fecha] <= hasta }.sort_by { |c| c[:fecha] }.reverse.map { |c| detalle(c) }
+          end
         end
 
         catalogo.select { |b| b["tipo"] == "trayectoria" }.each do |b|
@@ -174,6 +183,13 @@ module Insignias
     # que no tienen, la imagen de LaTeX que usa la búsqueda (search.json).
     def imagen(doc)
       doc.data["image"] || (doc.url.start_with?("/latex/") ? "/images/42.jpg" : nil)
+    end
+
+    def fecha_de(v)
+      return v if v.is_a?(Date)
+      Date.strptime(v.to_s[0, 10], "%Y-%m-%d")
+    rescue ArgumentError
+      nil
     end
 
     # Los títulos de todas las páginas, por su ruta.
