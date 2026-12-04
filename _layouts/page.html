@@ -13,6 +13,9 @@ layout: default
       {% if page.description %}
       <p class="post-header__lead">{{ page.description }}</p>
       {% endif %}
+      {%- if page.revisores %}
+      <div class="post-byline page-article__revisores"><div class="post-byline__text">{% include revisores.html %}</div></div>
+      {%- endif %}
     </header>
 
     {% if page.video_embed %}

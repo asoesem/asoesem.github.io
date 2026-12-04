@@ -39,6 +39,7 @@ layout: default
           {% if author %}
           <span class="post-byline__author">Por <a href="{{ site.baseurl }}{{ author.url }}">{{ author.name }}</a></span>
           {% endif %}
+          {%- include revisores.html %}
           <span class="post-byline__meta">
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} {{ site.data.settings.months[month] | downcase }} {{ page.date | date: "%Y" }}</time>
             <span aria-hidden="true">·</span>

@@ -974,3 +974,45 @@
     text-underline-offset: 3px;
   }
 }
+
+// «Revisado por …» en la firma (_includes/revisores.html, issue #79).
+.post-byline__revisores {
+  display: block;
+  color: var(--text-alt-color);
+
+  a {
+    font-weight: 600;
+    color: var(--heading-font-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// En las páginas de texto, «Revisado por» va solo, sin la línea de abajo de la firma.
+.page-article__revisores {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+// «y N más» (js/common.js): un botón con aspecto de enlace; al tocarlo, se
+// muestra el resto de los nombres en el mismo renglón y el botón desaparece.
+.post-byline__mas {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--heading-font-color);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}

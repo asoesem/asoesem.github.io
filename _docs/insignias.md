@@ -385,7 +385,8 @@ Cada dos semanas, el editor revisa las respuestas del formulario. Debería tomar
    - escribe su `resumen`, una oración pública sobre lo que se aportó, por ejemplo «Señaló que faltaba la condición \(n \ge 1\) en la suma alternada»;
    - anota en `integracion` el número del pull request;
    - si todavía no se publica, `integrada: false`;
-   - para cada persona nueva, crea su ficha en `_authors/` (#78).
+   - para cada persona nueva, crea su ficha en `_authors/` (#78);
+   - si la contribución es de nivel 2, agrega a la persona en `revisores: [username]` del front matter de la página revisada, para que aparezca en «Revisado por» (#79).
 
    Al construir el sitio, `_plugins/contribuciones.rb` avisa si la persona o la página no existen, si el nivel, la fecha o el periodo no son válidos, o si hay dos entradas de la misma persona, página, nivel y periodo.
 6. **Responder** a cada persona que dejó su correo, con las plantillas de abajo.
