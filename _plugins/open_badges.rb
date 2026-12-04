@@ -11,8 +11,13 @@
 #                            revoked y revocationReason
 #   /insignias/verificar/<uuid>/   su página de verificación, para personas
 #                            (_includes/insignia-verificacion.html)
+#   /insignias/otorgadas/<uuid>.png   la imagen «horneada» (#85): el PNG de la
+#                            insignia con la aserción en un bloque iTXt
+#                            «openbadges», para importarla en una mochila
+#                            desde la imagen; se escribe al final del build
 # https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/index.html
 require "json"
+require "zlib"
 
 module OpenBadges
   CONTEXTO = "https://w3id.org/openbadges/v2".freeze
@@ -111,6 +116,7 @@ module OpenBadges
           aserto["revocationReason"] = o["revocada"].to_s
         end
         site.pages << OpenBadges.archivo(site, "/insignias/otorgadas/#{o["id"]}.json", aserto)
+        (site.data["insignias_horneadas"] ||= []) << { "id" => o["id"], "insignia" => b["id"], "aserto" => aserto }
 
         pagina = Jekyll::PageWithoutAFile.new(site, site.source, "insignias/verificar/#{o["id"]}", "index.html")
         pagina.content = "{% include insignia-verificacion.html %}"
@@ -119,7 +125,8 @@ module OpenBadges
           "description" => "Verificación de la insignia «#{b["nombre"]}» que ASOESEM otorgó a #{p.data["name"]}.",
           "sitemap" => false, "reportar" => false, "estilos" => ["insignias/verificacion"],
           "otorgada" => o.merge("fecha" => fecha), "insignia" => b, "persona" => o["persona"],
-          "aserto_url" => aserto["id"], "evidencia" => evidencia
+          "aserto_url" => aserto["id"], "evidencia" => evidencia,
+          "imagen_horneada" => "/insignias/otorgadas/#{o["id"]}.png"
         )
         site.pages << pagina
       end
@@ -148,5 +155,28 @@ module OpenBadges
           "fecha" => c["fecha"] }
       end
     end
+  end
+
+  # Hornea una imagen PNG (Open Badges 2.0, «Baking»): inserta antes del bloque
+  # IEND un bloque iTXt con la clave «openbadges» y la aserción en JSON.
+  def self.hornear(png, texto)
+    iend = png.rindex("IEND".b) - 4
+    datos = "openbadges".b + "\x00\x00\x00\x00\x00".b + texto.dup.force_encoding("BINARY")
+    tipo = "iTXt".b
+    bloque = [datos.bytesize].pack("N") + tipo + datos + [Zlib.crc32(tipo + datos)].pack("N")
+    png.byteslice(0, iend) + bloque + png.byteslice(iend..)
+  end
+
+  # Las imágenes horneadas se escriben al final, en la carpeta del sitio
+  # generado: son binarias y no pasan por Liquid ni por las páginas.
+  Jekyll::Hooks.register :site, :post_write do |site|
+    Array(site.data["insignias_horneadas"]).each do |h|
+      original = File.join(site.source, "images", "insignias", "#{h["insignia"]}.png")
+      next unless File.exist?(original)
+      destino = File.join(site.dest, "insignias", "otorgadas", "#{h["id"]}.png")
+      FileUtils.mkdir_p(File.dirname(destino))
+      File.binwrite(destino, hornear(File.binread(original), JSON.generate(h["aserto"])))
+    end
+    site.data["insignias_horneadas"] = []
   end
 end

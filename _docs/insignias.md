@@ -268,6 +268,10 @@ Cada insignia tiene, para su definición en Open Badges:
 - **Revocación:** una insignia se revoca, con su motivo visible en la página de verificación, si se otorgó por error, si una contribución resultó ser plagio o si la persona retira su consentimiento. Las demás insignias de la persona no se ven afectadas, salvo que dependan de la revocada (por ejemplo, la de comité).
 - **Respuesta a cada envío:** quien da su correo recibe una respuesta en la revisión siguiente a su envío (a lo sumo, unas dos semanas después). Si se aprobó, se le dice en qué nivel; si no, por qué.
 
+## Imagen horneada (#85)
+
+Cada insignia otorgada tiene, además de su aserción, una **imagen horneada** en `/insignias/otorgadas/<id>.png`: el PNG de la insignia con un bloque `iTXt` de clave `openbadges` que contiene la aserción en JSON, como define Open Badges 2.0 («Baking»). Una mochila puede importar la insignia subiendo esa imagen, sin la dirección. `_plugins/open_badges.rb` la genera al final de cada build (no está en el repositorio), a partir de `images/insignias/<insignia>.png`. La página de verificación la ofrece con «Descargar la insignia», salvo si la insignia se revocó.
+
 ## Diseño de las insignias (#71)
 
 Siguen la propuesta del autor (`_docs/insignias/propuesta.jpeg`), redibujada como SVG vectorial. Las cuatro operativas son medallones azul marino con dos anillos dorados, el nombre en la banda, dos estrellas y el ícono en el centro, sobre una cuadrícula:
@@ -417,10 +421,20 @@ Cada dos semanas, el editor revisa las respuestas del formulario. Debería tomar
 >
 > Las reglas de cada nivel están en https://asoesem.org/insignias/#niveles. ¡Esperamos tus próximos aportes!
 
-**Insignia obtenida** (cuando exista la emisión, #84 y #85):
+**Insignia obtenida** (después de `ruby _scripts/otorgar.rb <persona> <insignia>` y del pull request que la publica):
 
 > Asunto: Obtuviste la insignia {insignia} de ASOESEM
 >
 > Hola, {nombre}:
 >
-> Con tus aportes en {páginas}, cumpliste el criterio de la insignia {insignia}. Su página de verificación es {URL}: desde ahí puedes agregarla a LinkedIn y descargar la imagen para tu mochila de insignias (Moodle). ¡Felicidades y gracias!
+> Con tus aportes en {páginas}, cumpliste el criterio de la insignia {insignia}. ¡Felicidades y gracias por ayudarnos a mejorar el contenido!
+>
+> Esta es su página de verificación, la dirección que puedes compartir y que cualquiera puede comprobar:
+> {https://asoesem.org/insignias/verificar/<id>/}
+>
+> Desde ahí puedes:
+> - **Descargar la insignia:** una imagen PNG con todos sus datos adentro, que puedes importar en una mochila de insignias (por ejemplo, Canvas Credentials, antes Badgr, la que usa Moodle).
+> - **Importarla por su dirección** en tu mochila: {https://asoesem.org/insignias/otorgadas/<id>.json}. La mochila comprueba que es tuya con este correo, así que tu cuenta debe usar esta misma dirección.
+> - **Agregarla a LinkedIn**, en «Licencias y certificaciones» (#86).
+>
+> También aparece en tu perfil: {https://asoesem.org/autores/<usuario>/}.
