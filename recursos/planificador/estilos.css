@@ -714,3 +714,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .credenciales-caja__texto { max-width: 640px; margin-bottom: 8px; font-size: 15px; line-height: 1.5; }
 .credenciales-caja .credenciales { padding-bottom: 12px; max-width: 640px; }
 .credencial__falta { display: block; margin-top: 6px; font-size: 13px; color: var(--suave); }
+.credencial__nivel { font-weight: 400; color: var(--suave); text-decoration: none; display: inline-block; }
+.credencial-reglas__descripcion { margin-bottom: 4px; }
+.credencial-reglas__avance { margin-bottom: 8px; font-weight: 600; color: var(--titulo); }

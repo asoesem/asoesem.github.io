@@ -1135,6 +1135,8 @@
   "credentials": {
     "MT1": {
       "name": "MT1",
+      "nivel": "Autorización",
+      "descripcion": "Estudios universitarios iniciales aprobados: el permiso básico para dar lecciones.",
       "credits": 47,
       "rules": {
         "type": "and",
@@ -1172,6 +1174,8 @@
     },
     "MT2": {
       "name": "MT2",
+      "nivel": "Suficiencia",
+      "descripcion": "Más créditos aprobados en la especialidad, por lo general el equivalente al segundo año de la carrera.",
       "credits": 64,
       "rules": {
         "type": "and",
@@ -1206,6 +1210,8 @@
     },
     "MT3": {
       "name": "MT3",
+      "nivel": "Profesorado",
+      "descripcion": "El profesorado o el tercer año de la carrera aprobado.",
       "credits": 110,
       "rules": {
         "type": "and",
@@ -1241,6 +1247,8 @@
     },
     "MT4": {
       "name": "MT4",
+      "nivel": "Bachillerato universitario",
+      "descripcion": "El grado de bachiller en la carrera.",
       "credits": 144,
       "rules": {
         "type": "and",
@@ -1279,6 +1287,8 @@
     },
     "MT5": {
       "name": "MT5",
+      "nivel": "Licenciatura",
+      "descripcion": "El grado de licenciatura en la carrera (después viene MT6, para posgrados).",
       "credits": 30,
       "rules": {
         "type": "and",
