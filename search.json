@@ -99,6 +99,33 @@ layout: null
     "timestamp": ""
   },
   {%- endfor %}
+  {%- comment -%} Las personas (_authors/) y su índice /autores/ (#108). {%- endcomment -%}
+  {%- for persona in site.authors %}
+  {%- assign search_img = site.data.images[persona.image] %}
+  {
+    "title": {{ persona.name | jsonify }},
+    "url": {{ persona.url | relative_url | jsonify }},
+    "date": "Autores y colaboradores",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% elsif persona.image %}{{ persona.image | relative_url | jsonify }}{% else %}{{ '/images/asoesem-logo.png' | relative_url | jsonify }}{% endif %},
+    "description": {{ persona.content | strip_html | strip_newlines | strip | jsonify }},
+    "topics": "Personas",
+    "keywords": {% if persona.rol == "editor" %}"editor del sitio, autor"{% elsif persona.rol == "comite" %}"comité de revisión"{% elsif persona.rol == "colaborador" %}"colaborador, revisor"{% else %}"autor"{% endif %},
+    "tags": "",
+    "timestamp": ""
+  },
+  {%- endfor %}
+  {%- assign autores_pagina = site.pages | where: "permalink", "/autores/" | first %}
+  {
+    "title": {{ autores_pagina.title | jsonify }},
+    "url": {{ autores_pagina.url | relative_url | jsonify }},
+    "date": "Personas",
+    "image": {{ '/images/asoesem-logo.png' | relative_url | jsonify }},
+    "description": {{ autores_pagina.description | jsonify }},
+    "topics": "Personas",
+    "keywords": "autores, colaboradores, revisores, comité de revisión, quiénes escriben",
+    "tags": "",
+    "timestamp": ""
+  },
   {%- comment -%} La página de insignias (_pages/insignias.html). {%- endcomment -%}
   {%- assign insignias = site.pages | where: "permalink", "/insignias/" | first %}
   {%- assign search_img = site.data.images["/images/insignias/revision-tecnica.png"] %}

@@ -1016,3 +1016,15 @@
     display: none;
   }
 }
+
+// En la caja «Sobre el autor»: el enlace al índice de personas (#108).
+.post-author__todos {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: $article-sans-font-family;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

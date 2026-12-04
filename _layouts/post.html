@@ -103,6 +103,7 @@ layout: default
           <span class="post-author__label">Sobre el autor</span>
           <a class="post-author__name" href="{{ site.baseurl }}{{ author.url }}">{{ author.name }}</a>
           {% if author.content %}<div class="post-author__bio">{{ author.content | strip_html }}</div>{% endif %}
+          <a class="post-author__todos" href="{{ '/autores/' | relative_url }}">Conoce a quienes escriben y revisan ASOESEM</a>
         </div>
       </div>
       {% endif %}

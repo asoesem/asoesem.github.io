@@ -585,3 +585,21 @@
     }
   }
 }
+
+/* Enlaces a autores y colaboradores y a las insignias
+   (_includes/home-personas.html, #108): discretos, al final de la página. */
+// Sin línea propia: la sección anterior ya termina con una.
+.home-section.home-personas {
+  margin-top: 28px;
+}
+
+.home-personas__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+
+  .home-more {
+    margin-top: 0;
+  }
+}

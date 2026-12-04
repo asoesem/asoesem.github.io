@@ -661,11 +661,27 @@
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
+}
+
+// Una insignia pequeña con su nombre: la versión pequeña del dibujo
+// (images/insignias/<id>-mini.svg, legible a este tamaño) en una píldora.
+.insignia-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  font-family: $article-sans-font-family;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--heading-font-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
 
   img {
     display: block;
-    width: 32px;
-    height: 32px;
+    width: 22px;
+    height: 22px;
   }
 }
 

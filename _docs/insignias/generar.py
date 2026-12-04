@@ -235,6 +235,31 @@ INSIGNIAS = [
 ]
 
 
+def mini(ident):
+    """La versión pequeña (para 24 a 48 px): sin texto curvo ni estrellas, el
+    anillo dorado más grueso y el ícono del centro ampliado para que llene el
+    disco. La de comité: el sello dentado con la Σ dorada grande."""
+    if ident == "comite-revision":
+        pts = []
+        for i in range(360):
+            a = 2 * math.pi * i / 360
+            r = 238 + 14 * math.cos(16 * a)
+            pts.append(f"{f(C + r * math.cos(a))},{f(C + r * math.sin(a))}")
+        sigma = "M233 207 L281 207 L281 219 L252 219 L267 234 L252 249 L282 249 L282 261 L232 261 L232 253 L251 234 L232 215 Z"
+        return f"""
+  <polygon points="{" ".join(pts)}" fill="{MARINO}"/>
+  <circle cx="{C}" cy="{C}" r="190" fill="none" stroke="{PLATA}" stroke-width="16"/>
+  <circle cx="{C}" cy="{C}" r="120" fill="{ORO}"/>
+  <path d="{sigma}" fill="{MARINO}" transform="translate(256 234) scale(3.2) translate(-256 -234) translate(0 7)"/>"""
+    iconos = {"correccion-estilo": icono_correccion, "revision-tecnica": icono_revision,
+              "colaboracion-didactica": icono_didactica, "autoria": icono_autoria}
+    return f"""
+  <circle cx="{C}" cy="{C}" r="250" fill="{MARINO}"/>
+  <circle cx="{C}" cy="{C}" r="226" fill="none" stroke="{ORO}" stroke-width="22"/>
+  <clipPath id="{ident}-mini-centro"><circle cx="{C}" cy="{C}" r="214"/></clipPath>
+  <g clip-path="url(#{ident}-mini-centro)"><g transform="translate(256 256) scale(1.55) translate(-256 -256)">{iconos[ident]().replace(rejilla(), "")}</g></g>"""
+
+
 def svg(ident, nombre, cuerpo, bloqueada=False):
     filtro = ""
     if bloqueada:
@@ -275,6 +300,8 @@ def main():
             ruta = os.path.join(SALIDA, f"{ident}{'-bloqueada' if bloqueada else ''}.svg")
             with open(ruta, "w") as fh:
                 fh.write(svg(ident, nombre, cuerpo, bloqueada))
+        with open(os.path.join(SALIDA, f"{ident}-mini.svg"), "w") as fh:
+            fh.write(svg(ident, nombre, mini(ident)))
         png(os.path.join(SALIDA, f"{ident}.svg"), os.path.join(SALIDA, f"{ident}.png"))
         print(ident)
 
