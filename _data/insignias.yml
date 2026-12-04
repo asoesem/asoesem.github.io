@@ -1,0 +1,156 @@
+# El catálogo de insignias y los niveles de contribución (_docs/insignias.md,
+# issue #91). Es la única fuente para la página /insignias/, los perfiles, el
+# plugin que calcula el progreso (#80) y los archivos de Open Badges 2.0
+# (#83). Los textos son públicos: español neutro, tuteando al lector y sin
+# marcar género. Los campos de texto son HTML en una línea (con \(…\) para
+# las fórmulas); no pasan por Markdown.
+#
+# niveles: los cuatro niveles de contribución, en orden.
+#   nivel      número (1 a 4); las contribuciones lo usan en contribuciones.yml
+#   nombre     nombre del nivel
+#   resumen    una oración: qué tipo de aporte es
+#   califica   lista: qué cuenta como contribución de este nivel
+#   no_califica  lista: qué no cuenta
+#   ejemplos   lista: aportes que sí cuentan, como los escribiría alguien
+#   nota       opcional: una aclaración (p. ej., las dos formas del nivel 2)
+#
+# reglas: cómo se cuentan las contribuciones (lista de HTML), para /insignias/.
+#
+# insignias: el catálogo, en el orden en que se muestra.
+#   id         slug estable: nombre de las imágenes (images/insignias/<id>.svg,
+#              <id>-bloqueada.svg y <id>.png), ancla /insignias/#<id> y URL de
+#              su definición en Open Badges (/insignias/<id>.json). No cambiarlo
+#              una vez otorgada la insignia.
+#   nombre     el nombre (Open Badges: name), con mayúscula solo al inicio
+#   tipo       operativa (por contribuciones) o trayectoria
+#   descripcion  qué reconoce (Open Badges: description), en texto plano
+#   criterio   cómo se obtiene (Open Badges: criteria.narrative), en texto plano
+#   evidencia  qué se enlaza en cada insignia otorgada como prueba
+#   requiere   cómo la cuenta el plugin (#80):
+#              operativas: { nivel, cantidad, paginas_distintas }
+#              trayectoria: { insignias: [ids obligatorios], otras: n,
+#              periodos: n, invitacion: true }
+#   etiquetas  palabras clave (Open Badges: tags)
+
+niveles:
+  - nivel: 1
+    nombre: Editorial y formato
+    resumen: 'Mejoras que no cambian el contenido, pero sí cómo se lee o se ve.'
+    califica:
+      - 'Errores claros de ortografía, gramática o puntuación.'
+      - 'Enlaces rotos.'
+      - 'Fórmulas que no se dibujan o se dibujan mal.'
+      - 'Imágenes que no cargan.'
+      - 'Texto o gráficos que se cortan o se desbordan en el teléfono.'
+      - 'Botones o gráficos interactivos que no responden.'
+    no_califica:
+      - 'Preferencias de estilo («yo lo redactaría distinto»).'
+      - 'Cambiar una palabra por un sinónimo.'
+      - 'Reportar por separado varias tildes de una misma página: cuentan como una sola contribución.'
+    ejemplos:
+      - '«En el formulario de logaritmos, en el iPhone, la fórmula del cambio de base se sale de la pantalla».'
+      - '«En el artículo del curso de Lógica y Teoría de Conjuntos, el enlace al solucionario del segundo parcial ya no abre».'
+
+  - nivel: 2
+    nombre: Revisión técnico-matemática
+    resumen: 'Aportes que afectan la corrección matemática o técnica del contenido.'
+    califica:
+      - '<strong>Encontrar un error y explicarlo</strong>: errores de cálculo, en una demostración o en una fórmula; hipótesis o condiciones que faltan; casos borde mal tratados; un gráfico interactivo que da un resultado incorrecto; código de LaTeX que no compila. Hay que decir por qué está mal y, si es posible, cómo corregirlo.'
+      - '<strong>Revisar completa una página y documentarlo</strong>: si no encuentras errores, indica qué pasos verificaste, qué casos probaste o qué fórmulas comprobaste numéricamente (con valores concretos o con otra fuente).'
+    no_califica:
+      - 'Señalar un error sin explicar por qué es un error («esto está mal»).'
+      - 'Decir que leíste una página y está correcta, sin indicar qué verificaste.'
+      - 'Diferencias de notación cuando ambas son correctas (por ejemplo, \(\sim p\) en lugar de \(\neg p\)).'
+    ejemplos:
+      - '«En el binomio de Newton, la suma de los coeficientes con signo alternado vale 0 solo si \(n \ge 1\): para \(n = 0\) vale 1, y falta esa condición».'
+      - '«Revisé el formulario de conjuntos completo: comprobé cada ley con diagramas de Venn de tres conjuntos y la fórmula de inclusión y exclusión con conjuntos de hasta 5 elementos; no encontré errores».'
+
+  - nivel: 3
+    nombre: Aporte didáctico
+    resumen: 'Propuestas desarrolladas que hacen el contenido más útil para aprender o enseñar, y que se integran al sitio.'
+    califica:
+      - 'Un ejemplo resuelto o contextualizado.'
+      - 'Una secuencia de ejercicios con sus soluciones.'
+      - 'Una explicación alternativa para un paso que cuesta entender.'
+      - 'Un error común de los estudiantes y cómo evitarlo.'
+      - 'Una selección comentada de referencias o recursos útiles.'
+    no_califica:
+      - 'Ideas sin desarrollar («deberían hacer un artículo sobre integrales»).'
+      - 'Ejercicios sin solución.'
+      - 'Material copiado de libros o de otros sitios.'
+    ejemplos:
+      - '«Cinco ejercicios graduados de factorización por factor común, del más simple a uno con fracciones, con sus soluciones, para la práctica».'
+      - '«Un ejemplo de inclusión y exclusión con datos de una encuesta, para el formulario de conjuntos».'
+
+  - nivel: 4
+    nombre: Creación original
+    resumen: 'Contenido nuevo y completo, de autoría propia, que pasa la revisión editorial y se publica: un artículo, una guía de estudio o un recurso interactivo funcional.'
+    califica:
+      - 'Un artículo.'
+      - 'Una guía de estudio.'
+      - 'Un recurso interactivo que funciona (por ejemplo, un gráfico o una aplicación).'
+    no_califica:
+      - 'Borradores incompletos.'
+      - 'Traducciones o adaptaciones sin elaboración propia.'
+      - 'Material copiado.'
+      - 'Texto generado con inteligencia artificial sin un trabajo propio sustancial.'
+    ejemplos:
+      - '«Un artículo sobre la división sintética con ejemplos resueltos».'
+      - '«Un gráfico interactivo de las cónicas con sus parámetros».'
+    nota: 'Si usaste inteligencia artificial como apoyo, dilo al enviarlo.'
+
+reglas:
+  - '<strong>Solo cuentan las contribuciones aprobadas e integradas</strong>: la corrección ya está publicada, la mejora ya forma parte de la página o el artículo ya salió.'
+  - '<strong>Una por página, nivel y periodo.</strong> Lo que aportas a una misma página en un mismo nivel y cuatrimestre cuenta como una contribución, aunque llegue en varios envíos: cinco erratas en un artículo son una contribución de nivel 1. Un error matemático en esa página sí cuenta aparte.'
+  - '<strong>Cuenta quien reporta primero.</strong> Si dos personas reportan lo mismo, la contribución es de quien lo envió antes.'
+  - '<strong>Lo ya conocido no cuenta.</strong> Si el error ya estaba corregido o anotado antes de tu reporte, te lo agradecemos, pero no se registra.'
+  - '<strong>El equipo editorial asigna el nivel</strong>, que puede ser distinto del que elegiste: un error de signo reportado como errata es de nivel 2.'
+  - '<strong>Las contribuciones sin crédito no cuentan.</strong> Se integran igual, pero no se asocian a ninguna persona.'
+  - '<strong>Los periodos son cuatrimestres</strong>: de enero a abril, de mayo a agosto y de septiembre a diciembre, según la fecha de aprobación.'
+  - '<strong>Cada insignia se otorga una vez y no caduca.</strong> Se revoca, con su motivo visible, si se otorgó por error, si hubo plagio o si retiras tu consentimiento.'
+
+insignias:
+  - id: correccion-estilo
+    nombre: Corrección de estilo y formato
+    tipo: operativa
+    descripcion: 'Se otorga a quienes contribuyen a la calidad editorial de ASOESEM: textos más claros y correctos, enlaces que funcionan y matemática bien presentada en cualquier pantalla.'
+    criterio: 'Tres contribuciones de nivel 1 (editorial y formato) aprobadas e integradas, en tres páginas distintas del sitio.'
+    evidencia: 'Las tres páginas corregidas, con el resumen de cada aporte.'
+    requiere: { nivel: 1, cantidad: 3, paginas_distintas: true }
+    etiquetas: [corrección de estilo, edición, accesibilidad, ASOESEM]
+
+  - id: revision-tecnica
+    nombre: Revisión técnico-matemática
+    tipo: operativa
+    descripcion: 'Acredita la revisión rigurosa de contenidos matemáticos de ASOESEM: encontrar y explicar errores en fórmulas, demostraciones y recursos interactivos, o verificar de forma documentada que son correctos.'
+    criterio: 'Dos contribuciones de nivel 2 (revisión técnico-matemática) aprobadas e integradas, en dos páginas distintas del sitio. Cada una explica el error encontrado o documenta qué se verificó.'
+    evidencia: 'Las páginas revisadas, donde la persona aparece en «Revisado por», con el resumen de cada revisión.'
+    requiere: { nivel: 2, cantidad: 2, paginas_distintas: true }
+    etiquetas: [revisión por pares, matemática, demostraciones, ASOESEM]
+
+  - id: colaboracion-didactica
+    nombre: Colaboración didáctica
+    tipo: operativa
+    descripcion: 'Reconoce aportes que hacen los materiales de ASOESEM más útiles para aprender y enseñar matemática: ejemplos, ejercicios resueltos, explicaciones y recursos integrados al sitio.'
+    criterio: 'Dos contribuciones de nivel 3 (aporte didáctico) aprobadas e integradas al sitio.'
+    evidencia: 'Las secciones o recursos donde se integró cada aporte.'
+    requiere: { nivel: 3, cantidad: 2, paginas_distintas: false }
+    etiquetas: [didáctica de la matemática, enseñanza, ejercicios, ASOESEM]
+
+  - id: autoria
+    nombre: Autoría publicada
+    tipo: operativa
+    descripcion: 'Certifica la autoría de un artículo, una guía de estudio o un recurso interactivo original, publicado en ASOESEM tras la revisión editorial.'
+    criterio: 'Una contribución de nivel 4 (creación original) publicada en el sitio, con la persona como autora.'
+    evidencia: 'La URL de la publicación y el perfil de la persona en el sitio.'
+    requiere: { nivel: 4, cantidad: 1, paginas_distintas: false }
+    etiquetas: [autoría, divulgación matemática, recursos educativos, ASOESEM]
+
+  - id: comite-revision
+    nombre: Comité de revisión
+    tipo: trayectoria
+    descripcion: 'Distinción para quienes contribuyen de forma sostenida al rigor matemático y al crecimiento editorial de ASOESEM, y forman parte del comité que acompaña la revisión del contenido.'
+    criterio: 'Tener la insignia Revisión técnico-matemática y al menos otra del catálogo, tener contribuciones aprobadas en al menos dos periodos (cuatrimestres) distintos y aceptar la invitación del equipo editorial a formar parte del comité.'
+    evidencia: 'El perfil de la persona en el sitio, con su historial de contribuciones.'
+    requiere: { insignias: [revision-tecnica], otras: 1, periodos: 2, invitacion: true }
+    etiquetas: [comité de revisión, revisión por pares, liderazgo, ASOESEM]
