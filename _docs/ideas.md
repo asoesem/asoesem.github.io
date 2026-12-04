@@ -25,7 +25,7 @@ Cuando una idea se implemente o se descarte, quítala de aquí (y, si se descart
 
 - **El probador en `/latex/` y en los artículos con el tema `latex`.** Hoy solo está en las áreas y en la referencia. Retomarla si los datos muestran que el probador se usa: si `latex_probar` y `latex_probador` aparecen con frecuencia y no solo `origen: escribir`.
 - **Botón «Probar» en los bloques de código de los artículos** de LaTeX (el de Moodle, el de APA): abrir una fórmula del artículo en el probador. Depende de la idea anterior.
-- **Las expresiones de TeXtico en «Para ti»:** una sección de `/para-ti/` con el historial del probador (`asoesem.latex.historial`), donde el lector pueda ver, editar, borrar y abrir en TeXtico sus expresiones guardadas.
+- **Las expresiones de Euclidio en «Para ti»:** una sección de `/para-ti/` con el historial del probador (`asoesem.latex.historial`), donde el lector pueda ver, editar, borrar y abrir en Euclidio sus expresiones guardadas.
 - **Autocompletado en el probador:** escribir `\para` y que sugiera `\forall (para todo)`, a partir de los nombres y sinónimos de `comandos.yml`.
 - **Comandos de LaTeX para el curso de Física:** un área como las de matemática (`_data/latex/areas.yml`), con unidades, vectores, derivadas respecto del tiempo, notación de física y ejemplos completos (por ejemplo, con el paquete `siunitx` para las unidades). Necesita comandos nuevos en `comandos.yml`.
 - **Gráficas de funciones con LaTeX y tkz-fct:** una galería como Geometría con LaTeX (tkz-euclide), con los diagramas de tkz-fct que sirvieron en el curso de Cálculo: gráficas de funciones, asíntotas, áreas bajo la curva, rectas tangentes. Se puede reutilizar casi todo: la página, el panel con el código, «Abrir en Overleaf», «Descargar .tex» y el script que compila los ejemplos y genera sus imágenes (`_scripts/geometria_latex.py`).
@@ -77,4 +77,4 @@ Recursos independientes en `recursos/` (ver «Resources» en `CLAUDE.md`).
 ## Google Analytics
 
 - **Registrar como dimensiones** los parámetros que hoy no aparecen en los informes (`total`, `tipo`, `temas`, `nuevos`), si una pregunta los necesita.
-- **Revisar el formato de copia** cuando haya datos de `latex_copiar`: desde diciembre de 2026, «Solo el código» es el formato predeterminado de TeXtico y el único de los formularios. Si muchos lectores cambian a `\(…\)` para Moodle, reconsiderar el predeterminado.
+- **Revisar el formato de copia** cuando haya datos de `latex_copiar`: desde diciembre de 2026, «Solo el código» es el formato predeterminado de Euclidio y el único de los formularios. Si muchos lectores cambian a `\(…\)` para Moodle, reconsiderar el predeterminado.
