@@ -1,0 +1,23 @@
+# El registro de contribuciones aprobadas (_docs/insignias.md, issue #77): la
+# evidencia de las insignias. Solo entran las aprobadas e integradas (o por
+# integrar, con integrada: false); los aportes rechazados no se registran. Una
+# entrada por persona, página, nivel y periodo: varios envíos de lo mismo se
+# agrupan en una sola entrada con todas sus marcas temporales en `respuestas`.
+# _scripts/contribuciones.py propone las entradas a partir del CSV de la hoja
+# de respuestas; _plugins/contribuciones.rb las valida al construir el sitio.
+#
+# Campos (todos públicos: nunca un correo):
+#   fecha       fecha de aprobación (AAAA-MM-DD); define el periodo
+#   persona     el username de la persona en _authors/
+#   pagina      la ruta de la página, sin dominio (p. ej. /formulas/logica/);
+#               con #ancla si el aporte es de una sección
+#   nivel       1 a 4 (ver niveles en _data/insignias.yml)
+#   resumen     una oración pública, escrita por el editor, de lo que aportó
+#   respuestas  las marcas temporales del formulario que la originaron (para
+#               no volver a procesarlas)
+#   integracion opcional: el pull request o commit que la integró (#123 o URL)
+#   integrada   opcional, por omisión true; false si está aprobada pero todavía
+#               no publicada (no cuenta para las insignias hasta que se integre)
+#   periodo     opcional: <año>-I, -II o -III; si falta, sale de la fecha (enero
+#               a abril, mayo a agosto, septiembre a diciembre)
+contribuciones: []

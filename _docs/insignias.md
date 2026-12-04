@@ -358,3 +358,68 @@ Se crea en Google Forms con la cuenta personal del editor (decisión 2). Esta es
    - `campos`: `pagina: entry.111` y `fragmento: entry.222`.
 
    El sitio arma la dirección con los valores codificados (`encodeURIComponent`), así que las tildes, la barra invertida y `&` del LaTeX llegan bien.
+
+## La revisión quincenal (#77)
+
+Cada dos semanas, el editor revisa las respuestas del formulario. Debería tomar minutos.
+
+### Pasos
+
+1. **Exportar:** en la hoja de respuestas, Archivo → Descargar → Valores separados por comas (`.csv`). Guárdalo fuera del repositorio, porque tiene correos.
+2. **Proponer:** `ruby _scripts/contribuciones.rb respuestas.csv -o borrador.yml` (con `--fecha AAAA-MM-DD` si no se aprueban hoy). El borrador:
+   - omite lo ya registrado;
+   - separa los avisos sin crédito;
+   - agrupa por persona, página y nivel;
+   - sugiere el nivel según el tipo de aporte;
+   - reconoce a las personas que ya están en `_authors/` y propone un username para las nuevas;
+   - copia como comentarios lo que escribió cada persona, sin correos;
+   - avisa si ya hay una contribución igual en el periodo o si falta la autorización.
+3. **Revisar cada aporte** con las reglas (sección «Reglas de contribución»):
+   - ¿Es correcto?
+   - ¿Ya estaba corregido o anotado?
+   - ¿Qué nivel le corresponde?
+   - ¿En un aporte de nivel 2, explica por qué, o documenta qué se verificó?
+4. **Integrar** cada aporte aprobado (la corrección o la mejora), en un pull request.
+5. **Registrar:**
+   - copia a `_data/contribuciones.yml` las entradas aprobadas;
+   - escribe su `resumen`, una oración pública sobre lo que se aportó, por ejemplo «Señaló que faltaba la condición \(n \ge 1\) en la suma alternada»;
+   - anota en `integracion` el número del pull request;
+   - si todavía no se publica, `integrada: false`;
+   - para cada persona nueva, crea su ficha en `_authors/` (#78).
+
+   Al construir el sitio, `_plugins/contribuciones.rb` avisa si la persona o la página no existen, si el nivel, la fecha o el periodo no son válidos, o si hay dos entradas de la misma persona, página, nivel y periodo.
+6. **Responder** a cada persona que dejó su correo, con las plantillas de abajo.
+7. **Limpiar la hoja:** borra las respuestas rechazadas una vez respondidas. Las aprobadas se quedan, porque su correo hace falta para emitir las insignias (#84).
+8. **Insignias:** si alguien completó el criterio de una insignia, se la otorgas (#80 avisa; #84 la emite).
+
+### Plantillas de correo
+
+**Aprobada:**
+
+> Asunto: Tu aporte a ASOESEM fue aprobado
+>
+> Hola, {nombre}:
+>
+> Gracias por tu aporte en {página}. Lo revisamos y ya está integrado: {qué se cambió}. Cuenta como una contribución de nivel {n} ({nombre del nivel}) y tu nombre aparece en la página y en tu perfil: {URL del perfil}.
+>
+> Llevas {k} de {m} contribuciones para la insignia {insignia}. Las reglas están en https://asoesem.org/insignias/.
+>
+> ¡Gracias por ayudarnos a mejorar el contenido!
+
+**No aprobada:**
+
+> Asunto: Sobre tu aporte a ASOESEM
+>
+> Hola, {nombre}:
+>
+> Gracias por tomarte el tiempo de revisar {página}. Esta vez no lo registramos como contribución porque {motivo: ya estaba corregido / es una preferencia de estilo / falta explicar por qué es un error…}. {Si aplica: lo que sí haría que cuente.}
+>
+> Las reglas de cada nivel están en https://asoesem.org/insignias/#niveles. ¡Esperamos tus próximos aportes!
+
+**Insignia obtenida** (cuando exista la emisión, #84 y #85):
+
+> Asunto: Obtuviste la insignia {insignia} de ASOESEM
+>
+> Hola, {nombre}:
+>
+> Con tus aportes en {páginas}, cumpliste el criterio de la insignia {insignia}. Su página de verificación es {URL}: desde ahí puedes agregarla a LinkedIn y descargar la imagen para tu mochila de insignias (Moodle). ¡Felicidades y gracias!
