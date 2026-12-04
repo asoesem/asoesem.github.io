@@ -81,6 +81,19 @@ function iniciarPlanificador(DB) {
 
     let creditsChart = null;
 
+    // Analytics: window.asoesemEvento viene de /recursos/comun/barra.js y solo
+    // envía datos en asoesem.org. Ver _docs/analytics.md.
+    const eventosEnviados = new Set();
+    function evento(nombre, parametros, unaVez) {
+        if (unaVez) {
+            if (eventosEnviados.has(unaVez)) return;
+            eventosEnviados.add(unaVez);
+        }
+        if (typeof window.asoesemEvento === 'function') window.asoesemEvento(nombre, parametros || {});
+    }
+    const ESTADOS = { approved: 'aprobado', available: 'disponible', locked: 'bloqueado' };
+    let cursoEnFicha = null;
+
     function getCourse(code) {
         return DB.courseCatalog[code];
     }
@@ -206,12 +219,6 @@ function iniciarPlanificador(DB) {
     function saveState() {
         if (!state.selectedPlanId) return;
         
-        console.log(`💾 Saving state for program ${state.selectedPlanId}:`, {
-            approvedCourses: Array.from(state.approvedCourses),
-            activeTab: state.activeTab,
-            periodFilter: state.periodFilter,
-            curriculumFilter: state.curriculumFilter
-        });
         
         // Load existing program states
         const allProgramsState = JSON.parse(localStorage.getItem('academicPlannerPrograms') || '{}');
@@ -231,18 +238,14 @@ function iniciarPlanificador(DB) {
         // Save global approved courses separately
         localStorage.setItem('academicPlannerGlobalCourses', JSON.stringify(Array.from(state.globalApprovedCourses)));
         
-        console.log(`💾 Saved programs state:`, allProgramsState);
-        console.log(`💾 Saved selected plan:`, state.selectedPlanId);
     }
 
     function loadState() {
         // Clear old corrupted formats if they exist
         if (localStorage.getItem('academicPlannerState')) {
-            console.log('🧹 Removing old academicPlannerState format');
             localStorage.removeItem('academicPlannerState');
         }
         if (localStorage.getItem('academicPlannerMultiState')) {
-            console.log('🧹 Removing corrupted academicPlannerMultiState format');
             localStorage.removeItem('academicPlannerMultiState');
         }
         
@@ -250,10 +253,8 @@ function iniciarPlanificador(DB) {
         const savedGlobalCourses = localStorage.getItem('academicPlannerGlobalCourses');
         if (savedGlobalCourses) {
             state.globalApprovedCourses = new Set(JSON.parse(savedGlobalCourses));
-            console.log(`📂 Loaded global approved courses:`, Array.from(state.globalApprovedCourses));
         } else {
             // Migration: If no global courses exist, build from existing program data
-            console.log('🔄 Migrating existing program data to global courses');
             const allProgramsState = JSON.parse(localStorage.getItem('academicPlannerPrograms') || '{}');
             const allApprovedCourses = new Set();
             
@@ -266,14 +267,12 @@ function iniciarPlanificador(DB) {
             });
             
             state.globalApprovedCourses = allApprovedCourses;
-            console.log(`🔄 Migrated courses to global set:`, Array.from(state.globalApprovedCourses));
         }
         
         // Load selected plan
         const savedSelectedPlan = localStorage.getItem('academicPlannerSelectedPlan');
         if (savedSelectedPlan) {
             state.selectedPlanId = savedSelectedPlan;
-            console.log(`📂 Loaded selected plan: ${state.selectedPlanId}`);
             
             // Load program-specific state
             const allProgramsState = JSON.parse(localStorage.getItem('academicPlannerPrograms') || '{}');
@@ -283,19 +282,16 @@ function iniciarPlanificador(DB) {
                 state.activeTab = programState.activeTab || 'avance';
                 state.periodFilter = programState.periodFilter || 'all';
                 state.curriculumFilter = { ...state.curriculumFilter, ...programState.curriculumFilter };
-                console.log(`📂 Loaded program state for ${state.selectedPlanId}:`, programState);
             }
         }
     }
 
     function loadProgramState(planId) {
-        console.log(`📂 Loading state for program ${planId}`);
         
         const allProgramsState = JSON.parse(localStorage.getItem('academicPlannerPrograms') || '{}');
         
         if (allProgramsState[planId]) {
             const programState = allProgramsState[planId];
-            console.log(`📂 Found saved program state for ${planId}:`, programState);
             
             state.approvedCourses = new Set(programState.approvedCourses || []);
             state.activeTab = programState.activeTab || 'avance';
@@ -307,9 +303,7 @@ function iniciarPlanificador(DB) {
                 ...programState.curriculumFilter 
             };
             
-            console.log(`📂 Loaded state - approved courses:`, Array.from(state.approvedCourses));
         } else {
-            console.log(`📂 No saved state found for program ${planId}, using defaults`);
             // Reset to defaults for new program
             state.approvedCourses = new Set();
             state.activeTab = 'avance';
@@ -333,7 +327,6 @@ function iniciarPlanificador(DB) {
             }
         }
         
-        console.log(`📂 Synced with global courses - final approved courses:`, Array.from(state.approvedCourses));
         
         // Clear cached credential statuses when switching programs
         state.cachedCredentialStatuses = null;
@@ -628,7 +621,6 @@ function iniciarPlanificador(DB) {
             .filter(c => c); 
         const approvedCredits = approvedCoursesObjects.reduce((sum, course) => sum + course.credits, 0);
         const totalCredits = calculateTotalPlanCredits(state.selectedPlanId);
-        console.log({approvedCredits, totalCredits});
 
         ui.stats.approvedCourses.textContent = approvedCoursesObjects.length;
         ui.stats.approvedCredits.textContent = approvedCredits;
@@ -708,7 +700,6 @@ function iniciarPlanificador(DB) {
     }
     
     function renderCourseChecklist(plan) {
-        console.log(`📝 Rendering course checklist with approved courses:`, Array.from(state.approvedCourses));
         let html = '';
         let checkedCount = 0;
         
@@ -757,7 +748,6 @@ function iniciarPlanificador(DB) {
             html += `</div>`;
         }
         
-        console.log(`📝 Rendered ${checkedCount} checked checkboxes`);
         ui.coursesChecklist.innerHTML = html;
     }
 
@@ -987,6 +977,7 @@ function iniciarPlanificador(DB) {
             return prereqsForC && prereqsForC.type === 'courses' && prereqsForC.courses.includes(course.code);
         });
 
+        cursoEnFicha = course.code;
         ui.courseModal.name.textContent = course.name;
         ui.courseModal.code.textContent = course.code;
         ui.courseModal.chair.querySelector('span').textContent = course.chair || 'No disponible';
@@ -1194,18 +1185,16 @@ function iniciarPlanificador(DB) {
     }
 
     function handlePlanChange(e) {
-        console.log(`🔄 Plan change: from ${state.selectedPlanId} to ${e.target.value}`);
         
         // Save current program state before switching
         if (state.selectedPlanId) {
-            console.log(`🔄 Current approved courses before switch:`, Array.from(state.approvedCourses));
             saveState();
         }
         
         // Switch to new program
         const oldPlanId = state.selectedPlanId;
         state.selectedPlanId = e.target.value;
-        console.log(`🔄 Switched from ${oldPlanId} to ${state.selectedPlanId}`);
+        evento('planificador_plan', { plan: state.selectedPlanId });
         
         // Load state for the new program
         loadProgramState(state.selectedPlanId);
@@ -1213,7 +1202,6 @@ function iniciarPlanificador(DB) {
         // Restore UI state after loading program state
         restoreUIState();
         
-        console.log(`🔄 Final approved courses after switch:`, Array.from(state.approvedCourses));
         renderAll();
     }
 
@@ -1227,6 +1215,8 @@ function iniciarPlanificador(DB) {
                 state.approvedCourses.delete(courseCode);
                 state.globalApprovedCourses.delete(courseCode);
             }
+            const accion = e.target.checked ? 'marcar' : 'desmarcar';
+            evento('planificador_curso', { accion, plan: state.selectedPlanId, total: state.approvedCourses.size }, 'curso-' + accion);
             renderAll();
         }
     }
@@ -1236,6 +1226,7 @@ function iniciarPlanificador(DB) {
         if (!tab) return;
         
         state.activeTab = tab.dataset.tab;
+        evento('planificador_pestana', { pestana: state.activeTab, plan: state.selectedPlanId });
         saveState(); // Save state when tab changes
 
         ui.tabs.forEach(t => t.classList.remove('tab-active'));
@@ -1250,6 +1241,7 @@ function iniciarPlanificador(DB) {
         if (!btn) return;
 
         state.periodFilter = btn.dataset.period;
+        evento('planificador_periodo', { categoria: state.periodFilter, plan: state.selectedPlanId });
         saveState(); // Save state when period filter changes
         
         // Reset all buttons to inactive state
@@ -1269,6 +1261,7 @@ function iniciarPlanificador(DB) {
     }
 
     function confirmReset() {
+        evento('planificador_reiniciar', { plan: state.selectedPlanId, total: state.globalApprovedCourses.size });
         state.approvedCourses.clear();
         state.globalApprovedCourses.clear();
         state.cachedCredentialStatuses = null; // Clear cache
@@ -1354,10 +1347,34 @@ function iniciarPlanificador(DB) {
         
         document.body.addEventListener('click', (e) => {
             const courseCard = e.target.closest('.course-card');
-            if(courseCard) openCourseModal(courseCard.dataset.courseCode);
+            if(courseCard) {
+                const codigo = courseCard.dataset.courseCode;
+                evento('planificador_ficha', {
+                    curso: codigo,
+                    estado: ESTADOS[getCourseStatus(codigo, state.selectedPlanId)],
+                    origen: courseCard.closest('#curriculum-map') ? 'malla' : 'disponibles',
+                    plan: state.selectedPlanId
+                });
+                openCourseModal(codigo);
+            }
 
             const credentialItem = e.target.closest('.credential-item');
-            if(credentialItem) openCredentialModal(credentialItem.dataset.credentialId);
+            if(credentialItem) {
+                evento('planificador_credencial', { categoria: credentialItem.dataset.credentialId, plan: state.selectedPlanId });
+                openCredentialModal(credentialItem.dataset.credentialId);
+            }
+
+            const enlace = e.target.closest('a[href]');
+            if (enlace && enlace.closest('#course-modal')) {
+                const orientaciones = enlace.href.match(/orientacionesacademicas\.uned\.ac\.cr\/documentos\/\d{5}(\d{5})\.pdf/);
+                if (orientaciones) {
+                    const origen = enlace.closest('#modal-course-prerequisites') ? 'prerrequisito'
+                        : enlace.closest('#modal-course-unlocks') ? 'desbloquea' : 'ficha';
+                    evento('planificador_orientaciones', { curso: orientaciones[1], origen, plan: state.selectedPlanId });
+                } else if (enlace.closest('#modal-course-authorization')) {
+                    evento('planificador_autorizacion', { curso: cursoEnFicha, plan: state.selectedPlanId });
+                }
+            }
         });
         
         ui.courseModal.closeBtn.addEventListener('click', closeCourseModal);
@@ -1371,6 +1388,7 @@ function iniciarPlanificador(DB) {
         ui.confirmModal.el.addEventListener('click', (e) => { if(e.target === ui.confirmModal.el) closeConfirmModal()});
 
         renderAll();
+        evento('planificador_visita', { plan: state.selectedPlanId, total: state.globalApprovedCourses.size });
         
         // Restore UI state after initial render
         restoreUIState();
