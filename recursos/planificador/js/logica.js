@@ -178,6 +178,52 @@
         return k === 1 ? 'un cuatrimestre' : 'dos cuatrimestres';
     }
 
+    /*
+     * Fechas de matrícula (curriculumdb.json → matricula.fechas): el editor
+     * agrega una entrada { anio, cuatrimestre, inicio, fin } por periodo, con
+     * fechas AAAA-MM-DD. Si un periodo no tiene fechas, no se muestra nada.
+     */
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+        'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const leerFecha = t => { const [a, m, d] = t.split('-').map(Number); return { a, m, d }; };
+    const valorFecha = f => f.a * 10000 + f.m * 100 + f.d;
+
+    /** Las fechas del periodo, o null si no se conocen. */
+    function fechasMatricula(datos, periodo) {
+        const lista = (datos && datos.matricula && datos.matricula.fechas) || [];
+        const f = lista.find(x => x.anio === periodo.anio && x.cuatrimestre === periodo.cuatrimestre);
+        return f ? { inicio: leerFecha(f.inicio), fin: leerFecha(f.fin) } : null;
+    }
+
+    /** «del 18 al 23 de enero de 2027», «del 28 de enero al 2 de febrero de 2027», «el 18 de enero de 2027». */
+    function textoFechas(fechas) {
+        const { inicio: i, fin: f } = fechas;
+        const dia = x => `${x.d} de ${MESES[x.m - 1]}`;
+        if (valorFecha(i) === valorFecha(f)) return `el ${dia(f)} de ${f.a}`;
+        if (i.a !== f.a) return `del ${dia(i)} de ${i.a} al ${dia(f)} de ${f.a}`;
+        if (i.m === f.m) return `del ${i.d} al ${dia(f)} de ${f.a}`;
+        return `del ${dia(i)} al ${dia(f)} de ${f.a}`;
+    }
+
+    /**
+     * La frase para «Tu matrícula» según la fecha de hoy:
+     * { texto: «La matrícula es del 18 al 23 de enero de 2027.», antes: true }
+     * antes indica que todavía no empieza (para recordar el formulario a tiempo).
+     */
+    function avisoFechas(fechas, hoy) {
+        const h = hoy || new Date();
+        const valorHoy = h.getFullYear() * 10000 + (h.getMonth() + 1) * 100 + h.getDate();
+        const antes = valorHoy < valorFecha(fechas.inicio);
+        const termino = valorHoy > valorFecha(fechas.fin);
+        const verbo = termino ? 'fue' : 'es';
+        return {
+            texto: `La matrícula ${verbo} ${textoFechas(fechas)}.`,
+            antes,
+            termino,
+            inicio: `${fechas.inicio.d} de ${MESES[fechas.inicio.m - 1]}`
+        };
+    }
+
     function crear(DB) {
         const curso = codigo => DB.courseCatalog[codigo];
         const plan = id => DB.programs.find(p => p.id === id);
@@ -582,6 +628,6 @@
     return {
         crear, textoDisponibilidad, seOfreceEn, urlOrientaciones, cursosDeElectiva,
         proximaMatricula, siguientePeriodo, nombrePeriodo, semestreDe, seOfreceEnPeriodo,
-        cuatrimestresHastaOferta, textoOferta
+        cuatrimestresHastaOferta, textoOferta, fechasMatricula, textoFechas, avisoFechas
     };
 });

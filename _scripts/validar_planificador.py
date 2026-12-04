@@ -12,10 +12,13 @@ Revisa que los datos tengan la forma que espera recursos/planificador/app.js:
   las credenciales nombran cursos, bloques, categorías y credenciales que existen;
 - un curso de una electiva por categorías tiene alguna de esas categorías (si no,
   el Planificador nunca cuenta sus créditos);
-- los prerrequisitos no forman ciclos.
+- los prerrequisitos no forman ciclos;
+- `matricula` tiene un enlace https al formulario de autorización y fechas
+  { anio, cuatrimestre, inicio, fin } válidas (AAAA-MM-DD, inicio <= fin), sin repetir periodos.
 
 Termina con código 1 si hay errores; las advertencias no lo hacen fallar.
 """
+import datetime
 import json
 import sys
 from pathlib import Path
@@ -183,6 +186,35 @@ def validar_credenciales(credenciales, catalogo):
         condicion(cred.get("rules", {}), f"credencial {clave}")
 
 
+def validar_matricula(m):
+    if m is None:
+        avisos.append("sin `matricula`: no se mostrarán fechas ni el formulario de autorización")
+        return
+    url = m.get("formularioAutorizacion")
+    if not isinstance(url, str) or not url.startswith("https://"):
+        errores.append(f"matricula: `formularioAutorizacion` debe ser un enlace https, no {url!r}")
+    vistos = set()
+    for f in m.get("fechas", []):
+        donde = f"matricula, fechas {f.get('anio')}-{f.get('cuatrimestre')}"
+        if not isinstance(f.get("anio"), int) or f.get("cuatrimestre") not in (1, 2, 3):
+            errores.append(f"{donde}: `anio` debe ser un entero y `cuatrimestre` 1, 2 o 3")
+            continue
+        clave = (f["anio"], f["cuatrimestre"])
+        if clave in vistos:
+            errores.append(f"{donde}: periodo repetido")
+        vistos.add(clave)
+        try:
+            inicio = datetime.date.fromisoformat(f.get("inicio", ""))
+            fin = datetime.date.fromisoformat(f.get("fin", ""))
+        except (TypeError, ValueError):
+            errores.append(f"{donde}: `inicio` y `fin` deben ser fechas AAAA-MM-DD")
+            continue
+        if inicio > fin:
+            errores.append(f"{donde}: `inicio` es después de `fin`")
+        if abs(inicio.year - f["anio"]) > 1:
+            avisos.append(f"{donde}: la fecha de inicio ({inicio}) parece de otro año")
+
+
 def main():
     ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else RUTA
     try:
@@ -202,6 +234,7 @@ def main():
     for plan in datos.get("programs", []):
         validar_plan(plan, cursos)
     validar_credenciales(datos.get("credentials", {}), cursos)
+    validar_matricula(datos.get("matricula"))
 
     for a in avisos:
         print(f"Aviso: {a}")

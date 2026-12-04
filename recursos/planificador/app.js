@@ -360,7 +360,8 @@ function iniciarPlanificador(DB) {
         ui.curriculumMap.innerHTML = html || `<p class="vacio">No hay cursos para mostrar: elige al menos un estado en «Mostrar».</p>`;
     }
 
-    const FORMULARIO_AUTORIZACION = 'https://forms.gle/mMQis2ajYxUk9MTPA';
+    // El enlace del formulario y las fechas de matrícula están en curriculumdb.json → matricula.
+    const FORMULARIO_AUTORIZACION = (DB.matricula && DB.matricula.formularioAutorizacion) || '';
     const clavePeriodo = p => `${p.anio}-${p.cuatrimestre}`;
     const mismoPeriodo = (a, b) => a.anio === b.anio && a.cuatrimestre === b.cuatrimestre;
 
@@ -403,6 +404,9 @@ function iniciarPlanificador(DB) {
         };
 
         let html = '';
+        const fechas = PlanificadorLogica.fechasMatricula(DB, state.periodo);
+        const aviso = fechas ? PlanificadorLogica.avisoFechas(fechas) : null;
+        if (aviso) html += `<p class="matricula__fechas">${aviso.texto}</p>`;
         if (!esLaProxima) {
             html += '<p class="matricula__nota">Para un periodo posterior, supone que no llevas ningún curso antes.</p>';
         }
@@ -437,9 +441,10 @@ function iniciarPlanificador(DB) {
             </section>`;
         }
         // Un solo recordatorio del formulario de autorización (decisión del editor).
-        if (recs.some(r => r.autorizacion && !r.electiva)) {
+        if (FORMULARIO_AUTORIZACION && recs.some(r => r.autorizacion && !r.electiva)) {
+            const cuando = aviso && aviso.antes ? `Antes del ${aviso.inicio}` : 'Antes de matricular';
             html += `<div class="aviso aviso--autorizacion">
-                <p><strong>Antes de matricular:</strong> si vas a llevar cursos con requisitos, recuerda llenar el formulario de autorización de la carrera.</p>
+                <p><strong>${cuando}:</strong> si vas a llevar cursos con requisitos, llena el formulario de autorización de la carrera; sin él, el sistema de matrícula no te dejará reservarlos.</p>
                 <a class="boton" href="${FORMULARIO_AUTORIZACION}" target="_blank" rel="noopener" data-autorizacion>${icono('formulario')}Formulario de autorización</a>
             </div>`;
         }

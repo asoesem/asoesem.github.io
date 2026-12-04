@@ -1,4 +1,10 @@
 {
+  "matricula": {
+    "formularioAutorizacion": "https://forms.gle/mMQis2ajYxUk9MTPA",
+    "fechas": [
+      { "anio": 2027, "cuatrimestre": 1, "inicio": "2027-01-18", "fin": "2027-01-23" }
+    ]
+  },
   "courseCatalog": {
     "00023": {
       "code": "00023",
