@@ -554,9 +554,16 @@
                 a.curso.code.localeCompare(b.curso.code));
         }
 
-        /** Cursos obligatorios de un plan que no son obligatorios en el otro. */
+        /**
+         * Cursos que un plan pide y el otro no. Cuenta como pedido un curso
+         * obligatorio y también el único curso de un grupo de electivas (por
+         * ejemplo, 05442 en el Plan Nuevo: es una «electiva» sin otra opción).
+         */
         function diferenciasObligatorias(planA, planB) {
-            const obligatorios = id => new Set(plan(id).blocks.flatMap(b => b.courses.map(c => c.courseCode)));
+            const obligatorios = id => new Set(plan(id).blocks.flatMap(b => [
+                ...b.courses.map(c => c.courseCode),
+                ...(b.electives || []).map(cursosDeElectiva).filter(l => new Set(l).size === 1).map(l => l[0])
+            ]));
             const a = obligatorios(planA), b = obligatorios(planB);
             return {
                 soloA: [...a].filter(c => !b.has(c)).map(curso),

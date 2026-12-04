@@ -246,6 +246,7 @@ test('no recomienda electivas de un grupo ya cumplido', () => {
 test('diferencias entre el plan de transición y el nuevo', () => {
     assert.equal(P.plan('B1').vence, 2027);
     const d = P.diferenciasObligatorias('B1', 'B2');
-    assert.deepEqual(d.soloA.map(c => c.code).sort(), ['03426', '05442']);
+    // 05442 está en los dos: obligatorio en uno y única opción de su electiva en el otro.
+    assert.deepEqual(d.soloA.map(c => c.code), ['03426']);
     assert.deepEqual(d.soloB.map(c => c.code), ['02223']);
 });

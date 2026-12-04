@@ -608,7 +608,7 @@ function iniciarPlanificador(DB) {
                 <button type="button" class="boton" data-elegir-plan="${viejo.id}" data-respuesta="si">Sí: ${viejo.name}</button>
                 <button type="button" class="boton" data-elegir-plan="${nuevo.id}" data-respuesta="no">No: ${nuevo.name}</button>
             </div>`}
-            <p class="ayuda-plan__dif"><strong>En qué cambian.</strong> ${creditosViejo === creditosNuevo ? `Los dos suman ${creditosViejo} créditos.` : `El de transición suma ${creditosViejo} créditos y el nuevo, ${creditosNuevo}.`}${dif.soloA.length ? ` Solo el de transición pide ${lista(dif.soloA)}.` : ''}${dif.soloB.length ? ` Solo el nuevo pide ${lista(dif.soloB)}.` : ''} El resto de los cursos es el mismo, con cambios menores en el orden.</p>`;
+            <p class="ayuda-plan__dif"><strong>En qué cambian.</strong> ${creditosViejo === creditosNuevo ? `Los dos suman ${creditosViejo} créditos.` : `El de transición suma ${creditosViejo} créditos y el nuevo, ${creditosNuevo}.`}${dif.soloA.length ? ` Solo el de transición pide ${lista(dif.soloA)}.` : ''}${dif.soloB.length ? ` Solo el nuevo pide ${lista(dif.soloB)}.` : ''} El resto de los cursos es el mismo, con cambios en el orden y en algunas dependencias.</p>`;
         caja.hidden = false;
         caja.addEventListener('click', e => {
             const boton = e.target.closest('[data-elegir-plan]');
