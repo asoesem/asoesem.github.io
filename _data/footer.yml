@@ -24,7 +24,6 @@ columns:
   - title: Contacto
     links:
       - { title: "Escríbenos", url: "/contacto/" }
-      - { title: "asoesem@uned.ac.cr", url: "mailto:asoesem@uned.ac.cr" }
 
 # Enlaces de la línea inferior
 bottom_links:

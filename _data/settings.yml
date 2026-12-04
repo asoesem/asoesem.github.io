@@ -40,8 +40,10 @@ menu_settings:
         title: "Preguntas frecuentes"
 
 # Botón de llamada a la acción
+# Desactivado (diciembre de 2026): el contacto queda en el pie de página
+# («Escríbenos») y la barra se usa para «Reportar un problema» (issue #75).
 cta_button:
-  enable: true
+  enable: false
   cta_button_link: '/contacto/'
   cta_button_text: Contactar
 

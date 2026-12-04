@@ -84,15 +84,15 @@ function crearFormulario() {
     .setTitle('Correo institucional de la UNED')
     .setHelpText('Solo si eres estudiante de la UNED.')
     .setValidation(FormApp.createTextValidation()
-      .setHelpText('Escribe tu correo de la UNED, que termina en @uned.ac.cr.')
-      .requireTextMatchesPattern('.+@uned\\.ac\\.cr$')
+      .setHelpText('Escribe tu correo de la UNED, que termina en @uned.cr.')
+      .requireTextMatchesPattern('.+@uned\\.cr$')
       .build());
   form.addTextItem()
     .setTitle('ORCID o LinkedIn')
     .setHelpText('La dirección de tu perfil, para enlazarlo desde tu perfil en ASOESEM.');
   form.addCheckboxItem()
     .setTitle('Autorización')
-    .setChoiceValues(['Autorizo que mi nombre aparezca en los créditos de las páginas a las que contribuya y en mi perfil público de ASOESEM. Puedo retirar esta autorización escribiendo a asoesem@uned.ac.cr.'])
+    .setChoiceValues(['Autorizo que mi nombre aparezca en los créditos de las páginas a las que contribuya y en mi perfil público de ASOESEM. Puedo retirar esta autorización con el formulario de contacto de asoesem.org.'])
     .setRequired(true);
 
   // La hoja de respuestas.
