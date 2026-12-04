@@ -14,6 +14,7 @@ columns:
       - { title: "Reglamento de la Junta Directiva", url: "/articulos/reglamento-de-junta-directiva" }
       - { title: "Reglamento general de comisiones", url: "/articulos/reglamento-general-de-comisiones" }
       - { title: "Reglamento de la Comisión de Asociados", url: "/articulos/reglamento-comision-asociados" }
+      - { title: "Política editorial", url: "/politica-editorial/" }
   - title: Explorar
     links:
       - { title: "Temas", url: "/temas/" }

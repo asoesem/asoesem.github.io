@@ -126,6 +126,19 @@ layout: null
     "tags": "",
     "timestamp": ""
   },
+  {%- comment -%} La política editorial (_pages/politica-editorial.md). {%- endcomment -%}
+  {%- assign politica = site.pages | where: "permalink", "/politica-editorial/" | first %}
+  {
+    "title": {{ politica.title | jsonify }},
+    "url": {{ politica.url | relative_url | jsonify }},
+    "date": "Colabora",
+    "image": {{ '/images/asoesem-logo.png' | relative_url | jsonify }},
+    "description": {{ politica.description | jsonify }},
+    "topics": "Colabora",
+    "keywords": {{ politica.keywords | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  },
   {%- comment -%} La página de insignias (_pages/insignias.html). {%- endcomment -%}
   {%- assign insignias = site.pages | where: "permalink", "/insignias/" | first %}
   {%- assign search_img = site.data.images["/images/insignias/revision-tecnica.png"] %}
