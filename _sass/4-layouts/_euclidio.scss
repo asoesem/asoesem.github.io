@@ -115,6 +115,11 @@
   }
 }
 
+// En los atajos, la primera columna es la acción (texto largo).
+.euclidio__atajos td:first-child {
+  white-space: normal;
+}
+
 .euclidio-practica {
   margin: 24px 0;
   padding: 16px 20px;
