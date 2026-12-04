@@ -148,3 +148,95 @@ test('las credenciales no cuentan un curso de Humanidades dos veces', () => {
 test('una credencial que no existe no rompe nada', () => {
     assert.deepEqual(P.credencial('MT9', aprobados()), { met: false, progress: 0, details: [], allocatedCourses: new Map() });
 });
+
+// --- Periodos y motor de prioridades (#130) ---
+
+const I27 = { anio: 2027, cuatrimestre: 1 };
+const II27 = { anio: 2027, cuatrimestre: 2 };
+
+test('la próxima matrícula según la fecha', () => {
+    const m = f => L.proximaMatricula(new Date(f));
+    assert.deepEqual(m('2026-12-04'), I27);
+    assert.deepEqual(m('2027-01-20'), I27);
+    assert.deepEqual(m('2027-03-01'), II27);
+    assert.deepEqual(m('2027-07-15'), { anio: 2027, cuatrimestre: 3 });
+    assert.deepEqual(m('2027-10-10'), { anio: 2028, cuatrimestre: 1 });
+    assert.deepEqual(L.siguientePeriodo({ anio: 2027, cuatrimestre: 3 }), { anio: 2028, cuatrimestre: 1 });
+    assert.equal(L.nombrePeriodo(I27), 'I cuatrimestre de 2027');
+});
+
+test('oferta por periodo, espera y texto', () => {
+    // Los semestres se matriculan con el I y el II cuatrimestre.
+    assert.ok(L.seOfreceEnPeriodo({ semesters: [1] }, I27));
+    assert.ok(!L.seOfreceEnPeriodo({ semesters: [1, 2] }, { anio: 2027, cuatrimestre: 3 }));
+    assert.equal(L.cuatrimestresHastaOferta({ quarters: [1] }, I27), 3);
+    assert.equal(L.cuatrimestresHastaOferta({ quarters: [1, 3] }, I27), 2);
+    assert.equal(L.cuatrimestresHastaOferta({ quarters: [1, 2, 3] }, I27), 1);
+    assert.equal(L.cuatrimestresHastaOferta({ semesters: [1, 2] }, II27), 2);
+    assert.equal(L.cuatrimestresHastaOferta({}, I27), null);
+    assert.equal(L.textoOferta({ quarters: [1, 2, 3] }), 'Todos los cuatrimestres');
+    assert.equal(L.textoOferta({ quarters: [1] }), 'Solo en el I cuatrimestre');
+    assert.equal(L.textoOferta({ quarters: [1, 3] }), 'En el I y el III cuatrimestres');
+    assert.equal(L.textoOferta({ semesters: [2] }), 'Solo en el II semestre');
+    assert.equal(L.textoOferta({ semesters: [1, 2] }), 'Todos los semestres');
+});
+
+test('cuántos cursos dependen de Cálculo Diferencial y de Cálculo Integral', () => {
+    // Solo prerrequisitos por cursos (no los de bloques de la práctica y el TFG).
+    assert.equal(P.cursosQueDependen('03427', 'B2', aprobados()).length, 13);
+    assert.equal(P.cursosQueDependen('03431', 'B2', aprobados()).length, 11);
+    assert.ok(P.cadena('03463', 'B2', aprobados()) >= 5);
+    // Lo ya aprobado no cuenta.
+    const sinUno = P.cursosQueDependen('03427', 'B2', aprobados('03431'));
+    assert.ok(!sinUno.includes('03431'));
+});
+
+test('estudiante nuevo: Matemática Introductoria primero', () => {
+    const r = P.recomendar('B2', aprobados(), I27);
+    assert.equal(r[0].curso.code, '03463');
+    assert.equal(r[0].prioritario, true);
+    assert.match(r[0].razones[0], /^Abre el camino a \d+ cursos\.$/);
+    // Todo lo recomendado se ofrece en el periodo y cumple sus prerrequisitos.
+    r.forEach(x => {
+        assert.ok(L.seOfreceEnPeriodo(x.curso.availability, I27), x.curso.code);
+        assert.equal(P.estadoCurso(x.curso.code, 'B2', aprobados()), 'available');
+    });
+    // Los obligatorios van antes que los electivos.
+    const primeraElectiva = r.findIndex(x => x.electiva);
+    assert.ok(primeraElectiva > 0);
+    assert.ok(r.slice(primeraElectiva).every(x => x.electiva));
+});
+
+test('a mitad de carrera: Cálculo Diferencial, que solo se ofrece en el I cuatrimestre', () => {
+    const hechos = new Set(deBloques('B2', 'O', 'A', 'B'));
+    const r = P.recomendar('B2', hechos, I27);
+    const calculo = r[0];
+    assert.equal(calculo.curso.code, '03427');
+    assert.equal(calculo.retraso, 3);
+    assert.deepEqual(calculo.proxima, { anio: 2028, cuatrimestre: 1 });
+    assert.deepEqual(calculo.razones, [
+        'Solo en el I cuatrimestre: si no lo llevas ahora, esperarás un año.',
+        'Abre el camino a 13 cursos.',
+        'Necesitas llenar el formulario de autorización para matricularlo.'
+    ]);
+    // En el II cuatrimestre no se ofrece, así que no se recomienda.
+    assert.ok(!P.recomendar('B2', hechos, II27).some(x => x.curso.code === '03427'));
+});
+
+test('cerca del final y en la Licenciatura', () => {
+    const hechos = new Set(deBloques('B2', 'O', 'A', 'B', 'C', 'D', 'E', 'F', 'G'));
+    const r = P.recomendar('B2', hechos, I27).filter(x => !x.electiva);
+    assert.ok(r.length > 0);
+    r.forEach(x => assert.ok(!hechos.has(x.curso.code)));
+    // Variable Compleja: solo en el I semestre.
+    const lic = P.recomendar('L1', new Set(deBloques('L1', 'L')), I27);
+    const vc = lic.find(x => x.curso.code === '03460');
+    assert.equal(vc.retraso, 3);
+    assert.equal(vc.razones[0], 'Solo en el I semestre: si no lo llevas ahora, esperarás un año.');
+});
+
+test('no recomienda electivas de un grupo ya cumplido', () => {
+    const r = P.recomendar('B2', aprobados('00069'), I27);
+    assert.ok(!r.some(x => x.grupo === 'Historia'));
+    assert.ok(P.recomendar('B2', aprobados(), I27).some(x => x.grupo === 'Historia'));
+});

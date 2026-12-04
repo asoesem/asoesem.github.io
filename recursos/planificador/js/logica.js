@@ -100,6 +100,84 @@
         return codigos;
     }
 
+    /*
+     * Periodos de matrícula. Un periodo es { anio, cuatrimestre: 1 | 2 | 3 }:
+     * el I cuatrimestre empieza en febrero, el II en junio y el III en octubre.
+     * Los semestres se matriculan junto con un cuatrimestre: el I semestre con
+     * el I cuatrimestre y el II semestre con el II; en el III no hay semestre.
+     * Los retrasos se cuentan en cuatrimestres (3 = un año).
+     */
+    const ROMANOS = ['', 'I', 'II', 'III'];
+
+    /** La próxima matrícula a partir de una fecha: la del cuatrimestre que todavía no empieza. */
+    function proximaMatricula(fecha) {
+        const hoy = fecha || new Date();
+        const anio = hoy.getFullYear();
+        const mes = hoy.getMonth() + 1;
+        if (mes === 1) return { anio, cuatrimestre: 1 };
+        if (mes <= 5) return { anio, cuatrimestre: 2 };
+        if (mes <= 9) return { anio, cuatrimestre: 3 };
+        return { anio: anio + 1, cuatrimestre: 1 };
+    }
+
+    function siguientePeriodo(periodo) {
+        return periodo.cuatrimestre === 3
+            ? { anio: periodo.anio + 1, cuatrimestre: 1 }
+            : { anio: periodo.anio, cuatrimestre: periodo.cuatrimestre + 1 };
+    }
+
+    /** «I cuatrimestre de 2027». */
+    function nombrePeriodo(periodo) {
+        return `${ROMANOS[periodo.cuatrimestre]} cuatrimestre de ${periodo.anio}`;
+    }
+
+    /** El semestre que se matricula con ese cuatrimestre (1, 2 o null). */
+    function semestreDe(periodo) {
+        return periodo.cuatrimestre === 3 ? null : periodo.cuatrimestre;
+    }
+
+    function seOfreceEnPeriodo(disponibilidad, periodo) {
+        const c = disponibilidad.quarters || [];
+        const s = disponibilidad.semesters || [];
+        return c.includes(periodo.cuatrimestre) || s.includes(semestreDe(periodo));
+    }
+
+    /** Cuántos cuatrimestres después de este vuelve a ofrecerse (1 a 3), o null si nunca. */
+    function cuatrimestresHastaOferta(disponibilidad, periodo) {
+        let p = periodo;
+        for (let k = 1; k <= 3; k++) {
+            p = siguientePeriodo(p);
+            if (seOfreceEnPeriodo(disponibilidad, p)) return k;
+        }
+        return null;
+    }
+
+    /** Cuándo se ofrece, en palabras: «Todos los cuatrimestres», «Solo en el I cuatrimestre»… */
+    function textoOferta(disponibilidad) {
+        const lista = (nums, nombre) => {
+            const r = nums.map(n => ROMANOS[n]);
+            const plural = nums.length > 1 ? nombre + 's' : nombre;
+            const unidos = r.length > 1 ? `el ${r.slice(0, -1).join(', el ')} y el ${r[r.length - 1]}` : `el ${r[0]}`;
+            return { unidos, plural };
+        };
+        const c = disponibilidad.quarters || [];
+        const s = disponibilidad.semesters || [];
+        if (c.length === 3) return 'Todos los cuatrimestres';
+        if (s.length === 2 && !c.length) return 'Todos los semestres';
+        const partes = [];
+        if (c.length) { const l = lista(c, 'cuatrimestre'); partes.push(`${l.unidos} ${l.plural}`); }
+        if (s.length) { const l = lista(s, 'semestre'); partes.push(`${l.unidos} ${l.plural}`); }
+        if (!partes.length) return 'Sin oferta conocida';
+        const texto = partes.join(' y ');
+        return (c.length + s.length === 1 ? 'Solo en ' : 'En ') + texto;
+    }
+
+    /** «esperarás un año», «esperarás dos cuatrimestres»… */
+    function textoEspera(k) {
+        if (k === 3) return 'un año';
+        return k === 1 ? 'un cuatrimestre' : 'dos cuatrimestres';
+    }
+
     function crear(DB) {
         const curso = codigo => DB.courseCatalog[codigo];
         const plan = id => DB.programs.find(p => p.id === id);
@@ -360,12 +438,132 @@
             return resultados;
         }
 
+        /*
+         * Motor de prioridades de la matrícula.
+         * Para cada curso disponible en el periodo: cuántos cursos pendientes
+         * dependen de él (impacto, directa o indirectamente), la cadena más
+         * larga de cursos que espera detrás (cadena), contando solo los
+         * prerrequisitos por cursos, y cuántos cuatrimestres
+         * se retrasaría si no se lleva ahora (retraso). Puntaje = (1 + cadena)
+         * × retraso, porque retrasar un curso con una cadena larga detrás
+         * retrasa el final de la carrera; desempata el impacto.
+         */
+        const grafos = {};
+        function dependientesDirectos(planId) {
+            if (grafos[planId]) return grafos[planId];
+            const p = plan(planId);
+            const grafo = new Map();
+            const agregar = (de, a) => {
+                if (!grafo.has(de)) grafo.set(de, new Set());
+                grafo.get(de).add(a);
+            };
+            p.blocks.forEach(bloque => bloque.courses.forEach(info => {
+                const req = info.prerequisites;
+                if (!req) return;
+                // Solo los prerrequisitos por cursos: los de bloques (la práctica, el
+                // TFG) piden todo lo anterior, y harían que cada curso pareciera
+                // abrir el camino a ellos.
+                if (req.type === 'courses') req.courses.forEach(r => agregar(r, info.courseCode));
+            }));
+            grafos[planId] = grafo;
+            return grafo;
+        }
+
+        /** Cursos pendientes que dependen de este, directa o indirectamente. */
+        function cursosQueDependen(codigo, planId, aprobados) {
+            const grafo = dependientesDirectos(planId);
+            const vistos = new Set();
+            const pila = [codigo];
+            while (pila.length) {
+                const actual = pila.pop();
+                (grafo.get(actual) || []).forEach(d => {
+                    if (!vistos.has(d) && !aprobados.has(d)) {
+                        vistos.add(d);
+                        pila.push(d);
+                    }
+                });
+            }
+            return Array.from(vistos);
+        }
+
+        /** La cadena más larga de cursos pendientes detrás de este (0 si ninguno). */
+        function cadena(codigo, planId, aprobados, memo) {
+            const m = memo || new Map();
+            if (m.has(codigo)) return m.get(codigo);
+            m.set(codigo, 0);
+            let largo = 0;
+            (dependientesDirectos(planId).get(codigo) || []).forEach(d => {
+                if (!aprobados.has(d)) largo = Math.max(largo, 1 + cadena(d, planId, aprobados, m));
+            });
+            m.set(codigo, largo);
+            return largo;
+        }
+
+        /**
+         * Cursos que conviene matricular en el periodo, en orden de prioridad:
+         * [{ curso, electiva, grupo, impacto, cadena, retraso, proxima, oferta,
+         *    autorizacion, puntaje, prioritario, razones }].
+         * Los obligatorios van antes que los electivos; un electivo cuyo grupo
+         * ya está cumplido no aparece (como en «Cursos disponibles»).
+         * prioritario: obligatorio con retraso de un año, una cadena de 2 o más
+         * cursos detrás o 3 o más cursos que dependen de él.
+         */
+        function recomendar(planId, aprobados, periodo) {
+            const memo = new Map();
+            const lista = cursosDisponibles(planId, aprobados, 'all')
+                .filter(c => seOfreceEnPeriodo(c.availability, periodo))
+                .map(c => {
+                    const e = electivaDelCurso(c.code, planId);
+                    const impacto = cursosQueDependen(c.code, planId, aprobados).length;
+                    const largo = cadena(c.code, planId, aprobados, memo);
+                    const retraso = cuatrimestresHastaOferta(c.availability, periodo) || 3;
+                    let proxima = periodo;
+                    for (let k = 0; k < retraso; k++) proxima = siguientePeriodo(proxima);
+                    const razones = [];
+                    if (!e.isElective && retraso === 3) {
+                        razones.push(`${textoOferta(c.availability)}: si no lo llevas ahora, esperarás un año.`);
+                    } else if (!e.isElective && retraso === 2 && (largo > 0 || impacto > 0)) {
+                        razones.push(`Si no lo llevas ahora, se vuelve a ofrecer en el ${nombrePeriodo(proxima)}.`);
+                    }
+                    if (impacto > 0) {
+                        razones.push(impacto === 1 ? 'Abre el camino a otro curso.' : `Abre el camino a ${impacto} cursos.`);
+                    }
+                    if (c.requiresAuth) razones.push('Necesitas llenar el formulario de autorización para matricularlo.');
+                    const prioritario = !e.isElective && (retraso === 3 || largo >= 2 || impacto >= 3);
+                    return {
+                        curso: c,
+                        electiva: e.isElective,
+                        grupo: e.isElective ? e.electiveName : null,
+                        impacto,
+                        cadena: largo,
+                        retraso,
+                        proxima,
+                        oferta: textoOferta(c.availability),
+                        autorizacion: !!c.requiresAuth,
+                        puntaje: (1 + largo) * retraso,
+                        prioritario,
+                        razones
+                    };
+                });
+            return lista.sort((a, b) =>
+                (a.electiva - b.electiva) ||
+                (b.prioritario - a.prioritario) ||
+                (b.puntaje - a.puntaje) ||
+                (b.impacto - a.impacto) ||
+                a.curso.code.localeCompare(b.curso.code));
+        }
+
         return {
             curso, plan, cursosDelPlan, electivasPorNombre, creditosDelPlan, creditosAprobados,
             prerrequisitos, estadoCurso, desbloquea, electivaCumplida, electivaDelCurso,
-            cursosDisponibles, credencial, credenciales
+            cursosDisponibles, credencial, credenciales,
+            dependientesDirectos, cursosQueDependen, cadena, recomendar
         };
     }
 
-    return { crear, textoDisponibilidad, seOfreceEn, urlOrientaciones, cursosDeElectiva };
+    return {
+        crear, textoDisponibilidad, seOfreceEn, urlOrientaciones, cursosDeElectiva,
+        proximaMatricula, siguientePeriodo, nombrePeriodo, semestreDe, seOfreceEnPeriodo,
+        cuatrimestresHastaOferta, textoOferta
+    };
 });
