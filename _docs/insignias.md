@@ -93,7 +93,7 @@ Se parecen a los cuatrimestres de la UNED, pero no siguen su calendario exacto, 
   - sus insignias;
   - los enlaces que haya dado (ORCID, LinkedIn).
 - **Consentimiento:** el formulario pide autorización explícita para publicar el nombre en los créditos y en la página de colaboradores. Se registra con su fecha en el perfil. Sin consentimiento, la contribución se integra igual pero sin crédito.
-- **Retirar el consentimiento:** quien lo pida por correo deja de aparecer. Se eliminan su perfil y su nombre de los créditos, y sus insignias se revocan, con el motivo «retiro a pedido de la persona» (#84).
+- **Retirar el consentimiento:** quien lo pida con el formulario de contacto del sitio (`/contacto/`, que llega al editor) deja de aparecer. Se eliminan su perfil y su nombre de los créditos, y sus insignias se revocan, con el motivo «retiro a pedido de la persona» (#84).
 - **Respuestas no aprobadas:** las que no se integran se borran de la hoja una vez respondidas.
 
 ### 7. Nombres de las insignias: el logro, no la persona
@@ -326,9 +326,9 @@ Se crea en Google Forms con la cuenta personal del editor (decisión 2). Esta es
 |---|---|---|---|---|
 | 7 | Nombre para los créditos | Respuesta corta | Sí | Tal como quieres que aparezca en el sitio y en tus insignias. |
 | 8 | Correo electrónico | Respuesta corta | Sí | Para responderte y para tus insignias. Nunca se publica. Validación: texto, dirección de correo electrónico. |
-| 9 | Correo institucional de la UNED | Respuesta corta | No | Solo si eres estudiante de la UNED. Validación: expresión regular, coincide con `.+@uned\.ac\.cr$`. |
+| 9 | Correo institucional de la UNED | Respuesta corta | No | Solo si eres estudiante de la UNED. Validación: expresión regular, coincide con `.+@uned\.cr$` (los correos de estudiantes de la UNED terminan en `@uned.cr`). |
 | 10 | ORCID o LinkedIn | Respuesta corta | No | La dirección de tu perfil, para enlazarlo desde tu perfil en ASOESEM. |
-| 11 | Autorización | Casillas | Sí | Una sola casilla: «Autorizo que mi nombre aparezca en los créditos de las páginas a las que contribuya y en mi perfil público de ASOESEM. Puedo retirar esta autorización escribiendo a asoesem@uned.ac.cr». |
+| 11 | Autorización | Casillas | Sí | Una sola casilla: «Autorizo que mi nombre aparezca en los créditos de las páginas a las que contribuya y en mi perfil público de ASOESEM. Puedo retirar esta autorización con el formulario de contacto de asoesem.org». |
 
 ### Configuración
 
