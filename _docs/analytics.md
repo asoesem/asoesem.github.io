@@ -129,9 +129,9 @@ Se agregaron antes del rediseño (#122), para comparar el uso antes y después. 
 | `planificador_curso` | Se marca o desmarca un curso aprobado; **una vez por acción y visita**, para no contar cada casilla. | `accion`: `marcar` o `desmarcar`; `total` | Si los estudiantes registran su avance. |
 | `planificador_pestana` | Clic en una pestaña. | `pestana`: `avance`, `malla` o `disponibles` | Qué vista les sirve. |
 | `planificador_periodo` | Se filtra «Cursos disponibles» por periodo. | `categoria`: `all`, `q1`–`q3` (cuatrimestres) o `s1`–`s2` (semestres) | Para qué periodo planifican. |
-| `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `malla` o `disponibles` | Qué cursos consultan y en qué estado. |
+| `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `malla`, `disponibles` o `ficha` (un prerrequisito o un curso que abre, tocado dentro de otra ficha) | Qué cursos consultan y en qué estado. |
 | `planificador_credencial` | Se abre el detalle de una credencial. | `categoria`: `MT1`–`MT5` | Interés en las credenciales. |
-| `planificador_orientaciones` | Clic en «Orientaciones» (el PDF del curso) en la ficha. | `curso`; `origen`: `ficha`, `prerrequisito` o `desbloquea` | Si la ficha lleva a preparar el curso. |
+| `planificador_orientaciones` | Clic en «Orientaciones académicas» (el PDF del curso) en la ficha. | `curso`; `origen`: `ficha` (hasta el PR de la ficha nueva también `prerrequisito` y `desbloquea`, que eran enlaces de las listas) | Si la ficha lleva a preparar el curso. |
 | `planificador_autorizacion` | Clic en «Solicitar autorización» en la ficha de un curso que la necesita. | `curso` | Si los estudiantes encuentran el formulario que la carrera exige para matricular cursos con requisitos. |
 | `planificador_reiniciar` | Se confirma «Reiniciar» (borra todo el avance). | `total`: cursos que se borraron | Si se borra por error o para empezar de nuevo. |
 

@@ -330,6 +330,217 @@ body {
 .dialogo__texto { margin: 0 0 20px; line-height: 1.5; }
 .dialogo__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
+/* Utilidades */
+.icono { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+.visualmente-oculto {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+.pestana__intro { margin: -8px 0 16px; color: var(--suave); }
+.vacio { padding: 32px 0; color: var(--suave); text-align: center; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.boton--principal { border-color: var(--boton); background: var(--boton); color: var(--boton-texto); }
+.boton--principal:hover { border-color: var(--boton-hover); background: var(--boton-hover); }
+
+/* Estado de un curso: color, ícono y texto */
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+.estado--approved, .tarjeta--approved, .filtro-estado__marca--approved { background: var(--estado-aprobado); }
+.estado--available, .tarjeta--available, .filtro-estado__marca--available { background: var(--estado-disponible); }
+.estado--locked, .tarjeta--locked, .filtro-estado__marca--locked { background: var(--estado-bloqueado); }
+
+/* Filtro de estados de la malla: casillas reales */
+.filtro-estados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0 0 20px;
+    padding: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+}
+.filtro-estados legend {
+    float: left;
+    padding: 0;
+    margin-right: 4px;
+    line-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--titulo);
+}
+.filtro-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.filtro-estado input { width: 20px; height: 20px; margin: 0; accent-color: var(--marino); cursor: pointer; }
+.filtro-estado__marca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 13px;
+}
+
+/* Malla: tarjetas que son botones */
+.malla { display: grid; gap: 20px; }
+.malla__titulo {
+    margin: 0 0 8px;
+    font: 600 13px/1.3 var(--sans);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--suave);
+}
+.malla__cursos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.malla__cursos li { display: flex; }
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-height: 96px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .18); }
+.tarjeta:focus-visible { outline-offset: 3px; }
+.tarjeta__estado { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; opacity: .95; }
+.tarjeta__nombre { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.tarjeta__codigo { margin-top: auto; font-size: 12px; opacity: .85; }
+@media (min-width: 640px) { .malla__cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .malla__cursos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .malla__cursos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* Hoja (ficha del curso, credencial): sube desde abajo en el teléfono,
+   centrada en pantallas anchas. */
+html:has(dialog[open]) { overflow: hidden; }
+.dialogo--hoja {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+}
+.dialogo--hoja[open] { animation: subir .25s ease-out; }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 640px) {
+    .dialogo--hoja {
+        width: min(620px, calc(100% - 48px));
+        max-height: 86vh;
+        margin: auto;
+        border-radius: 8px;
+        border-bottom: 1px solid var(--linea);
+    }
+}
+@media (prefers-reduced-motion: reduce) { .dialogo--hoja[open] { animation: none; } }
+
+.ficha { max-height: inherit; overflow-y: auto; padding: 16px 20px 24px; overscroll-behavior: contain; }
+.ficha__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ficha__meta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--suave); }
+.ficha__codigo { font-variant-numeric: tabular-nums; color: var(--suave); font-size: .9em; }
+.ficha__cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--titulo);
+    font-size: 22px;
+    cursor: pointer;
+}
+.ficha__cerrar:hover { background: var(--fondo-alt); }
+.ficha__nombre { margin: 4px 0 4px; font: 600 24px/1.2 var(--serif); color: var(--titulo); }
+.ficha__oferta { margin: 0 0 16px; font-size: 16px; color: var(--texto); }
+.ficha__orientaciones { width: 100%; margin-bottom: 16px; }
+@media (min-width: 640px) { .ficha__orientaciones { width: auto; } }
+.ficha__autorizacion {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--boton);
+    background: var(--fondo-alt);
+    font-size: 15px;
+    line-height: 1.45;
+}
+.ficha__autorizacion p { margin: 0 0 10px; }
+.ficha__seccion { padding: 0 0 12px; border-top: 1px solid var(--linea); }
+.ficha__subtitulo { margin: 12px 0 6px; font: 600 15px/1.3 var(--sans); color: var(--titulo); }
+.ficha__lista, .ficha__sublista { margin: 0; padding: 0; list-style: none; }
+.ficha__sublista { margin: 4px 0 6px 26px; font-size: 14px; }
+.ficha__requisito { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 32px; color: var(--suave); }
+.ficha__requisito .icono { color: var(--suave); }
+.ficha__requisito--ok { color: var(--texto); }
+.ficha__requisito--ok .icono { color: var(--estado-aprobado); }
+.ficha__nada { color: var(--suave); }
+.ficha__curso {
+    min-height: 44px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--linea);
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.ficha__curso:hover { text-decoration-color: currentColor; }
+.ficha__plegable summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+}
+.ficha__plegable summary::-webkit-details-marker { display: none; }
+.ficha__plegable summary .ficha__subtitulo { margin: 0; }
+.ficha__plegable[open] summary .icono { transform: rotate(180deg); }
+.ficha__plegable--vacio summary { pointer-events: none; }
+.ficha__plegable--vacio summary .icono { display: none; }
+.ficha__plegable--vacio summary .ficha__subtitulo { font-weight: 400; color: var(--suave); }
+.ficha__datos { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--suave); }
+.ficha__regla { padding: 4px 0; }
+.credencial-reglas { font-size: 15px; }
+
 /* Dark mode text color overrides */
 .text-slate-800 { color: var(--color-text-primary) !important; }
 .text-slate-700 { color: var(--color-text-primary) !important; }
@@ -346,97 +557,6 @@ body {
 .border-slate-200 { border-color: var(--linea) !important; }
 .border-slate-300 { border-color: var(--linea) !important; }
 
-/* Modal and card improvements for dark mode */
-.course-card:hover { 
-    box-shadow: 0 2px 10px rgba(0,0,0,.15) !important; 
-}
-
-/* Dark mode course modal specific overrides */
-:root[dark] #course-modal {
-    /* Quick info cards - dark mode versions */
-    /* Amber/Credits card */
-    .bg-gradient-to-br.from-amber-50.to-amber-100 { 
-        background: linear-gradient(to bottom right, #451a03, #78350f) !important; 
-    }
-    .border-amber-200 { border-color: #92400e !important; }
-    .text-amber-600 { color: #fbbf24 !important; }
-    .text-amber-800 { color: #fde68a !important; }
-    
-    /* Blue/Level card */
-    .bg-gradient-to-br.from-blue-50.to-blue-100 { 
-        background: linear-gradient(to bottom right, #1e3a8a, #1d4ed8) !important; 
-    }
-    .border-blue-200 { border-color: #3b82f6 !important; }
-    .text-blue-600 { color: #60a5fa !important; }
-    .text-blue-800 { color: #dbeafe !important; }
-    
-    /* Green/Availability card */
-    .bg-gradient-to-br.from-green-50.to-green-100 { 
-        background: linear-gradient(to bottom right, #14532d, #166534) !important; 
-    }
-    .border-green-200 { border-color: #22c55e !important; }
-    .text-green-600 { color: #4ade80 !important; }
-    .text-green-800 { color: #dcfce7 !important; }
-    
-    /* Prerequisites section - subtle red-green theme */
-    .bg-red-50 { background-color: #1a2e1a !important; }
-    .border-red-200 { border-color: #ef4444 !important; }
-    .bg-red-50.border-red-200 { 
-        background-color: #1a2e1a !important; 
-        border-color: #ef4444 !important; 
-    }
-    .text-red-700 { color: #fca5a5 !important; }
-    .text-red-600 { color: #f87171 !important; }
-    
-    /* Prerequisites section - green theme (met requirements) */
-    .bg-green-50.border-green-200 { 
-        background-color: #14532d !important; 
-        border-color: #22c55e !important; 
-    }
-    .text-green-700 { color: #86efac !important; }
-    .text-green-600 { color: #4ade80 !important; }
-    
-    /* Unlocks section - base green theme */
-    .bg-green-50 { background-color: #14532d !important; }
-    .border-green-200 { border-color: #22c55e !important; }
-    
-    /* Authorization section - subtle green-amber theme */
-    .bg-amber-50 { background-color: #1a2e23 !important; }
-    .border-amber-200 { border-color: #f59e0b !important; }
-    .text-amber-700 { color: #fbbf24 !important; }
-    .text-amber-600 { color: #f59e0b !important; }
-    .text-amber-500 { color: #fbbf24 !important; }
-    
-    /* Generic slate backgrounds for empty states */
-    .bg-slate-50 { background-color: #334155 !important; }
-    .border-slate-200 { border-color: #64748b !important; }
-    .text-slate-500 { color: #94a3b8 !important; }
-    
-    /* Syllabus download buttons */
-    .bg-blue-100 { background-color: #1e3a8a !important; }
-    .hover\\:bg-blue-200:hover { background-color: #1d4ed8 !important; }
-    .text-blue-700 { color: #dbeafe !important; }
-    
-    /* Gradient icon background */
-    .bg-gradient-to-br.from-blue-500.to-blue-600 {
-        background: linear-gradient(to bottom right, #3b82f6, #2563eb) !important;
-    }
-    
-    /* Course code badge */
-    .bg-slate-100 { background-color: #475569 !important; }
-    .text-slate-700 { color: #e2e8f0 !important; }
-    
-    /* Modal close button */
-    .hover\\:bg-slate-100:hover { background-color: #475569 !important; }
-    
-    /* Authorization button gradient */
-    .bg-gradient-to-r.from-amber-500.to-amber-600 {
-        background: linear-gradient(to right, #f59e0b, #d97706) !important;
-    }
-    .hover\\:from-amber-600.hover\\:to-amber-700:hover {
-        background: linear-gradient(to right, #d97706, #b45309) !important;
-    }
-}
 
 /* Ensure form elements work in dark mode */
 select, input[type="checkbox"] {
@@ -482,19 +602,6 @@ select, input[type="checkbox"] {
 }
 .period-btn.text-slate-700 {
     color: var(--button-inactive-text) !important;
-}
-.course-card {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-}
-.course-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-.modal-backdrop {
-    transition: opacity 0.3s ease;
-}
-.modal-content {
-    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 .progress-bar-fill {
     transition: width 0.5s ease-in-out;
