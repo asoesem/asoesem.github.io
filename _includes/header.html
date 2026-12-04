@@ -59,6 +59,12 @@
             <button type="button" class="nav-action search-button" aria-haspopup="dialog">
               {% include icon.html name="search-outline" %}<span class="nav-action__text search-button__text">Buscar</span>
             </button>
+            {%- comment -%} «Reportar»: abre el formulario de contribuciones con esta página (js/contribuir.js, issue #75). {%- endcomment -%}
+            {%- if site.data.contribuir.formulario != "" %}
+            <a href="{{ site.data.contribuir.formulario }}" class="nav-action report-link" target="_blank" rel="noopener" data-contribuir="barra" title="Reportar un problema en esta página">
+              {% include icon.html name="flag-outline" %}<span class="nav-action__text">Reportar<span class="screen-reader-text"> un problema en esta página (se abre en una pestaña nueva)</span></span>
+            </a>
+            {%- endif %}
             {% if site.data.settings.cta_button.enable == true %}
             <a href="{% if site.data.settings.cta_button.cta_button_link %}{{ site.data.settings.cta_button.cta_button_link | prepend: site.baseurl }}{% else %}#{% endif %}" class="button cta-button">{{ site.data.settings.cta_button.cta_button_text }}</a>
             {% endif %}            

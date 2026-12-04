@@ -3,7 +3,8 @@
  * de su insignia en un diálogo modal (Esc o «Cerrar» lo cierran y el foco
  * vuelve a la tarjeta). /insignias/#<id> abre esa insignia al cargar, y la
  * dirección cambia a #<id> mientras el detalle está abierto, para compartirla.
- * Analytics: insignia_detalle {insignia} y contribuir {origen: insignias}.
+ * Analytics: insignia_detalle {insignia} (el botón «Contribuir» lo mide
+ * js/contribuir.js).
  */
 (function () {
   "use strict";
@@ -34,8 +35,6 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-insignia]");
     if (t) { abrir(t.getAttribute("data-insignia"), t); return; }
-    var c = e.target.closest("[data-contribuir]");
-    if (c) evento("contribuir", { origen: c.getAttribute("data-contribuir") });
   });
 
   dialogo.addEventListener("click", function (e) {
