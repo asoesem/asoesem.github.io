@@ -292,3 +292,21 @@ test('cada condición pendiente de una credencial dice qué falta', () => {
     const completo = P.credenciales(new Set([...mt1, '00060', '00069', '05441'])).MT1;
     assert.ok(completo.details.every(d => d.falta === ''));
 });
+
+// --- Llevar el avance a otro dispositivo (#136) ---
+
+test('el avance se codifica y se lee de vuelta', () => {
+    const texto = L.codificarAvance('B2', ['00709', '03463']);
+    assert.equal(texto, 'B2-0070903463');
+    assert.deepEqual(L.leerAvance(texto, DB), { plan: 'B2', codigos: ['00709', '03463'] });
+    assert.deepEqual(L.leerAvance('B1-', DB), { plan: 'B1', codigos: [] });
+});
+
+test('un avance mal escrito o de otro plan no se acepta', () => {
+    assert.equal(L.leerAvance('Z9-00709', DB), null, 'plan que no existe');
+    assert.equal(L.leerAvance('B2-0070', DB), null, 'código incompleto');
+    assert.equal(L.leerAvance('<script>', DB), null);
+    assert.equal(L.leerAvance('', DB), null);
+    // Los códigos que no están en el catálogo se ignoran, y no se repiten.
+    assert.deepEqual(L.leerAvance('B2-990990070900709', DB), { plan: 'B2', codigos: ['00709'] });
+});

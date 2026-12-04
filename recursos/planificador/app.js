@@ -889,6 +889,140 @@ function iniciarPlanificador(DB) {
         if (state.selectedPlanId) renderCurriculumMap(getPlan(state.selectedPlanId));
     }
 
+    /*
+     * Llevar el avance a otro dispositivo (#136): un enlace con #avance=… o un
+     * archivo de respaldo. Antes de reemplazar un avance existente se pregunta,
+     * y después se puede deshacer.
+     */
+    let avanceAnterior = null;
+    let avancePendiente = null;
+    const nombrePlan = id => { const p = getPlan(id); return p ? p.name : id; };
+    const cursos = n => `${n} ${n === 1 ? 'curso' : 'cursos'}`;
+
+    function enlaceAvance() {
+        return `${location.origin}${location.pathname}#avance=${PlanificadorLogica.codificarAvance(state.selectedPlanId, state.globalApprovedCourses)}`;
+    }
+
+    function avisoLlevar(texto) {
+        document.getElementById('llevar-estado').textContent = texto;
+    }
+
+    function aplicarAvance(avance, origen) {
+        avanceAnterior = {
+            plan: state.selectedPlanId,
+            global: Array.from(state.globalApprovedCourses),
+            programas: localStorage.getItem('academicPlannerPrograms')
+        };
+        // Los cursos de cada plan salen del conjunto global al elegirlo.
+        const programas = JSON.parse(localStorage.getItem('academicPlannerPrograms') || '{}');
+        Object.values(programas).forEach(p => { p.approvedCourses = []; });
+        localStorage.setItem('academicPlannerPrograms', JSON.stringify(programas));
+        state.globalApprovedCourses = new Set(avance.codigos);
+        cambiarAPlan(avance.plan);
+        state.primerUso = false;
+        primerUsoPaso(0);
+        document.getElementById('aviso-avance-texto').textContent =
+            `Se cargó tu avance: ${cursos(avance.codigos.length)} aprobados, ${nombrePlan(avance.plan)}.`;
+        document.getElementById('aviso-avance').hidden = false;
+        evento('planificador_llevar', { accion: origen, total: avance.codigos.length, plan: avance.plan });
+    }
+
+    function deshacerAvance() {
+        if (!avanceAnterior) return;
+        localStorage.setItem('academicPlannerPrograms', avanceAnterior.programas || '{}');
+        state.globalApprovedCourses = new Set(avanceAnterior.global);
+        cambiarAPlan(avanceAnterior.plan);
+        avanceAnterior = null;
+        document.getElementById('aviso-avance-texto').textContent = 'Listo: volviste a tu avance anterior.';
+        document.querySelector('#aviso-avance [data-llevar="deshacer"]').hidden = true;
+        evento('planificador_llevar', { accion: 'deshacer', plan: state.selectedPlanId });
+    }
+
+    function cambiarAPlan(planId) {
+        state.selectedPlanId = planId;
+        ui.planSelect.value = planId;
+        loadProgramState(planId);
+        restoreUIState();
+        renderAll();
+    }
+
+    // Si ya hay un avance distinto en este navegador, se pregunta antes.
+    function ofrecerAvance(avance, origen) {
+        document.querySelector('#aviso-avance [data-llevar="deshacer"]').hidden = false;
+        const actual = state.globalApprovedCourses;
+        const igual = actual.size === avance.codigos.length && avance.codigos.every(c => actual.has(c)) && avance.plan === state.selectedPlanId;
+        if (igual) return;
+        if (actual.size === 0) { aplicarAvance(avance, origen); return; }
+        avancePendiente = { avance, origen };
+        document.getElementById('importar-texto').textContent =
+            `En este navegador tienes ${cursos(actual.size)} ${actual.size === 1 ? 'marcado' : 'marcados'} (${nombrePlan(state.selectedPlanId)}). ` +
+            `El ${origen === 'cargar_archivo' ? 'respaldo' : 'enlace'} trae ${cursos(avance.codigos.length)} (${nombrePlan(avance.plan)}). ` +
+            'Si lo reemplazas, podrás deshacerlo.';
+        abrirDialogo(document.getElementById('importar-modal'));
+    }
+
+    function avanceDelEnlace() {
+        const m = /[#&]avance=([^&]*)/.exec(location.hash);
+        if (!m) return null;
+        // Quita #avance= de la dirección: así no se vuelve a cargar al recargar.
+        history.replaceState(null, '', location.pathname + location.search);
+        return PlanificadorLogica.leerAvance(decodeURIComponent(m[1]), DB);
+    }
+
+    function handleLlevar(e) {
+        const boton = e.target.closest('[data-llevar]');
+        if (boton) {
+            const accion = boton.dataset.llevar;
+            if (accion === 'copiar') {
+                const enlace = enlaceAvance();
+                (navigator.clipboard ? navigator.clipboard.writeText(enlace) : Promise.reject())
+                    .then(() => avisoLlevar(`Enlace copiado (${cursos(state.globalApprovedCourses.size)}). Ábrelo en tu otro dispositivo.`))
+                    .catch(() => { window.prompt('Copia este enlace:', enlace); });
+                evento('planificador_llevar', { accion: 'copiar', total: state.globalApprovedCourses.size }, 'llevar-copiar');
+            } else if (accion === 'compartir') {
+                navigator.share({ title: 'Mi avance en el Planificador', url: enlaceAvance() }).catch(() => {});
+                evento('planificador_llevar', { accion: 'compartir', total: state.globalApprovedCourses.size }, 'llevar-compartir');
+            } else if (accion === 'descargar') {
+                const datos = {
+                    planificador: 'asoesem.org/recursos/planificador',
+                    version: 1,
+                    fecha: new Date().toISOString().slice(0, 10),
+                    avance: PlanificadorLogica.codificarAvance(state.selectedPlanId, state.globalApprovedCourses)
+                };
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }));
+                a.download = `planificador-avance-${datos.fecha}.json`;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+                avisoLlevar('Respaldo descargado.');
+                evento('planificador_llevar', { accion: 'descargar', total: state.globalApprovedCourses.size }, 'llevar-descargar');
+            } else if (accion === 'deshacer') {
+                deshacerAvance();
+            }
+        }
+        const importar = e.target.closest('[data-importar]');
+        if (importar) {
+            cerrarDialogo(document.getElementById('importar-modal'));
+            if (importar.dataset.importar === 'reemplazar' && avancePendiente) {
+                aplicarAvance(avancePendiente.avance, avancePendiente.origen);
+            }
+            avancePendiente = null;
+        }
+    }
+
+    function handleRespaldo(e) {
+        const archivo = e.target.files && e.target.files[0];
+        if (!archivo) return;
+        archivo.text().then(texto => {
+            let avance = null;
+            try { avance = PlanificadorLogica.leerAvance(JSON.parse(texto).avance, DB); } catch (err) { avance = null; }
+            if (avance) ofrecerAvance(avance, 'cargar_archivo');
+            else avisoLlevar('Ese archivo no es un respaldo del Planificador.');
+        });
+        e.target.value = '';
+    }
+
     function init() {
         loadState();
 
@@ -1010,6 +1144,15 @@ function iniciarPlanificador(DB) {
         renderAll();
         evento('planificador_visita', { plan: state.selectedPlanId, total: state.globalApprovedCourses.size });
         if (state.primerUso) primerUsoPaso(1);
+
+        // Llevar el avance: botones, respaldo y un enlace con #avance=…
+        document.addEventListener('click', handleLlevar);
+        document.getElementById('cargar-respaldo').addEventListener('change', handleRespaldo);
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+            document.querySelector('[data-llevar="compartir"]').hidden = false;
+        }
+        const delEnlace = avanceDelEnlace();
+        if (delEnlace) ofrecerAvance(delEnlace, 'cargar_enlace');
         
         // Restore UI state after initial render
         restoreUIState();
