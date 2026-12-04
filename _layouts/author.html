@@ -9,26 +9,26 @@ layout: default
     {% assign post_count = site.posts | where: 'author', page.username %}
 
     <div class="author__content">
-      <div class="author__image">{% include responsive-image.html src=page.image alt=page.name sizes="auto, 128px" %}</div>
+      <div class="author__image">{% include avatar.html persona=page sizes="auto, 128px" %}</div>
       <h1 class="author__name">{{ page.name }}</h1>
 
+      {%- comment -%} Datos públicos de la persona (campos documentados en CLAUDE.md, «People»). {%- endcomment %}
+      {%- if page.uned or page.orcid or page.linkedin or page.website %}
       <div class="author__info">
-      {% if page.location %}
-        <span class="author__social__item"><i class="ion ion-md-pin"></i> {{ page.location }}</span>
-      {% endif %}
-      {% if page.website %}
-        <a class="author__social__item" href="{{ page.website }}" aria-label="Website link"><i class="ion ion-ios-link"></i> Website</a>
-      {% endif %}
-      {% if page.facebook %}
-        <a class="author__social__item" href="{{ page.facebook }}" aria-label="Facebook link"><i class="ion ion-logo-facebook"></i> Facebook</a>
-      {% endif %}
-      {% if page.twitter %}
-        <a class="author__social__item" href="{{ page.twitter }}" aria-label="Twitter link"><i class="ion ion-logo-twitter"></i> Twitter</a>
-      {% endif %}
-      {% if page.instagram %}
-        <a class="author__social__item" href="{{ page.instagram }}" aria-label="Instagram link"><i class="ion ion-logo-instagram"></i> Instagram</a>
-      {% endif %}
+        {%- if page.uned %}
+        <span class="author__social__item">Estudiante de la UNED</span>
+        {%- endif %}
+        {%- if page.orcid %}
+        <a class="author__social__item" href="{{ page.orcid }}" rel="me noopener" target="_blank">ORCID</a>
+        {%- endif %}
+        {%- if page.linkedin %}
+        <a class="author__social__item" href="{{ page.linkedin }}" rel="me noopener" target="_blank">{% include icon.html name="logo-linkedin" %} LinkedIn</a>
+        {%- endif %}
+        {%- if page.website %}
+        <a class="author__social__item" href="{{ page.website }}" rel="me noopener" target="_blank">{% include icon.html name="link-outline" %} Sitio web</a>
+        {%- endif %}
       </div>
+      {%- endif %}
 
       {{ content }}
 

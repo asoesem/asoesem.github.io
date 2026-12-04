@@ -2,10 +2,7 @@
 username: axell
 name: Axell Paz
 image: '/images/106.jpg'
-# location:
-# website:
-# twitter: https://twitter.com
-# facebook: https://www.facebook.com
-# instagram: https://www.instagram.com
+rol: autor
+uned: true
 ---
 Estudiante de la carrera de Enseñanza de la Matemática de la UNED.

@@ -1,0 +1,15 @@
+{%- comment -%}
+  La foto de una persona (_authors/) o, si no tiene, sus iniciales en un
+  círculo (issue #78). Va dentro de un contenedor que fija el tamaño y el
+  recorte circular (p. ej., .post-byline__avatar). Parámetros: persona (el
+  documento de _authors/) y sizes (como en responsive-image.html).
+  Estilos: 3-modules/avatar.
+{%- endcomment -%}
+{%- if include.persona.image -%}
+{% include responsive-image.html src=include.persona.image alt="" sizes=include.sizes %}
+{%- else -%}
+{%- assign _partes = include.persona.name | split: " " -%}
+{%- assign _iniciales = _partes.first | slice: 0 -%}
+{%- if _partes.size > 1 -%}{%- assign _segunda = _partes[1] | slice: 0 -%}{%- assign _iniciales = _iniciales | append: _segunda -%}{%- endif -%}
+<span class="avatar-iniciales" aria-hidden="true">{{ _iniciales | upcase }}</span>
+{%- endif -%}

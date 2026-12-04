@@ -30,9 +30,9 @@ layout: default
       {% endif %}
 
       <div class="post-byline">
-        {% if author.image %}
+        {% if author %}
         <a href="{{ site.baseurl }}{{ author.url }}" class="post-byline__avatar" tabindex="-1" aria-hidden="true">
-          {% include responsive-image.html src=author.image alt="" sizes="auto, 44px" %}
+          {% include avatar.html persona=author sizes="auto, 44px" %}
         </a>
         {% endif %}
         <div class="post-byline__text">
@@ -95,11 +95,9 @@ layout: default
 
       {% if author %}
       <div class="post-author">
-        {% if author.image %}
         <a href="{{ site.baseurl }}{{ author.url }}" class="post-author__image" tabindex="-1" aria-hidden="true">
-          {% include responsive-image.html src=author.image alt="" sizes="auto, 72px" %}
+          {% include avatar.html persona=author sizes="auto, 72px" %}
         </a>
-        {% endif %}
         <div class="post-author__info">
           <span class="post-author__label">Sobre el autor</span>
           <a class="post-author__name" href="{{ site.baseurl }}{{ author.url }}">{{ author.name }}</a>

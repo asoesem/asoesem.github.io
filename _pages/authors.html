@@ -11,7 +11,7 @@ permalink: /autores/
     {% for author in site.authors %}
     {%- assign author_posts = site.posts | where: "author", author.username -%}
     <article class="author-list__item">
-      <a class="author-list__image" href="{{ author.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include responsive-image.html src=author.image alt="" sizes="auto, 96px" %}</a>
+      <a class="author-list__image" href="{{ author.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include avatar.html persona=author sizes="auto, 96px" %}</a>
       <div class="author-list__info">
         <h2 class="author-list__name"><a href="{{ author.url | relative_url }}">{{ author.name }}</a></h2>
         {% if author.content %}<div class="author-list__bio">{{ author.content | strip_html }}</div>{% endif %}

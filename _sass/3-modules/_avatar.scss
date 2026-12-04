@@ -1,0 +1,22 @@
+/* Las iniciales de una persona sin foto (_includes/avatar.html): llenan el
+   contenedor circular de la foto, con un tamaño de letra para cada uno
+   (artículo, perfil, listado de autores). */
+.avatar-iniciales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: $article-sans-font-family;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  color: #fff;
+  background: #1B2F52;
+  border-radius: 50%;
+
+  .post-author__image & { font-size: 26px; }
+  .author-list__image & { font-size: 34px; }
+  .author__image & { font-size: 44px; }
+}
