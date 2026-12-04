@@ -43,6 +43,7 @@ function iniciarPlanificador(DB) {
         curriculumMap: document.getElementById('curriculum-map'),
         availableCoursesList: document.getElementById('available-courses-list'),
         periodFilterBtns: document.querySelectorAll('.period-btn'),
+        statusFilters: document.querySelectorAll('.status-filter'),
         
         stats: {
             approvedCourses: document.getElementById('approved-courses-count'),
@@ -65,6 +66,9 @@ function iniciarPlanificador(DB) {
             availability: document.getElementById('modal-course-availability'),
             prerequisites: document.getElementById('modal-course-prerequisites'),
             unlocks: document.getElementById('modal-course-unlocks'),
+            unlocksBox: document.getElementById('modal-course-unlocks-box'),
+            unlocksTitle: document.getElementById('modal-course-unlocks-title'),
+            state: document.getElementById('modal-course-state'),
             authorization: document.getElementById('modal-course-authorization'),
             closeBtn: document.getElementById('modal-close-btn'),
         },
@@ -95,6 +99,14 @@ function iniciarPlanificador(DB) {
         if (typeof window.asoesemEvento === 'function') window.asoesemEvento(nombre, parametros || {});
     }
     const ESTADOS = { approved: 'aprobado', available: 'disponible', locked: 'bloqueado' };
+    // Cómo se ve cada estado: siempre ícono y texto, además del color.
+    const VISTA_ESTADO = {
+        approved: { icono: 'aprobado', texto: 'Aprobado' },
+        available: { icono: 'disponible', texto: 'Disponible' },
+        locked: { icono: 'bloqueado', texto: 'Bloqueado' }
+    };
+    const icono = (nombre, clase) => PlanificadorIconos.svg(nombre, clase);
+    const etiquetaEstado = estado => `${icono(VISTA_ESTADO[estado].icono)}${VISTA_ESTADO[estado].texto}`;
     let cursoEnFicha = null;
 
     // Cálculos puros en js/logica.js (probados en _pruebas/); aquí solo se
@@ -265,33 +277,11 @@ function iniciarPlanificador(DB) {
         }
         
         // Restore curriculum filter checkboxes
-        Object.keys(state.curriculumFilter).forEach(status => {
-            const checkboxCustom = document.querySelector(`[data-status="${status}"]`);
-            const checkbox = checkboxCustom?.closest('label').querySelector('.status-filter');
-            const checkIcon = checkboxCustom?.querySelector('ion-icon');
-            
-            if (checkboxCustom && checkbox && checkIcon) {
-                checkbox.checked = state.curriculumFilter[status];
-                
-                if (state.curriculumFilter[status]) {
-                    checkboxCustom.style.backgroundColor = `var(--status-${status})`;
-                    checkboxCustom.style.borderColor = `var(--status-${status})`;
-                    checkboxCustom.classList.remove('bg-white');
-                    checkIcon.classList.remove('hidden');
-                    checkIcon.classList.add('text-white');
-                    checkIcon.style.color = 'white';
-                } else {
-                    checkboxCustom.style.backgroundColor = 'white';
-                    checkboxCustom.style.borderColor = `var(--status-${status})`;
-                    checkboxCustom.classList.add('bg-white');
-                    checkIcon.classList.add('hidden');
-                    checkIcon.classList.remove('text-white');
-                    checkIcon.style.color = `var(--status-${status})`;
-                }
-            }
+        ui.statusFilters.forEach(casilla => {
+            casilla.checked = !!state.curriculumFilter[casilla.dataset.status];
         });
     }
-    
+
     function renderAll(opciones = {}) {
         // Clear cached credential statuses when rendering (courses may have changed)
         state.cachedCredentialStatuses = null;
@@ -364,65 +354,22 @@ function iniciarPlanificador(DB) {
     function renderCurriculumMap(plan) {
         let html = '';
         plan.blocks.forEach(block => {
-            // Filter courses based on selected status filters
-            const filteredCourses = block.courses.filter(courseInfo => {
-                const course = getCourse(courseInfo.courseCode);
-                const status = getCourseStatus(course.code, state.selectedPlanId);
-                return state.curriculumFilter[status];
-            });
-            
-            // Only show block if it has courses to display
-            if (filteredCourses.length > 0) {
-                html += `<div class="p-4 border border-slate-200 rounded-lg">
-                        <h4 class="text-lg font-semibold text-slate-700 mb-4">${block.name}</h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">`;
-                
-                filteredCourses.forEach(courseInfo => {
-                    const course = getCourse(courseInfo.courseCode);
-                    const status = getCourseStatus(course.code, state.selectedPlanId);
-                    const statusConfig = {
-                        approved: {
-                            colorStyle: 'background-color: var(--status-approved);',
-                            hoverStyle: 'onmouseover="this.style.opacity=\'0.9\'" onmouseout="this.style.opacity=\'1\'"',
-                            icon: 'checkmark-circle',
-                            iconColor: 'text-white'
-                        },
-                        available: {
-                            colorStyle: 'background-color: var(--status-available);',
-                            hoverStyle: 'onmouseover="this.style.opacity=\'0.9\'" onmouseout="this.style.opacity=\'1\'"',
-                            icon: 'play-circle',
-                            iconColor: 'text-white'
-                        },
-                        locked: {
-                            colorStyle: 'background-color: var(--status-locked);',
-                            hoverStyle: 'onmouseover="this.style.opacity=\'0.9\'" onmouseout="this.style.opacity=\'1\'"',
-                            icon: 'lock-closed',
-                            iconColor: 'text-white'
-                        }
-                    }[status];
-                    
-                    html += `<div data-course-code="${course.code}" class="course-card cursor-pointer p-3 rounded-lg text-white" style="${statusConfig.colorStyle}" ${statusConfig.hoverStyle}>
-                                <div class="flex items-start justify-between mb-2">
-                                    <ion-icon name="${statusConfig.icon}" class="${statusConfig.iconColor} text-lg flex-shrink-0"></ion-icon>
-                                    <span class="text-xs opacity-80 ml-2">${course.code}</span>
-                                </div>
-                                <p class="font-semibold text-sm leading-tight">${course.name}</p>
-                            </div>`;
-                });
-                html += `</div></div>`;
-            }
+            const cursos = block.courses
+                .map(info => ({ course: getCourse(info.courseCode), estado: getCourseStatus(info.courseCode, state.selectedPlanId) }))
+                .filter(c => state.curriculumFilter[c.estado]);
+            if (!cursos.length) return;
+            html += `<section class="malla__bloque">
+                        <h3 class="malla__titulo">${block.name}</h3>
+                        <ul class="malla__cursos">${cursos.map(({ course, estado }) => `<li>
+                            <button type="button" class="course-card tarjeta tarjeta--${estado}" data-course-code="${course.code}">
+                                <span class="tarjeta__estado">${etiquetaEstado(estado)}</span>
+                                <span class="tarjeta__nombre">${course.name}</span>
+                                <span class="tarjeta__codigo">${course.code}</span>
+                            </button>
+                        </li>`).join('')}</ul>
+                    </section>`;
         });
-        
-        // Show message if no courses match the filter
-        if (html === '') {
-            html = `<div class="text-center py-12">
-                        <ion-icon name="filter-outline" class="text-slate-400 text-6xl mb-4"></ion-icon>
-                        <p class="text-slate-500 text-lg mb-2">No hay cursos para mostrar</p>
-                        <p class="text-slate-400 text-sm">Elige al menos un estado en los filtros de arriba</p>
-                    </div>`;
-        }
-        
-        ui.curriculumMap.innerHTML = html;
+        ui.curriculumMap.innerHTML = html || `<p class="vacio">No hay cursos para mostrar: elige al menos un estado en «Mostrar».</p>`;
     }
 
     function renderAvailableCourses() {
@@ -477,124 +424,107 @@ function iniciarPlanificador(DB) {
         }).join('');
     }
 
+    function abrirDialogo(dialogo) {
+        if (dialogo.open) return;
+        if (typeof dialogo.showModal === 'function') dialogo.showModal();
+        else dialogo.setAttribute('open', '');
+    }
+
+    function cerrarDialogo(dialogo) {
+        if (typeof dialogo.close === 'function') dialogo.close();
+        else dialogo.removeAttribute('open');
+    }
+
+    // Un curso de la lista de la ficha: un botón que abre su propia ficha.
+    function enlaceCurso(codigo, extra) {
+        const c = getCourse(codigo);
+        return `<button type="button" class="ficha__curso" data-abrir-curso="${codigo}">${c.name} <span class="ficha__codigo">${codigo}</span>${extra || ''}</button>`;
+    }
+
     function openCourseModal(courseCode) {
         const course = getCourse(courseCode);
-        const prerequisites = checkPrerequisites(course.code, state.selectedPlanId);
-        const unlocks = logica.desbloquea(course.code, state.selectedPlanId);
-
+        const plan = state.selectedPlanId;
+        const estado = getCourseStatus(course.code, plan);
+        const prerequisites = checkPrerequisites(course.code, plan);
+        const camino = logica.cursosQueDependen(course.code, plan, new Set());
         cursoEnFicha = course.code;
+
         ui.courseModal.name.textContent = course.name;
         ui.courseModal.code.textContent = course.code;
-        ui.courseModal.chair.querySelector('span').textContent = course.chair || 'No disponible';
+        ui.courseModal.state.className = `estado estado--${estado}`;
+        ui.courseModal.state.innerHTML = etiquetaEstado(estado);
+        ui.courseModal.availability.textContent = PlanificadorLogica.textoOferta(course.availability);
         // Algunos cursos (el TFG) no tienen orientaciones académicas: sin enlace.
         ui.courseModal.syllabusLink.classList.toggle('hidden', course.orientaciones === false);
         ui.courseModal.syllabusLink.href = getSyllabusUrl(course.code, course.availability);
+        ui.courseModal.authorization.classList.toggle('hidden', !course.requiresAuth);
         ui.courseModal.credits.textContent = course.credits;
-        ui.courseModal.level.textContent = course.level;
-        ui.courseModal.availability.textContent = getAvailabilityText(course.availability);
-        
-        ui.courseModal.prerequisites.innerHTML = prerequisites.details.length > 0
-            ? prerequisites.details.map(p => {
-                // Extract course code from prerequisite text (assuming format like "Course Name (CODE)")
-                const codeMatch = p.text.match(/\(([^)]+)\)/);
-                const prereqCourseCode = codeMatch ? codeMatch[1] : null;
-                const prereqCourse = prereqCourseCode ? getCourse(prereqCourseCode) : null;
-                const syllabusUrl = prereqCourse && prereqCourse.orientaciones !== false ? getSyllabusUrl(prereqCourseCode, prereqCourse.availability) : null;
-                
-                return `
-                <div class="flex items-center justify-between ${p.met ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} border rounded-lg p-3">
-                    <div class="flex items-center">
-                        <ion-icon name="${p.met ? 'checkmark-circle' : 'close-circle'}" class="text-lg mr-3 flex-shrink-0 ${p.met ? 'text-green-600' : 'text-red-600'}"></ion-icon>
-                        <span class="${p.met ? 'text-green-700' : 'text-red-700'} font-medium">${p.text}</span>
-                    </div>
-                    ${syllabusUrl ? `
-                        <a href="${syllabusUrl}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-full text-xs font-medium transition-colors" title="Descargar orientaciones">
-                            <ion-icon name="download-outline" class="text-sm"></ion-icon>
-                            Orientaciones
-                        </a>
-                    ` : ''}
-                </div>`;
-            }).join('')
-            : '<div class="flex items-center text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3"><ion-icon name="information-circle" class="text-lg mr-3"></ion-icon>Sin prerrequisitos</div>';
+        ui.courseModal.level.textContent = course.level.toLowerCase();
+        ui.courseModal.chair.textContent = course.chair ? `Cátedra de ${course.chair}` : 'Cátedra sin confirmar';
 
-        ui.courseModal.unlocks.innerHTML = unlocks.length > 0
-            ? unlocks.map(c => {
-                const syllabusUrl = c.orientaciones === false ? null : getSyllabusUrl(c.code, c.availability);
-                return `
-                <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
-                    <div class="flex items-center">
-                        <ion-icon name="lock-open" class="text-green-600 text-lg mr-3 flex-shrink-0"></ion-icon>
-                        <span class="text-green-700 font-medium">${c.name} (${c.code})</span>
-                    </div>
-                    ${syllabusUrl ? `<a href="${syllabusUrl}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-full text-xs font-medium transition-colors" title="Descargar orientaciones">
-                        <ion-icon name="download-outline" class="text-sm"></ion-icon>
-                        Orientaciones
-                    </a>` : ''}
-                </div>`;
-            }).join('')
-            : '<div class="flex items-center text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3"><ion-icon name="information-circle" class="text-lg mr-3"></ion-icon>No desbloquea cursos directamente</div>';
-
-        // Show or hide authorization section
-        if (course.requiresAuth) {
-            ui.courseModal.authorization.classList.remove('hidden');
+        // Prerrequisitos: ✓ aprobado o ✗ pendiente, en tono neutro.
+        const pendiente = '<span class="visualmente-oculto"> (pendiente)</span>';
+        const listo = '<span class="visualmente-oculto"> (aprobado)</span>';
+        const req = logica.plan(plan).blocks.flatMap(b => b.courses).find(c => c.courseCode === course.code);
+        const tipo = req && req.prerequisites ? req.prerequisites.type : 'none';
+        if (tipo === 'courses') {
+            ui.courseModal.prerequisites.innerHTML = req.prerequisites.courses.map(codigo => {
+                const ok = state.approvedCourses.has(codigo);
+                return `<li class="ficha__requisito${ok ? ' ficha__requisito--ok' : ''}">${icono(ok ? 'si' : 'no')}${enlaceCurso(codigo, ok ? listo : pendiente)}</li>`;
+            }).join('');
         } else {
-            ui.courseModal.authorization.classList.add('hidden');
+            const d = prerequisites.details[0];
+            ui.courseModal.prerequisites.innerHTML = tipo === 'none'
+                ? '<li class="ficha__nada">No tiene prerrequisitos.</li>'
+                : `<li class="ficha__requisito${d.met ? ' ficha__requisito--ok' : ''}">${icono(d.met ? 'si' : 'no')}<span>${d.text}${d.met ? listo : pendiente}</span></li>`;
         }
 
-        ui.courseModal.el.classList.remove('hidden');
-        setTimeout(() => {
-            ui.courseModal.el.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
-            ui.courseModal.el.classList.remove('opacity-0');
-        }, 10);
+        // Cursos que dependen de este (directa o indirectamente), plegados.
+        ui.courseModal.unlocksTitle.textContent = camino.length === 0
+            ? 'No es prerrequisito de otros cursos'
+            : camino.length === 1 ? 'Abre el camino a 1 curso' : `Abre el camino a ${camino.length} cursos`;
+        const orden = getAllCoursesInPlan(plan).map(c => c.code);
+        ui.courseModal.unlocks.innerHTML = camino
+            .sort((a, b) => orden.indexOf(a) - orden.indexOf(b))
+            .map(codigo => `<li>${enlaceCurso(codigo)}</li>`).join('');
+        ui.courseModal.unlocksBox.open = false;
+        ui.courseModal.unlocksBox.classList.toggle('ficha__plegable--vacio', camino.length === 0);
+        ui.courseModal.unlocksBox.querySelector('summary').tabIndex = camino.length === 0 ? -1 : 0;
+
+        abrirDialogo(ui.courseModal.el);
+        ui.courseModal.el.querySelector('.ficha').scrollTop = 0;
     }
-    
+
     function closeCourseModal() {
-        ui.courseModal.el.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
-        ui.courseModal.el.classList.add('opacity-0');
-        setTimeout(() => ui.courseModal.el.classList.add('hidden'), 300);
+        cerrarDialogo(ui.courseModal.el);
     }
-    
+
     function openCredentialModal(credentialId) {
         const credential = DB.credentials[credentialId];
         const allStatuses = getAllCredentialStatuses();
         const status = allStatuses[credentialId] || checkCredentialStatus(credentialId, new Map(), allStatuses);
+        const marca = met => `${icono(met ? 'si' : 'no')}<span class="visualmente-oculto">${met ? 'Cumplido: ' : 'Pendiente: '}</span>`;
 
-        ui.credentialModal.name.textContent = `${credential.name}: detalles`;
-        let rulesHtml = '';
-        status.details.forEach(detail => {
-            const icon = detail.met ? '<span class="text-green-500 mr-2">&#10003;</span>' : '<span class="text-red-500 mr-2">&#10007;</span>';
-            rulesHtml += `<div>${icon}${detail.text}</div>`;
-            if (detail.subDetails && detail.subDetails.length > 0) {
-                rulesHtml += `<ul class="list-disc list-inside pl-6 text-sm text-slate-600">`;
-                detail.subDetails.forEach(sub => {
-                    const subIcon = sub.met ? 'text-green-500' : 'text-red-500';
-                    rulesHtml += `<li class="${subIcon}">${sub.text}</li>`;
-                });
-                rulesHtml += `</ul>`;
-            }
-        });
-
-        ui.credentialModal.rules.innerHTML = rulesHtml;
-        ui.credentialModal.el.classList.remove('hidden');
-        setTimeout(() => {
-            ui.credentialModal.el.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
-            ui.credentialModal.el.classList.remove('opacity-0');
-        }, 10);
+        ui.credentialModal.name.textContent = `${credential.name}${status.met ? ': completada' : `: ${Math.round(status.progress)} %`}`;
+        ui.credentialModal.rules.innerHTML = `<ul class="ficha__lista">${status.details.map(detail => `
+            <li class="ficha__regla">
+                <p class="ficha__requisito${detail.met ? ' ficha__requisito--ok' : ''}">${marca(detail.met)}<span>${detail.text}</span></p>
+                ${detail.subDetails && detail.subDetails.length ? `<ul class="ficha__sublista">${detail.subDetails.map(sub =>
+                    `<li class="ficha__requisito${sub.met ? ' ficha__requisito--ok' : ''}">${marca(sub.met)}<span>${sub.text}</span></li>`).join('')}</ul>` : ''}
+            </li>`).join('')}</ul>`;
+        abrirDialogo(ui.credentialModal.el);
     }
 
     function closeCredentialModal() {
-        ui.credentialModal.el.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
-        ui.credentialModal.el.classList.add('opacity-0');
-        setTimeout(() => ui.credentialModal.el.classList.add('hidden'), 300);
+        cerrarDialogo(ui.credentialModal.el);
     }
 
     function openConfirmModal() {
-        if (typeof ui.confirmModal.el.showModal === 'function') ui.confirmModal.el.showModal();
-        else if (window.confirm('¿Volver a empezar? Se borrarán los cursos que marcaste.')) confirmReset();
+        abrirDialogo(ui.confirmModal.el);
     }
 
     function closeConfirmModal() {
-        if (ui.confirmModal.el.open) ui.confirmModal.el.close();
+        cerrarDialogo(ui.confirmModal.el);
     }
 
     function handlePlanChange(e) {
@@ -707,41 +637,12 @@ function iniciarPlanificador(DB) {
         closeConfirmModal();
     }
 
-    function handleCurriculumFilterClick(e) {
-        const checkboxCustom = e.target.closest('.checkbox-custom');
-        if (!checkboxCustom) return;
-        
-        const status = checkboxCustom.dataset.status;
-        const checkbox = checkboxCustom.closest('label').querySelector('.status-filter');
-        const checkIcon = checkboxCustom.querySelector('ion-icon');
-        
-        // Toggle the state
-        state.curriculumFilter[status] = !state.curriculumFilter[status];
-        checkbox.checked = state.curriculumFilter[status];
-        
-        // Update visual state
-        if (state.curriculumFilter[status]) {
-            checkboxCustom.style.backgroundColor = `var(--status-${status})`;
-            checkboxCustom.style.borderColor = `var(--status-${status})`;
-            checkboxCustom.classList.remove('bg-white');
-            checkIcon.classList.remove('hidden');
-            checkIcon.classList.add('text-white');
-            checkIcon.style.color = 'white';
-        } else {
-            checkboxCustom.style.backgroundColor = 'white';
-            checkboxCustom.style.borderColor = `var(--status-${status})`;
-            checkboxCustom.classList.add('bg-white');
-            checkIcon.classList.add('hidden');
-            checkIcon.classList.remove('text-white');
-            checkIcon.style.color = `var(--status-${status})`;
-        }
-        
-        // Save state and re-render curriculum map
+    function handleStatusFilterChange(e) {
+        const casilla = e.target.closest('.status-filter');
+        if (!casilla) return;
+        state.curriculumFilter[casilla.dataset.status] = casilla.checked;
         saveState();
-        if (state.selectedPlanId) {
-            const plan = getPlan(state.selectedPlanId);
-            renderCurriculumMap(plan);
-        }
+        if (state.selectedPlanId) renderCurriculumMap(getPlan(state.selectedPlanId));
     }
 
     function init() {
@@ -767,8 +668,11 @@ function iniciarPlanificador(DB) {
         ui.tabList.addEventListener('keydown', handleTabKeydown);
         ui.periodFilterBtns.forEach(btn => btn.addEventListener('click', handlePeriodFilterClick));
         
-        // Handle curriculum filter checkboxes
-        document.addEventListener('click', handleCurriculumFilterClick);
+        // Íconos de las piezas fijas de la página
+        document.querySelectorAll('[data-icono]').forEach(el => { el.innerHTML = icono(el.dataset.icono); });
+
+        // Filtro de estados de la malla
+        ui.statusFilters.forEach(casilla => casilla.addEventListener('change', handleStatusFilterChange));
         
         document.body.addEventListener('click', (e) => {
             const courseCard = e.target.closest('.course-card');
@@ -778,6 +682,19 @@ function iniciarPlanificador(DB) {
                     curso: codigo,
                     estado: ESTADOS[getCourseStatus(codigo, state.selectedPlanId)],
                     origen: courseCard.closest('#curriculum-map') ? 'malla' : 'disponibles',
+                    plan: state.selectedPlanId
+                });
+                openCourseModal(codigo);
+            }
+
+            // Un prerrequisito o un curso que abre, dentro de la ficha: abre su ficha.
+            const otroCurso = e.target.closest('[data-abrir-curso]');
+            if (otroCurso) {
+                const codigo = otroCurso.dataset.abrirCurso;
+                evento('planificador_ficha', {
+                    curso: codigo,
+                    estado: ESTADOS[getCourseStatus(codigo, state.selectedPlanId)],
+                    origen: 'ficha',
                     plan: state.selectedPlanId
                 });
                 openCourseModal(codigo);
@@ -793,9 +710,7 @@ function iniciarPlanificador(DB) {
             if (enlace && enlace.closest('#course-modal')) {
                 const orientaciones = enlace.href.match(/orientacionesacademicas\.uned\.ac\.cr\/documentos\/\d{5}(\d{5})\.pdf/);
                 if (orientaciones) {
-                    const origen = enlace.closest('#modal-course-prerequisites') ? 'prerrequisito'
-                        : enlace.closest('#modal-course-unlocks') ? 'desbloquea' : 'ficha';
-                    evento('planificador_orientaciones', { curso: orientaciones[1], origen, plan: state.selectedPlanId });
+                    evento('planificador_orientaciones', { curso: orientaciones[1], origen: 'ficha', plan: state.selectedPlanId });
                 } else if (enlace.closest('#modal-course-authorization')) {
                     evento('planificador_autorizacion', { curso: cursoEnFicha, plan: state.selectedPlanId });
                 }
