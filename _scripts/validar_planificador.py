@@ -6,7 +6,8 @@ Uso:
 
 Revisa que los datos tengan la forma que espera recursos/planificador/app.js:
 - cada curso del catálogo tiene código, nombre, créditos, categorías, nivel,
-  disponibilidad con `quarters` (1-3) o `semesters` (1-2) y cátedra;
+  disponibilidad con `quarters` (1-3) o `semesters` (1-2) y cátedra (null si no
+  se sabe); `"orientaciones": false` marca los cursos sin orientaciones académicas;
 - los cursos de los planes, los prerrequisitos, las electivas y las reglas de
   las credenciales nombran cursos, bloques, categorías y credenciales que existen;
 - un curso de una electiva por categorías tiene alguna de esas categorías (si no,
@@ -20,7 +21,7 @@ import sys
 from pathlib import Path
 
 RUTA = Path(__file__).resolve().parent.parent / "recursos" / "planificador" / "curriculumdb.json"
-CAMPOS = {"code", "name", "credits", "categories", "level", "availability", "chair", "requiresAuth"}
+CAMPOS = {"code", "name", "credits", "categories", "level", "availability", "chair", "requiresAuth", "orientaciones"}
 NIVELES = {"Introductorio", "Intermedio", "Avanzado"}
 
 errores, avisos = [], []
@@ -57,8 +58,13 @@ def validar_catalogo(catalogo):
                         errores.append(f"{donde}: `availability.{tipo}` debe tener números del 1 al {maximo}")
             if set(disp) - {"quarters", "semesters"}:
                 errores.append(f"{donde}: `availability` con claves desconocidas {sorted(set(disp) - {'quarters', 'semesters'})}")
-        if not curso.get("chair"):
-            avisos.append(f"{donde} ({curso.get('name')}): sin cátedra (`chair`)")
+        # "chair": null indica a propósito que no se sabe (por ejemplo, el TFG no tiene orientaciones).
+        if "chair" not in curso:
+            avisos.append(f"{donde} ({curso.get('name')}): sin cátedra (`chair`); usa null si no se sabe")
+        elif curso["chair"] is not None and (not isinstance(curso["chair"], str) or not curso["chair"].strip()):
+            errores.append(f"{donde}: `chair` debe ser un texto o null")
+        if "orientaciones" in curso and curso["orientaciones"] is not False:
+            errores.append(f"{donde}: `orientaciones` solo puede ser false (el curso no tiene orientaciones académicas)")
         if "requiresAuth" in curso and not isinstance(curso["requiresAuth"], bool):
             errores.append(f"{donde}: `requiresAuth` debe ser true o false")
 

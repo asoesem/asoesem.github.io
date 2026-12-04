@@ -607,7 +607,8 @@
           1,
           2
         ]
-      }
+      },
+      "chair": "Metodología para la Enseñanza de la Matemática"
     },
     "03447": {
       "code": "03447",
@@ -889,7 +890,9 @@
           2,
           3
         ]
-      }      
+      }      ,
+      "chair": null,
+      "orientaciones": false
     },
     "03463": {
       "code": "03463",
