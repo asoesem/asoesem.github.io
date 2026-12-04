@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planificador académico de matrículas · ASOESEM</title>
-<meta name="description" content="Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué cursos puedes matricular.">
+<meta name="description" content="Qué te conviene matricular en la carrera de Enseñanza de la Matemática de la UNED y por qué, con tu avance, la malla curricular y tus credenciales.">
 <link rel="canonical" href="https://asoesem.org/recursos/planificador/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASOESEM">
 <meta property="og:locale" content="es_CR">
 <meta property="og:title" content="Planificador académico de matrículas">
-<meta property="og:description" content="Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué cursos puedes matricular.">
+<meta property="og:description" content="Qué te conviene matricular en la carrera de Enseñanza de la Matemática de la UNED y por qué, con tu avance, la malla curricular y tus credenciales.">
 <meta property="og:url" content="https://asoesem.org/recursos/planificador/">
 <meta property="og:image" content="https://asoesem.org/images/recursos/planificador.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,10 @@
         </div>
 
         <div id="setup-section" class="planificador__plan">
-            <label for="plan-select">Tu plan de estudios</label>
+            <div class="planificador__plan-fila">
+                <label for="plan-select">Tu plan de estudios</label>
+                <a class="planificador__ayuda" href="ayuda/" data-ayuda="cabecera">¿Cómo se usa?</a>
+            </div>
             <select id="plan-select"></select>
             <div id="primer-uso-siguiente" class="primer-uso__acciones" hidden>
                 <button type="button" class="boton boton--principal" data-primer-uso="paso2">Siguiente: tus cursos aprobados</button>

@@ -11,14 +11,17 @@
 #   kind           tipo, se muestra en rojo sobre el nombre
 #   description    una o dos oraciones
 #   image          captura de 1200x900 en images/recursos/
+#   ayuda          (opcional) página de ayuda del recurso, en el sitio; el
+#                  catálogo, el mapa del sitio y la búsqueda la enlazan
 #   redirect_from  direcciones anteriores; _plugins/recursos.rb genera
 #                  páginas que redirigen de ellas a url
 #
 
 - title: Planificador académico
   url: /recursos/planificador/
+  ayuda: /recursos/planificador/ayuda/
   kind: Aplicación
-  description: "Marca los cursos que aprobaste en la carrera de Enseñanza de la Matemática de la UNED y descubre tu avance, tus credenciales y qué puedes matricular."
+  description: "Qué te conviene matricular en la carrera de Enseñanza de la Matemática de la UNED y por qué, con tu avance, la malla curricular y tus credenciales."
   image: /images/recursos/planificador.png
   redirect_from:
     - /planificador/

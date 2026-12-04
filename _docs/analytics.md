@@ -138,6 +138,7 @@ Se agregaron antes del rediseño (#122), para comparar el uso antes y después. 
 | `planificador_orientaciones` | Clic en «Orientaciones» (el PDF del curso). | `curso`; `origen`: `ficha` o `matricula` (la tarjeta de un curso recomendado; hasta #150 también `prerrequisito` y `desbloquea`) | Si la recomendación lleva a preparar el curso. |
 | `planificador_autorizacion` | Clic en «Formulario de autorización», el recordatorio único de «Tu matrícula», que aparece si algún curso recomendado tiene requisitos (hasta el PR #152 estaba en la ficha de cada curso, con `curso`). | — | Si el recordatorio sirve. |
 | `planificador_llevar` | «Llevar tu avance a otro dispositivo»: copiar o compartir el enlace, descargar el respaldo (una vez por acción y visita), o cargar un avance desde un enlace o un archivo, y deshacerlo. | `accion`: `copiar`, `compartir`, `descargar`, `cargar_enlace`, `cargar_archivo` o `deshacer`; `total`: cursos del avance | Si los estudiantes usan el Planificador en más de un dispositivo. |
+| `planificador_ayuda` | Clic en un enlace a la ayuda (`/recursos/planificador/ayuda/`). | `origen`: `cabecera` («¿Cómo se usa?») o `matricula` («¿Cómo se decide?», junto a Prioridad) | Si los estudiantes buscan ayuda y desde dónde. |
 | `planificador_reiniciar` | Se confirma «Reiniciar» (borra todo el avance). | `total`: cursos que se borraron | Si se borra por error o para empezar de nuevo. |
 
 Candidatos a eventos clave: `planificador_recomendacion`, `planificador_orientaciones` y `planificador_autorizacion` (el estudiante pasó de planificar a actuar).

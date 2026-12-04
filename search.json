@@ -38,6 +38,20 @@ layout: null
     "tags": "",
     "timestamp": ""
   },
+  {%- if r.ayuda %}
+  {%- assign pagina_ayuda = site.pages | where: "permalink", r.ayuda | first %}
+  {
+    "title": {{ pagina_ayuda.title | jsonify }},
+    "url": {{ r.ayuda | relative_url | jsonify }},
+    "date": "Ayuda",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ r.image | relative_url | jsonify }}{% endif %},
+    "description": {{ pagina_ayuda.description | jsonify }},
+    "topics": "Recursos",
+    "keywords": {{ pagina_ayuda.keywords | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  },
+  {%- endif %}
   {%- endfor %}
   {%- comment -%} La página de LaTeX y sus herramientas (_data/herramientas_latex.yml). {%- endcomment -%}
   {%- assign latex_paginas = site.pages | where: "permalink", "/latex/" %}
