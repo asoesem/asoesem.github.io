@@ -981,6 +981,8 @@ function iniciarPlanificador(DB) {
         ui.courseModal.name.textContent = course.name;
         ui.courseModal.code.textContent = course.code;
         ui.courseModal.chair.querySelector('span').textContent = course.chair || 'No disponible';
+        // Algunos cursos (el TFG) no tienen orientaciones académicas: sin enlace.
+        ui.courseModal.syllabusLink.classList.toggle('hidden', course.orientaciones === false);
         ui.courseModal.syllabusLink.href = getSyllabusUrl(course.code, course.availability);
         ui.courseModal.credits.textContent = course.credits;
         ui.courseModal.level.textContent = course.level;
@@ -992,7 +994,7 @@ function iniciarPlanificador(DB) {
                 const codeMatch = p.text.match(/\(([^)]+)\)/);
                 const prereqCourseCode = codeMatch ? codeMatch[1] : null;
                 const prereqCourse = prereqCourseCode ? getCourse(prereqCourseCode) : null;
-                const syllabusUrl = prereqCourse ? getSyllabusUrl(prereqCourseCode, prereqCourse.availability) : null;
+                const syllabusUrl = prereqCourse && prereqCourse.orientaciones !== false ? getSyllabusUrl(prereqCourseCode, prereqCourse.availability) : null;
                 
                 return `
                 <div class="flex items-center justify-between ${p.met ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} border rounded-lg p-3">
@@ -1012,17 +1014,17 @@ function iniciarPlanificador(DB) {
 
         ui.courseModal.unlocks.innerHTML = unlocks.length > 0
             ? unlocks.map(c => {
-                const syllabusUrl = getSyllabusUrl(c.code, c.availability);
+                const syllabusUrl = c.orientaciones === false ? null : getSyllabusUrl(c.code, c.availability);
                 return `
                 <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
                     <div class="flex items-center">
                         <ion-icon name="lock-open" class="text-green-600 text-lg mr-3 flex-shrink-0"></ion-icon>
                         <span class="text-green-700 font-medium">${c.name} (${c.code})</span>
                     </div>
-                    <a href="${syllabusUrl}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-full text-xs font-medium transition-colors" title="Descargar orientaciones">
+                    ${syllabusUrl ? `<a href="${syllabusUrl}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-full text-xs font-medium transition-colors" title="Descargar orientaciones">
                         <ion-icon name="download-outline" class="text-sm"></ion-icon>
                         Orientaciones
-                    </a>
+                    </a>` : ''}
                 </div>`;
             }).join('')
             : '<div class="flex items-center text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3"><ion-icon name="information-circle" class="text-lg mr-3"></ion-icon>No desbloquea cursos directamente</div>';
