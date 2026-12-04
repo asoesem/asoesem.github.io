@@ -17,6 +17,8 @@
 #     "contribuciones" => n, "periodos" => [...],
 #     "insignias" => { id => { "cumple", "otorgada", "lista_invitacion",
 #                              "cuenta", "requiere", "texto" } } }
+# También arma site.data["perfiles"] (páginas revisadas e historial de cada
+# persona, para su perfil).
 # Avisos en el build: quien cumple una insignia que no tiene otorgada (en
 # _data/otorgadas.yml, #84) y quien está lista para el comité.
 module Insignias
@@ -64,9 +66,44 @@ module Insignias
         avisar(persona, resultado, catalogo)
       end
       site.data["progreso"] = progreso
+      site.data["perfiles"] = perfiles(site, lista)
     end
 
     private
+
+    # Lo que muestra el perfil de cada persona (#81), con los títulos de las
+    # páginas ya resueltos:
+    #   site.data["perfiles"][username] = {
+    #     "revisadas" => [{ "titulo", "url" }],          # de `revisores`
+    #     "historial" => [{ "fecha", "periodo", "nivel", "nivel_nombre",
+    #                       "titulo", "url", "resumen" }] } # más recientes primero
+    def perfiles(site, lista)
+      docs = (site.pages + site.collections.values.flat_map(&:docs))
+      titulos = docs.each_with_object({}) { |d, h| h[d.url.sub(/index\.html$/, "")] = d.data["title"] }
+      niveles = Array((site.data["insignias"] || {})["niveles"]).to_h { |n| [n["nivel"], n["nombre"]] }
+      resultado = Hash.new { |h, k| h[k] = { "revisadas" => [], "historial" => [] } }
+      docs.each do |d|
+        Array(d.data["revisores"]).each do |r|
+          resultado[r]["revisadas"] << { "titulo" => d.data["title"], "url" => d.url }
+        end
+      end
+      lista.each do |c|
+        next if c["integrada"] == false
+        fecha = c["fecha"].is_a?(Date) ? c["fecha"] : (Date.strptime(c["fecha"].to_s, "%Y-%m-%d") rescue nil)
+        next unless fecha && c["persona"]
+        ruta = c["pagina"].to_s.split("#").first.to_s
+        resultado[c["persona"]]["historial"] << {
+          "fecha" => fecha, "periodo" => Contribuciones.periodo(fecha), "nivel" => c["nivel"],
+          "nivel_nombre" => niveles[c["nivel"]], "titulo" => titulos[ruta] || ruta, "url" => c["pagina"].to_s,
+          "resumen" => c["resumen"]
+        }
+      end
+      resultado.each_value do |p|
+        p["revisadas"].sort_by! { |x| x["titulo"].to_s }
+        p["historial"].sort_by! { |x| x["fecha"] }.reverse!
+      end
+      resultado.to_h
+    end
 
     # Una contribución por persona, página (sin ancla), nivel y periodo; solo
     # las integradas y con fecha válida.

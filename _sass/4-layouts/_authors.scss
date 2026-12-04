@@ -109,3 +109,116 @@
   height: 16px;
   vertical-align: -3px;
 }
+
+// El papel de la persona («Editor del sitio»), destacado entre sus datos.
+.author .author__info .author__rol {
+  font-weight: 600;
+  color: #1B2F52;
+  background-color: #F2C230;
+
+  &:hover {
+    background-color: #F2C230;
+  }
+}
+
+// Las secciones del perfil (#81): insignias, páginas revisadas e historial.
+.perfil__seccion {
+  margin: 0 0 40px;
+  font-family: $article-sans-font-family;
+}
+
+.perfil__titulo {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.perfil__insignias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.perfil__insignia a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 14px 10px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  &:hover {
+    border-color: var(--text-alt-color);
+  }
+
+  img {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.perfil__insignia-nombre {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--heading-font-color);
+}
+
+.perfil__insignia-estado {
+  font-size: 13px;
+  color: var(--text-alt-color);
+
+  .is-obtenida & {
+    font-weight: 600;
+    color: var(--accent-color);
+  }
+}
+
+.perfil__lista {
+  margin: 0;
+  padding-left: 20px;
+
+  li {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+}
+
+.perfil__periodo {
+  margin: 20px 0 8px;
+  font-size: 17px;
+}
+
+.perfil__historial {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+
+  li {
+    padding: 10px 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.perfil__historial-meta {
+  display: block;
+  font-size: 13px;
+  color: var(--text-alt-color);
+}
+
+.perfil__seccion a {
+  color: var(--link-color);
+}

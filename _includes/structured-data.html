@@ -53,6 +53,28 @@
   "inLanguage": "es"
 }
 </script>
+{%- elsif page.collection == "authors" -%}
+{%- comment -%} El perfil de una persona (_layouts/author.html): ProfilePage con su Person y sus perfiles en otros sitios (sameAs). {%- endcomment -%}
+{%- assign sd_same = "" | split: "" -%}
+{%- if page.orcid %}{% assign sd_same = sd_same | push: page.orcid %}{% endif -%}
+{%- if page.linkedin %}{% assign sd_same = sd_same | push: page.linkedin %}{% endif -%}
+{%- if page.website %}{% assign sd_same = sd_same | push: page.website %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ page.name | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    {% if page.image %}"image": {{ page.image | absolute_url | jsonify }},{% endif %}
+    {% if sd_same.size > 0 %}"sameAs": {{ sd_same | jsonify }},{% endif %}
+    "description": {{ page.content | strip_html | strip_newlines | strip | jsonify }}
+  },
+  "inLanguage": "es"
+}
+</script>
 {%- elsif page.url == "/" -%}
 <script type="application/ld+json">
 {
