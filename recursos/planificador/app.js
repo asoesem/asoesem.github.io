@@ -118,7 +118,6 @@ function iniciarPlanificador(DB) {
     const getElectiveCoursesGroupedByName = logica.electivasPorNombre;
     const calculateTotalPlanCredits = logica.creditosDelPlan;
     const getSyllabusUrl = (codigo, disponibilidad) => PlanificadorLogica.urlOrientaciones(codigo, disponibilidad);
-    const getAvailabilityText = disponibilidad => PlanificadorLogica.textoDisponibilidad(disponibilidad);
 
     function checkPrerequisites(courseCode, planId) {
         return logica.prerrequisitos(courseCode, planId, state.approvedCourses);
@@ -265,16 +264,7 @@ function iniciarPlanificador(DB) {
         if (activeTab) mostrarPestana(activeTab);
         
         // Restore period filter
-        ui.periodFilterBtns.forEach(b => {
-            b.classList.remove('bg-amber-500', 'text-white');
-            b.classList.add('bg-slate-200', 'text-slate-700');
-        });
-        
-        const activePeriodBtn = document.querySelector(`[data-period="${state.periodFilter}"]`);
-        if (activePeriodBtn) {
-            activePeriodBtn.classList.remove('bg-slate-200', 'text-slate-700');
-            activePeriodBtn.classList.add('bg-amber-500', 'text-white');
-        }
+        ui.periodFilterBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.period === state.periodFilter ? 'true' : 'false'));
         
         // Restore curriculum filter checkboxes
         ui.statusFilters.forEach(casilla => {
@@ -373,37 +363,16 @@ function iniciarPlanificador(DB) {
     }
 
     function renderAvailableCourses() {
-        const filteredCourses = logica.cursosDisponibles(state.selectedPlanId, state.approvedCourses, state.periodFilter);
-        
-        let html = '';
-        if (filteredCourses.length === 0) {
-            html = `<div class="col-span-full text-center py-12">
-                        <ion-icon name="search-outline" class="text-slate-400 text-6xl mb-4"></ion-icon>
-                        <p class="text-slate-500 text-lg mb-2">No hay cursos disponibles</p>
-                        <p class="text-slate-400 text-sm">No hay cursos que coincidan con el periodo elegido. Prueba con «Todos» o revisa los cursos que marcaste como aprobados.</p>
-                    </div>`;
-        } else {
-            filteredCourses.forEach(course => {
-                html += `<div data-course-code="${course.code}" class="course-card cursor-pointer p-4 rounded-lg border border-slate-200 bg-white hover:border-amber-500 hover:shadow-md transition-all">
-                            <div class="flex items-start justify-between mb-2">
-                                <div class="flex items-center">
-                                    <ion-icon name="book-outline" class="text-blue-500 text-lg mr-2 flex-shrink-0"></ion-icon>
-                                    <span class="text-sm text-slate-500">${course.code}</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <ion-icon name="star" class="text-amber-500 text-sm mr-1"></ion-icon>
-                                    <span class="text-xs text-slate-500">${course.credits} cr</span>
-                                </div>
-                            </div>
-                            <p class="font-semibold text-slate-800 mb-2 leading-tight">${course.name}</p>
-                            <div class="flex items-center text-xs text-slate-600">
-                                <ion-icon name="calendar-outline" class="text-slate-500 text-sm mr-1"></ion-icon>
-                                ${getAvailabilityText(course.availability, true)}
-                            </div>
-                        </div>`;
-            });
-        }
-        ui.availableCoursesList.innerHTML = html;
+        const cursos = logica.cursosDisponibles(state.selectedPlanId, state.approvedCourses, state.periodFilter);
+        ui.availableCoursesList.innerHTML = cursos.length === 0
+            ? '<li class="vacio">No hay cursos que coincidan con el periodo elegido. Prueba con «Todos» o revisa los cursos que marcaste como aprobados.</li>'
+            : cursos.map(course => `<li>
+                <button type="button" class="course-card disponible" data-course-code="${course.code}">
+                    <span class="disponible__nombre">${course.name}</span>
+                    <span class="disponible__datos">${course.code} · ${course.credits} créditos</span>
+                    <span class="disponible__oferta">${PlanificadorLogica.textoOferta(course.availability)}</span>
+                </button>
+            </li>`).join('');
     }
 
     function renderCredentialsProgress() {
@@ -611,14 +580,7 @@ function iniciarPlanificador(DB) {
         evento('planificador_periodo', { categoria: state.periodFilter, plan: state.selectedPlanId });
         saveState(); // Save state when period filter changes
         
-        // Reset all buttons to inactive state
-        ui.periodFilterBtns.forEach(b => {
-            b.classList.remove('bg-amber-500', 'text-white');
-            b.classList.add('bg-slate-200', 'text-slate-700');
-        });
-        // Set clicked button to active state
-        btn.classList.remove('bg-slate-200', 'text-slate-700');
-        btn.classList.add('bg-amber-500', 'text-white');
+        ui.periodFilterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
 
         renderAll();
     }

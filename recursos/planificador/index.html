@@ -19,20 +19,9 @@
 <!-- Barra de la ASOESEM y tema claro/oscuro (común a todos los recursos). -->
 <script src="/recursos/comun/barra.js"></script>
 
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-    // Oculta el aviso de Tailwind CDN sobre el uso en producción.
-    if (typeof console !== 'undefined' && console.warn) {
-        const originalWarn = console.warn;
-        console.warn = function(...args) {
-            if (args.join(' ').includes('cdn.tailwindcss.com should not be used in production')) return;
-            originalWarn.apply(console, args);
-        };
-    }
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -98,47 +87,20 @@
                 </div>
 
                 <div id="disponibles-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-disponibles" tabindex="0">
-                    <h2 class="flex items-center text-2xl font-bold text-slate-800 mb-2">
-                        <ion-icon name="school-outline" class="text-amber-600 text-3xl mr-3"></ion-icon>
-                        Asistente de matrícula
-                    </h2>
-                    <p class="flex items-center text-slate-600 mb-6">
-                        <ion-icon name="information-circle-outline" class="text-slate-500 text-lg mr-2"></ion-icon>
-                        Estos son los cursos que puedes matricular según tu avance. Filtra por periodo para planificar. Toca un curso para ver más detalles.
-                    </p>
-                    <div class="mb-6">
-                        <p id="period-filter-titulo" class="flex items-center font-semibold text-slate-700">
-                            <ion-icon name="filter" class="text-amber-600 text-lg mr-2"></ion-icon>
-                            Filtrar por periodo de oferta
-                        </p>
-                        <div id="period-filter" class="flex flex-wrap gap-2 mt-2" role="group" aria-labelledby="period-filter-titulo">
-                            <button data-period="all" class="period-btn bg-amber-500 text-white px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="apps" class="text-sm mr-1"></ion-icon>
-                                Todos
-                            </button>
-                            <button data-period="q1" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
-                                I cuatrimestre
-                            </button>
-                            <button data-period="q2" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
-                                II cuatrimestre
-                            </button>
-                            <button data-period="q3" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="calendar" class="text-sm mr-1"></ion-icon>
-                                III cuatrimestre
-                            </button>
-                            <button data-period="s1" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="time" class="text-sm mr-1"></ion-icon>
-                                I semestre
-                            </button>
-                            <button data-period="s2" class="period-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm flex items-center">
-                                <ion-icon name="time" class="text-sm mr-1"></ion-icon>
-                                II semestre
-                            </button>
+                    <h2 class="avance__titulo">Cursos disponibles</h2>
+                    <p class="pestana__intro">Los cursos que puedes matricular según lo que aprobaste. Filtra por periodo para planificar y toca un curso para ver sus detalles.</p>
+                    <div class="filtro-periodo">
+                        <p id="period-filter-titulo" class="filtro-periodo__titulo">Se ofrece en</p>
+                        <div id="period-filter" class="filtro-periodo__opciones" role="group" aria-labelledby="period-filter-titulo">
+                            <button type="button" data-period="all" class="period-btn opcion" aria-pressed="true">Todos</button>
+                            <button type="button" data-period="q1" class="period-btn opcion" aria-pressed="false">I cuatrimestre</button>
+                            <button type="button" data-period="q2" class="period-btn opcion" aria-pressed="false">II cuatrimestre</button>
+                            <button type="button" data-period="q3" class="period-btn opcion" aria-pressed="false">III cuatrimestre</button>
+                            <button type="button" data-period="s1" class="period-btn opcion" aria-pressed="false">I semestre</button>
+                            <button type="button" data-period="s2" class="period-btn opcion" aria-pressed="false">II semestre</button>
                         </div>
                     </div>
-                    <div id="available-courses-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                    <ul id="available-courses-list" class="disponibles"></ul>
                 </div>
             </div>
         </div>
@@ -201,8 +163,6 @@
   </div>
 </dialog>
 
-<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/logica.js"></script>
 <script src="app.js"></script>
