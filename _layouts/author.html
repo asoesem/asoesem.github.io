@@ -1,20 +1,34 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  El perfil de una persona (_authors/, issue #81): foto o iniciales, nombre,
+  papel (editor del sitio), enlaces, biografía; sus insignias, obtenidas y en
+  progreso; los artículos que escribió; las páginas que revisó; y su historial
+  de contribuciones por periodo. El progreso (site.data.progreso) y el perfil
+  (site.data.perfiles: revisadas e historial) los calcula
+  _plugins/insignias.rb; las insignias otorgadas están en _data/otorgadas.yml.
+{%- endcomment -%}
+{%- assign posts_persona = site.posts | where: 'author', page.username -%}
+{%- assign progreso = site.data.progreso[page.username] -%}
+{%- assign perfil = site.data.perfiles[page.username] -%}
+{%- assign otorgadas = site.data.otorgadas.otorgadas | where: 'persona', page.username -%}
+{%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
 
 <!-- begin author -->
 <section class="section author">
 
   <div class="container">
-    {% assign post_count = site.posts | where: 'author', page.username %}
-
     <div class="author__content">
       <div class="author__image">{% include avatar.html persona=page sizes="auto, 128px" %}</div>
       <h1 class="author__name">{{ page.name }}</h1>
 
       {%- comment -%} Datos públicos de la persona (campos documentados en CLAUDE.md, «People»). {%- endcomment %}
-      {%- if page.uned or page.orcid or page.linkedin or page.website %}
+      {%- if page.rol == "editor" or page.uned or page.orcid or page.linkedin or page.website %}
       <div class="author__info">
+        {%- if page.rol == "editor" %}
+        <span class="author__social__item author__rol">Editor del sitio</span>
+        {%- endif %}
         {%- if page.uned %}
         <span class="author__social__item">Estudiante de la UNED</span>
         {%- endif %}
@@ -31,17 +45,87 @@ layout: default
       {%- endif %}
 
       {{ content }}
-
     </div>
 
+    {%- comment -%} Las insignias: solo si la persona tiene contribuciones o insignias. {%- endcomment %}
+    {%- if progreso or otorgadas.size > 0 %}
+    <section class="perfil__seccion" aria-labelledby="perfil-insignias">
+      <h2 id="perfil-insignias" class="perfil__titulo">Insignias</h2>
+      <ul class="perfil__insignias">
+        {%- for b in site.data.insignias.insignias %}
+        {%- assign otorgada = otorgadas | where: 'insignia', b.id | first -%}
+        {%- assign p = progreso.insignias[b.id] -%}
+        <li class="perfil__insignia{% if otorgada and otorgada.revocada == nil %} is-obtenida{% endif %}">
+          <a href="{{ '/insignias/' | relative_url }}#{{ b.id }}">
+            {%- if otorgada and otorgada.revocada == nil %}
+            <img src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="" width="88" height="88" loading="lazy">
+            {%- else %}
+            <img src="{{ '/images/insignias/' | append: b.id | append: '-bloqueada.svg' | relative_url }}" alt="" width="88" height="88" loading="lazy">
+            {%- endif %}
+            <span class="perfil__insignia-nombre">{{ b.nombre }}</span>
+            <span class="perfil__insignia-estado">
+              {%- if otorgada and otorgada.revocada == nil -%}
+              {%- assign _m = otorgada.fecha | date: "%-m" | minus: 1 -%}
+              Obtenida{% if otorgada.fecha %} en {{ meses[_m] }} de {{ otorgada.fecha | date: "%Y" }}{% endif %}
+              {%- elsif p.lista_invitacion -%}
+              Requisitos cumplidos
+              {%- elsif p.cumple -%}
+              Criterio cumplido
+              {%- elsif p -%}
+              {{ p.texto }}
+              {%- else -%}
+              Sin contribuciones aún
+              {%- endif -%}
+            </span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
   </div>
 
-  {% if post_count.size >= 1 %}
+  {% if posts_persona.size >= 1 %}
   <div class="container listing">
-    <h2 class="home-head">{{ post_count.size }} {% if post_count.size == 1 %}artículo{% else %}artículos{% endif %}</h2>
-    {% include post-list.html posts=post_count %}
+    <h2 class="home-head">{{ posts_persona.size }} {% if posts_persona.size == 1 %}artículo{% else %}artículos{% endif %}</h2>
+    {% include post-list.html posts=posts_persona %}
   </div>
   {% endif %}
+
+  {%- if perfil.revisadas.size > 0 or perfil.historial.size > 0 %}
+  <div class="container">
+    {%- if perfil.revisadas.size > 0 %}
+    <section class="perfil__seccion" aria-labelledby="perfil-revisadas">
+      <h2 id="perfil-revisadas" class="perfil__titulo">{{ perfil.revisadas.size }} {% if perfil.revisadas.size == 1 %}página revisada{% else %}páginas revisadas{% endif %}</h2>
+      <ul class="perfil__lista">
+        {%- for r in perfil.revisadas %}
+        <li><a href="{{ r.url | relative_url }}">{{ r.titulo }}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- if perfil.historial.size > 0 %}
+    <section class="perfil__seccion" aria-labelledby="perfil-historial">
+      <h2 id="perfil-historial" class="perfil__titulo">Historial de contribuciones</h2>
+      {%- assign por_periodo = perfil.historial | group_by: "periodo" %}
+      {%- for g in por_periodo %}
+      {%- assign _partes = g.name | split: "-" -%}
+      <h3 class="perfil__periodo">{% case _partes[1] %}{% when "I" %}Enero a abril{% when "II" %}Mayo a agosto{% else %}Septiembre a diciembre{% endcase %} de {{ _partes[0] }}</h3>
+      <ol class="perfil__historial">
+        {%- for c in g.items %}
+        {%- assign _m = c.fecha | date: "%-m" | minus: 1 %}
+        <li>
+          <span class="perfil__historial-meta"><time datetime="{{ c.fecha | date: '%Y-%m-%d' }}">{{ c.fecha | date: "%-d" }} de {{ meses[_m] }}</time> · Nivel {{ c.nivel }}{% if c.nivel_nombre %}: {{ c.nivel_nombre | downcase }}{% endif %}</span>
+          <a href="{{ c.url | relative_url }}">{{ c.titulo }}</a>{% if c.resumen %}. {{ c.resumen }}{% endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+  </div>
+  {%- endif %}
 
 </section>
 <!-- end author -->
