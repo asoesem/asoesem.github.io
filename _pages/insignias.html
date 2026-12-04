@@ -91,10 +91,16 @@ estilos: [4-layouts/insignias, insignias/dialogo]
     <h2 id="como-contribuir">Cómo contribuir</h2>
     <p class="insignias__nota">Las reglas sobre cómo se revisa y se publica, la autoría y el uso de la inteligencia artificial están en la <a href="{{ '/politica-editorial/' | relative_url }}">política editorial</a>.</p>
     <ol class="insignias__pasos">
-      <li><strong>Envía tu aporte</strong> con el formulario de contribuciones: llega con la página donde estabas, y solo tienes que describir el error o tu propuesta. Toma menos de 3 minutos.{% if formulario == "" %} <em>El formulario estará disponible muy pronto.</em>{% endif %}</li>
+      <li><strong>Envía tu aporte desde la página donde lo encontraste.</strong> Toca el botón <strong>«Reportar»</strong>, arriba a la derecha (en el teléfono, dentro del menú ☰), o el recuadro «¿Encontraste un error en esta página?» al final de cada artículo y página. Se abre el formulario de contribuciones con la dirección de la página ya escrita. Toma menos de 3 minutos.{% if formulario == "" %} <em>El formulario estará disponible muy pronto.</em>{% endif %}
+        <ul class="insignias__consejos">
+          <li><strong>Señala el lugar exacto:</strong> si antes de tocar «Reportar» seleccionas con el cursor (o con el dedo) el texto o la fórmula que quieres corregir, ese texto aparece en el formulario.</li>
+          <li><strong>Describe el error o tu propuesta</strong> y, si puedes, por qué está mal y cómo se corrige.</li>
+          <li><strong>¿Necesitas mostrar una captura de pantalla o un documento?</strong> Descríbelo en el formulario y deja tu correo: te escribimos para que nos lo envíes.</li>
+        </ul>
+      </li>
       <li><strong>Lo revisamos cada dos semanas.</strong> Si dejaste tu correo, te respondemos: si se aprobó, en qué nivel; si no, por qué.</li>
       <li><strong>Cuando se integra al sitio, cuenta.</strong> Tu nombre aparece en la página y en tu perfil, y la contribución suma para tus insignias.</li>
-      <li><strong>Al cumplir el criterio de una insignia, te la otorgamos</strong> y te enviamos por correo su enlace de verificación y cómo agregarla a LinkedIn o a Moodle.</li>
+      <li><strong>Al cumplir el criterio de una insignia, te la otorgamos</strong> y te enviamos por correo su enlace de verificación y cómo agregarla a LinkedIn o a una mochila de insignias.</li>
     </ol>
     {%- if formulario != "" %}
     <p class="insignias__acciones"><a class="insignias__boton" href="{{ formulario }}" target="_blank" rel="noopener" data-contribuir="insignias" data-sin-pagina>Contribuir</a></p>

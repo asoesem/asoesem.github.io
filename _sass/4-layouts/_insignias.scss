@@ -232,6 +232,16 @@ $insignia-oro: #F2C230;
   color: var(--text-alt-color);
 }
 
+.insignias__consejos {
+  margin: 8px 0 4px;
+  padding-left: 20px;
+
+  li {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+}
+
 .insignias__reglas,
 .insignias__pasos {
   max-width: 760px;
