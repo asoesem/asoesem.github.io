@@ -172,7 +172,6 @@ body {
 
 /* Títulos de cada pestaña */
 .tab-pane h2 { font-family: var(--serif); font-weight: 600; color: var(--titulo); }
-.tab-pane:focus-visible { outline-offset: 4px; }
 
 /* Botones como los del sitio */
 .boton {
