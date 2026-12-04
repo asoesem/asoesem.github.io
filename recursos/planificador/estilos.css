@@ -741,3 +741,7 @@ input[type="file"]:focus-visible + .boton, .boton:has(+ input[type="file"]:focus
 .aviso--avance p { margin: 0; }
 .aviso--avance[hidden] { display: none; }
 .primer-uso--2 .llevar { display: none; }
+
+/* Enlaces a la ayuda (/recursos/planificador/ayuda/) */
+.planificador__ayuda, .matricula__explica a { color: var(--titulo); font-family: var(--sans); font-size: 15px; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+.planificador__plan-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; max-width: 420px; }

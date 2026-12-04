@@ -855,6 +855,70 @@
     "small": "/images/optimized/piramide-giza-jpg-480.webp",
     "large": "/images/optimized/piramide-giza-jpg-1200.webp"
   },
+  "/images/planificador/ayuda-1-plan.png": {
+    "sha1": "9502fc88bbf05ffdcb95d36b95b39f096e856039",
+    "width": 780,
+    "height": 700,
+    "srcset": "/images/optimized/planificador/ayuda-1-plan-png-480.webp 480w, /images/optimized/planificador/ayuda-1-plan-png-720.webp 720w, /images/optimized/planificador/ayuda-1-plan-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-1-plan-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-1-plan-png-780.webp"
+  },
+  "/images/planificador/ayuda-2-marcar.png": {
+    "sha1": "5e73f0eb1ed00060948edf37eb6580e792a4adac",
+    "width": 780,
+    "height": 1120,
+    "srcset": "/images/optimized/planificador/ayuda-2-marcar-png-480.webp 480w, /images/optimized/planificador/ayuda-2-marcar-png-720.webp 720w, /images/optimized/planificador/ayuda-2-marcar-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-2-marcar-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-2-marcar-png-780.webp"
+  },
+  "/images/planificador/ayuda-3-matricula.png": {
+    "sha1": "c05d6e1662477f90d632f3c00e4b939242211748",
+    "width": 780,
+    "height": 1280,
+    "srcset": "/images/optimized/planificador/ayuda-3-matricula-png-480.webp 480w, /images/optimized/planificador/ayuda-3-matricula-png-720.webp 720w, /images/optimized/planificador/ayuda-3-matricula-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-3-matricula-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-3-matricula-png-780.webp"
+  },
+  "/images/planificador/ayuda-4-ficha.png": {
+    "sha1": "3d2bf622fcd1ae6338e11ac59068785386e7c425",
+    "width": 780,
+    "height": 1288,
+    "srcset": "/images/optimized/planificador/ayuda-4-ficha-png-480.webp 480w, /images/optimized/planificador/ayuda-4-ficha-png-720.webp 720w, /images/optimized/planificador/ayuda-4-ficha-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-4-ficha-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-4-ficha-png-780.webp"
+  },
+  "/images/planificador/ayuda-5-autorizacion.png": {
+    "sha1": "2986e33c2ad234579a17d6df16e64b7bd4e369b9",
+    "width": 780,
+    "height": 340,
+    "srcset": "/images/optimized/planificador/ayuda-5-autorizacion-png-480.webp 480w, /images/optimized/planificador/ayuda-5-autorizacion-png-720.webp 720w, /images/optimized/planificador/ayuda-5-autorizacion-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-5-autorizacion-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-5-autorizacion-png-780.webp"
+  },
+  "/images/planificador/ayuda-6-malla.png": {
+    "sha1": "007a583664d41b10ab5495435328b42064efe6c3",
+    "width": 780,
+    "height": 1200,
+    "srcset": "/images/optimized/planificador/ayuda-6-malla-png-480.webp 480w, /images/optimized/planificador/ayuda-6-malla-png-720.webp 720w, /images/optimized/planificador/ayuda-6-malla-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-6-malla-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-6-malla-png-780.webp"
+  },
+  "/images/planificador/ayuda-7-credenciales.png": {
+    "sha1": "edd48781f0cdfac1f8e123c9a288ff1049f6fe71",
+    "width": 780,
+    "height": 1200,
+    "srcset": "/images/optimized/planificador/ayuda-7-credenciales-png-480.webp 480w, /images/optimized/planificador/ayuda-7-credenciales-png-720.webp 720w, /images/optimized/planificador/ayuda-7-credenciales-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-7-credenciales-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-7-credenciales-png-780.webp"
+  },
+  "/images/planificador/ayuda-8-llevar.png": {
+    "sha1": "4003b097d163b8fde84e780c245c4d77fec2f308",
+    "width": 780,
+    "height": 660,
+    "srcset": "/images/optimized/planificador/ayuda-8-llevar-png-480.webp 480w, /images/optimized/planificador/ayuda-8-llevar-png-720.webp 720w, /images/optimized/planificador/ayuda-8-llevar-png-780.webp 780w",
+    "small": "/images/optimized/planificador/ayuda-8-llevar-png-480.webp",
+    "large": "/images/optimized/planificador/ayuda-8-llevar-png-780.webp"
+  },
   "/images/recursos/charlas-de-puntos.png": {
     "sha1": "bb9b07fbba8b3bdf01adceac6bdbea4b5ae2fc1b",
     "width": 1200,
@@ -888,7 +952,7 @@
     "large": "/images/optimized/recursos/metodo-polya-png-1200.webp"
   },
   "/images/recursos/planificador.png": {
-    "sha1": "4390eb70345c3520ee3ba57d6ce280a850090e4c",
+    "sha1": "4e6fd2578f4a7b0d5474fdbccafe1e67bcb39e8e",
     "width": 1200,
     "height": 900,
     "srcset": "/images/optimized/recursos/planificador-png-480.webp 480w, /images/optimized/recursos/planificador-png-720.webp 720w, /images/optimized/recursos/planificador-png-960.webp 960w, /images/optimized/recursos/planificador-png-1200.webp 1200w",

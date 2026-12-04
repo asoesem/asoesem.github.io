@@ -1,0 +1,111 @@
+// Ayuda del Planificador (_pages/planificador-ayuda.html): texto y, al lado,
+// la captura del teléfono; en pantallas angostas, la captura va debajo.
+.pa {
+  max-width: 980px;
+  margin: 0 auto 60px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 26px;
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+
+    li {
+      margin-bottom: 10px;
+    }
+  }
+
+  kbd {
+    padding: 1px 6px;
+    font-family: $article-sans-font-family;
+    font-size: .85em;
+    border: 1px solid var(--border-color);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+  }
+}
+
+.pa__presentacion {
+  max-width: 720px;
+  margin-top: 16px;
+}
+
+.pa__acciones {
+  margin-top: 20px;
+}
+
+.pa__indice {
+  max-width: 720px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  ol {
+    margin: 0;
+    columns: 2;
+
+    @media (max-width: $mobile) {
+      columns: 1;
+    }
+  }
+}
+
+.pa__paso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color);
+
+  @media (max-width: $tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+.pa__capturas {
+  display: grid;
+  gap: 20px;
+}
+
+// La captura, como en la pantalla de un teléfono.
+.pa__captura {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  }
+}
+
+.pa__nota {
+  padding: 12px 16px;
+  font-size: 16px;
+  background: var(--background-alt-color);
+  border-left: 4px solid #F5C330;
+  border-radius: 6px;
+}
+
+.pa__aviso {
+  max-width: 720px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color);
+}

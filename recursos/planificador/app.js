@@ -520,7 +520,7 @@ function iniciarPlanificador(DB) {
         if (prioridad.length) {
             html += `<section class="matricula__seccion" aria-labelledby="mat-prioridad">
                 <h3 id="mat-prioridad" class="matricula__subtitulo">Prioridad <span>${resumen(prioridad)}</span></h3>
-                <p class="matricula__explica">Llévalos ahora: si los dejas para después, se atrasa tu carrera.</p>
+                <p class="matricula__explica">Llévalos ahora: si los dejas para después, se atrasa tu carrera. <a href="ayuda/#matricula" data-ayuda="matricula">¿Cómo se decide?</a></p>
                 <ul class="recs">${prioridad.map(r => tarjeta(r, 'prioridad')).join('')}</ul>
             </section>`;
         }
@@ -1102,6 +1102,9 @@ function iniciarPlanificador(DB) {
                 elegirPestana(tab);
                 tab.focus();
             }
+
+            const ayuda = e.target.closest('[data-ayuda]');
+            if (ayuda) evento('planificador_ayuda', { origen: ayuda.dataset.ayuda, plan: state.selectedPlanId });
 
             if (e.target.closest('[data-autorizacion]')) {
                 evento('planificador_autorizacion', { plan: state.selectedPlanId });

@@ -1,0 +1,162 @@
+---
+layout: default
+title: Cómo usar el Planificador académico
+seo_title: "Planificador de matrícula de Enseñanza de la Matemática (UNED): cómo usarlo"
+description: Cómo saber qué te conviene matricular en la carrera de Enseñanza de la Matemática de la UNED, marcar lo que aprobaste, leer la malla y la ficha de cada curso, ver tus credenciales y llevar tu avance a otro dispositivo.
+permalink: /recursos/planificador/ayuda/
+last_modified_at: 2026-12-04T09:00:00-06:00
+keywords: [planificador de matrícula UNED, Enseñanza de la Matemática UNED, qué matricular, malla curricular, salidas laterales MT, formulario de autorización]
+estilos: [4-layouts/planificador-ayuda]
+---
+{%- comment -%}
+  Ayuda del Planificador (recursos/planificador/). Las capturas están en
+  images/planificador/ayuda-*.png, tomadas del Planificador a 390 px con un
+  estudiante de ejemplo (las genera _docs/planificador/capturas-ayuda.mjs). Si
+  cambia lo que hace el Planificador, actualiza esta página y sus capturas.
+{%- endcomment -%}
+{%- assign planificador = '/recursos/planificador/' | relative_url -%}
+{%- assign ancho = '(max-width: 576px) 80vw, 300px' -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container pa">
+
+  <section class="pa__presentacion" aria-labelledby="para-que">
+    <h2 id="para-que">Para qué sirve</h2>
+    <p>El Planificador responde una pregunta: <strong>¿qué me conviene matricular ahora?</strong> La carrera de Enseñanza de la Matemática de la UNED tiene cursos con muchos requisitos que no se ofrecen todos los periodos: si dejas pasar uno, puedes atrasar tu carrera hasta un año. Con tu plan de estudios y los cursos que ya aprobaste, el Planificador te dice qué llevar primero y por qué.</p>
+    <p>También te muestra tu avance, la malla curricular con el estado de cada curso y cuánto te falta para cada credencial del Servicio Civil.</p>
+    <p class="pa__acciones"><a class="button" href="{{ planificador }}">Abrir el Planificador</a></p>
+  </section>
+
+  <nav class="pa__indice" aria-label="En esta página">
+    <h2>En esta página</h2>
+    <ol>
+      <li><a href="#empezar">Empezar: tu plan y lo que aprobaste</a></li>
+      <li><a href="#marcar">Marcar lo aprobado</a></li>
+      <li><a href="#matricula">Leer «Tu matrícula»</a></li>
+      <li><a href="#ficha">La malla y la ficha de un curso</a></li>
+      <li><a href="#autorizacion">El formulario de autorización</a></li>
+      <li><a href="#credenciales">Tus credenciales</a></li>
+      <li><a href="#avance">Dónde queda tu avance</a></li>
+    </ol>
+  </nav>
+
+  <section class="pa__paso" aria-labelledby="empezar">
+    <div>
+      <h2 id="empezar">1. Empezar: tu plan y lo que aprobaste</h2>
+      <p>La primera vez que lo abres, el Planificador te guía en dos pasos:</p>
+      <ol>
+        <li><strong>Elige tu plan de estudios.</strong> Si no sabes cuál es el tuyo, toca «¿Cuál es mi plan?»: el plan Transición 2025-2027 vence en 2027, así que si te gradúas de bachillerato en 2027 o antes puedes seguir en él; si no, te corresponde el Plan Nuevo 2025. Si ya tienes el bachillerato, elige el plan de Licenciatura.</li>
+        <li><strong>Marca los cursos que ya aprobaste</strong> (lo explica la sección siguiente) y toca «Ver mi matrícula».</li>
+      </ol>
+      <p>Si todavía no aprobaste ningún curso, sigue sin marcar nada: verás lo que se lleva al empezar la carrera. Puedes cambiar de plan cuando quieras desde el selector de arriba.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-1-plan.png" alt="Paso 1 de 2: Elige tu plan de estudios, con el selector del plan, el botón «Siguiente: tus cursos aprobados» y el enlace «¿Cuál es mi plan?»." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="marcar">
+    <div>
+      <h2 id="marcar">2. Marcar lo aprobado</h2>
+      <p>En «Mi avance», los cursos están agrupados por bloques. No tienes que marcarlos uno por uno:</p>
+      <ul>
+        <li><strong>Si aprobaste un bloque completo,</strong> marca su casilla: se marcan todos sus cursos. Si te falta alguno, la casilla queda a medias (una raya).</li>
+        <li><strong>Para marcar cursos sueltos,</strong> abre el bloque con la flecha <span aria-hidden="true">›</span>. Los bloques completos y los vacíos aparecen plegados; los que tienen algunos cursos aprobados, abiertos.</li>
+        <li><strong>Para encontrar un curso,</strong> escribe parte de su nombre o su código en el buscador; no importan las tildes.</li>
+        <li><strong>También desde la ficha de un curso:</strong> el botón «Marcar como aprobado».</li>
+      </ul>
+      <p>Arriba de las pestañas ves siempre tu avance en una línea: los créditos aprobados de tu plan, los cursos y el porcentaje.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-2-marcar.png" alt="El buscador y los bloques: el Bloque O y el Bloque A marcados completos, y el Bloque B a medias, con dos de sus cuatro cursos marcados." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="matricula">
+    <div>
+      <h2 id="matricula">3. Leer «Tu matrícula»</h2>
+      <p>Es la primera pestaña. Arriba dice para qué periodo es (la próxima matrícula, según la fecha de hoy) y, si se conocen, sus fechas. Puedes elegir otro periodo, hasta un año después.</p>
+      <ul>
+        <li><strong>Prioridad:</strong> los cursos que te conviene llevar ahora, con la razón en una línea. Por ejemplo, «Solo en el I cuatrimestre: si no lo llevas ahora, esperarás un año» o «Abre el camino a 13 cursos», cuando muchos cursos dependen de él.</li>
+        <li><strong>También puedes llevar:</strong> el resto de los cursos obligatorios que se ofrecen en ese periodo y para los que ya tienes los requisitos.</li>
+        <li><strong>Electivas:</strong> agrupadas según lo que pide tu plan; un grupo que ya completaste no aparece.</li>
+      </ul>
+      <p>El orden sale de tres datos: cuánto se atrasaría el curso si no lo llevas ahora (según los periodos en que se ofrece), cuántos cursos dependen de él y la cadena más larga de cursos que espera detrás. Toca el nombre de un curso para ver su ficha, o «Orientaciones» para abrir sus orientaciones académicas.</p>
+      <p class="pa__nota">Cuántos cursos llevar depende de tu tiempo: el Planificador ordena las opciones, pero la decisión es tuya. Para un periodo posterior, supone que no llevas ningún curso antes.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-3-matricula.png" alt="Tu próxima matrícula: I cuatrimestre de 2027, del 18 al 23 de enero. En Prioridad, Cálculo Diferencial (solo en el I cuatrimestre, abre el camino a 13 cursos) y Geometría Euclídea I." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="ficha">
+    <div>
+      <h2 id="ficha">4. La malla y la ficha de un curso</h2>
+      <p>La pestaña «Malla» muestra todos los cursos de tu plan por bloque, con su estado en color, ícono y texto: <strong>aprobado</strong> (verde), <strong>disponible</strong> (azul marino: ya tienes sus requisitos) y <strong>bloqueado</strong> (gris). Con «Mostrar» eliges qué estados ver.</p>
+      <p>Al tocar un curso, en la malla o en «Tu matrícula», se abre su ficha (en el teléfono, sube desde abajo):</p>
+      <ul>
+        <li>cuándo se ofrece, en palabras;</li>
+        <li><strong>Orientaciones académicas:</strong> el documento de la UNED con el programa, los materiales y la evaluación del curso, del último periodo en que se ofreció;</li>
+        <li>sus prerrequisitos, con ✓ si ya los aprobaste;</li>
+        <li>«Abre el camino a…»: los cursos que dependen de este, directa o indirectamente. Toca cualquiera para ver su ficha;</li>
+        <li>los créditos, el nivel y la cátedra.</li>
+      </ul>
+      <p>Se cierra con la ✕, con <kbd>Esc</kbd> o tocando fuera de ella.</p>
+    </div>
+    <div class="pa__capturas">
+      <figure class="pa__captura">
+        {% include responsive-image.html src="/images/planificador/ayuda-6-malla.png" alt="La malla: el Bloque C con cuatro cursos disponibles, y el Bloque D con Tendencias Didácticas disponible y Cálculo Integral y Álgebra Lineal bloqueados." sizes=ancho %}
+      </figure>
+      <figure class="pa__captura">
+        {% include responsive-image.html src="/images/planificador/ayuda-4-ficha.png" alt="La ficha de Cálculo Diferencial: disponible, solo en el I cuatrimestre, los botones Orientaciones académicas y Marcar como aprobado, su prerrequisito Lógica y Teoría de Conjuntos aprobado y Abre el camino a 13 cursos." sizes=ancho %}
+      </figure>
+    </div>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="autorizacion">
+    <div>
+      <h2 id="autorizacion">5. El formulario de autorización</h2>
+      <p>Para matricular un curso que tiene requisitos, la carrera te pide avisar antes con un formulario que quieres llevarlo; si no lo llenas, el sistema de matrícula no te dejará reservarlo. «Tu matrícula» te lo recuerda una vez, antes de la fecha de matrícula, cuando alguno de los cursos que te recomienda lo necesita.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-5-autorizacion.png" alt="Antes del 18 de enero: si vas a llevar cursos con requisitos, llena el formulario de autorización de la carrera; sin él, el sistema de matrícula no te dejará reservarlos. Botón Formulario de autorización." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="credenciales">
+    <div>
+      <h2 id="credenciales">6. Tus credenciales</h2>
+      <p>Las credenciales MT1 a MT5, también llamadas salidas laterales, son certificaciones intermedias: con ellas puedes trabajar como docente de secundaria en el MEP antes de terminar la carrera, y cada una corresponde a un grupo profesional del Servicio Civil, que define tu salario. Según la guía de la Dirección General de Servicio Civil, MT1 es el certificado de autorización, MT2 el de suficiencia, MT3 el profesorado, MT4 el bachillerato y MT5 la licenciatura en la enseñanza de la especialidad.</p>
+      <p>En «Mi avance», el apartado «Credenciales del Servicio Civil» muestra cuánto llevas de cada una y qué te falta («4 cursos de su lista, 6 créditos de Humanidades»). Toca una para ver todos sus requisitos.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-7-credenciales.png" alt="Credenciales del Servicio Civil: MT1 certificado de autorización al 61 %, con lo que le falta, y MT2, MT3 y MT4 con su avance." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__paso" aria-labelledby="avance">
+    <div>
+      <h2 id="avance">7. Dónde queda tu avance</h2>
+      <p><strong>Tu avance se guarda solo en el navegador donde lo marcaste:</strong> no necesitas una cuenta y nadie más lo ve, ni siquiera la ASOESEM. Por eso, si abres el Planificador en otro dispositivo, no lo verás ahí.</p>
+      <p>Para llevarlo, en «Mi avance» abre «Llevar tu avance a otro dispositivo»:</p>
+      <ul>
+        <li><strong>Copiar el enlace</strong> (o compartirlo, en el teléfono) y abrirlo en el otro dispositivo. El enlace solo lleva tu plan y los códigos de los cursos que aprobaste.</li>
+        <li><strong>Descargar un respaldo</strong> en un archivo y cargarlo después.</li>
+      </ul>
+      <p>Si ese dispositivo ya tenía otro avance, el Planificador te pregunta antes de reemplazarlo, y después puedes deshacerlo. Si borras los datos de tu navegador, también se borra tu avance: guarda un respaldo de vez en cuando.</p>
+    </div>
+    <figure class="pa__captura">
+      {% include responsive-image.html src="/images/planificador/ayuda-8-llevar.png" alt="Llevar tu avance a otro dispositivo: el botón Copiar el enlace, y los botones Descargar respaldo y Cargar respaldo." sizes=ancho %}
+    </figure>
+  </section>
+
+  <section class="pa__aviso" aria-labelledby="datos">
+    <h2 id="datos">Sobre los datos</h2>
+    <p>Los planes de estudio, los requisitos y los periodos en que se ofrece cada curso salen de la información de la carrera y se revisan antes de cada matrícula. Pueden cambiar: antes de matricular, confirma la oferta del periodo con la UNED. Si encuentras un error, usa el botón Reportar o el recuadro al final de esta página.</p>
+    <p class="pa__acciones"><a class="button" href="{{ planificador }}">Abrir el Planificador</a></p>
+  </section>
+
+</div>

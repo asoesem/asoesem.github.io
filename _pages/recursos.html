@@ -24,6 +24,9 @@ image: /images/recursos/planificador.png
           <span class="story__desc">{{ r.description }}</span>
         </div>
       </a>
+      {%- if r.ayuda %}
+      <a class="story__ayuda" href="{{ r.ayuda | relative_url }}">Cómo se usa</a>
+      {%- endif %}
     </article>
     {% endfor %}
   </div>

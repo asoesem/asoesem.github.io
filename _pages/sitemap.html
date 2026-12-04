@@ -58,7 +58,7 @@ permalink: /mapa-del-sitio/
       <h2 class="site-map__heading"><a href="{{ '/recursos/' | relative_url }}">Recursos</a></h2>
       <ul>
         {% for r in site.data.recursos %}
-        <li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+        <li><a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% if r.ayuda %} · <a href="{{ r.ayuda | relative_url }}">cómo se usa</a>{% endif %}</li>
         {% endfor %}
       </ul>
     </section>
