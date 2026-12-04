@@ -97,6 +97,20 @@ layout: null
     "keywords": {{ h.incluye | join: ", " | jsonify }},
     "tags": "",
     "timestamp": ""
-  }{% unless forloop.last %},{% endunless %}
+  },
   {%- endfor %}
+  {%- comment -%} La página de insignias (_pages/insignias.html). {%- endcomment -%}
+  {%- assign insignias = site.pages | where: "permalink", "/insignias/" | first %}
+  {%- assign search_img = site.data.images["/images/insignias/revision-tecnica.png"] %}
+  {
+    "title": {{ insignias.title | jsonify }},
+    "url": {{ insignias.url | relative_url | jsonify }},
+    "date": "Colabora",
+    "image": {% if search_img %}{{ search_img.small | relative_url | jsonify }}{% else %}{{ '/images/insignias/revision-tecnica.png' | relative_url | jsonify }}{% endif %},
+    "description": {{ insignias.description | jsonify }},
+    "topics": "Insignias",
+    "keywords": {{ insignias.keywords | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  }
 ]

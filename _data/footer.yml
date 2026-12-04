@@ -6,6 +6,7 @@ columns:
       - { title: "Organización", url: "/organizacion/" }
       - { title: "Afiliación", url: "/articulos/afiliacion" }
       - { title: "Preguntas frecuentes", url: "/preguntas-frecuentes/" }
+      - { title: "Colabora: insignias", url: "/insignias/" }
   - title: Documentos
     links:
       - { title: "Estatuto", url: "/articulos/estatuto-oficial-asoesem" }

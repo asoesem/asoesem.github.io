@@ -97,6 +97,8 @@ Se escuchan en todo el sitio, sin tocar el código de cada componente.
 | `mas_de_tema` | Clic en un artículo de «Más de &lt;tema&gt;» al final de un artículo. | `destino` | Si las recomendaciones del final funcionan. |
 | `ir_a_recurso` | Clic en un enlace a un recurso (`/recursos/<nombre>/`). | `recurso`; `origen`: `articulo`, `menu` u `otro` | Qué recursos atraen y desde dónde se llega a ellos. |
 | `ver_soluciones` | Se abre un desplegable de soluciones en un artículo. | — | Si los lectores resuelven los ejercicios y revisan las soluciones. |
+| `insignia_detalle` | Se abre el detalle de una insignia en `/insignias/` (`js/insignias.js`), al tocarla o al llegar con `#<id>`. | `insignia`: `correccion-estilo`, `revision-tecnica`, `colaboracion-didactica`, `autoria` o `comite-revision` | Qué insignias interesan a los posibles colaboradores. |
+| `contribuir` | Se abre el formulario de contribuciones (Google Forms, `_data/contribuir.yml`). | `origen`: `insignias` (botón de `/insignias/`); después `barra`, `formula` y `articulo` (#75, #76) | Desde dónde llegan las contribuciones. |
 | `ver_referencias` | Se abre la bibliografía desplegable de un artículo. | — | Interés en las fuentes. |
 | `search` | Búsqueda del sitio: el término, 1,5 s después de dejar de escribir (3 letras o más). | `search_term` | Qué busca la gente y no encuentra en la portada. Evento recomendado de Analytics. |
 | `busqueda_resultado` | Clic en un resultado de la búsqueda del sitio. | `destino` | Si la búsqueda lleva a lo que se busca. |
