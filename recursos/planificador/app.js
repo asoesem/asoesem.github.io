@@ -26,6 +26,11 @@ function iniciarPlanificador(DB) {
         activeTab: 'matricula',
         // Periodo de «Tu matrícula»: la próxima matrícula; el estudiante puede elegir otro.
         periodo: PlanificadorLogica.proximaMatricula(),
+        busqueda: '',
+        // Bloques de «Marca los cursos» que el estudiante abrió o cerró (id → abierto).
+        bloquesAbiertos: new Map(),
+        // Primera visita en este navegador: se guía en dos pasos.
+        primerUso: false,
         cachedCredentialStatuses: null,
         curriculumFilter: {
             approved: false,
@@ -167,6 +172,7 @@ function iniciarPlanificador(DB) {
     }
 
     function loadState() {
+        state.primerUso = !localStorage.getItem('academicPlannerSelectedPlan');
         // Clear old corrupted formats if they exist
         if (localStorage.getItem('academicPlannerState')) {
             localStorage.removeItem('academicPlannerState');
@@ -306,37 +312,117 @@ function iniciarPlanificador(DB) {
         ui.stats.bar.style.width = `${porcentaje}%`;
     }
 
-    function casillaCurso(course) {
+    function casillaCurso(course, detalle) {
         const marcado = state.approvedCourses.has(course.code) ? ' checked' : '';
         return `<label class="marcar__curso">
                     <input type="checkbox" data-course-code="${course.code}"${marcado}>
                     <span class="marcar__nombre">${course.name}</span>
-                    <span class="marcar__codigo">${course.code} · ${course.credits} créditos</span>
+                    <span class="marcar__codigo">${course.code} · ${course.credits} créditos${detalle ? ` · ${detalle}` : ''}</span>
                 </label>`;
     }
 
+    const sinTildes = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // Cuántos cursos de un bloque están aprobados.
+    function avanceBloque(block) {
+        const hechos = block.courses.filter(c => state.approvedCourses.has(c.courseCode)).length;
+        return { hechos, total: block.courses.length };
+    }
+
+    // Un bloque se ve abierto si el estudiante lo abrió, o si está a medias.
+    function bloqueAbierto(id, hechos, total) {
+        if (state.bloquesAbiertos.has(id)) return state.bloquesAbiertos.get(id);
+        return hechos > 0 && hechos < total;
+    }
+
+    function cabeceraBloque(id, titulo, cuenta, abierto, casilla) {
+        return `<div class="bloque__cabecera">
+                    ${casilla || `<span class="bloque__nombre">${titulo}</span>`}
+                    <span class="bloque__cuenta" data-cuenta="${id}">${cuenta}</span>
+                    <button type="button" class="bloque__ver" data-ver-bloque="${id}" aria-expanded="${abierto}" aria-controls="lista-${id}">
+                        <span class="visualmente-oculto">Ver los cursos de ${titulo}</span>${icono('desplegar')}
+                    </button>
+                </div>`;
+    }
+
     function renderCourseChecklist(plan) {
+        const termino = sinTildes(state.busqueda.trim());
         let html = '';
+
+        if (termino) {
+            // Búsqueda: una lista plana con el bloque o grupo de cada curso.
+            const donde = {};
+            plan.blocks.forEach(b => b.courses.forEach(c => { donde[c.courseCode] = b.name; }));
+            Object.entries(getElectiveCoursesGroupedByName(state.selectedPlanId))
+                .forEach(([nombre, datos]) => datos.courses.forEach(c => { if (!donde[c.code]) donde[c.code] = `Electiva: ${nombre}`; }));
+            const hallados = getAllCoursesInPlan(state.selectedPlanId)
+                .filter(c => sinTildes(`${c.name} ${c.code}`).includes(termino));
+            ui.coursesChecklist.innerHTML = hallados.length
+                ? `<div class="marcar__lista marcar__lista--busqueda">${hallados.map(c => casillaCurso(c, donde[c.code])).join('')}</div>`
+                : `<p class="vacio">Ningún curso de tu plan coincide con «${state.busqueda.trim().replace(/[<>&"]/g, '')}».</p>`;
+            return;
+        }
+
         plan.blocks.forEach(block => {
             if (!block.courses.length) return;
-            html += `<fieldset class="marcar__bloque">
-                        <legend>${block.name}</legend>
-                        <div class="marcar__lista">${block.courses.map(c => casillaCurso(getCourse(c.courseCode))).join('')}</div>
-                    </fieldset>`;
+            const id = `b-${block.id}`;
+            const { hechos, total } = avanceBloque(block);
+            const abierto = bloqueAbierto(id, hechos, total);
+            const casilla = `<label class="bloque__todo">
+                        <input type="checkbox" data-bloque-todo="${block.id}"${hechos === total ? ' checked' : ''}>
+                        <span class="bloque__nombre"><span class="visualmente-oculto">Aprobé todo el </span>${block.name}</span>
+                    </label>`;
+            html += `<section class="bloque" data-bloque="${block.id}">
+                        ${cabeceraBloque(id, block.name, `${hechos} de ${total}`, abierto, casilla)}
+                        <div id="lista-${id}" class="marcar__lista"${abierto ? '' : ' hidden'}>${block.courses.map(c => casillaCurso(getCourse(c.courseCode))).join('')}</div>
+                    </section>`;
         });
 
-        const electivesByName = getElectiveCoursesGroupedByName(state.selectedPlanId);
-        const grupos = Object.entries(electivesByName).filter(([, datos]) => datos.courses.length > 0);
+        const grupos = Object.entries(getElectiveCoursesGroupedByName(state.selectedPlanId)).filter(([, d]) => d.courses.length > 0);
         if (grupos.length > 0) {
-            html += `<fieldset class="marcar__bloque marcar__bloque--electivas">
-                        <legend>Cursos electivos</legend>
-                        ${grupos.map(([nombre, datos]) => `<fieldset class="marcar__grupo">
-                            <legend>${nombre} <span>· ${datos.creditsRequired} créditos</span></legend>
-                            <div class="marcar__lista">${datos.courses.map(casillaCurso).join('')}</div>
-                        </fieldset>`).join('')}
-                    </fieldset>`;
+            html += `<h4 class="marcar__electivas">Cursos electivos</h4>`;
+            grupos.forEach(([nombre, datos], k) => {
+                const id = `e-${k}`;
+                const creditos = datos.courses.filter(c => state.approvedCourses.has(c.code)).reduce((t, c) => t + c.credits, 0);
+                const abierto = state.bloquesAbiertos.has(id) ? state.bloquesAbiertos.get(id) : false;
+                html += `<section class="bloque bloque--electiva" data-grupo="${nombre}" data-requeridos="${datos.creditsRequired}">
+                            ${cabeceraBloque(id, nombre, textoGrupo(creditos, datos.creditsRequired), abierto)}
+                            <div id="lista-${id}" class="marcar__lista"${abierto ? '' : ' hidden'}>${datos.courses.map(c => casillaCurso(c)).join('')}</div>
+                        </section>`;
+            });
         }
         ui.coursesChecklist.innerHTML = html;
+        actualizarBloques();
+    }
+
+    function textoGrupo(creditos, requeridos) {
+        return creditos >= requeridos ? 'Cumplido' : `${creditos} de ${requeridos} créditos`;
+    }
+
+    // Actualiza las casillas de bloque (marcada, a medias) y las cuentas sin
+    // volver a pintar la lista, para que el foco se quede donde estaba.
+    function actualizarBloques() {
+        const plan = getPlan(state.selectedPlanId);
+        ui.coursesChecklist.querySelectorAll('[data-bloque-todo]').forEach(casilla => {
+            const block = plan.blocks.find(b => b.id === casilla.dataset.bloqueTodo);
+            const { hechos, total } = avanceBloque(block);
+            casilla.checked = hechos === total;
+            casilla.indeterminate = hechos > 0 && hechos < total;
+            const cuenta = ui.coursesChecklist.querySelector(`[data-cuenta="b-${block.id}"]`);
+            if (cuenta) cuenta.textContent = `${hechos} de ${total}`;
+        });
+        ui.coursesChecklist.querySelectorAll('.bloque--electiva').forEach(sec => {
+            const codigos = Array.from(sec.querySelectorAll('[data-course-code]')).map(i => i.dataset.courseCode);
+            const creditos = codigos.filter(c => state.approvedCourses.has(c)).reduce((t, c) => t + getCourse(c).credits, 0);
+            sec.querySelector('.bloque__cuenta').textContent = textoGrupo(creditos, Number(sec.dataset.requeridos));
+        });
+        ui.coursesChecklist.querySelectorAll('input[data-course-code]').forEach(i => { i.checked = state.approvedCourses.has(i.dataset.courseCode); });
+        if (state.primerUso) {
+            const n = state.approvedCourses.size;
+            document.getElementById('primer-uso-cuenta').textContent = n === 0
+                ? 'Si todavía no aprobaste ningún curso, sigue sin marcar nada.'
+                : `Marcaste ${n} ${n === 1 ? 'curso' : 'cursos'}.`;
+        }
     }
 
     function renderCurriculumMap(plan) {
@@ -514,6 +600,11 @@ function iniciarPlanificador(DB) {
 
         ui.courseModal.name.textContent = course.name;
         ui.courseModal.code.textContent = course.code;
+        const aprobado = state.approvedCourses.has(course.code);
+        const aprobar = document.getElementById('modal-course-aprobar');
+        aprobar.setAttribute('aria-pressed', aprobado);
+        aprobar.dataset.curso = course.code;
+        aprobar.innerHTML = aprobado ? `${icono('si')}Aprobado` : 'Marcar como aprobado';
         ui.courseModal.state.className = `estado estado--${estado}`;
         ui.courseModal.state.innerHTML = etiquetaEstado(estado);
         ui.courseModal.availability.textContent = PlanificadorLogica.textoOferta(course.availability);
@@ -649,20 +740,81 @@ function iniciarPlanificador(DB) {
         renderAll();
     }
 
+    function marcarCurso(codigo, aprobado) {
+        if (aprobado) {
+            state.approvedCourses.add(codigo);
+            state.globalApprovedCourses.add(codigo);
+        } else {
+            state.approvedCourses.delete(codigo);
+            state.globalApprovedCourses.delete(codigo);
+        }
+    }
+
     function handleCourseCheck(e) {
-        if (e.target.type === 'checkbox') {
-            const courseCode = e.target.dataset.courseCode;
-            if (e.target.checked) {
-                state.approvedCourses.add(courseCode);
-                state.globalApprovedCourses.add(courseCode);
-            } else {
-                state.approvedCourses.delete(courseCode);
-                state.globalApprovedCourses.delete(courseCode);
-            }
+        if (e.target.type !== 'checkbox') return;
+        const bloqueId = e.target.dataset.bloqueTodo;
+        if (bloqueId) {
+            // «Aprobé todo el bloque»: marca o desmarca todos sus cursos.
+            const block = getPlan(state.selectedPlanId).blocks.find(b => b.id === bloqueId);
+            block.courses.forEach(c => marcarCurso(c.courseCode, e.target.checked));
+            evento('planificador_curso', { accion: e.target.checked ? 'marcar_bloque' : 'desmarcar_bloque', plan: state.selectedPlanId, total: state.approvedCourses.size }, 'bloque-' + e.target.checked);
+        } else if (e.target.dataset.courseCode) {
+            marcarCurso(e.target.dataset.courseCode, e.target.checked);
             const accion = e.target.checked ? 'marcar' : 'desmarcar';
             evento('planificador_curso', { accion, plan: state.selectedPlanId, total: state.approvedCourses.size }, 'curso-' + accion);
-            renderAll({ sinLista: true });
+        } else {
+            return;
         }
+        actualizarBloques();
+        renderAll({ sinLista: true });
+    }
+
+    function handleChecklistClick(e) {
+        const boton = e.target.closest('[data-ver-bloque]');
+        if (!boton) return;
+        const id = boton.dataset.verBloque;
+        const abierto = boton.getAttribute('aria-expanded') !== 'true';
+        state.bloquesAbiertos.set(id, abierto);
+        boton.setAttribute('aria-expanded', abierto);
+        document.getElementById(`lista-${id}`).hidden = !abierto;
+    }
+
+    function handleBusqueda(e) {
+        state.busqueda = e.target.value;
+        renderCourseChecklist(getPlan(state.selectedPlanId));
+        if (state.busqueda.trim().length >= 3) evento('planificador_buscar', { plan: state.selectedPlanId }, 'buscar');
+    }
+
+    // Primer uso: paso 1 (plan) → paso 2 (cursos aprobados) → «Tu matrícula».
+    function primerUsoPaso(paso) {
+        const raiz = document.documentElement;
+        raiz.classList.toggle('primer-uso--1', paso === 1);
+        raiz.classList.toggle('primer-uso--2', paso === 2);
+        document.getElementById('primer-uso').hidden = !paso;
+        document.getElementById('primer-uso-siguiente').hidden = paso !== 1;
+        document.getElementById('primer-uso-fin').hidden = paso !== 2;
+        if (paso === 1) return;
+        const titulo = document.getElementById('primer-uso-titulo');
+        if (paso === 2) {
+            document.getElementById('primer-uso-paso').textContent = 'Paso 2 de 2';
+            titulo.textContent = 'Marca los cursos que ya aprobaste';
+            document.getElementById('primer-uso-texto').textContent = `Plan: ${ui.planSelect.selectedOptions[0].textContent}. Si aprobaste un bloque completo, marca su casilla; para marcar cursos sueltos, abre el bloque con la flecha o búscalos por nombre.`;
+            actualizarBloques();
+            evento('planificador_primer_uso', { accion: 'paso2', plan: state.selectedPlanId });
+            titulo.focus();
+            scrollTo(0, 0);
+        }
+    }
+
+    function terminarPrimerUso() {
+        state.primerUso = false;
+        primerUsoPaso(0);
+        evento('planificador_primer_uso', { accion: 'fin', plan: state.selectedPlanId, total: state.approvedCourses.size });
+        mostrarPestana(document.getElementById('pestana-matricula'));
+        saveState();
+        renderAll();
+        document.querySelector('.planificador__pestanas').scrollIntoView();
+        document.getElementById('pestana-matricula').focus();
     }
 
     // Pestañas accesibles (patrón tablist de WAI-ARIA): solo la elegida
@@ -746,6 +898,12 @@ function iniciarPlanificador(DB) {
         ui.planSelect.addEventListener('change', handlePlanChange);
         renderAyudaPlan();
         ui.coursesChecklist.addEventListener('change', handleCourseCheck);
+        ui.coursesChecklist.addEventListener('click', handleChecklistClick);
+        document.getElementById('buscar-curso').addEventListener('input', handleBusqueda);
+        document.addEventListener('click', e => {
+            const paso = e.target.closest('[data-primer-uso]');
+            if (paso) paso.dataset.primerUso === 'paso2' ? primerUsoPaso(2) : terminarPrimerUso();
+        });
         ui.appBody.addEventListener('click', handleTabClick);
         ui.tabList.addEventListener('keydown', handleTabKeydown);
         renderPeriodos();
@@ -820,6 +978,15 @@ function iniciarPlanificador(DB) {
         });
         
         ui.courseModal.closeBtn.addEventListener('click', closeCourseModal);
+        // Marcar o desmarcar desde la ficha (en la malla y en «Tu matrícula»).
+        document.getElementById('modal-course-aprobar').addEventListener('click', e => {
+            const codigo = e.currentTarget.dataset.curso;
+            const aprobado = !state.approvedCourses.has(codigo);
+            marcarCurso(codigo, aprobado);
+            evento('planificador_curso', { accion: aprobado ? 'marcar_ficha' : 'desmarcar_ficha', plan: state.selectedPlanId, total: state.approvedCourses.size }, 'ficha-' + aprobado);
+            renderAll();
+            openCourseModal(codigo);
+        });
         ui.courseModal.el.addEventListener('click', (e) => { if(e.target === ui.courseModal.el) closeCourseModal()});
         
         ui.credentialModal.closeBtn.addEventListener('click', closeCredentialModal);
@@ -831,6 +998,7 @@ function iniciarPlanificador(DB) {
 
         renderAll();
         evento('planificador_visita', { plan: state.selectedPlanId, total: state.globalApprovedCourses.size });
+        if (state.primerUso) primerUsoPaso(1);
         
         // Restore UI state after initial render
         restoreUIState();
