@@ -43,18 +43,21 @@ Un parámetro de evento solo aparece en los informes si está registrado como di
 
 | Dimensión | Parámetro | Qué guarda | Eventos |
 |---|---|---|---|
-| Acción | `accion` | Qué hizo el lector | `latex_ejemplo`, `latex_probador`, `seguir_tema`, `guardar_articulo` |
+| Acción | `accion` | Qué hizo el lector | `latex_ejemplo`, `latex_probador`, `seguir_tema`, `guardar_articulo`, `planificador_curso` |
 | Archivo | `archivo` | Material descargado de la galería de geometría | `geo_descarga` |
-| Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista` |
+| Categoría | `categoria` | Categoría, sección, área o parte de la página | `latex_categoria`, `area_curso`, `geo_seccion`, `geo_vista`, `planificador_periodo` (periodo), `planificador_credencial` (credencial) |
 | Comando | `comando` | Comando de LaTeX | `latex_copiar`, `latex_comando_desconocido`, `latex_autocompletar`, `geo_comando`, `geo_opcion` |
+| Curso | `curso` | Código de un curso de la carrera en el Planificador (por ejemplo `03421`) | `planificador_ficha`, `planificador_orientaciones`, `planificador_autorizacion` |
 | Destino | `destino` | Ruta del artículo al que navega el lector | `serie_navegar`, `mas_de_tema`, `busqueda_resultado` |
 | Ejemplo | `ejemplo` | Diagrama de geometría o ejemplo completo de LaTeX | `geo_*`, `latex_ejemplo` |
+| Estado | `estado` | Estado de un curso para el estudiante: `aprobado`, `disponible` o `bloqueado` | `planificador_ficha` |
 | Formato | `formato` | Formato de copia | `latex_copiar` |
 | Método | `metodo` | Método de la práctica, o cómo se compartió | `practica_*`, `compartir` |
 | Nivel | `nivel` | Nivel del ejercicio de la práctica | `practica_ejercicio`, `practica_solucion` |
 | Nuevo | `nuevo` | Si el artículo abierto desde «Para ti» era nuevo | `para_ti_articulo` |
 | Origen | `origen` | Desde dónde ocurrió la acción | varios (ver cada evento) |
-| Pestaña | `pestana` | Pestaña de «Para ti» | `para_ti_visita` |
+| Pestaña | `pestana` | Pestaña de «Para ti» o del Planificador | `para_ti_visita`, `planificador_pestana` |
+| Plan | `plan` | Plan de estudios elegido en el Planificador: `B1` (Transición 2025-2027), `B2` (Plan Nuevo 2025) o `L1` (Licenciatura) | `planificador_*` |
 | Recurso | `recurso` | Recurso al que se navega | `ir_a_recurso` |
 | Tema | `tema` | Tema seguido o dejado | `seguir_tema` |
 | Término | `termino` | Lo que se escribió en un buscador | `latex_busqueda`, `latex_sin_resultados`, `geo_busqueda`, `geo_sin_resultados` |
@@ -63,7 +66,7 @@ Un parámetro de evento solo aparece en los informes si está registrado como di
 |---|---|---|---|
 | Resultados de búsqueda | `resultados` | Cuántos resultados dio una búsqueda | `latex_busqueda`, `geo_busqueda` |
 
-Parámetros que se envían pero **no están registrados** (no aparecen en los informes estándar; sí en BigQuery o si se registran): `total` (`latex_probador`), `tipo` (`serie_navegar`), `temas` y `nuevos` (`para_ti_visita`, `para_ti_abrir`). `search_term` es una dimensión propia de Analytics.
+Parámetros que se envían pero **no están registrados** (no aparecen en los informes estándar; sí en BigQuery o si se registran): `total` (`latex_probador`; en el Planificador, cursos aprobados: `planificador_visita`, `planificador_curso`, `planificador_reiniciar`), `tipo` (`serie_navegar`), `temas` y `nuevos` (`para_ti_visita`, `para_ti_abrir`). `search_term` es una dimensión propia de Analytics.
 
 ## Eventos clave
 
@@ -114,6 +117,25 @@ Se escuchan en todo el sitio, sin tocar el código de cada componente.
 | `practica_metodo` | Clic en la pestaña de un método. | `metodo` (por ejemplo `factor-comun`) | Qué métodos de factorización se practican. |
 | `practica_ejercicio` | Se pide un ejercicio nuevo. | `metodo`, `nivel` | Cuánto se practica y en qué nivel. |
 | `practica_solucion` | Se abre la solución de un ejercicio. | `metodo`, `nivel` | Dónde se atascan los estudiantes. |
+
+## Planificador (`recursos/planificador/app.js`)
+
+Se agregaron antes del rediseño (#122), para comparar el uso antes y después. Todos llevan `plan`. Las dimensiones `plan`, `curso` y `estado` hay que registrarlas en Analytics.
+
+| Evento | Cuándo se envía | Parámetros | Qué nos dice |
+|---|---|---|---|
+| `planificador_visita` | Al abrir el Planificador. | `plan`; `total`: cursos aprobados guardados (0 en la primera visita) | Cuántos estudiantes lo usan, cuántos vuelven con su avance y desde qué dispositivo. |
+| `planificador_plan` | Se elige otro plan de estudios. | `plan` | Qué planes se usan y si la elección confunde (cambios repetidos). |
+| `planificador_curso` | Se marca o desmarca un curso aprobado; **una vez por acción y visita**, para no contar cada casilla. | `accion`: `marcar` o `desmarcar`; `total` | Si los estudiantes registran su avance. |
+| `planificador_pestana` | Clic en una pestaña. | `pestana`: `avance`, `malla` o `disponibles` | Qué vista les sirve. |
+| `planificador_periodo` | Se filtra «Cursos disponibles» por periodo. | `categoria`: `all`, `q1`–`q3` (cuatrimestres) o `s1`–`s2` (semestres) | Para qué periodo planifican. |
+| `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `malla` o `disponibles` | Qué cursos consultan y en qué estado. |
+| `planificador_credencial` | Se abre el detalle de una credencial. | `categoria`: `MT1`–`MT5` | Interés en las credenciales. |
+| `planificador_orientaciones` | Clic en «Orientaciones» (el PDF del curso) en la ficha. | `curso`; `origen`: `ficha`, `prerrequisito` o `desbloquea` | Si la ficha lleva a preparar el curso. |
+| `planificador_autorizacion` | Clic en «Solicitar autorización» en la ficha de un curso que la necesita. | `curso` | Si los estudiantes encuentran el formulario que la carrera exige para matricular cursos con requisitos. |
+| `planificador_reiniciar` | Se confirma «Reiniciar» (borra todo el avance). | `total`: cursos que se borraron | Si se borra por error o para empezar de nuevo. |
+
+Candidatos a eventos clave: `planificador_orientaciones` y `planificador_autorizacion` (el estudiante pasó de planificar a actuar).
 
 ## LaTeX
 
