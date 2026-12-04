@@ -13,4 +13,10 @@
 #             El correo nunca se guarda aquí.
 #   sal       la sal del hash (propia de cada aserción)
 #   revocada  opcional: el motivo, si se revocó; revocada_fecha, cuándo
-otorgadas: []
+otorgadas:
+- id: 7d85c3b4-f669-4568-bd91-f9c85ae76f2d
+  persona: edalorzo
+  insignia: autoria
+  fecha: '2026-12-03'
+  receptor: sha256$4e1ec46db81656c558af2d470925264874fac9fd19d627c21abf722968ef99d0
+  sal: 8e4645ec536407939eed2e52c60aac7f

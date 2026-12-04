@@ -31,7 +31,7 @@ Una insignia se verifica consultando su URL en asoesem.org.
 - **Open Badges 3.0** (credenciales verificables firmadas): obligan a guardar, proteger y rotar una clave privada para firmar, y no hace falta para el volumen esperado. El modelo de datos es el mismo, así que se puede agregar después sin rehacer nada (issue #90).
 - **Una plataforma externa** (Canvas Credentials, Open Badge Factory, Credly): resolvería los correos y la billetera, pero el sitio dependería de su plan gratuito y sus condiciones.
 
-**LinkedIn** no importa Open Badges. La insignia se agrega a la sección «Licencias y certificaciones» con un botón que lleva la URL de verificación (#86).
+**LinkedIn** no importa Open Badges. La insignia se agrega a la sección «Licencias y certificaciones» con el botón «Agregar a LinkedIn» de la página de verificación (#86), que abre el formulario de LinkedIn (`linkedin.com/profile/add?startTask=CERTIFICATION_NAME`) con el nombre, la organización, la fecha, la dirección de verificación y el id. **Moodle:** los entornos de Moodle de la UNED soportan mochilas externas, pero las tienen desactivadas (comprobado por el editor, diciembre de 2026); las preguntas frecuentes de `/insignias/` lo dicen. La importación en una mochila (Canvas Credentials, antes Badgr) se probó por URL y desde la imagen horneada.
 
 ### 2. Formulario: Google Forms de la cuenta personal del editor, abierto a todos
 

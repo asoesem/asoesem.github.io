@@ -14,6 +14,7 @@
  *   ir_a_recurso        {recurso, origen: articulo | menu | otro}
  *   ver_soluciones      {}
  *   ver_referencias     {}
+ *   insignia_accion     {accion: linkedin | descargar}  (página de verificación)
  *   search              {search_term}       (evento recomendado de GA4)
  *   busqueda_resultado  {destino}
  *   para_ti_abrir       {nuevos}            (clic en «Para ti» de la cabecera)
@@ -48,6 +49,11 @@
       setTimeout(function () {
         evento("guardar_articulo", { accion: el.getAttribute("aria-pressed") === "true" ? "guardar" : "quitar" });
       }, 0);
+      return;
+    }
+
+    if ((el = e.target.closest("[data-insignia-accion]"))) {
+      evento("insignia_accion", { accion: el.getAttribute("data-insignia-accion") });
       return;
     }
 
