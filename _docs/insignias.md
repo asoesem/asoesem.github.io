@@ -2,12 +2,28 @@
 
 Los lectores ayudan a mantener la calidad del contenido del sitio: corrigen erratas, revisan la matemática, proponen mejoras didácticas o escriben artículos. A cambio reciben crédito visible («Revisado por», junto al autor), un perfil público e insignias verificables (Open Badges) que pueden mostrar en LinkedIn o en Moodle.
 
-El plan completo, con sus tareas y milestones, está en el issue #91 de GitHub. Este documento recoge las decisiones que condicionan el diseño (#69) y, más adelante, las reglas de contribución (#70) y el proceso del editor (#77, #87). No se publica: Jekyll ignora las carpetas que empiezan con `_`.
+El plan completo, con sus tareas y milestones, está en el issue #91 de GitHub. Este documento recoge las decisiones de diseño (#69), las reglas de contribución (#70), el formulario (#74), la revisión quincenal del editor (#77), cómo se otorgan y revocan las insignias (#84) y su diseño (#71, #85). Los pasos para operar el sistema (la revisión quincenal y los casos especiales) están en `_docs/insignias-guia.md`. No se publica: Jekyll ignora las carpetas que empiezan con `_`.
 
 Dos condiciones guían todo el diseño:
 
 - **Poca fricción para quien reporta.** El formulario se llena en menos de 3 minutos y llega prellenado con la página.
 - **Criterios estrictos para quien revisa.** Si las insignias se otorgan por aportes triviales, pierden su valor para todos.
+
+## Mapa del sistema
+
+| Parte | Archivos | Qué hace |
+|---|---|---|
+| Catálogo y niveles | `_data/insignias.yml` | La única fuente de los textos públicos (niveles, reglas, insignias), los criterios que cuenta el plugin (`requiere`) y el perfil del emisor de Open Badges |
+| Página pública | `_pages/insignias.html`, `_sass/4-layouts/_insignias.scss` | `/insignias/`: catálogo, niveles, reglas, cómo contribuir y preguntas frecuentes |
+| Detalle de una insignia | `_includes/insignia-dialogo.html`, `_includes/insignia-contribuciones.html`, `js/insignias.js`, `_sass/insignias/_dialogo.scss` | La ventana de cada insignia, en el catálogo y en el perfil (con la evidencia o el progreso de la persona); `#<id>` la abre |
+| Contribuir | `_data/contribuir.yml`, `js/contribuir.js`, `_includes/reportar-final.html`, botón «Reportar» en `_includes/header.html` | Abren el formulario de Google prellenado con la página y el texto seleccionado |
+| Registro | `_data/contribuciones.yml`, `_scripts/contribuciones.rb`, `_plugins/contribuciones.rb` | Las contribuciones aprobadas; el script propone las entradas desde el CSV del formulario; el plugin las valida |
+| Personas | `_authors/`, `_layouts/author.html`, `_pages/authors.html`, `_includes/avatar.html` | Perfiles (insignias, páginas revisadas, historial) e índice `/autores/` |
+| Revisores | `revisores:` en el front matter, `_includes/revisores.html`, `_plugins/revisores.rb` | «Revisado por» en la firma y en el JSON-LD |
+| Progreso | `_plugins/insignias.rb` | Cuenta las contribuciones, avisa quién cumple una insignia y arma los datos de perfiles e índice (`site.data.progreso`, `perfiles`, `indice_personas`) |
+| Otorgar y revocar | `_data/otorgadas.yml`, `_scripts/otorgar.rb` | Las insignias otorgadas, con el correo cifrado |
+| Open Badges | `_plugins/open_badges.rb`, `_includes/insignia-verificacion.html`, `_sass/insignias/_verificacion.scss` | Emisor, definiciones, aserciones, imágenes horneadas y páginas de verificación (con «Agregar a LinkedIn» y «Descargar la insignia») |
+| Diseño | `_docs/insignias/generar.py`, `images/insignias/` | Las insignias en SVG y PNG, sus versiones en gris y pequeñas |
 
 ## Decisiones (diciembre de 2026)
 
@@ -119,11 +135,14 @@ Los criterios definitivos, con lo que califica y lo que no en cada nivel, se red
   - `/insignias/#<id>`: el detalle de una insignia, y el `criteria.id` de su definición;
   - `/insignias/verificar/<uuid>/`: la verificación de una insignia otorgada;
   - `/insignias/emisor.json`, `/insignias/<id>.json` y `/insignias/otorgadas/<uuid>.json`: los archivos de Open Badges.
-- **Analytics:** `contribuir` (`origen`: barra, formula, articulo, insignias) e `insignia_detalle` (`insignia`), documentados en `_docs/analytics.md` cuando se implementen.
+- **Analytics** (documentados en `_docs/analytics.md`):
+  - `contribuir` (`origen`: `barra`, `articulo`, `pagina` o `insignias`; el ícono por fórmula se descartó);
+  - `insignia_detalle` (`insignia`, `origen`: `catalogo` o `perfil`);
+  - `insignia_accion` (`accion`: `linkedin` o `descargar`).
 
 ## Reglas de contribución (#70)
 
-Estas reglas son el acuerdo con quienes contribuyen. Los textos marcados como públicos pasan tal cual a `_data/insignias.yml` (#72) y a la página `/insignias/` (#73), por eso están en español neutro y tutean al lector.
+Estas reglas son el acuerdo con quienes contribuyen. Los textos marcados como públicos están en `_data/insignias.yml` (#72), que alimenta `/insignias/` (#73), los perfiles y Open Badges, por eso están en español neutro y tutean al lector. **Si un texto cambia, se cambia en `_data/insignias.yml`** (que es la fuente) y aquí, para que este documento no quede desactualizado.
 
 ### Qué es una contribución
 
@@ -268,6 +287,28 @@ Cada insignia tiene, para su definición en Open Badges:
 - **Revocación:** una insignia se revoca, con su motivo visible en la página de verificación, si se otorgó por error, si una contribución resultó ser plagio o si la persona retira su consentimiento. Las demás insignias de la persona no se ven afectadas, salvo que dependan de la revocada (por ejemplo, la de comité).
 - **Respuesta a cada envío:** quien da su correo recibe una respuesta en la revisión siguiente a su envío (a lo sumo, unas dos semanas después). Si se aprobó, se le dice en qué nivel; si no, por qué.
 
+## Otorgar y revocar una insignia (#84)
+
+Cuando el plugin de progreso avisa en el build que alguien cumple una insignia («<persona> ya cumple «<insignia>» y no la tiene otorgada»), el editor la otorga:
+
+```
+ruby _scripts/otorgar.rb <persona> <insignia> [--fecha AAAA-MM-DD]
+```
+
+1. **El correo:** el script pide el correo de la persona sin mostrarlo. Es el que dio en el formulario; si va a importar la insignia en una mochila, la cuenta de la mochila debe usar ese mismo correo.
+2. **La entrada:** agrega a `_data/otorgadas.yml` un UUID, la fecha, el correo cifrado (`sha256$` + el hash de correo en minúsculas + una sal propia) y la sal. El correo nunca se escribe.
+3. **La comprobación:** se construye el sitio. `_plugins/open_badges.rb` genera la aserción (`/insignias/otorgadas/<id>.json`), la imagen horneada (`…/<id>.png`) y la página de verificación (`/insignias/verificar/<id>/`).
+4. **La publicación:** con un pull request.
+5. **El aviso:** se le escribe a la persona con la plantilla «Insignia obtenida».
+
+Después del despliegue, la aserción se puede comprobar en el validador oficial de 1EdTech (https://openbadgesvalidator.imsglobal.org/), pegando su dirección.
+
+**La evidencia** de cada insignia son las contribuciones de su nivel aprobadas **hasta la fecha en que se otorgó**, así que no cambia si la persona sigue contribuyendo. Para la de comité, el perfil de la persona. Es la misma en la aserción, la verificación y el perfil.
+
+**Revocar:** `ruby _scripts/otorgar.rb --revocar <id> "motivo"` agrega el motivo y la fecha. La aserción pasa a `revoked: true` y la página de verificación lo dice; en el perfil, la insignia vuelve a verse en gris. Se usa para insignias reales que dejan de valer (error, plagio, retiro del consentimiento). Una insignia **de prueba** no se revoca: se borra su entrada, para que no quede publicada.
+
+**Datos de prueba:** para probar en local, se agregan personas, contribuciones o insignias temporales y se quitan antes del commit. Con el correo en la variable `CORREO` el script no lo pide (`CORREO=prueba@ejemplo.com ruby _scripts/otorgar.rb …`).
+
 ## Imagen horneada (#85)
 
 Cada insignia otorgada tiene, además de su aserción, una **imagen horneada** en `/insignias/otorgadas/<id>.png`: el PNG de la insignia con un bloque `iTXt` de clave `openbadges` que contiene la aserción en JSON, como define Open Badges 2.0 («Baking»). Una mochila puede importar la insignia subiendo esa imagen, sin la dirección. `_plugins/open_badges.rb` la genera al final de cada build (no está en el repositorio), a partir de `images/insignias/<insignia>.png`. La página de verificación la ofrece con «Descargar la insignia», salvo si la insignia se revocó.
@@ -368,35 +409,7 @@ Se crea en Google Forms con la cuenta personal del editor (decisión 2). Esta es
 
 Cada dos semanas, el editor revisa las respuestas del formulario. Debería tomar minutos.
 
-### Pasos
-
-1. **Exportar:** en la hoja de respuestas, Archivo → Descargar → Valores separados por comas (`.csv`). Guárdalo fuera del repositorio, porque tiene correos.
-2. **Proponer:** `ruby _scripts/contribuciones.rb respuestas.csv -o borrador.yml` (con `--fecha AAAA-MM-DD` si no se aprueban hoy). El borrador:
-   - omite lo ya registrado;
-   - separa los avisos sin crédito;
-   - agrupa por persona, página y nivel;
-   - sugiere el nivel según el tipo de aporte;
-   - reconoce a las personas que ya están en `_authors/` y propone un username para las nuevas;
-   - copia como comentarios lo que escribió cada persona, sin correos;
-   - avisa si ya hay una contribución igual en el periodo o si falta la autorización.
-3. **Revisar cada aporte** con las reglas (sección «Reglas de contribución»):
-   - ¿Es correcto?
-   - ¿Ya estaba corregido o anotado?
-   - ¿Qué nivel le corresponde?
-   - ¿En un aporte de nivel 2, explica por qué, o documenta qué se verificó?
-4. **Integrar** cada aporte aprobado (la corrección o la mejora), en un pull request.
-5. **Registrar:**
-   - copia a `_data/contribuciones.yml` las entradas aprobadas;
-   - escribe su `resumen`, una oración pública sobre lo que se aportó, por ejemplo «Señaló que faltaba la condición \(n \ge 1\) en la suma alternada»;
-   - anota en `integracion` el número del pull request;
-   - si todavía no se publica, `integrada: false`;
-   - para cada persona nueva, crea su ficha en `_authors/` (#78);
-   - si la contribución es de nivel 2, agrega a la persona en `revisores: [username]` del front matter de la página revisada, para que aparezca en «Revisado por» (#79).
-
-   Al construir el sitio, `_plugins/contribuciones.rb` avisa si la persona o la página no existen, si el nivel, la fecha o el periodo no son válidos, o si hay dos entradas de la misma persona, página, nivel y periodo.
-6. **Responder** a cada persona que dejó su correo, con las plantillas de abajo.
-7. **Limpiar la hoja:** borra las respuestas rechazadas una vez respondidas. Las aprobadas se quedan, porque su correo hace falta para emitir las insignias (#84).
-8. **Insignias:** si alguien completó el criterio de una insignia, se la otorgas (#80 avisa; #84 la emite).
+Los pasos, con sus comandos exactos, están en **`_docs/insignias-guia.md`**, la guía del editor: exportar las respuestas, generar el borrador con `_scripts/contribuciones.rb`, revisar, integrar, registrar, revisar los avisos del build, otorgar con `_scripts/otorgar.rb`, publicar, responder y limpiar la hoja. También cubre la invitación al comité cada cuatrimestre y los casos especiales (retiro del consentimiento, revocación, correcciones, cambio de correo).
 
 ### Plantillas de correo
 
@@ -436,6 +449,6 @@ Cada dos semanas, el editor revisa las respuestas del formulario. Debería tomar
 > Desde ahí puedes:
 > - **Descargar la insignia:** una imagen PNG con todos sus datos adentro, que puedes importar en una mochila de insignias (por ejemplo, Canvas Credentials, antes Badgr, la que usa Moodle).
 > - **Importarla por su dirección** en tu mochila: {https://asoesem.org/insignias/otorgadas/<id>.json}. La mochila comprueba que es tuya con este correo, así que tu cuenta debe usar esta misma dirección.
-> - **Agregarla a LinkedIn**, en «Licencias y certificaciones» (#86).
+> - **Agregarla a LinkedIn**, en «Licencias y certificaciones», con el botón «Agregar a LinkedIn» de esa página.
 >
 > También aparece en tu perfil: {https://asoesem.org/autores/<usuario>/}.
