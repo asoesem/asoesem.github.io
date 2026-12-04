@@ -1,0 +1,150 @@
+/* La página de verificación de una insignia otorgada
+   (_includes/insignia-verificacion.html, /insignias/verificar/<id>/): una
+   tarjeta centrada con la insignia, su estado, el criterio, la evidencia y los
+   datos de Open Badges. La carga `estilos: [insignias/verificacion]`. */
+.verificacion {
+  padding: 32px 0 56px;
+  font-family: $article-sans-font-family;
+}
+
+.verificacion__tarjeta {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 32px 24px;
+  border: 1px solid var(--border-color);
+  border-top: 6px solid #F2C230;
+  border-radius: 14px;
+
+  &.is-revocada {
+    border-top-color: #c0392b;
+
+    .verificacion__imagen {
+      filter: grayscale(1);
+      opacity: .5;
+    }
+  }
+
+  h2 {
+    margin: 24px 0 8px;
+    font-size: 19px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: $mobile) {
+    padding: 20px 18px;
+  }
+}
+
+.verificacion__imagen {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 0 auto 16px;
+
+  @media (max-width: $mobile) {
+    width: 160px;
+  }
+}
+
+.verificacion__estado {
+  width: fit-content;
+  margin: 0 auto 12px !important;
+  padding: 6px 16px;
+  font-size: 15px !important;
+  font-weight: 700;
+  color: #0f5132;
+  text-align: center;
+  background: #d1f0dd;
+  border-radius: 999px;
+
+  &.is-revocada {
+    color: #842029;
+    background: #f8d7da;
+    border-radius: 10px;
+  }
+}
+
+.verificacion__nombre {
+  margin: 0 0 6px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.verificacion__otorgada {
+  margin: 0 0 16px !important;
+  text-align: center;
+  color: var(--text-alt-color);
+}
+
+.verificacion__evidencia {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 8px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  span {
+    display: block;
+  }
+}
+
+.verificacion__evidencia-pagina {
+  font-weight: 600;
+}
+
+.verificacion__datos {
+  margin: 0 0 12px;
+  font-size: 15px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-size: 13px;
+  }
+}
+
+.verificacion__nota {
+  font-size: 14px !important;
+  color: var(--text-alt-color);
+}
+
+:root[dark] .verificacion__estado {
+  color: #b7ebc6;
+  background: #1e4d32;
+
+  &.is-revocada {
+    color: #f5c2c7;
+    background: #5c1f25;
+  }
+}

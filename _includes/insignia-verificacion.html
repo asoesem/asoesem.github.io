@@ -1,0 +1,55 @@
+{%- comment -%}
+  La página de verificación de una insignia otorgada (/insignias/verificar/<id>/,
+  issue #84), generada por _plugins/open_badges.rb con page.otorgada (la
+  entrada de _data/otorgadas.yml), page.insignia (del catálogo), page.persona,
+  page.evidencia y page.aserto_url (la aserción de Open Badges). Es la dirección
+  que se comparte (LinkedIn) y la que leen las billeteras. Si la insignia se
+  revocó, lo dice con su motivo. Estilos: insignias/verificacion.
+{%- endcomment -%}
+{%- assign o = page.otorgada -%}
+{%- assign b = page.insignia -%}
+{%- assign p = site.authors | where: 'username', page.persona | first -%}
+{%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign _m = o.fecha | date: "%-m" | minus: 1 -%}
+{%- capture fecha -%}{{ o.fecha | date: "%-d" }} de {{ meses[_m] }} de {{ o.fecha | date: "%Y" }}{%- endcapture -%}
+<div class="container verificacion">
+  <article class="verificacion__tarjeta{% if o.revocada %} is-revocada{% endif %}" aria-labelledby="verificacion-titulo">
+    <img class="verificacion__imagen" src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="Insignia {{ b.nombre }}" width="200" height="200">
+
+    {%- if o.revocada %}
+    {%- assign _mr = o.revocada_fecha | date: "%-m" | minus: 1 %}
+    <p class="verificacion__estado is-revocada" role="status">Insignia revocada{% if o.revocada_fecha %} el {{ o.revocada_fecha | date: "%-d" }} de {{ meses[_mr] }} de {{ o.revocada_fecha | date: "%Y" }}{% endif %}. Motivo: {{ o.revocada }}</p>
+    {%- else %}
+    <p class="verificacion__estado" role="status"><span aria-hidden="true">✓</span> Insignia verificada por ASOESEM</p>
+    {%- endif %}
+
+    <h1 class="verificacion__nombre" id="verificacion-titulo">{{ b.nombre }}</h1>
+    <p class="verificacion__otorgada">Otorgada a <a href="{{ p.url | relative_url }}">{{ p.name }}</a> por ASOESEM el {{ fecha }}.</p>
+    <p class="verificacion__descripcion">{{ b.descripcion }}</p>
+
+    <h2>Criterio</h2>
+    <p>{{ b.criterio }} <a href="{{ '/insignias/' | relative_url }}#{{ b.id }}">Ver todas las insignias y sus criterios</a>.</p>
+
+    <h2>Evidencia</h2>
+    <ul class="verificacion__evidencia">
+      {%- for e in page.evidencia %}
+      <li>
+        <a class="verificacion__evidencia-pagina" href="{{ e.url }}">{{ e.titulo }}</a>
+        {%- if e.narrativa %}
+        <span>{{ e.narrativa }}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <h2>Datos de la insignia</h2>
+    <dl class="verificacion__datos">
+      <div><dt>Emisor</dt><dd><a href="{{ site.data.insignias.emisor.url }}">{{ site.data.insignias.emisor.nombre }}</a></dd></div>
+      <div><dt>Recibida por</dt><dd><a href="{{ p.url | relative_url }}">{{ p.name }}</a></dd></div>
+      <div><dt>Fecha</dt><dd><time datetime="{{ o.fecha }}">{{ fecha }}</time></dd></div>
+      <div><dt>Identificador</dt><dd><code>{{ o.id }}</code></dd></div>
+      <div><dt>Estándar</dt><dd>Open Badges 2.0 (<a href="{{ page.aserto_url }}">aserción en JSON</a>)</dd></div>
+    </dl>
+    <p class="verificacion__nota">La insignia sigue el estándar abierto <a href="https://www.1edtech.org/standards/open-badges" target="_blank" rel="noopener">Open Badges</a>: cualquier validador o mochila de insignias puede comprobar con la dirección de esta página, o la de su aserción, que ASOESEM la otorgó y que sigue vigente. El correo de quien la recibió no se publica: solo se guarda cifrado.</p>
+  </article>
+</div>
