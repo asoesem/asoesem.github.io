@@ -711,6 +711,38 @@
     "small": "/images/optimized/formulas/radian-png-480.webp",
     "large": "/images/optimized/formulas/radian-png-620.webp"
   },
+  "/images/insignias/autoria.png": {
+    "sha1": "a37d5b160dc50a0d9a55799d1824e79b11494190",
+    "width": 512,
+    "height": 512,
+    "srcset": "/images/optimized/insignias/autoria-png-480.webp 480w, /images/optimized/insignias/autoria-png-512.webp 512w",
+    "small": "/images/optimized/insignias/autoria-png-480.webp",
+    "large": "/images/optimized/insignias/autoria-png-512.webp"
+  },
+  "/images/insignias/colaboracion-didactica.png": {
+    "sha1": "f236cfea3d088c02ef07b92bb0d42bd2cfb1ccfe",
+    "width": 512,
+    "height": 512,
+    "srcset": "/images/optimized/insignias/colaboracion-didactica-png-480.webp 480w, /images/optimized/insignias/colaboracion-didactica-png-512.webp 512w",
+    "small": "/images/optimized/insignias/colaboracion-didactica-png-480.webp",
+    "large": "/images/optimized/insignias/colaboracion-didactica-png-512.webp"
+  },
+  "/images/insignias/comite-revision.png": {
+    "sha1": "7c8e10abe79bc2bb6452aeafe45bc993a351acfd",
+    "width": 512,
+    "height": 512,
+    "srcset": "/images/optimized/insignias/comite-revision-png-480.webp 480w, /images/optimized/insignias/comite-revision-png-512.webp 512w",
+    "small": "/images/optimized/insignias/comite-revision-png-480.webp",
+    "large": "/images/optimized/insignias/comite-revision-png-512.webp"
+  },
+  "/images/insignias/correccion-estilo.png": {
+    "sha1": "021ae124344cd405e7aa0cfcd5da9d153766945e",
+    "width": 512,
+    "height": 512,
+    "srcset": "/images/optimized/insignias/correccion-estilo-png-480.webp 480w, /images/optimized/insignias/correccion-estilo-png-512.webp 512w",
+    "small": "/images/optimized/insignias/correccion-estilo-png-480.webp",
+    "large": "/images/optimized/insignias/correccion-estilo-png-512.webp"
+  },
   "/images/insignias/mt-1.png": {
     "sha1": "a95dc45fefa62dad16215a36cde095d5f27fe41b",
     "width": 400,
@@ -750,6 +782,14 @@
     "srcset": "/images/optimized/insignias/mt-5-png-400.webp 400w",
     "small": "/images/optimized/insignias/mt-5-png-400.webp",
     "large": "/images/optimized/insignias/mt-5-png-400.webp"
+  },
+  "/images/insignias/revision-tecnica.png": {
+    "sha1": "4c6d1d1e4e42ad1ef106dd01ea0f85721c902a55",
+    "width": 512,
+    "height": 512,
+    "srcset": "/images/optimized/insignias/revision-tecnica-png-480.webp 480w, /images/optimized/insignias/revision-tecnica-png-512.webp 512w",
+    "small": "/images/optimized/insignias/revision-tecnica-png-480.webp",
+    "large": "/images/optimized/insignias/revision-tecnica-png-512.webp"
   },
   "/images/limite-juego-01.png": {
     "sha1": "6d190ee67fda39028961e190ba901c4177842b49",
