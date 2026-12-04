@@ -28,8 +28,16 @@
     <h1 class="verificacion__nombre" id="verificacion-titulo">{{ b.nombre }}</h1>
     <p class="verificacion__otorgada">Otorgada a <a href="{{ p.url | relative_url }}">{{ p.name }}</a> por ASOESEM el {{ fecha }}.</p>
     {%- unless o.revocada %}
+    {%- comment -%}
+      «Agregar a LinkedIn»: el formulario de LinkedIn para agregar una
+      certificación a «Licencias y certificaciones», prellenado con el nombre,
+      la organización, la fecha, esta página como URL de la credencial y el id.
+      LinkedIn no importa Open Badges: enlaza a esta página para verificarla.
+    {%- endcomment -%}
+    {%- capture _li -%}https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name={{ b.nombre | url_encode }}&organizationName={{ site.data.insignias.emisor.nombre | url_encode }}&issueYear={{ o.fecha | date: "%Y" }}&issueMonth={{ o.fecha | date: "%-m" }}&certUrl={{ page.url | absolute_url | url_encode }}&certId={{ o.id }}{%- endcapture %}
     <p class="verificacion__acciones">
-      <a class="verificacion__boton" href="{{ page.imagen_horneada | relative_url }}" download="asoesem-{{ b.id }}.png">{% include icon.html name="arrow-down-outline" %}<span>Descargar la insignia</span></a>
+      <a class="verificacion__boton verificacion__boton--linkedin" href="{{ _li }}" target="_blank" rel="noopener" data-insignia-accion="linkedin">{% include icon.html name="logo-linkedin" %}<span>Agregar a LinkedIn</span></a>
+      <a class="verificacion__boton" href="{{ page.imagen_horneada | relative_url }}" download="asoesem-{{ b.id }}.png" data-insignia-accion="descargar">{% include icon.html name="arrow-down-outline" %}<span>Descargar la insignia</span></a>
     </p>
     {%- endunless %}
     <p class="verificacion__descripcion">{{ b.descripcion }}</p>

@@ -20,4 +20,10 @@
 #               no publicada (no cuenta para las insignias hasta que se integre)
 #   periodo     opcional: <año>-I, -II o -III; si falta, sale de la fecha (enero
 #               a abril, mayo a agosto, septiembre a diciembre)
-contribuciones: []
+contribuciones:
+  - fecha: 2025-04-25
+    persona: edalorzo
+    pagina: /articulos/introduccion-a-la-logica
+    nivel: 4
+    resumen: 'Escribió el artículo «Introducción a la lógica», un recorrido por los fundamentos de la lógica matemática que se usan al escribir demostraciones.'
+    integracion: ''
