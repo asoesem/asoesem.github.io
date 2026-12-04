@@ -391,6 +391,8 @@
 
         /**
          * Estado de una credencial: { met, progress (0–100), details, allocatedCourses }.
+         * Cada detalle trae `falta`, lo que le falta en palabras («5 cursos de su
+         * lista», «6 créditos de Humanidades»), vacío si ya se cumple.
          * `asignados` (Map código → credencial) evita contar un curso para dos
          * condiciones por créditos; `resultados` son las credenciales ya evaluadas.
          */
@@ -408,6 +410,7 @@
                 let avance = 0;
                 let text = '';
                 let subDetails = [];
+                let falta = '';
 
                 if (cond.type === 'courses' && cond.operator === 'all') {
                     let hechos = 0;
@@ -418,6 +421,8 @@
                     met = hechos === cond.courses.length;
                     avance = cond.courses.length > 0 ? hechos / cond.courses.length : 0;
                     text = `Aprobar ${cond.courses.length} cursos específicos (${hechos}/${cond.courses.length})`;
+                    const quedan = cond.courses.length - hechos;
+                    falta = quedan === 1 ? '1 curso de su lista' : `${quedan} cursos de su lista`;
                 } else if (cond.type === 'categories' && cond.operator === 'credits') {
                     // Los cursos de más créditos primero, sin repetir los ya usados.
                     const candidatos = Array.from(aprobados)
@@ -437,6 +442,7 @@
                     met = obtenidos >= cond.creditsRequired;
                     avance = cond.creditsRequired > 0 ? Math.min(obtenidos / cond.creditsRequired, 1) : 0;
                     text = `Obtener ${cond.creditsRequired} créditos en ${cond.categories.join('/')} (${obtenidos}/${cond.creditsRequired})`;
+                    falta = `${cond.creditsRequired - obtenidos} créditos de ${cond.categories.join(' o ')}`;
                     asignadosAqui.forEach(codigo => {
                         const c = curso(codigo);
                         subDetails.push({ text: `${c.name} (${codigo}) - ${c.credits} créditos`, met: true });
@@ -447,6 +453,7 @@
                     met = estado.met;
                     avance = estado.progress / 100;
                     text = `Tener la credencial ${DB.credentials[otra].name}`;
+                    falta = `la credencial ${DB.credentials[otra].name}`;
                     subDetails = estado.details;
                 } else if (cond.type === 'courses' && cond.operator === 'credits') {
                     const obtenidos = Array.from(aprobados)
@@ -455,11 +462,12 @@
                     met = obtenidos >= cond.creditsRequired;
                     avance = cond.creditsRequired > 0 ? Math.min(obtenidos / cond.creditsRequired, 1) : 0;
                     text = `Obtener ${cond.creditsRequired} créditos de cursos electivos (${obtenidos}/${cond.creditsRequired})`;
+                    falta = `${Math.max(0, cond.creditsRequired - obtenidos)} créditos de electivas`;
                 }
 
                 puntos += avance;
                 if (met) cumplidas++;
-                details.push({ text, met, subDetails });
+                details.push({ text, met, subDetails, falta: met ? '' : falta });
             });
 
             const total = cred.rules.conditions.length;

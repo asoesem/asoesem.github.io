@@ -308,8 +308,12 @@ function iniciarPlanificador(DB) {
         ui.stats.coursesLabel.textContent = approvedCount === 1 ? 'curso aprobado' : 'cursos aprobados';
         ui.stats.approvedCredits.textContent = approvedCredits;
         ui.stats.totalCredits.textContent = totalCredits;
-        ui.stats.percent.textContent = `${porcentaje} %`;
         ui.stats.bar.style.width = `${porcentaje}%`;
+        ui.stats.percent.textContent = `(${porcentaje} %)`;
+        // «¿Cuál es mi plan?» solo mientras no hay cursos marcados: quien ya
+        // marcó conoce su plan, y así «Tu matrícula» sube en el teléfono.
+        const ayuda = document.getElementById('ayuda-plan');
+        if (ayuda.dataset.lista) ayuda.hidden = approvedCount > 0;
     }
 
     function casillaCurso(course, detalle) {
@@ -558,7 +562,10 @@ function iniciarPlanificador(DB) {
 
     function renderCredentialsProgress() {
         const allCredentialStatuses = getAllCredentialStatuses();
-        ui.credentialsProgress.innerHTML = Object.keys(DB.credentials).map(credId => {
+        const ids = Object.keys(DB.credentials);
+        const completas = ids.filter(id => (allCredentialStatuses[id] || {}).met).length;
+        document.getElementById('credenciales-resumen').textContent = `· ${completas} de ${ids.length} completas`;
+        ui.credentialsProgress.innerHTML = ids.map(credId => {
             const status = allCredentialStatuses[credId] || checkCredentialStatus(credId, new Map(), allCredentialStatuses);
             const credential = DB.credentials[credId];
             const avance = Math.round(status.progress);
@@ -568,6 +575,7 @@ function iniciarPlanificador(DB) {
                         <span class="credencial__nombre">${credential.name}</span>
                         <span class="credencial__estado">${status.met ? 'Completada' : `${avance} %`}</span>
                     </span>
+                    ${status.met ? '' : `<span class="credencial__falta">Te falta: ${status.details.filter(d => d.falta).map(d => d.falta).join(', ')}</span>`}
                     <span class="barra" aria-hidden="true"><span class="barra__relleno${status.met ? ' barra__relleno--lista' : ''}" style="width: ${status.progress}%"></span></span>
                 </button>
             </li>`;
@@ -705,7 +713,8 @@ function iniciarPlanificador(DB) {
                 <button type="button" class="boton" data-elegir-plan="${nuevo.id}" data-respuesta="no">No: ${nuevo.name}</button>
             </div>`}
             <p class="ayuda-plan__dif"><strong>En qué cambian.</strong> ${creditosViejo === creditosNuevo ? `Los dos suman ${creditosViejo} créditos.` : `El de transición suma ${creditosViejo} créditos y el nuevo, ${creditosNuevo}.`}${dif.soloA.length ? ` Solo el de transición pide ${lista(dif.soloA)}.` : ''}${dif.soloB.length ? ` Solo el nuevo pide ${lista(dif.soloB)}.` : ''} El resto de los cursos es el mismo, con cambios en el orden y en algunas dependencias.</p>`;
-        caja.hidden = false;
+        caja.dataset.lista = '1';
+        caja.hidden = state.approvedCourses.size > 0;
         caja.addEventListener('click', e => {
             const boton = e.target.closest('[data-elegir-plan]');
             if (!boton) return;

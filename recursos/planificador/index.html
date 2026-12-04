@@ -58,6 +58,12 @@
             </details>
         </div>
 
+        <!-- Avance compacto: visible en todas las pestañas. -->
+        <div id="resumen-avance" class="resumen">
+            <p class="resumen__texto"><strong id="approved-credits-count">0</strong> de <span id="total-credits">0</span> créditos · <span id="approved-courses-count">0</span> <span id="approved-courses-label">cursos aprobados</span> <span class="resumen__pct" id="credits-percent">0 %</span></p>
+            <div class="barra" aria-hidden="true"><div id="credits-bar" class="barra__relleno"></div></div>
+        </div>
+
         <div id="app-body" class="hidden">
             <div class="planificador__pestanas" role="tablist" aria-label="Vistas del Planificador">
                 <button type="button" role="tab" id="pestana-matricula" aria-controls="matricula-tab" aria-selected="true" data-tab="matricula" class="tab-btn pestana">Tu matrícula</button>
@@ -76,18 +82,11 @@
 
                 <div id="avance-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-avance" tabindex="0">
                     <h2 class="avance__titulo">Tu avance</h2>
-                    <div class="avance__resumen">
-                        <section class="avance__creditos" aria-labelledby="avance-creditos-titulo">
-                            <h3 id="avance-creditos-titulo" class="avance__subtitulo">Créditos</h3>
-                            <p class="avance__cifra"><strong id="approved-credits-count">0</strong> de <span id="total-credits">0</span> créditos</p>
-                            <div class="barra barra--grande" aria-hidden="true"><div id="credits-bar" class="barra__relleno"></div></div>
-                            <p class="avance__detalle"><span id="credits-percent">0 %</span> del plan · <span id="approved-courses-count">0</span> <span id="approved-courses-label">cursos aprobados</span></p>
-                        </section>
-                        <section class="avance__credenciales" aria-labelledby="avance-credenciales-titulo">
-                            <h3 id="avance-credenciales-titulo" class="avance__subtitulo">Credenciales</h3>
-                            <ul id="credentials-progress" class="credenciales"></ul>
-                        </section>
-                    </div>
+                    <details class="credenciales-caja">
+                        <summary><span data-icono="desplegar"></span><span>Credenciales del Servicio Civil <span class="credenciales-caja__datos" id="credenciales-resumen"></span></span></summary>
+                        <p class="credenciales-caja__texto">Las credenciales MT1 a MT5 son los grupos profesionales con que el Servicio Civil de Costa Rica clasifica a quienes enseñan matemática en secundaria en el MEP. Cada una pide ciertos cursos y créditos de la carrera, y subir de grupo mejora tu categoría y tu salario. Toca una para ver sus requisitos.</p>
+                        <ul id="credentials-progress" class="credenciales"></ul>
+                    </details>
 
                     <div class="avance__marcar">
                         <h3 class="avance__subtitulo">Marca los cursos que aprobaste</h3>
