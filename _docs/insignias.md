@@ -119,3 +119,150 @@ Los criterios definitivos, con lo que califica y lo que no en cada nivel, se red
   - `/insignias/verificar/<uuid>/`: la verificación de una insignia otorgada;
   - `/insignias/emisor.json`, `/insignias/<id>.json` y `/insignias/otorgadas/<uuid>.json`: los archivos de Open Badges.
 - **Analytics:** `contribuir` (`origen`: barra, formula, articulo, insignias) e `insignia_detalle` (`insignia`), documentados en `_docs/analytics.md` cuando se implementen.
+
+## Reglas de contribución (#70)
+
+Estas reglas son el acuerdo con quienes contribuyen. Los textos marcados como públicos pasan tal cual a `_data/insignias.yml` (#72) y a la página `/insignias/` (#73), por eso están en español neutro y tutean al lector.
+
+### Qué es una contribución
+
+Una contribución es un aporte enviado por el formulario que el editor **aprueba** y que se **integra** al sitio: la corrección ya está publicada, la mejora ya forma parte de la página o el artículo ya salió. Es la unidad de evidencia de las insignias.
+
+Cada contribución se registra en `_data/contribuciones.yml` (#77) con:
+- su fecha de aprobación;
+- la persona;
+- la página;
+- el nivel;
+- el periodo;
+- un resumen público breve, escrito por el editor;
+- el cambio que la integró.
+
+Vale cualquier página de asoesem.org: artículos, formularios de fórmulas, áreas y referencia de LaTeX, recursos interactivos y gráficos. No valen los materiales externos enlazados (archivos de OneDrive, videos, otros sitios), salvo un enlace roto hacia ellos.
+
+### Los cuatro niveles (texto público)
+
+#### Nivel 1: editorial y formato
+
+Mejoras que no cambian el contenido, pero sí cómo se lee o se ve.
+
+**Califica:**
+- errores claros de ortografía, gramática o puntuación;
+- enlaces rotos;
+- fórmulas que no se dibujan o se dibujan mal (MathJax o LaTeX);
+- imágenes que no cargan;
+- texto o gráficos que se cortan o se desbordan en el teléfono;
+- botones o gráficos interactivos que no responden.
+
+**No califica:**
+- preferencias de estilo («yo lo redactaría distinto»);
+- cambios de una palabra por un sinónimo;
+- reportar por separado varias tildes de una misma página (cuentan como una sola contribución).
+
+**Ejemplos:** «En el formulario de logaritmos, en el iPhone, la fórmula del cambio de base se sale de la pantalla». «En el artículo del curso de Lógica y Teoría de Conjuntos, el enlace al solucionario del segundo parcial ya no abre».
+
+#### Nivel 2: revisión técnico-matemática
+
+Aportes que afectan la corrección matemática o técnica del contenido. Hay dos formas de hacerlo:
+
+- **Encontrar un error y explicarlo.** Errores de cálculo, en una demostración o en una fórmula; hipótesis o condiciones que faltan; casos borde mal tratados; un gráfico interactivo que da un resultado incorrecto; código de LaTeX que no compila. Hay que decir **por qué** está mal y, si es posible, cómo corregirlo.
+- **Revisar completa una página y documentarlo.** Si no hay errores, hay que indicar qué pasos verificaste, qué casos probaste o qué fórmulas comprobaste numéricamente (por ejemplo, con valores concretos o con otra fuente).
+
+**No califica:**
+- señalar un error sin explicar por qué es un error («esto está mal»);
+- decir que leíste una página y está correcta, sin indicar qué verificaste;
+- discrepancias de notación cuando ambas son correctas (por ejemplo, \(\sim p\) en lugar de \(\neg p\)).
+
+**Ejemplos:** «En el binomio de Newton, la suma de los coeficientes con signo alternado vale 0 solo si \(n \ge 1\): para \(n = 0\) vale 1, y falta esa condición». «Revisé el formulario de conjuntos completo: comprobé cada ley con diagramas de Venn de tres conjuntos y la fórmula de inclusión y exclusión con conjuntos de hasta 5 elementos; no encontré errores».
+
+#### Nivel 3: aporte didáctico
+
+Propuestas desarrolladas que hacen el contenido más útil para aprender o enseñar, y que se integran al sitio.
+
+**Califica:**
+- un ejemplo resuelto o contextualizado;
+- una secuencia de ejercicios con sus soluciones;
+- una explicación alternativa para un paso que cuesta entender;
+- un error común de los estudiantes y cómo evitarlo;
+- una selección comentada de referencias o recursos útiles.
+
+**No califica:**
+- ideas sin desarrollar («deberían hacer un artículo sobre integrales»);
+- ejercicios sin solución;
+- material copiado de libros o de otros sitios.
+
+**Ejemplos:** «Cinco ejercicios graduados de factorización por factor común, del más simple a uno con fracciones, con sus soluciones, para la práctica». «Un ejemplo de inclusión y exclusión con datos de una encuesta, para el formulario de conjuntos».
+
+#### Nivel 4: creación original
+
+Contenido nuevo y completo, de autoría propia, que pasa la revisión editorial y se publica:
+- un artículo;
+- una guía de estudio;
+- un recurso interactivo funcional.
+
+**No califica:**
+- borradores incompletos;
+- traducciones o adaptaciones sin elaboración propia;
+- material copiado;
+- texto generado con inteligencia artificial sin un trabajo propio sustancial.
+
+Si usaste inteligencia artificial como apoyo, dilo al enviarlo.
+
+**Ejemplos:** «Un artículo sobre la división sintética con ejemplos resueltos». «Un gráfico interactivo de las cónicas con sus parámetros».
+
+### Cómo se cuentan las contribuciones
+
+1. **Solo cuentan las aprobadas e integradas.** Una propuesta aprobada pero pendiente de integrar (por ejemplo, porque espera a otra mejora de la página) cuenta desde que se publica.
+2. **Una por página, nivel y periodo.** Lo que una persona aporta a una misma página en un mismo nivel y periodo cuenta como **una** contribución, aunque llegue en varios envíos. Por ejemplo, cinco erratas en un artículo durante el mismo cuatrimestre son una contribución de nivel 1. Un error matemático en la misma página sí cuenta aparte, porque es de otro nivel.
+3. **Cuenta quien reporta primero.** Si dos personas reportan lo mismo, la contribución es de quien lo envió primero, según la hora del formulario.
+4. **Lo ya conocido no cuenta.** Si el error ya estaba corregido en el repositorio o anotado por el editor antes del reporte, no se registra, aunque se agradece.
+5. **El editor asigna el nivel.** Puede ser distinto del que eligió quien contribuye: un error de signo reportado como errata es de nivel 2, y una «revisión completa» que solo encontró erratas es de nivel 1.
+6. **Las contribuciones sin crédito no cuentan.** Se integran igual, pero no se asocian a una persona, ni siquiera si luego aporta con su nombre.
+7. **Los periodos** son los cuatrimestres `<año>-I`, `-II` y `-III`, según la fecha de aprobación (ver la decisión 5).
+
+### Las cinco insignias (texto público)
+
+Cada insignia tiene, para su definición en Open Badges:
+- `name`: el nombre;
+- `description`: la descripción;
+- `criteria.narrative`: el criterio, con un enlace a `/insignias/#<id>`;
+- la evidencia: lo que se enlaza en cada insignia otorgada.
+
+#### Corrección de estilo y formato (`correccion-estilo`)
+
+- **Descripción:** Se otorga a quienes contribuyen a la calidad editorial de ASOESEM: textos más claros y correctos, enlaces que funcionan y matemática bien presentada en cualquier pantalla.
+- **Criterio:** Tres contribuciones de nivel 1 (editorial y formato) aprobadas e integradas, en tres páginas distintas del sitio.
+- **Evidencia:** Las tres páginas corregidas, con el resumen de cada aporte.
+
+#### Revisión técnico-matemática (`revision-tecnica`)
+
+- **Descripción:** Acredita la revisión rigurosa de contenidos matemáticos de ASOESEM: encontrar y explicar errores en fórmulas, demostraciones y recursos interactivos, o verificar de forma documentada que son correctos.
+- **Criterio:** Dos contribuciones de nivel 2 (revisión técnico-matemática) aprobadas e integradas, en dos páginas distintas del sitio. Cada una explica el error encontrado o documenta qué se verificó.
+- **Evidencia:** Las páginas revisadas, donde la persona aparece en «Revisado por», con el resumen de cada revisión.
+
+#### Colaboración didáctica (`colaboracion-didactica`)
+
+- **Descripción:** Reconoce aportes que hacen los materiales de ASOESEM más útiles para aprender y enseñar matemática: ejemplos, ejercicios resueltos, explicaciones y recursos integrados al sitio.
+- **Criterio:** Dos contribuciones de nivel 3 (aporte didáctico) aprobadas e integradas al sitio.
+- **Evidencia:** Las secciones o recursos donde se integró cada aporte.
+
+#### Autoría publicada (`autoria`)
+
+- **Descripción:** Certifica la autoría de un artículo, una guía de estudio o un recurso interactivo original, publicado en ASOESEM tras la revisión editorial.
+- **Criterio:** Una contribución de nivel 4 (creación original) publicada en el sitio, con la persona como autora.
+- **Evidencia:** La URL de la publicación y el perfil de la persona en el sitio.
+
+#### Comité de revisión (`comite-revision`, de trayectoria)
+
+- **Descripción:** Distinción para quienes contribuyen de forma sostenida al rigor matemático y al crecimiento editorial de ASOESEM, y forman parte del comité que acompaña la revisión del contenido.
+- **Criterio:**
+  - tener la insignia Revisión técnico-matemática y al menos otra del catálogo;
+  - tener contribuciones aprobadas en al menos dos periodos distintos;
+  - aceptar la invitación del equipo editorial a formar parte del comité.
+- **Evidencia:** El perfil de la persona en el sitio, con su historial de contribuciones.
+
+### Otorgamiento, vigencia y revocación
+
+- **Cuándo se otorga:** en la revisión quincenal en que la persona cumple el criterio. La fecha de emisión es la de esa revisión, y la evidencia son las contribuciones que la justifican.
+- **Una sola vez:** cada insignia se otorga una vez por persona; los aportes posteriores se ven en su perfil. Las insignias **no caducan**.
+- **Revocación:** una insignia se revoca, con su motivo visible en la página de verificación, si se otorgó por error, si una contribución resultó ser plagio o si la persona retira su consentimiento. Las demás insignias de la persona no se ven afectadas, salvo que dependan de la revocada (por ejemplo, la de comité).
+- **Respuesta a cada envío:** quien da su correo recibe una respuesta en la revisión siguiente a su envío (a lo sumo, unas dos semanas después). Si se aprobó, se le dice en qué nivel; si no, por qué.
