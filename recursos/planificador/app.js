@@ -48,6 +48,9 @@ function iniciarPlanificador(DB) {
             approvedCourses: document.getElementById('approved-courses-count'),
             approvedCredits: document.getElementById('approved-credits-count'),
             totalCredits: document.getElementById('total-credits'),
+            percent: document.getElementById('credits-percent'),
+            bar: document.getElementById('credits-bar'),
+            coursesLabel: document.getElementById('approved-courses-label'),
         },
         credentialsProgress: document.getElementById('credentials-progress'),
         
@@ -80,7 +83,6 @@ function iniciarPlanificador(DB) {
         }
     };
 
-    let creditsChart = null;
 
     // Analytics: window.asoesemEvento viene de /recursos/comun/barra.js y solo
     // envía datos en asoesem.org. Ver _docs/analytics.md.
@@ -290,7 +292,7 @@ function iniciarPlanificador(DB) {
         });
     }
     
-    function renderAll() {
+    function renderAll(opciones = {}) {
         // Clear cached credential statuses when rendering (courses may have changed)
         state.cachedCredentialStatuses = null;
         
@@ -302,7 +304,9 @@ function iniciarPlanificador(DB) {
 
         const plan = getPlan(state.selectedPlanId);
         renderStats();
-        renderCourseChecklist(plan);
+        // Al marcar una casilla no se vuelve a pintar la lista: el foco y la
+        // posición se quedan donde estaban.
+        if (!opciones.sinLista) renderCourseChecklist(plan);
         renderCurriculumMap(plan);
         renderAvailableCourses();
         renderCredentialsProgress();
@@ -314,133 +318,46 @@ function iniciarPlanificador(DB) {
         const approvedCount = Array.from(state.approvedCourses).filter(getCourse).length;
         const approvedCredits = logica.creditosAprobados(state.approvedCourses);
         const totalCredits = calculateTotalPlanCredits(state.selectedPlanId);
+        const porcentaje = totalCredits > 0 ? Math.min(100, Math.round((approvedCredits / totalCredits) * 100)) : 0;
 
         ui.stats.approvedCourses.textContent = approvedCount;
+        ui.stats.coursesLabel.textContent = approvedCount === 1 ? 'curso aprobado' : 'cursos aprobados';
         ui.stats.approvedCredits.textContent = approvedCredits;
         ui.stats.totalCredits.textContent = totalCredits;
-        
-        renderCreditsChart(approvedCredits, totalCredits - approvedCredits);
+        ui.stats.percent.textContent = `${porcentaje} %`;
+        ui.stats.bar.style.width = `${porcentaje}%`;
     }
 
-    function renderCreditsChart(approved, pending) {
-        const ctx = document.getElementById('credits-chart').getContext('2d');
-        const total = approved + pending;
-        const percentage = total > 0 ? Math.round((approved / total) * 100) : 0;
-        
-        // Get computed colors for dark mode compatibility
-        const approvedColor = getComputedStyle(document.documentElement).getPropertyValue('--status-approved').trim();
-        const pendingColor = getComputedStyle(document.documentElement).getPropertyValue('--color-secondary').trim();
-        const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim();
-        
-        const data = {
-            labels: ['Aprobados', 'Pendientes'],
-            datasets: [{
-                data: [approved, pending],
-                backgroundColor: [approvedColor, pendingColor],
-                borderColor: [borderColor, borderColor],
-                borderWidth: 2,
-            }]
-        };
-        if (creditsChart) {
-            creditsChart.data = data;
-            creditsChart.options.plugins.centerText = { percentage };
-            creditsChart.update();
-        } else {
-            creditsChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: data,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '70%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return `${context.label}: ${context.raw} créditos`;
-                                }
-                            }
-                        },
-                        centerText: { percentage }
-                    }
-                },
-                plugins: [{
-                    id: 'centerText',
-                    beforeDraw: function(chart) {
-                        const width = chart.width;
-                        const height = chart.height;
-                        const ctx = chart.ctx;
-                        
-                        ctx.save();
-                        const fontSize = Math.min(width, height) / 8;
-                        ctx.font = `bold ${fontSize}px "Libre Franklin", sans-serif`;
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-text-primary').trim();
-                        
-                        const currentPercentage = chart.options.plugins.centerText?.percentage || 0;
-                        const text = `${currentPercentage}%`;
-                        
-                        ctx.fillText(text, width / 2, height / 2);
-                        ctx.restore();
-                    }
-                }]
-            });
-        }
+    function casillaCurso(course) {
+        const marcado = state.approvedCourses.has(course.code) ? ' checked' : '';
+        return `<label class="marcar__curso">
+                    <input type="checkbox" data-course-code="${course.code}"${marcado}>
+                    <span class="marcar__nombre">${course.name}</span>
+                    <span class="marcar__codigo">${course.code} · ${course.credits} créditos</span>
+                </label>`;
     }
-    
+
     function renderCourseChecklist(plan) {
         let html = '';
-        let checkedCount = 0;
-        
-        // Render regular course blocks
         plan.blocks.forEach(block => {
-            html += `<div class="p-4 border border-slate-200 rounded-lg">
-                        <h4 class="text-lg font-semibold text-slate-700 mb-3">${block.name}</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">`;
-            block.courses.forEach(courseInfo => {
-                const course = getCourse(courseInfo.courseCode);
-                const isChecked = state.approvedCourses.has(course.code);
-                if (isChecked) checkedCount++;
-                html += `<label class="flex items-center space-x-3 p-2 rounded-md hover:bg-slate-50 transition">
-                            <input type="checkbox" data-course-code="${course.code}" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500" ${isChecked ? 'checked' : ''}>
-                            <span>${course.name} (${course.code})</span>
-                        </label>`;
-            });
-            html += `</div></div>`;
+            if (!block.courses.length) return;
+            html += `<fieldset class="marcar__bloque">
+                        <legend>${block.name}</legend>
+                        <div class="marcar__lista">${block.courses.map(c => casillaCurso(getCourse(c.courseCode))).join('')}</div>
+                    </fieldset>`;
         });
-        
-        // Render elective courses pseudoblock
+
         const electivesByName = getElectiveCoursesGroupedByName(state.selectedPlanId);
-        if (Object.keys(electivesByName).length > 0) {
-            html += `<div class="p-4 border border-amber-200 rounded-lg bg-amber-50">
-                        <h4 class="text-lg font-semibold text-amber-800 mb-3">Cursos electivos</h4>`;
-            
-            Object.entries(electivesByName).forEach(([electiveName, electiveData]) => {
-                if (electiveData.courses.length > 0) {
-                    html += `<div class="mb-4 p-4 border border-slate-200 rounded-lg">
-                                <h5 class="text-md font-medium text-slate-700 mb-3">${electiveName} 
-                                    <span class="text-sm font-normal text-slate-500">(${electiveData.creditsRequired} créditos requeridos)</span>
-                                </h5>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">`;
-                    
-                    electiveData.courses.forEach(course => {
-                        const isChecked = state.approvedCourses.has(course.code);
-                        if (isChecked) checkedCount++;
-                        html += `<label class="flex items-center space-x-3 p-2 rounded-md hover:bg-amber-100 transition">
-                                    <input type="checkbox" data-course-code="${course.code}" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500" ${isChecked ? 'checked' : ''}>
-                                    <span>${course.name} (${course.code})</span>
-                                </label>`;
-                    });
-                    html += `</div></div>`;
-                }
-            });
-            html += `</div>`;
+        const grupos = Object.entries(electivesByName).filter(([, datos]) => datos.courses.length > 0);
+        if (grupos.length > 0) {
+            html += `<fieldset class="marcar__bloque marcar__bloque--electivas">
+                        <legend>Cursos electivos</legend>
+                        ${grupos.map(([nombre, datos]) => `<fieldset class="marcar__grupo">
+                            <legend>${nombre} <span>· ${datos.creditsRequired} créditos</span></legend>
+                            <div class="marcar__lista">${datos.courses.map(casillaCurso).join('')}</div>
+                        </fieldset>`).join('')}
+                    </fieldset>`;
         }
-        
         ui.coursesChecklist.innerHTML = html;
     }
 
@@ -543,24 +460,21 @@ function iniciarPlanificador(DB) {
     }
 
     function renderCredentialsProgress() {
-        let html = '';
         const allCredentialStatuses = getAllCredentialStatuses();
-        
-        Object.keys(DB.credentials).forEach(credId => {
+        ui.credentialsProgress.innerHTML = Object.keys(DB.credentials).map(credId => {
             const status = allCredentialStatuses[credId] || checkCredentialStatus(credId, new Map(), allCredentialStatuses);
             const credential = DB.credentials[credId];
-            html += `
-                <div data-credential-id="${credId}" class="credential-item cursor-pointer">
-                    <div class="flex justify-between mb-1">
-                        <span class="text-base font-medium text-slate-700">${credential.name}</span>
-                        <span class="text-sm font-medium ${status.met ? 'text-green-600' : 'text-slate-500'}">${status.met ? 'Completado' : `${Math.round(status.progress)}%`}</span>
-                    </div>
-                    <div class="w-full bg-slate-200 rounded-full h-2.5">
-                        <div class="bg-${status.met ? 'green' : 'amber'}-500 h-2.5 rounded-full progress-bar-fill" style="width: ${status.progress}%"></div>
-                    </div>
-                </div>`;
-        });
-        ui.credentialsProgress.innerHTML = html;
+            const avance = Math.round(status.progress);
+            return `<li>
+                <button type="button" data-credential-id="${credId}" class="credencial credential-item">
+                    <span class="credencial__fila">
+                        <span class="credencial__nombre">${credential.name}</span>
+                        <span class="credencial__estado">${status.met ? 'Completada' : `${avance} %`}</span>
+                    </span>
+                    <span class="barra" aria-hidden="true"><span class="barra__relleno${status.met ? ' barra__relleno--lista' : ''}" style="width: ${status.progress}%"></span></span>
+                </button>
+            </li>`;
+        }).join('');
     }
 
     function openCourseModal(courseCode) {
@@ -675,18 +589,12 @@ function iniciarPlanificador(DB) {
     }
 
     function openConfirmModal() {
-        ui.confirmModal.el.classList.remove('hidden');
-        ui.confirmModal.el.classList.remove('opacity-0');
-        setTimeout(() => {
-            ui.confirmModal.el.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
-            ui.confirmModal.el.classList.remove('opacity-0');
-        }, 10);
+        if (typeof ui.confirmModal.el.showModal === 'function') ui.confirmModal.el.showModal();
+        else if (window.confirm('¿Volver a empezar? Se borrarán los cursos que marcaste.')) confirmReset();
     }
 
     function closeConfirmModal() {
-        ui.confirmModal.el.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
-        ui.confirmModal.el.classList.add('opacity-0');
-        setTimeout(() => ui.confirmModal.el.classList.add('hidden'), 300);
+        if (ui.confirmModal.el.open) ui.confirmModal.el.close();
     }
 
     function handlePlanChange(e) {
@@ -722,7 +630,7 @@ function iniciarPlanificador(DB) {
             }
             const accion = e.target.checked ? 'marcar' : 'desmarcar';
             evento('planificador_curso', { accion, plan: state.selectedPlanId, total: state.approvedCourses.size }, 'curso-' + accion);
-            renderAll();
+            renderAll({ sinLista: true });
         }
     }
 
@@ -836,16 +744,6 @@ function iniciarPlanificador(DB) {
         }
     }
 
-    // Function to handle theme changes and update chart colors
-    function handleThemeChange() {
-        // Re-render the chart with updated colors
-        if (creditsChart && state.selectedPlanId) {
-            const approvedCredits = logica.creditosAprobados(state.approvedCourses);
-            const totalCredits = calculateTotalPlanCredits(state.selectedPlanId);
-            renderCreditsChart(approvedCredits, totalCredits - approvedCredits);
-        }
-    }
-
     function init() {
         loadState();
 
@@ -924,31 +822,6 @@ function iniciarPlanificador(DB) {
         const resetButton = document.getElementById('reset-button');
         if (resetButton) {
             resetButton.addEventListener('click', clearAllCourses);
-        }
-        
-        // Add theme change observer for chart color updates
-        const observer = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-                if (mutation.type === 'attributes' && 
-                    (mutation.attributeName === 'dark' || mutation.attributeName === 'class')) {
-                    // Small delay to ensure CSS variables are updated
-                    setTimeout(handleThemeChange, 50);
-                }
-            });
-        });
-        
-        // Observe changes to both dark attribute and class changes on the root element
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ['dark', 'class']
-        });
-        
-        // Also listen for theme changes via media query (system preference changes)
-        if (window.matchMedia) {
-            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            mediaQuery.addListener(function(e) {
-                setTimeout(handleThemeChange, 50);
-            });
         }
     }
 
