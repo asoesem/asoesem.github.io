@@ -589,6 +589,45 @@ function iniciarPlanificador(DB) {
         cerrarDialogo(ui.confirmModal.el);
     }
 
+    /*
+     * «¿Cuál es mi plan?»: si hay un plan de bachillerato que vence («vence» en
+     * curriculumdb.json) y otro nuevo, explica a quién le corresponde cada uno,
+     * pregunta si te gradúas antes de que venza y muestra en qué se diferencian.
+     */
+    function renderAyudaPlan() {
+        const caja = document.getElementById('ayuda-plan');
+        const viejo = DB.programs.find(p => p.vence && p.degree === 'Bachillerato');
+        const nuevo = DB.programs.find(p => !p.vence && p.degree === 'Bachillerato');
+        const lic = DB.programs.find(p => p.degree === 'Licenciatura');
+        if (!viejo || !nuevo) return;
+        const nombre = p => `${p.name} (${p.degree})`;
+        const lista = cursos => cursos.map(c => `${c.name} <span class="ficha__codigo">${c.code}</span>`).join(', ');
+        const dif = logica.diferenciasObligatorias(viejo.id, nuevo.id);
+        const vencio = new Date().getFullYear() > viejo.vence;
+        const creditosViejo = logica.creditosDelPlan(viejo.id);
+        const creditosNuevo = logica.creditosDelPlan(nuevo.id);
+        document.getElementById('ayuda-plan-contenido').innerHTML = `
+            <p>El plan <strong>${viejo.name}</strong> ${vencio ? 'venció' : 'vence'} en ${viejo.vence}: a partir de ${viejo.vence + 1} solo existe el <strong>${nuevo.name}</strong>. Si te gradúas de bachillerato en ${viejo.vence} o antes, puedes seguir en el de transición; si no, te corresponde el nuevo.${lic ? ` Si ya tienes el bachillerato, elige <strong>${lic.name}</strong>.` : ''}</p>
+            ${vencio ? '' : `<p class="ayuda-plan__pregunta">¿Te gradúas de bachillerato en ${viejo.vence} o antes?</p>
+            <div class="ayuda-plan__botones">
+                <button type="button" class="boton" data-elegir-plan="${viejo.id}" data-respuesta="si">Sí: ${viejo.name}</button>
+                <button type="button" class="boton" data-elegir-plan="${nuevo.id}" data-respuesta="no">No: ${nuevo.name}</button>
+            </div>`}
+            <p class="ayuda-plan__dif"><strong>En qué cambian.</strong> ${creditosViejo === creditosNuevo ? `Los dos suman ${creditosViejo} créditos.` : `El de transición suma ${creditosViejo} créditos y el nuevo, ${creditosNuevo}.`}${dif.soloA.length ? ` Solo el de transición pide ${lista(dif.soloA)}.` : ''}${dif.soloB.length ? ` Solo el nuevo pide ${lista(dif.soloB)}.` : ''} El resto de los cursos es el mismo, con cambios en el orden y en algunas dependencias.</p>`;
+        caja.hidden = false;
+        caja.addEventListener('click', e => {
+            const boton = e.target.closest('[data-elegir-plan]');
+            if (!boton) return;
+            evento('planificador_ayuda_plan', { accion: boton.dataset.respuesta, plan: boton.dataset.elegirPlan });
+            if (ui.planSelect.value !== boton.dataset.elegirPlan) {
+                ui.planSelect.value = boton.dataset.elegirPlan;
+                handlePlanChange({ target: ui.planSelect });
+            }
+            caja.open = false;
+            ui.planSelect.focus();
+        });
+    }
+
     function handlePlanChange(e) {
         
         // Save current program state before switching
@@ -705,6 +744,7 @@ function iniciarPlanificador(DB) {
         }
 
         ui.planSelect.addEventListener('change', handlePlanChange);
+        renderAyudaPlan();
         ui.coursesChecklist.addEventListener('change', handleCourseCheck);
         ui.appBody.addEventListener('click', handleTabClick);
         ui.tabList.addEventListener('keydown', handleTabKeydown);

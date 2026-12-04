@@ -611,3 +611,27 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (min-width: 900px) {
     .recs--compacta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ¿Cuál es mi plan? */
+.ayuda-plan { max-width: 640px; }
+.ayuda-plan summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--titulo);
+    list-style: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--linea);
+    text-underline-offset: 3px;
+}
+.ayuda-plan summary::-webkit-details-marker { display: none; }
+.ayuda-plan summary .icono { transform: rotate(-90deg); transition: transform .15s ease; color: var(--suave); }
+.ayuda-plan[open] summary .icono { transform: none; }
+.ayuda-plan__contenido { display: grid; gap: 10px; padding: 12px 16px; border-left: 4px solid var(--linea); background: var(--fondo-alt); font-size: 15px; line-height: 1.5; }
+.ayuda-plan__pregunta { font-weight: 600; color: var(--titulo); }
+.ayuda-plan__botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.ayuda-plan__dif { color: var(--texto); }

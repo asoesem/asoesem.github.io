@@ -269,3 +269,13 @@ test('textoFechas entre meses, entre años y de un solo día', () => {
     assert.equal(L.textoFechas({ inicio: d(2026, 12, 30), fin: d(2027, 1, 4) }), 'del 30 de diciembre de 2026 al 4 de enero de 2027');
     assert.equal(L.textoFechas({ inicio: d(2027, 9, 1), fin: d(2027, 9, 1) }), 'el 1 de septiembre de 2027');
 });
+
+// --- Elegir el plan (#133) ---
+
+test('diferencias entre el plan de transición y el nuevo', () => {
+    assert.equal(P.plan('B1').vence, 2027);
+    const d = P.diferenciasObligatorias('B1', 'B2');
+    // 05442 está en los dos: obligatorio en uno y única opción de su electiva en el otro.
+    assert.deepEqual(d.soloA.map(c => c.code), ['03426']);
+    assert.deepEqual(d.soloB.map(c => c.code), ['02223']);
+});

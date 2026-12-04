@@ -126,6 +126,7 @@ Se agregaron antes del rediseño (#122), para comparar el uso antes y después. 
 |---|---|---|---|
 | `planificador_visita` | Al abrir el Planificador. | `plan`; `total`: cursos aprobados guardados (0 en la primera visita) | Cuántos estudiantes lo usan, cuántos vuelven con su avance y desde qué dispositivo. |
 | `planificador_plan` | Se elige otro plan de estudios. | `plan` | Qué planes se usan y si la elección confunde (cambios repetidos). |
+| `planificador_ayuda_plan` | Se responde «¿Te gradúas de bachillerato en 2027 o antes?» en «¿Cuál es mi plan?» (elige ese plan). | `accion`: `si` o `no`; `plan`: el plan que corresponde | Si la ayuda resuelve la duda del plan. |
 | `planificador_curso` | Se marca o desmarca un curso aprobado; **una vez por acción y visita**, para no contar cada casilla. | `accion`: `marcar` o `desmarcar`; `total` | Si los estudiantes registran su avance. |
 | `planificador_pestana` | Clic en una pestaña. | `pestana`: `matricula`, `avance` o `malla` (antes de #131, `disponibles` en lugar de `matricula`) | Qué vista les sirve. |
 | `planificador_periodo` | Se elige otro periodo en «Tu matrícula». | `categoria`: año y cuatrimestre, por ejemplo `2027-2` (antes de #131 era el filtro de «Cursos disponibles»: `all`, `q1`–`q3`, `s1`–`s2`) | Si planifican más allá de la próxima matrícula. |
