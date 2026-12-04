@@ -266,3 +266,27 @@ Cada insignia tiene, para su definición en Open Badges:
 - **Una sola vez:** cada insignia se otorga una vez por persona; los aportes posteriores se ven en su perfil. Las insignias **no caducan**.
 - **Revocación:** una insignia se revoca, con su motivo visible en la página de verificación, si se otorgó por error, si una contribución resultó ser plagio o si la persona retira su consentimiento. Las demás insignias de la persona no se ven afectadas, salvo que dependan de la revocada (por ejemplo, la de comité).
 - **Respuesta a cada envío:** quien da su correo recibe una respuesta en la revisión siguiente a su envío (a lo sumo, unas dos semanas después). Si se aprobó, se le dice en qué nivel; si no, por qué.
+
+## Diseño de las insignias (#71)
+
+Siguen la propuesta del autor (`_docs/insignias/propuesta.jpeg`), redibujada como SVG vectorial. Las cuatro operativas son medallones azul marino con dos anillos dorados, el nombre en la banda, dos estrellas y el ícono en el centro, sobre una cuadrícula:
+
+| Insignia | Ícono |
+|---|---|
+| Corrección de estilo y formato | § con un lápiz y una escuadra |
+| Revisión técnico-matemática | Una marca de verificación y el símbolo de fin de demostración (∎) |
+| Colaboración didáctica | Un bombillo con un grafo de ideas |
+| Autoría publicada | Un libro abierto con una pluma |
+
+Comité de revisión es un sello dentado con un anillo plateado, laureles y el emblema de ASOESEM (Σ en un círculo dorado).
+
+Las fórmulas de fondo de la propuesta no se incluyeron: al achicarse se volvían ruido.
+
+- **Fuente:** `_docs/insignias/generar.py` dibuja todo. El texto curvo se convierte en trazos con Libre Franklin ExtraBold, la letra del sitio (`_docs/insignias/LibreFranklin.ttf`, licencia OFL); como no tiene letras griegas, la Σ del emblema se dibuja a mano.
+- **Archivos generados** en `images/insignias/`:
+  - `<id>.svg`: la insignia;
+  - `<id>-bloqueada.svg`: en gris y semitransparente, para mostrar en un perfil las que faltan;
+  - `<id>.png`: 512 × 512 con fondo transparente, para Open Badges.
+
+  En la misma carpeta están `mt-1.png` a `mt-5.png`, de otro proyecto (las salidas laterales), que no tienen relación con estas.
+- **Regenerarlas:** `python3 -m pip install fonttools`, luego `python3 _docs/insignias/generar.py` (los PNG se dibujan con Google Chrome sin interfaz) y `python3 _scripts/optimize_images.py`.
