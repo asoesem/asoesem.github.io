@@ -39,9 +39,19 @@
 
     <main id="main-content" class="planificador__contenido">
 
+        <!-- Primer uso: dos pasos (plan y cursos aprobados) que terminan en «Tu matrícula». -->
+        <div id="primer-uso" class="primer-uso" hidden>
+            <p id="primer-uso-paso" class="primer-uso__paso">Paso 1 de 2</p>
+            <h2 id="primer-uso-titulo" class="primer-uso__titulo" tabindex="-1">Elige tu plan de estudios</h2>
+            <p id="primer-uso-texto" class="primer-uso__texto">Con tu plan y los cursos que ya aprobaste, te diremos qué te conviene matricular.</p>
+        </div>
+
         <div id="setup-section" class="planificador__plan">
             <label for="plan-select">Tu plan de estudios</label>
             <select id="plan-select"></select>
+            <div id="primer-uso-siguiente" class="primer-uso__acciones" hidden>
+                <button type="button" class="boton boton--principal" data-primer-uso="paso2">Siguiente: tus cursos aprobados</button>
+            </div>
             <details id="ayuda-plan" class="ayuda-plan" hidden>
                 <summary><span data-icono="desplegar"></span>¿Cuál es mi plan?</summary>
                 <div id="ayuda-plan-contenido" class="ayuda-plan__contenido"></div>
@@ -83,7 +93,15 @@
                         <h3 class="avance__subtitulo">Marca los cursos que aprobaste</h3>
                         <button type="button" id="reset-button" class="boton boton--discreto">Volver a empezar</button>
                     </div>
+                    <div class="buscar">
+                        <label for="buscar-curso" class="visualmente-oculto">Buscar un curso</label>
+                        <input type="search" id="buscar-curso" placeholder="Buscar un curso por nombre o código" autocomplete="off">
+                    </div>
                     <div id="courses-checklist" class="marcar"></div>
+                    <div id="primer-uso-fin" class="primer-uso__acciones" hidden>
+                        <p id="primer-uso-cuenta" class="primer-uso__cuenta" aria-live="polite"></p>
+                        <button type="button" class="boton boton--principal" data-primer-uso="fin">Ver mi matrícula</button>
+                    </div>
                 </div>
 
                 <div id="malla-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-malla" tabindex="0">
@@ -113,7 +131,10 @@
     <h3 id="modal-course-name" class="ficha__nombre"></h3>
     <p class="ficha__oferta"><span class="visualmente-oculto">Cuándo se ofrece: </span><span id="modal-course-availability"></span></p>
 
-    <a id="modal-course-syllabus-link" href="#" target="_blank" rel="noopener" class="boton boton--principal ficha__orientaciones"><span data-icono="descargar"></span>Orientaciones académicas</a>
+    <div class="ficha__acciones">
+        <a id="modal-course-syllabus-link" href="#" target="_blank" rel="noopener" class="boton boton--principal ficha__orientaciones"><span data-icono="descargar"></span>Orientaciones académicas</a>
+        <button type="button" id="modal-course-aprobar" class="boton ficha__aprobar" aria-pressed="false"></button>
+    </div>
 
     <section class="ficha__seccion" aria-labelledby="ficha-prerrequisitos">
         <h4 id="ficha-prerrequisitos" class="ficha__subtitulo">Prerrequisitos</h4>
