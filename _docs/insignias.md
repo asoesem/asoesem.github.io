@@ -33,15 +33,16 @@ Una insignia se verifica consultando su URL en asoesem.org.
 
 **LinkedIn** no importa Open Badges. La insignia se agrega a la sección «Licencias y certificaciones» con un botón que lleva la URL de verificación (#86).
 
-### 2. Formulario: Google Forms de la asociación, abierto a todos
+### 2. Formulario: Google Forms de la cuenta personal del editor, abierto a todos
 
-Las contribuciones llegan por un formulario de Google Forms creado con una cuenta de la asociación, no con la de una persona. Cualquier lector puede contribuir, sea o no estudiante de la UNED:
+Las contribuciones llegan por un formulario de Google Forms creado con la cuenta personal de Google del editor del sitio. La asociación no tiene una cuenta de Google propia, y el editor seguirá a cargo del sitio por varios años: es quien lo edita, y la carrera le tomará entre 5 y 10 años más. Cualquier lector puede contribuir, sea o no estudiante de la UNED:
 
 - el correo institucional de la UNED y el ORCID (o LinkedIn) son opcionales;
 - quien da su correo de la UNED aparece en su perfil como estudiante de la UNED, una vez que el editor lo confirma al escribirle.
 
 **Por qué:**
-- **No se pierde.** Un formulario de Microsoft Forms con autenticación de la UNED tendría que vivir en la cuenta de un estudiante, y el formulario y su historial se perderían al graduarse. Es el mismo riesgo que tienen hoy los archivos del OneDrive de la UNED (ver «Urgente» en `_docs/ideas.md`).
+- **No se pierde al graduarse.** Un formulario de Microsoft Forms con autenticación de la UNED tendría que vivir en la cuenta institucional de un estudiante, y el formulario y su historial se perderían al graduarse. Es el mismo riesgo que tienen hoy los archivos del OneDrive de la UNED (ver «Urgente» en `_docs/ideas.md`). Una cuenta personal de Google no caduca con los estudios.
+- **Si el editor cambia algún día:** Google permite transferir la propiedad del formulario y de la hoja de respuestas a otra cuenta, y agregar colaboradores. Además, lo que importa a largo plazo (las contribuciones aprobadas y las insignias) queda en el repositorio, no en el formulario.
 - **Se puede prellenar.** Google Forms acepta los campos desde la URL (`entry.NNNN=…`), así que el sitio envía la página, la fórmula o el texto seleccionado.
 - **Llega más gente.** Abierto a todos, recibe también a docentes y lectores de otros países: el 90 % de las visitas viene de fuera de Costa Rica.
 
@@ -85,7 +86,7 @@ Se parecen a los cuatrimestres de la UNED, pero no siguen su calendario exacto, 
 
 ### 6. Privacidad
 
-- **El correo nunca entra al repositorio ni al sitio.** Vive solo en la hoja de respuestas del formulario, en la cuenta de la asociación. Cada aserción de Open Badges lleva el correo cifrado (`sha256` con una sal propia de esa aserción), que es lo que pide el estándar para que una billetera compruebe que la insignia es de quien la presenta.
+- **El correo nunca entra al repositorio ni al sitio.** Vive solo en la hoja de respuestas del formulario, en la cuenta de Google del editor. Cada aserción de Open Badges lleva el correo cifrado (`sha256` con una sal propia de esa aserción), que es lo que pide el estándar para que una billetera compruebe que la insignia es de quien la presenta.
 - **Lo público:**
   - el nombre que la persona eligió para los créditos;
   - sus contribuciones aprobadas (página, fecha, nivel y un resumen breve escrito por el editor);
@@ -290,3 +291,70 @@ Las fórmulas de fondo de la propuesta no se incluyeron: al achicarse se volvía
 
   En la misma carpeta están `mt-1.png` a `mt-5.png`, de otro proyecto (las salidas laterales), que no tienen relación con estas.
 - **Regenerarlas:** `python3 -m pip install fonttools`, luego `python3 _docs/insignias/generar.py` (los PNG se dibujan con Google Chrome sin interfaz) y `python3 _scripts/optimize_images.py`.
+
+## El formulario de contribuciones (#74)
+
+Se crea en Google Forms con la cuenta personal del editor (decisión 2). Esta es su especificación; si se cambia el formulario, se actualiza aquí.
+
+**Crearlo con un script:** `_docs/insignias/crear-formulario.gs` crea el formulario tal como se especifica abajo, con su hoja de respuestas, y escribe el vínculo previamente completado. Para usarlo: en https://script.google.com, «Nuevo proyecto», pegar el archivo, elegir `crearFormulario` y «Ejecutar». La primera vez hay que autorizar el acceso a Formularios y Hojas de cálculo. Las direcciones quedan en el registro de ejecución.
+
+**Título:** Contribuir a ASOESEM
+
+**Descripción:**
+
+> Gracias por ayudarnos a que el contenido de ASOESEM sea correcto. Toma menos de 3 minutos. Revisamos los aportes cada dos semanas. Si dejas tu correo, te respondemos, y los aportes aprobados suman para tus insignias: https://asoesem.org/insignias/. Tu correo nunca se publica.
+
+### Sección 1: Tu aporte
+
+| # | Pregunta | Tipo | Obligatoria | Descripción (ayuda) |
+|---|---|---|---|---|
+| 1 | Página | Respuesta corta | Sí | La dirección de la página. Si llegaste desde el botón del sitio, ya está completada. **(Se prellena)** |
+| 2 | Fragmento o fórmula | Párrafo | No | El texto o la fórmula a la que te refieres. Se completa sola si la seleccionaste antes de tocar el botón o si llegaste desde una fórmula. **(Se prellena)** |
+| 3 | Tipo de aporte | Opción múltiple | Sí | Error de redacción, formato o enlace roto · Error matemático o técnico · Revisión completa de una página · Sugerencia didáctica (un ejemplo, ejercicios, una explicación) · Propuesta de artículo o recurso interactivo |
+| 4 | Describe el error o tu propuesta | Párrafo | Sí | Indica la sección exacta y qué está mal, o qué propones. |
+| 5 | ¿Por qué? ¿Cómo se corrige? | Párrafo | No | Por qué está mal y cómo corregirlo. Si revisaste una página completa, indica qué pasos verificaste o qué casos probaste. Si usaste inteligencia artificial como apoyo, dilo aquí. |
+
+### Sección 2: Crédito
+
+| # | Pregunta | Tipo | Obligatoria | Opciones |
+|---|---|---|---|---|
+| 6 | ¿Quieres que tu nombre aparezca en los créditos? | Opción múltiple, con «Ir a la sección según la respuesta» | Sí | «Sí, quiero el crédito» → sección 3 · «No, solo quiero avisar» → Enviar formulario |
+
+### Sección 3: Tus datos
+
+| # | Pregunta | Tipo | Obligatoria | Descripción y validación |
+|---|---|---|---|---|
+| 7 | Nombre para los créditos | Respuesta corta | Sí | Tal como quieres que aparezca en el sitio y en tus insignias. |
+| 8 | Correo electrónico | Respuesta corta | Sí | Para responderte y para tus insignias. Nunca se publica. Validación: texto, dirección de correo electrónico. |
+| 9 | Correo institucional de la UNED | Respuesta corta | No | Solo si eres estudiante de la UNED. Validación: expresión regular, coincide con `.+@uned\.ac\.cr$`. |
+| 10 | ORCID o LinkedIn | Respuesta corta | No | La dirección de tu perfil, para enlazarlo desde tu perfil en ASOESEM. |
+| 11 | Autorización | Casillas | Sí | Una sola casilla: «Autorizo que mi nombre aparezca en los créditos de las páginas a las que contribuya y en mi perfil público de ASOESEM. Puedo retirar esta autorización escribiendo a asoesem@uned.ac.cr». |
+
+### Configuración
+
+- **Respuestas:**
+  - «Recopilar direcciones de correo electrónico»: **No recopilar**. El correo es la pregunta 8, que solo se pide a quien quiere el crédito.
+  - «Limitar a 1 respuesta» desactivado, porque obligaría a iniciar sesión con Google.
+  - No permitir editar después de enviar.
+- **Presentación:**
+  - Mostrar la barra de progreso.
+  - Mensaje de confirmación: «¡Gracias por tu aporte! Revisamos las contribuciones cada dos semanas. Si dejaste tu correo, te escribiremos para contarte si se aprobó y en qué nivel. Las reglas y las insignias están en https://asoesem.org/insignias/».
+- **Hoja de respuestas:** pestaña Respuestas → «Vincular con Hojas de cálculo», en una hoja nueva de la misma cuenta. El editor la exporta como CSV para el registro (#77).
+- **Sin carga de archivos:** obligaría a iniciar sesión. Si hace falta un adjunto, se pide por correo.
+
+**Creado** el 3 de diciembre de 2026 con el script, en la cuenta del editor. Su dirección pública y los campos prellenables están en `_data/contribuir.yml`: `entry.70139515` (página) y `entry.1380929753` (fragmento). Se comprobó que:
+- se abre sin iniciar sesión;
+- el prellenado conserva tildes, símbolos lógicos, barras invertidas de LaTeX, `&` y comillas;
+- «No, solo quiero avisar» envía el formulario y «Sí, quiero el crédito» lleva a «Tus datos»;
+- los correos tienen su validación.
+
+### El prellenado desde el sitio
+
+1. En el editor del formulario: ⋮ → «Obtener vínculo previamente completado».
+2. Escribir `PAGINA` en la pregunta 1 y `FRAGMENTO` en la 2, y tocar «Obtener vínculo».
+3. El vínculo tiene la forma `https://docs.google.com/forms/d/e/<id>/viewform?usp=pp_url&entry.111=PAGINA&entry.222=FRAGMENTO`.
+4. Con él se completa `_data/contribuir.yml`:
+   - `formulario`: la URL hasta `viewform`;
+   - `campos`: `pagina: entry.111` y `fragmento: entry.222`.
+
+   El sitio arma la dirección con los valores codificados (`encodeURIComponent`), así que las tildes, la barra invertida y `&` del LaTeX llegan bien.

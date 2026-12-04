@@ -1,10 +1,13 @@
-# El formulario de contribuciones (Google Forms de la cuenta de la asociación;
+# El formulario de contribuciones (Google Forms de la cuenta del editor;
 # _docs/insignias.md, issue #74). Mientras `formulario` esté vacío, el sitio no
 # muestra los botones para contribuir (/insignias/ dice que estará disponible
 # pronto).
 #   formulario  la URL del formulario (la de «obtener vínculo previamente
-#               completado», sin los valores de los campos)
+#               completado», hasta viewform, sin los valores de los campos)
 #   campos      los identificadores entry.NNNN de los campos que el sitio
-#               prellena (#74): pagina, fragmento
-formulario: ''
-campos: {}
+#               prellena: pagina (la URL de la página) y fragmento (el texto
+#               seleccionado o la fórmula)
+formulario: 'https://docs.google.com/forms/d/e/1FAIpQLSe4vEvhi6jyktfBFgy8XVLf67JM5vtM1PR_BrFfFhe2zUi5Ew/viewform'
+campos:
+  pagina: entry.70139515
+  fragmento: entry.1380929753
