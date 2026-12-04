@@ -3,7 +3,7 @@
   Parámetro: c (un comando de _data/latex/comandos.yml).
   Debajo del nombre: sinónimos, avisos (paquete, MathJax) y la nota breve.
   Siempre los mismos verbos, como íconos (igual que en los formularios):
-  «Copiar» copia el código y «Probar» lo abre en TeXtico.
+  «Copiar» copia el código y «Probar» lo abre en Euclidio.
 {%- endcomment -%}
 {%- assign _c = include.c -%}
 {%- assign _id = _c.nombre | slugify: "latin" -%}
@@ -29,7 +29,7 @@
     <button type="button" class="cmd-accion cmd-accion--icono" data-accion="copiar" aria-label="Copiar {{ _c.nombre | escape }}" title="Copiar el código">
       <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-copiar"></use></svg><span class="etiqueta" aria-hidden="true">Copiar</span>
     </button>
-    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="probar" aria-label="Probar {{ _c.nombre | escape }} en TeXtico" title="Probar en TeXtico">
+    <button type="button" class="cmd-accion cmd-accion--icono" data-accion="probar" aria-label="Probar {{ _c.nombre | escape }} en Euclidio" title="Probar en Euclidio">
       <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg>
     </button>
   </div>

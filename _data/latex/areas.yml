@@ -190,7 +190,7 @@
   publicada: true
   ver_tambien:
     titulo: Formularios de precálculo
-    texto: Las fórmulas de álgebra, exponentes y logaritmos, funciones, geometría analítica y trigonometría, cada una con su código de LaTeX para copiar o probar en TeXtico.
+    texto: Las fórmulas de álgebra, exponentes y logaritmos, funciones, geometría analítica y trigonometría, cada una con su código de LaTeX para copiar o probar en Euclidio.
     url: /formulas/
     enlace: Ver los formularios
   grupos:

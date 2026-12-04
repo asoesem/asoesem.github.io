@@ -126,6 +126,19 @@ layout: null
     "tags": "",
     "timestamp": ""
   },
+  {%- comment -%} La ayuda de Euclidio (_pages/euclidio.html). {%- endcomment -%}
+  {%- assign euclidio = site.pages | where: "permalink", "/latex/euclidio/" | first %}
+  {
+    "title": {{ euclidio.title | jsonify }},
+    "url": {{ euclidio.url | relative_url | jsonify }},
+    "date": "LaTeX",
+    "image": {{ '/images/asoesem-logo.png' | relative_url | jsonify }},
+    "description": {{ euclidio.description | jsonify }},
+    "topics": "LaTeX",
+    "keywords": {{ euclidio.keywords | join: ", " | jsonify }},
+    "tags": "",
+    "timestamp": ""
+  },
   {%- comment -%} La política editorial (_pages/politica-editorial.md). {%- endcomment -%}
   {%- assign politica = site.pages | where: "permalink", "/politica-editorial/" | first %}
   {

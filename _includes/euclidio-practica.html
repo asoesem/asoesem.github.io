@@ -1,0 +1,13 @@
+{%- comment -%}
+  Un recuadro «Practica» de la ayuda de Euclidio (_pages/euclidio.html):
+  un código de LaTeX y un botón que lo abre en Euclidio.
+  Parámetros: titulo, texto (qué hacer), tex.
+{%- endcomment -%}
+<div class="euclidio-practica">
+  <p class="euclidio-practica__titulo"><span>Practica</span> {{ include.titulo }}</p>
+  <p class="euclidio-practica__texto">{{ include.texto }}</p>
+  <pre class="euclidio-practica__codigo"><code>{{ include.tex | escape }}</code></pre>
+  <button type="button" class="cmd-accion euclidio-practica__boton" data-euclidio-practica="{{ include.tex | escape }}">
+    <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg><span class="etiqueta">Probar en Euclidio</span>
+  </button>
+</div>

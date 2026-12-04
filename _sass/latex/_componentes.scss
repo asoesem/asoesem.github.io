@@ -412,7 +412,7 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px 10px 12px;
+  padding: 6px 14px 6px 6px;
   font-family: $article-sans-font-family;
   font-size: 15px;
   font-weight: 600;
@@ -507,17 +507,32 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   border-bottom: 1px solid var(--border-color);
 }
 
-.probador__titulo {
-  flex: 1;
-  margin: 0;
-  font-family: $article-sans-font-family;
-  font-size: 15px;
-  font-weight: 700;
+.euclidio-retrato {
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
-// «TeXtico» y, al lado, qué es.
+.probador__titulo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: $article-sans-font-family;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+// «Euclidio» y, debajo, qué es.
+.probador__nombre {
+  display: flex;
+  flex-direction: column;
+}
+
 .probador__subtitulo {
-  margin-left: 4px;
+  display: block;
+  margin-left: 0;
   font-size: 13px;
   font-weight: 400;
   color: var(--text-alt-color);
@@ -580,7 +595,8 @@ $latex-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
 }
 
-.probador__cerrar {
+.probador__cerrar,
+.probador__ayuda {
   border-color: transparent;
 }
 

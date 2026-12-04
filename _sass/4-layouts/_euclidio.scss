@@ -1,0 +1,179 @@
+// La ayuda de Euclidio (_pages/euclidio.html).
+.euclidio {
+  max-width: 760px;
+  margin: 0 auto 60px;
+
+  h2 {
+    margin: 48px 0 16px;
+    font-size: 26px;
+  }
+
+  ul {
+    padding-left: 20px;
+
+    li {
+      margin-bottom: 10px;
+    }
+  }
+
+  kbd {
+    padding: 1px 6px;
+    font-family: $article-sans-font-family;
+    font-size: .85em;
+    white-space: nowrap;
+    border: 1px solid var(--border-color);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+  }
+
+  .icon {
+    vertical-align: -3px;
+  }
+}
+
+.euclidio__presentacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 16px;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.euclidio__retrato {
+  flex-shrink: 0;
+  width: 168px;
+  height: 168px;
+
+  @media (max-width: $mobile) {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+.euclidio__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.euclidio__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  font-family: $article-sans-font-family;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--background-color);
+  background: var(--heading-font-color);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  cursor: pointer;
+
+  // Como el atajo del botón fijo (_sass/latex/_componentes.scss).
+  kbd {
+    padding: 1px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid currentColor;
+    border-bottom-width: 1px;
+    border-radius: 4px;
+    opacity: .75;
+  }
+}
+
+.euclidio__pista,
+.euclidio__nota {
+  font-size: 15px;
+  color: var(--text-alt-color);
+}
+
+.euclidio__indice {
+  margin-top: 32px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+
+    @media (max-width: $mobile) {
+      columns: 1;
+    }
+  }
+}
+
+.euclidio__tabla {
+  td:first-child {
+    white-space: nowrap;
+  }
+}
+
+// En los atajos, la primera columna es la acción (texto largo).
+.euclidio__atajos td:first-child {
+  white-space: normal;
+}
+
+.euclidio-practica {
+  margin: 24px 0;
+  padding: 16px 20px;
+  background: var(--background-alt-color);
+  border-left: 4px solid #F5C330;
+  border-radius: 8px;
+
+  p {
+    margin: 0 0 8px;
+  }
+
+  pre {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 15px;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+}
+
+.euclidio-practica__titulo {
+  font-family: $article-sans-font-family;
+  font-weight: 700;
+
+  span {
+    margin-right: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #1B2F52;
+    background: #F5C330;
+    border-radius: 999px;
+  }
+}
+
+.euclidio__final {
+  margin-top: 48px;
+  padding-top: 16px;
+  font-size: 15px;
+  color: var(--text-alt-color);
+  border-top: 1px solid var(--border-color);
+}

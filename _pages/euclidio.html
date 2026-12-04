@@ -1,0 +1,185 @@
+---
+layout: default
+title: Euclidio, tu ayudante de LaTeX
+seo_title: "Euclidio: prueba tu fórmula de LaTeX, corrige sus errores y cópiala en cualquier formato"
+description: Cómo usar Euclidio para escribir una fórmula en LaTeX, verla dibujada al instante, entender sus errores, guardarla y copiarla para Moodle, Word, Overleaf o como imagen.
+permalink: /latex/euclidio/
+padre: latex
+last_modified_at: 2026-12-05T09:00:00-06:00
+keywords: [Euclidio, probar LaTeX en línea, editor de fórmulas LaTeX, MathJax, LaTeX para Moodle, LaTeX a Word, fórmula LaTeX como imagen]
+estilos: [latex/componentes, 4-layouts/euclidio]
+math: true
+---
+{%- comment -%}
+  La ayuda de Euclidio, el ayudante de LaTeX (js/latex/probador.js). Carga los
+  componentes de LaTeX, así que Euclidio está disponible en esta misma página:
+  cada «Practica» abre en él un código de ejemplo (LatexProbador.probar, con
+  origen «ayuda»). Si cambia lo que Euclidio hace, actualiza esta página.
+{%- endcomment -%}
+{%- assign probar_icono = '<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#latex-icono-probar"></use></svg>' -%}
+
+<div class="container listing listing--tool">
+  {% include listing-header.html title=page.title description=page.description %}
+</div>
+
+<div class="container euclidio">
+
+  <section class="euclidio__presentacion" aria-labelledby="conoce">
+    <svg class="euclidio__retrato euclidio-retrato" width="168" height="168" aria-hidden="true" focusable="false"><use href="#latex-icono-euclidio"></use></svg>
+    <div>
+      <h2 id="conoce">Conoce a Euclidio</h2>
+      <p>Euclidio te ayuda a escribir matemática en LaTeX: escribes una fórmula, la ves dibujada al instante, sabes si tiene un error y cómo corregirlo, la guardas para después y la copias en el formato que necesitas, ya sea para un foro de Moodle, Word, Overleaf o una imagen.</p>
+      <p>Lleva el nombre de Euclides, el matemático griego que escribió los <em>Elementos</em>. No es una inteligencia artificial: no conversa ni inventa respuestas. Dibuja tu fórmula con MathJax, el mismo programa que usan los foros de Moodle, y revisa su código.</p>
+      <p class="euclidio__acciones">
+        {%- comment -%} Igual al botón fijo de Euclidio (js/latex/probador.js), para que se reconozca. {%- endcomment %}
+        <button type="button" class="euclidio__abrir" data-euclidio-abrir aria-label="Abrir Euclidio"><svg class="euclidio-retrato" width="30" height="30" aria-hidden="true" focusable="false"><use href="#latex-icono-euclidio"></use></svg><span>Euclidio</span><kbd data-latex-con-teclado data-euclidio-atajo>Alt+P</kbd></button>
+        <span class="euclidio__pista">Así es su botón: lo encuentras abajo a la derecha de la pantalla. Tócalo para abrirlo.</span>
+      </p>
+      <p class="euclidio__nota">Euclidio está disponible en esta página: cada recuadro «Practica» abre un ejemplo en él para que lo pruebes mientras lees.</p>
+    </div>
+  </section>
+
+  <nav class="euclidio__indice" aria-label="En esta página">
+    <h2>En esta página</h2>
+    <ol>
+      <li><a href="#abrir">Abrirlo y cerrarlo</a></li>
+      <li><a href="#escribir">Escribir una fórmula</a></li>
+      <li><a href="#errores">Entender los errores</a></li>
+      <li><a href="#probar">Probar desde el sitio</a></li>
+      <li><a href="#historial">Guardar tus fórmulas</a></li>
+      <li><a href="#copiar">Copiar en otro formato</a></li>
+      <li><a href="#atajos">Atajos de teclado</a></li>
+      <li><a href="#privacidad">Qué recuerda Euclidio</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="abrir">
+    <h2 id="abrir">1. Abrirlo y cerrarlo</h2>
+    <ul>
+      <li><strong>Para abrirlo,</strong> toca el botón «Euclidio», con su retrato, abajo a la derecha de la pantalla. Con teclado, también se abre con <kbd>Alt + P</kbd> en Windows y Linux, o <kbd>⌥ Opción + P</kbd> en Mac.</li>
+      <li><strong>Para cerrarlo,</strong> pulsa <kbd>Esc</kbd> o toca la ✕ de su barra. Lo que escribiste se conserva: al abrirlo de nuevo, sigue ahí.</li>
+      <li><strong>No tapa la página.</strong> En una computadora se abre en un costado y puedes seguir leyendo, buscar un comando y copiarlo mientras escribes. En el teléfono ocupa la pantalla y se acomoda al teclado.</li>
+      <li><strong>Dónde lo encuentras:</strong> en la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos</a>, en las <a href="{{ '/latex/' | relative_url }}#areas">guías por área</a>, en los <a href="{{ '/formulas/' | relative_url }}">formularios</a> y en esta página.</li>
+    </ul>
+    <p class="euclidio__nota" data-latex-con-teclado>En Mac, <kbd>⌥ Opción + P</kbd> escribe «π» cuando estás en un campo de texto, incluido el editor de Euclidio. Por eso, con Euclidio abierto, su barra te recuerda que se cierra con <kbd>Esc</kbd>.</p>
+  </section>
+
+  <section aria-labelledby="escribir">
+    <h2 id="escribir">2. Escribir una fórmula</h2>
+    <ul>
+      <li><strong>Escribe solo el código,</strong> sin delimitadores como <code>\(…\)</code> o <code>$…$</code>: Euclidio los agrega al copiar, según el formato que elijas.</li>
+      <li><strong>Se dibuja mientras escribes.</strong> Debajo del código aparece la fórmula tal como se verá en un foro con MathJax. Cuando no hay errores, Euclidio lo confirma: «Se ve bien: así aparecerá en un foro con MathJax».</li>
+      <li><strong>Hasta 3 000 caracteres y 50 niveles anidados</strong> (llaves dentro de llaves). Si te acercas al límite, te avisa; para fórmulas más largas, divídelas en varias.</li>
+      <li><strong>Entornos de varias líneas:</strong> puedes escribir <code>\begin{aligned}…\end{aligned}</code>, <code>\begin{cases}…\end{cases}</code> o matrices, y también <code>align</code> o <code>equation</code> completos.</li>
+    </ul>
+    {% include euclidio-practica.html titulo="Una fórmula con fracciones y raíces" texto="Ábrela, cambia el 4 por un 2 y mira cómo cambia el dibujo." tex="x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}" %}
+  </section>
+
+  <section aria-labelledby="errores">
+    <h2 id="errores">3. Entender los errores</h2>
+    <p>Cuando algo no funciona, Euclidio te explica qué pasa, en español, debajo del dibujo:</p>
+    <div class="table-wrap">
+      <table class="euclidio__tabla">
+        <thead><tr><th>Si escribes</th><th>Euclidio te dice</th></tr></thead>
+        <tbody>
+          <tr><td><code>\alfa + \beta</code></td><td>«No existe el comando \alfa. ¿Quisiste decir \alpha (alfa)?»: sugiere el comando más parecido.</td></tr>
+          <tr><td><code>\frac{1}{2</code></td><td>«Falta cerrar una llave }.»</td></tr>
+          <tr><td><code>A \coloneqq B</code></td><td>«\coloneqq no funciona en foros con MathJax; en un documento, carga \usepackage{mathtools}.»: sirve en un documento, pero no en Moodle.</td></tr>
+          <tr><td><code>\mathscr{L}</code></td><td>«En un documento, \mathscr necesita \usepackage{mathrsfs}.»: funciona en Moodle, pero en un documento hace falta ese paquete.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Los comandos que no reconoce aparecen en rojo en el dibujo, para que los encuentres rápido.</p>
+    {% include euclidio-practica.html titulo="Corrige el error" texto="Esta fórmula tiene un comando mal escrito. Ábrela, lee el aviso y corrígela." tex="\sum_{i=1}^{n} \alfa_i = 1" %}
+  </section>
+
+  <section aria-labelledby="probar">
+    <h2 id="probar">4. Probar desde el sitio</h2>
+    <ul>
+      <li><strong>El botón «Probar»</strong> ({{ probar_icono }}) está junto a cada comando de la referencia, cada ejemplo de las guías y cada fórmula de los formularios. Abre ese código en Euclidio para que lo modifiques o lo copies en otro formato.</li>
+      <li><strong>«Probar» reemplaza lo que había en el editor.</strong> Si eso no estaba guardado, aparece «Deshacer» durante unos segundos para recuperarlo.</li>
+      <li><strong>«Copiar» nunca toca el editor:</strong> copia el código directamente, sin abrir Euclidio.</li>
+    </ul>
+    {% include euclidio-practica.html titulo="Un sistema de ecuaciones" texto="Así se ve «Probar» en un ejemplo: ábrelo y agrega una tercera ecuación." tex="\begin{cases} 2x + y = 7 \\ x - y = -1 \end{cases}" %}
+  </section>
+
+  <section aria-labelledby="historial">
+    <h2 id="historial">5. Guardar tus fórmulas</h2>
+    <p>Euclidio tiene un historial donde guardas las fórmulas que quieres reutilizar, por ejemplo, las de una tarea o un foro:</p>
+    <ul>
+      <li><strong>Guardar</strong> guarda la fórmula. Si la cargaste del historial, actualiza esa misma expresión.</li>
+      <li><strong>Guardar como</strong> la guarda siempre como una expresión nueva, para conservar la original.</li>
+      <li><strong>Borrar</strong> la quita del historial si estaba guardada, o limpia el editor si no. «Deshacer» la recupera durante unos segundos.</li>
+      <li><strong>Solo se guarda lo que funciona:</strong> mientras la fórmula tenga un error, Guardar y Guardar como están desactivados.</li>
+      <li><strong>Para recorrer el historial,</strong> usa las flechas « ‹ › » de arriba del editor: la primera, la anterior, la siguiente y la última.</li>
+      <li><strong>Para buscar,</strong> toca el contador («Expresión 3 de 12»): se abre la lista de tus fórmulas, la más reciente primero, con un buscador por el código (por ejemplo, <code>frac</code>). Toca una para cargarla.</li>
+      <li><strong>Caben 50 expresiones;</strong> al guardar la número 51, se borra la más antigua.</li>
+    </ul>
+    {% include euclidio-practica.html titulo="Guarda dos versiones" texto="Ábrela y toca Guardar. Luego cambia el exponente, toca Guardar como, y recorre las dos con las flechas." tex="(a + b)^2 = a^2 + 2ab + b^2" %}
+  </section>
+
+  <section aria-labelledby="copiar">
+    <h2 id="copiar">6. Copiar en otro formato</h2>
+    <p>Debajo del dibujo, el botón «Copiar» dice el formato que vas a copiar. La flecha ▾ de al lado abre el menú para elegir otro; el que elijas queda como el formato de todo el sitio hasta que lo cambies.</p>
+    <div class="table-wrap">
+      <table class="euclidio__tabla">
+        <thead><tr><th>Formato</th><th>Para qué sirve</th></tr></thead>
+        <tbody>
+          {%- comment -%} Los mismos formatos y notas que js/latex/formatos.js. {%- endcomment %}
+          <tr><td>Solo el código</td><td>El LaTeX tal cual, sin delimitadores. Es el formato predeterminado.</td></tr>
+          <tr><td>En línea <code>\(…\)</code></td><td>Moodle (UNED) y documentos LaTeX, dentro de una oración.</td></tr>
+          <tr><td>En línea <code>$…$</code></td><td>Overleaf y Markdown. No funciona en Moodle.</td></tr>
+          <tr><td>Centrado <code>\[…\]</code></td><td>Moodle (UNED) y documentos LaTeX, en su propia línea.</td></tr>
+          <tr><td>Centrado <code>$$…$$</code></td><td>Markdown y Obsidian. No funciona en Moodle.</td></tr>
+          <tr><td>MathML</td><td>Word (pégalo como texto) y páginas web: la fórmula queda editable.</td></tr>
+          <tr><td>SVG</td><td>Una imagen vectorial, como código, que se ve nítida a cualquier tamaño.</td></tr>
+          <tr><td>Imagen PNG</td><td>Para pegar en Word, presentaciones o un chat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Descargar</strong> guarda la fórmula como una imagen PNG en tu computadora o teléfono.</p>
+    <p class="euclidio__nota">¿Escribes en un foro de Moodle? Elige «En línea <code>\(…\)</code>» para una fórmula dentro del texto o «Centrado <code>\[…\]</code>» para una en su propia línea, y pégala en el mensaje.</p>
+  </section>
+
+  <section aria-labelledby="atajos">
+    <h2 id="atajos">7. Atajos de teclado</h2>
+    <div class="table-wrap">
+      <table class="euclidio__tabla euclidio__atajos">
+        <thead><tr><th>Qué hace</th><th>Windows y Linux</th><th>Mac</th></tr></thead>
+        <tbody>
+          <tr><td>Abre o cierra Euclidio</td><td><kbd>Alt + P</kbd></td><td><kbd>⌥ Opción + P</kbd> (fuera de un campo de texto, donde escribe «π»)</td></tr>
+          <tr><td>Cierra Euclidio, o la lista del historial si está abierta</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+          <tr><td>Guardar</td><td><kbd>Ctrl + S</kbd></td><td><kbd>⌘ + S</kbd></td></tr>
+          <tr><td>Guardar como</td><td><kbd>Ctrl + Mayús + S</kbd></td><td><kbd>⌘ + ⇧ Mayús + S</kbd></td></tr>
+          <tr><td>En la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos</a>, lleva al buscador</td><td><kbd>/</kbd></td><td><kbd>/</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacidad">
+    <h2 id="privacidad">8. Qué recuerda Euclidio</h2>
+    <p>Euclidio recuerda lo que escribiste, la expresión del historial que estabas editando, el formato de copia y si lo dejaste abierto, aunque cierres la página o pases a otra.</p>
+    <p>Todo eso, incluido el historial, se guarda <strong>solo en tu navegador</strong>: no se envía a ASOESEM ni a nadie. Por eso no lo verás en otro navegador ni en otro dispositivo, y si borras los datos del sitio o usas una ventana privada, se pierde.</p>
+  </section>
+
+  <aside class="euclidio__final">
+    <p>¿Algo de Euclidio no funciona como dice esta página, o se te ocurre cómo mejorarlo? Usa el botón «Reportar» de arriba. Para buscar un comando, ve a la <a href="{{ '/comandos-latex/' | relative_url }}">referencia de comandos de LaTeX</a>.</p>
+  </aside>
+</div>
+
+{% include latex/componentes.html %}
+<script>
+  // El atajo del botón, como en el botón fijo: ⌥P en Mac, Alt+P en los demás.
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+    document.querySelectorAll("[data-euclidio-atajo]").forEach(function (k) { k.textContent = "⌥P"; });
+  }
+  // «Abrir Euclidio» y los recuadros «Practica» (_includes/euclidio-practica.html).
+  document.addEventListener("click", function (e) {
+    var abrir = e.target.closest("[data-euclidio-abrir]");
+    var practica = e.target.closest("[data-euclidio-practica]");
+    if (!window.LatexProbador || (!abrir && !practica)) return;
+    if (abrir) window.LatexProbador.abrir("ayuda");
+    else window.LatexProbador.probar(practica.getAttribute("data-euclidio-practica"), "ayuda");
+  });
+</script>

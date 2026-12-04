@@ -1,9 +1,11 @@
 /*
- * TeXtico, tu ayudante de LaTeX (window.LatexProbador; nació como el probador): un panel acoplado, siempre a
+ * Euclidio, tu ayudante de LaTeX (window.LatexProbador; nació como el probador): un panel acoplado, siempre a
  * mano, para escribir una fórmula, verla dibujada (o saber qué error tiene),
  * guardarla en un historial y copiarla en el formato que haga falta.
  *
- * - Se abre y se cierra con el botón fijo «TeXtico» o con Alt + P
+ * - Se abre y se cierra con el botón fijo «Euclidio» o con Alt + P
+ *   (abierto, su barra dice «Esc», que lo cierra en todos los sistemas, y
+ *   tiene el botón de ayuda, que lleva a /latex/euclidio/)
  *   (⌥ + P en Mac, salvo dentro de un campo de texto, donde escribe «π»);
  *   Esc lo cierra. No bloquea la página (en el teléfono ocupa la pantalla
  *   y se ajusta al espacio que deja el teclado). Los elementos [data-latex-atajo]
@@ -50,6 +52,7 @@
   var esMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var ATAJO = esMac ? "⌥P" : "Alt+P";
   var TECLA = esMac ? "⌘" : "Ctrl+";
+  var AYUDA = "/latex/euclidio/";   // _pages/euclidio.html
 
   function leer(clave, porOmision) {
     try { var v = localStorage.getItem(clave); return v == null ? porOmision : v; } catch (e) { return porOmision; }
@@ -60,6 +63,10 @@
     } catch (e) {}
   }
 
+  // El retrato de Euclidio (a color, latex/iconos.html), en su botón y en su panel.
+  function retrato(tam) {
+    return '<svg class="euclidio-retrato" width="' + tam + '" height="' + tam + '" aria-hidden="true" focusable="false"><use href="#latex-icono-euclidio"></use></svg>';
+  }
   function icono(nombre, tam) {
     return '<svg class="icon" width="' + (tam || 16) + '" height="' + (tam || 16) + '" aria-hidden="true" focusable="false"><use href="#latex-icono-' + nombre + '"></use></svg>';
   }
@@ -80,9 +87,9 @@
   boton.className = "probador-boton";
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "probador-latex");
-  boton.innerHTML = icono("probar", 18) + '<span>TeXtico</span><kbd>' + ATAJO + '</kbd>';
-  boton.title = "Abre TeXtico, tu ayudante de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
-  boton.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
+  boton.innerHTML = retrato(30) + '<span>Euclidio</span><kbd>' + ATAJO + '</kbd>';
+  boton.title = "Abre Euclidio, tu ayudante de LaTeX (" + (esMac ? "Opción + P" : "Alt + P") + ")";
+  boton.setAttribute("aria-label", "Euclidio, tu ayudante de LaTeX");
   boton.addEventListener("click", function () { alternar("boton"); });
 
   /* ---------- El panel (se construye la primera vez) ---------- */
@@ -99,13 +106,15 @@
     panel = document.createElement("section");
     panel.className = "probador";
     panel.id = "probador-latex";
-    panel.setAttribute("aria-label", "TeXtico, tu ayudante de LaTeX");
+    panel.setAttribute("aria-label", "Euclidio, tu ayudante de LaTeX");
     panel.hidden = true;
     panel.innerHTML =
       '<header class="probador__cabecera">' +
-        '<h2 class="probador__titulo">TeXtico <span class="probador__subtitulo">tu ayudante de LaTeX</span></h2>' +
-        '<span class="probador__atajo" aria-hidden="true">' + ATAJO + '</span>' +
-        botonIcono("probador__cerrar", "cerrar", "Cerrar TeXtico (Esc). Lo que escribiste se conserva.") +
+        '<h2 class="probador__titulo">' + retrato(40) + '<span class="probador__nombre">Euclidio <span class="probador__subtitulo">tu ayudante de LaTeX</span></span></h2>' +
+        // Abierto, se cierra con Esc (en Mac, ⌥ + P escribe «π» dentro del editor).
+        '<span class="probador__atajo" title="Euclidio se cierra con Esc">Esc</span>' +
+        '<a class="cmd-icono probador__ayuda" href="' + AYUDA + '" aria-label="Ayuda: cómo usar Euclidio" title="Ayuda: cómo usar Euclidio">' + icono("ayuda", 18) + '</a>' +
+        botonIcono("probador__cerrar", "cerrar", "Cerrar Euclidio (Esc). Lo que escribiste se conserva.") +
       '</header>' +
       '<div class="probador__cuerpo">' +
         '<nav class="probador__historial" aria-label="Historial de expresiones">' +

@@ -185,4 +185,4 @@ $$\bbox[10px, border: 2px solid red]{\frac{r}{R} = \frac{1}{\sqrt{2}} = \frac{\s
 
 ## Antes de publicar: prueba tu fórmula
 
-Para no descubrir un error recién al publicar el mensaje, escribe primero la fórmula en **TeXtico**, el ayudante de LaTeX de nuestra [referencia de comandos de LaTeX](/comandos-latex/): ábrelo con el botón «TeXtico», abajo a la derecha. La dibuja mientras escribes, explica los errores en español, te sugiere el comando correcto si te equivocas (por ejemplo, `\alpha` si escribiste `\alfa`) y la copia con los delimitadores de Moodle, lista para pegar en el foro.
+Para no descubrir un error recién al publicar el mensaje, escribe primero la fórmula en **Euclidio**, el ayudante de LaTeX de nuestra [referencia de comandos de LaTeX](/comandos-latex/): ábrelo con el botón «Euclidio», abajo a la derecha. La dibuja mientras escribes, explica los errores en español, te sugiere el comando correcto si te equivocas (por ejemplo, `\alpha` si escribiste `\alfa`) y la copia con los delimitadores de Moodle, lista para pegar en el foro.
