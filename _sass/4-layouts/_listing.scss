@@ -646,3 +646,38 @@
     font-size: 17px;
   }
 }
+
+/* Índice de personas (_pages/authors.html, #82): los grupos, las insignias
+   obtenidas de cada persona y la invitación a contribuir. */
+.author-list__grupo {
+  margin: 36px 0 4px;
+  font-size: 22px;
+}
+
+.author-list__insignias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+
+  img {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.author-list__invitacion {
+  margin: 32px 0 8px;
+  font-family: $article-sans-font-family;
+  font-size: 16px;
+  color: var(--text-alt-color);
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

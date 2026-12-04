@@ -101,9 +101,12 @@ layout: default
     {%- if perfil.revisadas.size > 0 %}
     <section class="perfil__seccion" aria-labelledby="perfil-revisadas">
       <h2 id="perfil-revisadas" class="perfil__titulo">{{ perfil.revisadas.size }} {% if perfil.revisadas.size == 1 %}página revisada{% else %}páginas revisadas{% endif %}</h2>
-      <ul class="perfil__lista">
+      <ul class="perfil__paginas">
         {%- for r in perfil.revisadas %}
-        <li><a href="{{ r.url | relative_url }}">{{ r.titulo }}</a></li>
+        <li>
+          {%- if r.imagen %}<a class="perfil__miniatura" href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include responsive-image.html src=r.imagen alt="" sizes="96px" %}</a>{% endif %}
+          <a class="perfil__historial-pagina" href="{{ r.url | relative_url }}">{{ r.titulo }}</a>
+        </li>
         {%- endfor %}
       </ul>
     </section>
@@ -120,11 +123,14 @@ layout: default
         {%- for c in g.items %}
         {%- assign _m = c.fecha | date: "%-m" | minus: 1 %}
         <li>
-          <span class="perfil__historial-meta"><time datetime="{{ c.fecha | date: '%Y-%m-%d' }}">{{ c.fecha | date: "%-d" }} de {{ meses[_m] }}</time> · Nivel {{ c.nivel }}{% if c.nivel_nombre %}: {{ c.nivel_nombre | downcase }}{% endif %}</span>
-          <a class="perfil__historial-pagina" href="{{ c.url | relative_url }}">{{ c.titulo }}</a>
-          {%- if c.resumen %}
-          <span class="perfil__historial-resumen">{{ c.resumen }}</span>
-          {%- endif %}
+          {%- if c.imagen %}<a class="perfil__miniatura" href="{{ c.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include responsive-image.html src=c.imagen alt="" sizes="96px" %}</a>{% endif %}
+          <div class="perfil__historial-texto">
+            <span class="perfil__historial-meta"><time datetime="{{ c.fecha | date: '%Y-%m-%d' }}">{{ c.fecha | date: "%-d" }} de {{ meses[_m] }}</time> · Nivel {{ c.nivel }}{% if c.nivel_nombre %}: {{ c.nivel_nombre | downcase }}{% endif %}</span>
+            <a class="perfil__historial-pagina" href="{{ c.url | relative_url }}">{{ c.titulo }}</a>
+            {%- if c.resumen %}
+            <span class="perfil__historial-resumen">{{ c.resumen }}</span>
+            {%- endif %}
+          </div>
         </li>
         {%- endfor %}
       </ol>

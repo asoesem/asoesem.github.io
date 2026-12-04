@@ -83,24 +83,60 @@ module Insignias
       end
       site.data["progreso"] = progreso
       site.data["perfiles"] = perfiles(site, lista)
+      site.data["indice_personas"] = indice(site, progreso, otorgadas, catalogo)
     end
 
     private
 
+    # El índice de personas (/autores/, #82), por grupos y ya ordenado:
+    #   [{ "grupo" => "autores" | "comite" | "colaboradores", "titulo",
+    #      "personas" => [{ "username", "articulos", "revisadas",
+    #                       "contribuciones", "insignias" => [ids obtenidas] }] }]
+    # Autores: quien publicó artículos (y el editor, primero), por artículos.
+    # Comité: quien tiene la insignia de comité o `rol: comite`.
+    # Colaboradores: los demás, por contribuciones y páginas revisadas.
+    def indice(site, progreso, otorgadas, catalogo)
+      articulos = site.posts.docs.group_by { |p| p.data["author"] }.transform_values(&:size)
+      revisadas = site.data["perfiles"] || {}
+      orden_catalogo = catalogo.map { |b| b["id"] }
+      grupos = { "autores" => [], "comite" => [], "colaboradores" => [] }
+      site.collections["authors"].docs.each do |d|
+        u = d.data["username"]
+        next unless u
+        obtenidas = otorgadas.select { |o| o["persona"] == u }.map { |o| o["insignia"] }.uniq
+        obtenidas.sort_by! { |id| orden_catalogo.index(id) || 99 }
+        persona = {
+          "username" => u, "nombre" => d.data["name"].to_s, "editor" => d.data["rol"] == "editor",
+          "articulos" => articulos[u] || 0, "revisadas" => (revisadas[u] || {})["revisadas"].to_a.size,
+          "contribuciones" => (progreso[u] || {})["contribuciones"] || 0, "insignias" => obtenidas
+        }
+        grupo = if persona["editor"] || persona["articulos"] > 0 then "autores"
+                elsif obtenidas.include?("comite-revision") || d.data["rol"] == "comite" then "comite"
+                else "colaboradores"
+                end
+        grupos[grupo] << persona
+      end
+      grupos["autores"].sort_by! { |p| [p["editor"] ? 0 : 1, -p["articulos"], p["nombre"]] }
+      %w[comite colaboradores].each { |g| grupos[g].sort_by! { |p| [-p["contribuciones"], -p["revisadas"], p["nombre"]] } }
+      titulos = { "autores" => "Autores", "comite" => "Comité de revisión", "colaboradores" => "Colaboradores" }
+      grupos.reject { |_, ps| ps.empty? }.map { |g, ps| { "grupo" => g, "titulo" => titulos[g], "personas" => ps } }
+    end
+
     # Lo que muestra el perfil de cada persona (#81), con los títulos de las
     # páginas ya resueltos:
     #   site.data["perfiles"][username] = {
-    #     "revisadas" => [{ "titulo", "url" }],          # de `revisores`
+    #     "revisadas" => [{ "titulo", "url", "imagen" }],  # de `revisores`
     #     "historial" => [{ "fecha", "periodo", "nivel", "nivel_nombre",
-    #                       "titulo", "url", "resumen" }] } # más recientes primero
+    #                       "titulo", "url", "imagen", "resumen" }] } # más recientes primero
     def perfiles(site, lista)
       docs = (site.pages + site.collections.values.flat_map(&:docs))
       titulos = docs.each_with_object({}) { |d, h| h[d.url.sub(/index\.html$/, "")] = d.data["title"] }
+      imagenes = docs.each_with_object({}) { |d, h| h[d.url.sub(/index\.html$/, "")] = imagen(d) }
       niveles = Array((site.data["insignias"] || {})["niveles"]).to_h { |n| [n["nivel"], n["nombre"]] }
       resultado = Hash.new { |h, k| h[k] = { "revisadas" => [], "historial" => [] } }
       docs.each do |d|
         Array(d.data["revisores"]).each do |r|
-          resultado[r]["revisadas"] << { "titulo" => d.data["title"], "url" => d.url }
+          resultado[r]["revisadas"] << { "titulo" => d.data["title"], "url" => d.url, "imagen" => imagen(d) }
         end
       end
       lista.each do |c|
@@ -111,6 +147,7 @@ module Insignias
         resultado[c["persona"]]["historial"] << {
           "fecha" => fecha, "periodo" => Contribuciones.periodo(fecha), "nivel" => c["nivel"],
           "nivel_nombre" => niveles[c["nivel"]], "titulo" => titulos[ruta] || ruta, "url" => c["pagina"].to_s,
+          "imagen" => imagenes[ruta],
           "resumen" => c["resumen"]
         }
       end
@@ -131,6 +168,12 @@ module Insignias
         { persona: c["persona"], pagina: c["pagina"].to_s.split("#").first.to_s, nivel: c["nivel"],
           periodo: Contribuciones.periodo(fecha), fecha: fecha, url: c["pagina"].to_s, resumen: c["resumen"] }
       end.uniq { |c| c.values_at(:persona, :pagina, :nivel, :periodo) }
+    end
+
+    # La miniatura de una página: su portada (`image`); las áreas de LaTeX,
+    # que no tienen, la imagen de LaTeX que usa la búsqueda (search.json).
+    def imagen(doc)
+      doc.data["image"] || (doc.url.start_with?("/latex/") ? "/images/42.jpg" : nil)
     end
 
     # Los títulos de todas las páginas, por su ruta.
