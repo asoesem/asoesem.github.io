@@ -31,8 +31,9 @@ math: true
       <p>Euclidio te ayuda a escribir matemática en LaTeX: escribes una fórmula, la ves dibujada al instante, sabes si tiene un error y cómo corregirlo, la guardas para después y la copias en el formato que necesitas, ya sea para un foro de Moodle, Word, Overleaf o una imagen.</p>
       <p>Lleva el nombre de Euclides, el matemático griego que escribió los <em>Elementos</em>. No es una inteligencia artificial: no conversa ni inventa respuestas. Dibuja tu fórmula con MathJax, el mismo programa que usan los foros de Moodle, y revisa su código.</p>
       <p class="euclidio__acciones">
-        <button type="button" class="euclidio__abrir" data-euclidio-abrir><svg class="euclidio-retrato" width="28" height="28" aria-hidden="true" focusable="false"><use href="#latex-icono-euclidio"></use></svg>Abrir Euclidio</button>
-        <span class="euclidio__pista" data-latex-con-teclado>o pulsa <kbd data-latex-atajo>Alt + P</kbd></span>
+        {%- comment -%} Igual al botón fijo de Euclidio (js/latex/probador.js), para que se reconozca. {%- endcomment %}
+        <button type="button" class="euclidio__abrir" data-euclidio-abrir aria-label="Abrir Euclidio"><svg class="euclidio-retrato" width="30" height="30" aria-hidden="true" focusable="false"><use href="#latex-icono-euclidio"></use></svg><span>Euclidio</span><kbd data-latex-con-teclado data-euclidio-atajo>Alt+P</kbd></button>
+        <span class="euclidio__pista">Así es su botón: lo encuentras abajo a la derecha de la pantalla. Tócalo para abrirlo.</span>
       </p>
       <p class="euclidio__nota">Euclidio está disponible en esta página: cada recuadro «Practica» abre un ejemplo en él para que lo pruebes mientras lees.</p>
     </div>
@@ -169,6 +170,10 @@ math: true
 
 {% include latex/componentes.html %}
 <script>
+  // El atajo del botón, como en el botón fijo: ⌥P en Mac, Alt+P en los demás.
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+    document.querySelectorAll("[data-euclidio-atajo]").forEach(function (k) { k.textContent = "⌥P"; });
+  }
   // «Abrir Euclidio» y los recuadros «Practica» (_includes/euclidio-practica.html).
   document.addEventListener("click", function (e) {
     var abrir = e.target.closest("[data-euclidio-abrir]");
