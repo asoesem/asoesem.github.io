@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img"><title>Colaboración didáctica (insignia de ASOESEM)</title>
+  <circle cx="256" cy="256" r="250" fill="#1B2F52"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#F2C230" stroke-width="22"/>
+  <clipPath id="colaboracion-didactica-mini-centro"><circle cx="256" cy="256" r="214"/></clipPath>
+  <g clip-path="url(#colaboracion-didactica-mini-centro)"><g transform="translate(256 256) scale(1.55) translate(-256 -256)">
+    <g stroke="#FFFFFF" stroke-width="4" opacity=".85"><line x1="168" y1="214" x2="190" y2="150"/><line x1="190" y1="150" x2="256" y2="122"/><line x1="256" y1="122" x2="322" y2="150"/><line x1="322" y1="150" x2="344" y2="214"/><line x1="168" y1="214" x2="256" y2="232"/><line x1="256" y1="122" x2="256" y2="232"/><line x1="344" y1="214" x2="256" y2="232"/></g>
+    <g fill="#223F6C" stroke="#FFFFFF" stroke-width="4"><circle cx="168" cy="214" r="10"/><circle cx="190" cy="150" r="10"/><circle cx="256" cy="122" r="10"/><circle cx="322" cy="150" r="10"/><circle cx="344" cy="214" r="10"/></g>
+    <circle cx="256" cy="232" r="56" fill="#F2C230"/>
+    <path d="M226 262 L286 262 L278 292 L234 292 Z" fill="#F2C230"/>
+    <path d="M244 264 L244 240 C244 226 268 226 268 240 L268 264" fill="none" stroke="#1B2F52" stroke-width="5" stroke-linecap="round"/>
+    <path d="M249 240 C249 234 263 234 263 240" fill="none" stroke="#1B2F52" stroke-width="4" stroke-linecap="round"/>
+    <rect x="232" y="298" width="48" height="10" rx="5" fill="#FFFFFF"/>
+    <rect x="236" y="312" width="40" height="10" rx="5" fill="#FFFFFF"/>
+    <rect x="246" y="326" width="20" height="9" rx="4.5" fill="#FFFFFF"/></g></g>
+</svg>

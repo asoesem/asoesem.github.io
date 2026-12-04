@@ -291,7 +291,8 @@ Las fórmulas de fondo de la propuesta no se incluyeron: al achicarse se volvía
 - **Archivos generados** en `images/insignias/`:
   - `<id>.svg`: la insignia;
   - `<id>-bloqueada.svg`: en gris y semitransparente, para mostrar en un perfil las que faltan;
-  - `<id>.png`: 512 × 512 con fondo transparente, para Open Badges.
+  - `<id>.png`: 512 × 512 con fondo transparente, para Open Badges;
+  - `<id>-mini.svg`: la versión pequeña, para 24 a 48 px, sin texto curvo ni estrellas, con el anillo más grueso y el ícono ampliado (la de comité, el sello con una Σ grande). Se usa en las etiquetas con nombre del listado de autores; a ese tamaño el medallón completo no se distingue.
 
   En la misma carpeta están `mt-1.png` a `mt-5.png`, de otro proyecto (las salidas laterales), que no tienen relación con estas.
 - **Regenerarlas:** `python3 -m pip install fonttools`, luego `python3 _docs/insignias/generar.py` (los PNG se dibujan con Google Chrome sin interfaz) y `python3 _scripts/optimize_images.py`.

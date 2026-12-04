@@ -27,7 +27,7 @@ permalink: /autores/
         <ul class="author-list__insignias" aria-label="Insignias">
           {%- for id in p.insignias %}
           {%- assign b = site.data.insignias.insignias | where: "id", id | first %}
-          <li><img src="{{ '/images/insignias/' | append: id | append: '.svg' | relative_url }}" alt="{{ b.nombre }}" title="{{ b.nombre }}" width="32" height="32" loading="lazy"></li>
+          <li class="insignia-etiqueta"><img src="{{ '/images/insignias/' | append: id | append: '-mini.svg' | relative_url }}" alt="" width="22" height="22" loading="lazy">{{ b.nombre }}</li>
           {%- endfor %}
         </ul>
         {%- endif %}

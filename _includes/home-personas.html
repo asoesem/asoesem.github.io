@@ -1,0 +1,11 @@
+{%- comment -%}
+  Enlaces discretos en la página de inicio (issue #108): al índice de autores y
+  colaboradores y a las insignias, para invitar a contribuir. Estilos:
+  4-layouts/home.
+{%- endcomment %}
+<section class="home-section home-personas" aria-label="Autores y colaboradores">
+  <p class="home-personas__acciones">
+    <a class="home-more" href="{{ '/autores/' | relative_url }}">Conoce a nuestros autores y colaboradores →</a>
+    <a class="home-more" href="{{ '/insignias/' | relative_url }}">Ayúdanos a revisar el contenido →</a>
+  </p>
+</section>

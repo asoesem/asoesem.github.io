@@ -6,6 +6,7 @@ columns:
       - { title: "Organización", url: "/organizacion/" }
       - { title: "Afiliación", url: "/articulos/afiliacion" }
       - { title: "Preguntas frecuentes", url: "/preguntas-frecuentes/" }
+      - { title: "Autores y colaboradores", url: "/autores/" }
       - { title: "Colabora: insignias", url: "/insignias/" }
   - title: Documentos
     links:
