@@ -34,6 +34,6 @@ bottom_links:
 # el menú, y enlaces de la columna "Más".
 sitemap_exclude: []
 sitemap_more:
-  - { title: "Autores", url: "/autores/" }
+  - { title: "Autores y colaboradores", url: "/autores/" }
   - { title: "RSS", url: "/feed.xml" }
   - { title: "sitemap.xml (para buscadores)", url: "/sitemap.xml" }

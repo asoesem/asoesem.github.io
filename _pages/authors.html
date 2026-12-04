@@ -1,23 +1,48 @@
 ---
 layout: default
-title: Autores
-description: Las personas que escriben en este sitio.
+title: Autores y colaboradores
+description: Las personas que escriben, revisan y mejoran el contenido de ASOESEM.
 permalink: /autores/
 ---
+{%- comment -%}
+  El índice de personas (_authors/, issue #82), por grupos: autores, comité
+  de revisión y colaboradores, ya ordenados por _plugins/insignias.rb
+  (site.data.indice_personas). Cada persona, con su foto o iniciales, su
+  biografía, sus insignias obtenidas y cuánto escribió, revisó y aportó.
+{%- endcomment -%}
 <div class="container listing">
   {% include listing-header.html title=page.title description=page.description %}
 
+  {%- for g in site.data.indice_personas %}
+  <h2 class="author-list__grupo">{{ g.titulo }}</h2>
   <div class="author-list">
-    {% for author in site.authors %}
-    {%- assign author_posts = site.posts | where: "author", author.username -%}
+    {%- for p in g.personas %}
+    {%- assign author = site.authors | where: "username", p.username | first %}
     <article class="author-list__item">
       <a class="author-list__image" href="{{ author.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include avatar.html persona=author sizes="auto, 96px" %}</a>
       <div class="author-list__info">
-        <h2 class="author-list__name"><a href="{{ author.url | relative_url }}">{{ author.name }}</a></h2>
+        <h3 class="author-list__name"><a href="{{ author.url | relative_url }}">{{ author.name }}</a></h3>
         {% if author.content %}<div class="author-list__bio">{{ author.content | strip_html }}</div>{% endif %}
-        <span class="author-list__count">{% if author_posts.size > 0 %}{{ author_posts.size }} {% if author_posts.size == 1 %}artículo{% else %}artículos{% endif %}{% else %}Sin artículos publicados{% endif %}</span>
+        {%- if p.insignias.size > 0 %}
+        <ul class="author-list__insignias" aria-label="Insignias">
+          {%- for id in p.insignias %}
+          {%- assign b = site.data.insignias.insignias | where: "id", id | first %}
+          <li><img src="{{ '/images/insignias/' | append: id | append: '.svg' | relative_url }}" alt="{{ b.nombre }}" title="{{ b.nombre }}" width="32" height="32" loading="lazy"></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- capture partes -%}
+        {%- if p.articulos > 0 %}{{ p.articulos }} {% if p.articulos == 1 %}artículo{% else %}artículos{% endif %}|{% endif -%}
+        {%- if p.revisadas > 0 %}{{ p.revisadas }} {% if p.revisadas == 1 %}página revisada{% else %}páginas revisadas{% endif %}|{% endif -%}
+        {%- if p.contribuciones > 0 %}{{ p.contribuciones }} {% if p.contribuciones == 1 %}contribución{% else %}contribuciones{% endif %}|{% endif -%}
+        {%- endcapture %}
+        {%- assign partes = partes | split: "|" %}
+        <span class="author-list__count">{% if partes.size > 0 %}{{ partes | join: " · " }}{% else %}Sin contribuciones todavía{% endif %}</span>
       </div>
     </article>
-    {% endfor %}
+    {%- endfor %}
   </div>
+  {%- endfor %}
+
+  <p class="author-list__invitacion">¿Quieres aparecer aquí? Ayúdanos a revisar el contenido y obtén <a href="{{ '/insignias/' | relative_url }}">insignias verificables</a>.</p>
 </div>
