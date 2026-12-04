@@ -29,6 +29,11 @@
   <script src="{{ site.baseurl }}/js/scripts.js"></script>
   <script src="{{ site.baseurl }}/js/common.js"></script>
   <script src="{{ site.baseurl }}/js/eventos.js"></script>
+  {%- comment -%} El formulario de contribuciones (_data/contribuir.yml): los enlaces con data-contribuir lo abren prellenado. {%- endcomment %}
+  {%- if site.data.contribuir.formulario != "" %}
+  <script id="contribuir-config" type="application/json">{{ site.data.contribuir | jsonify }}</script>
+  <script src="{{ '/js/contribuir.js' | relative_url }}" defer></script>
+  {%- endif %}
 
   <!-- Soporte LaTeX con MathJax: solo se carga si la página contiene notación
        matemática o si la declara con `math: true` (p. ej. páginas que generan
