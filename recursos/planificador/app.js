@@ -449,10 +449,10 @@ function iniciarPlanificador(DB) {
             electivas.forEach(r => { (porGrupo[r.grupo] = porGrupo[r.grupo] || []).push(r); });
             html += `<section class="matricula__seccion" aria-labelledby="mat-electivas">
                 <h3 id="mat-electivas" class="matricula__subtitulo">Electivas <span>${Object.keys(porGrupo).length} ${Object.keys(porGrupo).length === 1 ? 'grupo' : 'grupos'} por completar</span></h3>
-                ${Object.entries(porGrupo).map(([grupo, lista]) => `<details class="grupo">
-                    <summary><span>${grupo} <span class="grupo__datos">· ${grupos[grupo] ? grupos[grupo].creditsRequired : ''} créditos · ${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></span>${icono('desplegar')}</summary>
+                <div class="grupos">${Object.entries(porGrupo).map(([grupo, lista]) => `<details class="grupo">
+                    <summary>${icono('desplegar', 'grupo__flecha')}<span>${grupo} <span class="grupo__datos">· ${grupos[grupo] ? grupos[grupo].creditsRequired : ''} créditos · ${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></span></summary>
                     <ul class="recs recs--compacta">${lista.map(r => tarjeta(r, 'electiva')).join('')}</ul>
-                </details>`).join('')}
+                </details>`).join('')}</div>
             </section>`;
         }
         ui.matricula.innerHTML = html;

@@ -583,12 +583,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .recs--compacta .rec { padding-top: 10px; padding-bottom: 8px; }
 .recs--compacta .rec__nombre { font-size: 16px; }
 
-.grupo { border-top: 1px solid var(--linea); }
-.grupo:last-child { border-bottom: 1px solid var(--linea); }
+.matricula__seccion > .matricula__subtitulo + .grupos { margin-top: 8px; }
+/* Subgrupos de las electivas: sangrados bajo su título, como un árbol. */
+.grupos { margin-left: 6px; padding-left: 14px; border-left: 2px solid var(--linea); }
+.grupo + .grupo { border-top: 1px solid var(--linea); }
 .grupo summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
     min-height: 48px;
     padding: 8px 0;
@@ -599,7 +601,10 @@ html:has(dialog[open]) { overflow: hidden; }
     cursor: pointer;
 }
 .grupo summary::-webkit-details-marker { display: none; }
-.grupo[open] summary .icono { transform: rotate(180deg); }
+.grupo__flecha { transform: rotate(-90deg); transition: transform .15s ease; color: var(--suave); }
+.grupo[open] .grupo__flecha { transform: none; }
+.grupo summary:hover .grupo__flecha { color: var(--titulo); }
+@media (prefers-reduced-motion: reduce) { .grupo__flecha { transition: none; } }
 .grupo__datos { font-weight: 400; color: var(--suave); font-size: 14px; }
 .grupo .recs { padding-bottom: 12px; }
 @media (min-width: 900px) {
