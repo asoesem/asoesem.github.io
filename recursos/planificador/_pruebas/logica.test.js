@@ -268,6 +268,8 @@ test('textoFechas entre meses, entre años y de un solo día', () => {
     assert.equal(L.textoFechas({ inicio: d(2027, 5, 28), fin: d(2027, 6, 2) }), 'del 28 de mayo al 2 de junio de 2027');
     assert.equal(L.textoFechas({ inicio: d(2026, 12, 30), fin: d(2027, 1, 4) }), 'del 30 de diciembre de 2026 al 4 de enero de 2027');
     assert.equal(L.textoFechas({ inicio: d(2027, 9, 1), fin: d(2027, 9, 1) }), 'el 1 de septiembre de 2027');
+});
+
 // --- Elegir el plan (#133) ---
 
 test('diferencias entre el plan de transición y el nuevo', () => {
