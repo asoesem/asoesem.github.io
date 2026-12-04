@@ -554,11 +554,21 @@
                 a.curso.code.localeCompare(b.curso.code));
         }
 
+        /** Cursos obligatorios de un plan que no son obligatorios en el otro. */
+        function diferenciasObligatorias(planA, planB) {
+            const obligatorios = id => new Set(plan(id).blocks.flatMap(b => b.courses.map(c => c.courseCode)));
+            const a = obligatorios(planA), b = obligatorios(planB);
+            return {
+                soloA: [...a].filter(c => !b.has(c)).map(curso),
+                soloB: [...b].filter(c => !a.has(c)).map(curso)
+            };
+        }
+
         return {
             curso, plan, cursosDelPlan, electivasPorNombre, creditosDelPlan, creditosAprobados,
             prerrequisitos, estadoCurso, desbloquea, electivaCumplida, electivaDelCurso,
             cursosDisponibles, credencial, credenciales,
-            dependientesDirectos, cursosQueDependen, cadena, recomendar
+            dependientesDirectos, cursosQueDependen, cadena, recomendar, diferenciasObligatorias
         };
     }
 

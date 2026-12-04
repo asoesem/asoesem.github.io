@@ -1308,6 +1308,7 @@
       "id": "B1",
       "name": "Transición 2025-2027",
       "degree": "Bachillerato",
+      "vence": 2027,
       "blocks": [
         {
           "id": "O",

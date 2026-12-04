@@ -194,6 +194,9 @@ def main():
     validar_catalogo(catalogo)
     cursos = {k: v for k, v in catalogo.items() if isinstance(v, dict)}
     ids = [p.get("id") for p in datos.get("programs", [])]
+    for p in datos.get("programs", []):
+        if "vence" in p and not isinstance(p["vence"], int):
+            errores.append(f"plan {p.get('id')}: `vence` debe ser un año (entero)")
     if len(ids) != len(set(ids)):
         errores.append(f"planes con `id` repetido: {ids}")
     for plan in datos.get("programs", []):

@@ -240,3 +240,12 @@ test('no recomienda electivas de un grupo ya cumplido', () => {
     assert.ok(!r.some(x => x.grupo === 'Historia'));
     assert.ok(P.recomendar('B2', aprobados(), I27).some(x => x.grupo === 'Historia'));
 });
+
+// --- Elegir el plan (#133) ---
+
+test('diferencias entre el plan de transición y el nuevo', () => {
+    assert.equal(P.plan('B1').vence, 2027);
+    const d = P.diferenciasObligatorias('B1', 'B2');
+    assert.deepEqual(d.soloA.map(c => c.code).sort(), ['03426', '05442']);
+    assert.deepEqual(d.soloB.map(c => c.code), ['02223']);
+});
