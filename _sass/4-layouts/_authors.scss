@@ -132,17 +132,28 @@
   font-size: 22px;
 }
 
+// Centradas, como el encabezado del perfil: tarjetas del mismo ancho que pasan
+// a la línea siguiente según el espacio.
 .perfil__insignias {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  @media (max-width: $mobile) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  > li {
+    flex: 0 0 160px;
+
+    @media (max-width: $mobile) {
+      flex-basis: calc(50% - 6px);
+    }
   }
+}
+
+.perfil__seccion--insignias .perfil__titulo {
+  text-align: center;
 }
 
 .perfil__insignia a {
@@ -217,6 +228,17 @@
   display: block;
   font-size: 13px;
   color: var(--text-alt-color);
+}
+
+// La página, y debajo lo que se aportó (como en el detalle de las insignias).
+.perfil__historial-pagina {
+  display: block;
+  font-weight: 600;
+}
+
+.perfil__historial-resumen {
+  display: block;
+  margin-top: 2px;
 }
 
 .perfil__seccion a {

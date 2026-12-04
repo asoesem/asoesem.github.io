@@ -16,7 +16,10 @@
 #   site.data["progreso"][username] = {
 #     "contribuciones" => n, "periodos" => [...],
 #     "insignias" => { id => { "cumple", "otorgada", "lista_invitacion",
-#                              "cuenta", "requiere", "texto" } } }
+#                              "cuenta", "requiere", "faltan", "texto",
+#                              "contribuciones" (las que cuentan: título, url,
+#                              fecha, nivel, resumen; operativas),
+#                              "requisitos" ([{ texto, cumple }]; trayectoria) } } }
 # También arma site.data["perfiles"] (páginas revisadas e historial de cada
 # persona, para su perfil).
 # Avisos en el build: quien cumple una insignia que no tiene otorgada (en
@@ -31,6 +34,8 @@ module Insignias
       lista = Array((site.data["contribuciones"] || {})["contribuciones"])
       otorgadas = Array((site.data["otorgadas"] || {})["otorgadas"]).reject { |o| o["revocada"] }
       progreso = {}
+      @titulos = titulos(site)
+      nombres = catalogo.to_h { |b| [b["id"], b["nombre"]] }
 
       unicas(lista).group_by { |c| c[:persona] }.each do |persona, cs|
         resultado = { "contribuciones" => cs.size, "periodos" => cs.map { |c| c[:periodo] }.uniq.sort, "insignias" => {} }
@@ -44,7 +49,10 @@ module Insignias
           resultado["insignias"][b["id"]] = {
             "cumple" => cumple, "otorgada" => tiene.(b["id"]),
             "cuenta" => [cuenta, r["cantidad"].to_i].min, "requiere" => r["cantidad"].to_i,
-            "texto" => "#{[cuenta, r["cantidad"].to_i].min} de #{r["cantidad"]}"
+            "faltan" => [r["cantidad"].to_i - cuenta, 0].max,
+            "texto" => "#{[cuenta, r["cantidad"].to_i].min} de #{r["cantidad"]}",
+            # Las contribuciones que cuentan (o ya justificaron) la insignia, más recientes primero.
+            "contribuciones" => del_nivel.sort_by { |c| c[:fecha] }.reverse.map { |c| detalle(c) }
           }
         end
 
@@ -55,10 +63,18 @@ module Insignias
           otras = resultado["insignias"].keys.reject { |id| obligatorias.include?(id) }.count { |id| logrado.(id) }
           condiciones = [obligatorias.all? { |id| logrado.(id) }, otras >= r["otras"].to_i, resultado["periodos"].size >= r["periodos"].to_i]
           listo = condiciones.all?
+          requisitos = [
+            { "texto" => "Tener la insignia #{obligatorias.map { |id| nombres[id] || id }.join(" y ")}", "cumple" => condiciones[0] },
+            { "texto" => "Tener #{r["otras"].to_i == 1 ? "otra insignia" : "#{r["otras"]} insignias más"} del catálogo", "cumple" => condiciones[1] },
+            { "texto" => "Contribuir en #{r["periodos"]} periodos distintos (lleva #{resultado["periodos"].size})", "cumple" => condiciones[2] }
+          ]
+          requisitos << { "texto" => "Aceptar la invitación del equipo editorial", "cumple" => tiene.(b["id"]) } if r["invitacion"]
+          cumplidos = requisitos.count { |x| x["cumple"] }
           resultado["insignias"][b["id"]] = {
             "cumple" => listo && !r["invitacion"], "lista_invitacion" => listo && r["invitacion"] ? true : false,
-            "otorgada" => tiene.(b["id"]), "cuenta" => condiciones.count(true), "requiere" => condiciones.size,
-            "texto" => "#{condiciones.count(true)} de #{condiciones.size} requisitos"
+            "otorgada" => tiene.(b["id"]), "cuenta" => cumplidos, "requiere" => requisitos.size,
+            "texto" => "#{cumplidos} de #{requisitos.size} requisitos",
+            "requisitos" => requisitos
           }
         end
 
@@ -105,16 +121,28 @@ module Insignias
       resultado.to_h
     end
 
-    # Una contribución por persona, página (sin ancla), nivel y periodo; solo
-    # las integradas y con fecha válida.
+    # Una contribución por persona, página (sin ancla), nivel y periodo (se
+    # queda la primera); solo las integradas y con fecha válida.
     def unicas(lista)
       lista.filter_map do |c|
         next if c["integrada"] == false
         fecha = c["fecha"].is_a?(Date) ? c["fecha"] : (Date.strptime(c["fecha"].to_s, "%Y-%m-%d") rescue nil)
         next unless fecha && c["persona"] && c["nivel"]
         { persona: c["persona"], pagina: c["pagina"].to_s.split("#").first.to_s, nivel: c["nivel"],
-          periodo: Contribuciones.periodo(fecha) }
-      end.uniq
+          periodo: Contribuciones.periodo(fecha), fecha: fecha, url: c["pagina"].to_s, resumen: c["resumen"] }
+      end.uniq { |c| c.values_at(:persona, :pagina, :nivel, :periodo) }
+    end
+
+    # Los títulos de todas las páginas, por su ruta.
+    def titulos(site)
+      (site.pages + site.collections.values.flat_map(&:docs)).each_with_object({}) do |d, h|
+        h[d.url.sub(/index\.html$/, "")] = d.data["title"]
+      end
+    end
+
+    def detalle(c)
+      { "titulo" => @titulos[c[:pagina]] || c[:pagina], "url" => c[:url], "fecha" => c[:fecha],
+        "nivel" => c[:nivel], "resumen" => c[:resumen] }
     end
 
     def avisar(persona, resultado, catalogo)

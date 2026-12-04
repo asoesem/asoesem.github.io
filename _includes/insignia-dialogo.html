@@ -1,0 +1,81 @@
+{%- comment -%}
+  El detalle de cada insignia en un diálogo (js/insignias.js, issues #73 y
+  #106). Las tarjetas con data-insignia="<id>" lo abren; #<id> en la dirección
+  también. Parámetros:
+    persona  opcional: el username; en un perfil, el detalle muestra además el
+             estado de esa persona: la evidencia de una insignia obtenida, las
+             contribuciones que ya cuentan y cuánto falta, o los requisitos
+             del comité (site.data.progreso, _plugins/insignias.rb; las
+             otorgadas, en _data/otorgadas.yml; las revocadas se ven como no
+             obtenidas: su motivo está en la página de verificación).
+    origen   para Analytics (insignia_detalle): catalogo o perfil.
+  Estilos: insignias/dialogo.
+{%- endcomment -%}
+{%- assign _persona = include.persona -%}
+{%- assign _progreso = nil -%}
+{%- if _persona %}{% assign _progreso = site.data.progreso[_persona] %}{% assign _otorgadas = site.data.otorgadas.otorgadas | where: 'persona', _persona %}{% endif -%}
+{%- assign _meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+<dialog class="insignia-dialogo" data-origen="{{ include.origen | default: 'catalogo' }}">
+  <div class="insignia-dialogo__cabecera">
+    <p class="insignia-dialogo__kicker">Insignia de ASOESEM</p>
+    <button type="button" class="insignia-dialogo__cerrar" data-cerrar aria-label="Cerrar">{% include icon.html name="close-outline" %}</button>
+  </div>
+  {%- for b in site.data.insignias.insignias %}
+  {%- assign _o = nil -%}
+  {%- if _persona %}{% assign _o = _otorgadas | where: 'insignia', b.id | where_exp: 'x', 'x.revocada == nil' | first %}{% endif -%}
+  {%- assign _p = nil -%}
+  {%- if _progreso %}{% assign _p = _progreso.insignias[b.id] %}{% endif %}
+  <section class="insignia-detalle" id="{{ b.id }}" data-detalle="{{ b.id }}" hidden>
+    {%- assign _img = b.id %}{% if _persona and _o == nil %}{% assign _img = b.id | append: '-bloqueada' %}{% endif %}
+    <img class="insignia-detalle__imagen" src="{{ '/images/insignias/' | append: _img | append: '.svg' | relative_url }}" alt="Insignia {{ b.nombre }}" width="180" height="180" loading="lazy">
+    <h2 class="insignia-detalle__nombre" id="{{ b.id }}-titulo">{{ b.nombre }}</h2>
+    <p class="insignia-detalle__tipo">{% if b.tipo == "trayectoria" %}Insignia de trayectoria{% else %}Insignia por contribuciones de nivel {{ b.requiere.nivel }}{% endif %}</p>
+
+    {%- if _persona %}
+    {%- comment -%} En un perfil: el estado de la persona. {%- endcomment -%}
+    {%- if _o %}
+    {%- assign _m = _o.fecha | date: "%-m" | minus: 1 %}
+    <p class="insignia-detalle__estado is-obtenida">Obtenida{% if _o.fecha %} en {{ _meses[_m] }} de {{ _o.fecha | date: "%Y" }}{% endif %}</p>
+    <p>{{ b.descripcion }}</p>
+    {%- if _p.contribuciones.size > 0 %}
+    <h3>Evidencia</h3>
+    {% include insignia-contribuciones.html lista=_p.contribuciones %}
+    {%- endif %}
+    {%- if _o.id %}
+    <p class="insignia-detalle__enlace"><a href="{{ '/insignias/verificar/' | append: _o.id | append: '/' | relative_url }}">Ver la verificación de esta insignia</a></p>
+    {%- endif %}
+    {%- elsif b.tipo == "trayectoria" and _p %}
+    <p class="insignia-detalle__estado">{% if _p.lista_invitacion %}Lista para la invitación del equipo editorial{% else %}Cumple {{ _p.texto }}{% endif %}</p>
+    <h3>Requisitos</h3>
+    <ul class="insignia-detalle__requisitos">
+      {%- for r in _p.requisitos %}
+      <li class="{% if r.cumple %}is-si{% else %}is-no{% endif %}"><span class="screen-reader-text">{% if r.cumple %}Cumplido: {% else %}Pendiente: {% endif %}</span>{{ r.texto }}</li>
+      {%- endfor %}
+    </ul>
+    {%- elsif _p %}
+    <p class="insignia-detalle__estado">{% if _p.cumple %}Criterio cumplido: la insignia se otorga en la próxima revisión{% elsif _p.cuenta == 0 %}Todavía no tiene contribuciones de nivel {{ b.requiere.nivel }}{% else %}Lleva {{ _p.cuenta }} de {{ _p.requiere }} {% if _p.requiere == 1 %}contribución{% else %}contribuciones{% endif %}{% if b.requiere.paginas_distintas %} en páginas distintas{% endif %}; {% if _p.faltan == 1 %}le falta 1{% else %}le faltan {{ _p.faltan }}{% endif %}{% endif %}</p>
+    <h3>Cómo se obtiene</h3>
+    <p>{{ b.criterio }}</p>
+    {%- if _p.contribuciones.size > 0 %}
+    <h3>Contribuciones que cuentan</h3>
+    {% include insignia-contribuciones.html lista=_p.contribuciones %}
+    {%- endif %}
+    {%- else %}
+    <p class="insignia-detalle__estado">Todavía no tiene contribuciones para esta insignia</p>
+    <h3>Cómo se obtiene</h3>
+    <p>{{ b.criterio }}</p>
+    {%- endif %}
+    <p class="insignia-detalle__enlace"><a href="{{ '/insignias/' | relative_url }}#{{ b.id }}">Ver todas las insignias y sus criterios</a></p>
+
+    {%- else %}
+    {%- comment -%} En el catálogo: la insignia en general. {%- endcomment %}
+    <p>{{ b.descripcion }}</p>
+    <h3>Cómo se obtiene</h3>
+    <p>{{ b.criterio }}</p>
+    <h3>Evidencia</h3>
+    <p>{{ b.evidencia }}</p>
+    <p class="insignia-detalle__enlace">{% if b.requiere.nivel %}<a href="#nivel-{{ b.requiere.nivel }}" data-cerrar>Qué cuenta como contribución de nivel {{ b.requiere.nivel }}</a>{% else %}<a href="#reglas" data-cerrar>Cómo se cuentan las contribuciones</a>{% endif %}</p>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</dialog>

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Lista de contribuciones en el detalle de una insignia de un perfil
+  (_includes/insignia-dialogo.html): fecha, página enlazada y resumen.
+  Parámetro: lista (las contribuciones de site.data.progreso).
+{%- endcomment -%}
+{%- assign _meses_c = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+<ul class="insignia-detalle__contribuciones">
+  {%- for c in include.lista %}
+  {%- assign _mc = c.fecha | date: "%-m" | minus: 1 %}
+  <li>
+    <span class="insignia-detalle__fecha">{{ c.fecha | date: "%-d" }} de {{ _meses_c[_mc] }} de {{ c.fecha | date: "%Y" }}</span>
+    <a class="insignia-detalle__pagina" href="{{ c.url | relative_url }}">{{ c.titulo }}</a>
+    {%- if c.resumen %}
+    <span class="insignia-detalle__resumen">{{ c.resumen }}</span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

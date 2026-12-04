@@ -1,0 +1,171 @@
+/* El detalle de una insignia en un diálogo (_includes/insignia-dialogo.html,
+   js/insignias.js): en el catálogo /insignias/ y en el perfil de cada persona,
+   donde muestra además su evidencia o su progreso. Lo cargan
+   `estilos: [insignias/dialogo]` (en los perfiles, por _config.yml). */
+
+$insignia-oro: #F2C230;
+
+// El detalle de una insignia.
+.insignia-dialogo {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 14px 24px 22px;
+  font-family: $article-sans-font-family;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .5);
+  }
+
+  h3 {
+    margin: 16px 0 4px;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: $mobile) {
+    padding: 12px 18px 18px;
+  }
+}
+
+.insignia-dialogo__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.insignia-dialogo__kicker {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.insignia-dialogo__cerrar {
+  display: flex;
+  padding: 4px;
+  color: var(--heading-font-color);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  &:hover {
+    border-color: var(--border-color);
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.insignia-detalle__imagen {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 4px auto 10px;
+
+  @media (max-width: $mobile) {
+    width: 140px;
+  }
+}
+
+.insignia-detalle__nombre {
+  margin: 0 0 2px;
+  font-size: 23px;
+  text-align: center;
+}
+
+.insignia-detalle__tipo {
+  font-size: 14px !important;
+  text-align: center;
+  color: var(--text-alt-color);
+}
+
+.insignia-detalle__enlace {
+  margin-top: 14px !important;
+}
+
+// En el perfil: el estado de la persona, la lista de contribuciones y los
+// requisitos del comité.
+.insignia-detalle__estado {
+  margin: 4px 0 12px !important;
+  padding: 8px 12px;
+  font-size: 14.5px !important;
+  font-weight: 600;
+  text-align: center;
+  color: var(--heading-font-color);
+  background: var(--background-alt-color);
+  border-radius: 8px;
+
+  &.is-obtenida {
+    color: #1B2F52;
+    background: $insignia-oro;
+  }
+}
+
+.insignia-detalle__contribuciones,
+.insignia-detalle__requisitos {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 6px 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.insignia-detalle__fecha {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-alt-color);
+}
+
+// La página, y debajo lo que se aportó.
+.insignia-detalle__pagina {
+  display: block;
+  font-weight: 600;
+}
+
+.insignia-detalle__resumen {
+  display: block;
+  margin-top: 2px;
+}
+
+.insignia-detalle__requisitos li {
+  position: relative;
+  padding-left: 26px;
+
+  &::before {
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+  }
+
+  &.is-si::before { content: "✓"; color: #1a8a4a; }
+  &.is-no::before { content: "✗"; color: #c0392b; }
+}
+
+:root[dark] .insignia-detalle__requisitos li.is-si::before { color: #5fd38d; }
+:root[dark] .insignia-detalle__requisitos li.is-no::before { color: #ff7b6b; }

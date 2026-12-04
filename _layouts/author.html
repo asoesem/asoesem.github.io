@@ -8,6 +8,8 @@ layout: default
   de contribuciones por periodo. El progreso (site.data.progreso) y el perfil
   (site.data.perfiles: revisadas e historial) los calcula
   _plugins/insignias.rb; las insignias otorgadas están en _data/otorgadas.yml.
+  Cada insignia abre su detalle en el mismo perfil (_includes/insignia-dialogo.html,
+  js/insignias.js); sin JavaScript, el enlace lleva al catálogo.
 {%- endcomment -%}
 {%- assign posts_persona = site.posts | where: 'author', page.username -%}
 {%- assign progreso = site.data.progreso[page.username] -%}
@@ -49,14 +51,14 @@ layout: default
 
     {%- comment -%} Las insignias: solo si la persona tiene contribuciones o insignias. {%- endcomment %}
     {%- if progreso or otorgadas.size > 0 %}
-    <section class="perfil__seccion" aria-labelledby="perfil-insignias">
+    <section class="perfil__seccion perfil__seccion--insignias" aria-labelledby="perfil-insignias">
       <h2 id="perfil-insignias" class="perfil__titulo">Insignias</h2>
-      <ul class="perfil__insignias">
+      <ul class="perfil__insignias" data-insignias-lista>
         {%- for b in site.data.insignias.insignias %}
         {%- assign otorgada = otorgadas | where: 'insignia', b.id | first -%}
         {%- assign p = progreso.insignias[b.id] -%}
         <li class="perfil__insignia{% if otorgada and otorgada.revocada == nil %} is-obtenida{% endif %}">
-          <a href="{{ '/insignias/' | relative_url }}#{{ b.id }}">
+          <a href="{{ '/insignias/' | relative_url }}#{{ b.id }}" data-insignia="{{ b.id }}" aria-haspopup="dialog">
             {%- if otorgada and otorgada.revocada == nil %}
             <img src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="" width="88" height="88" loading="lazy">
             {%- else %}
@@ -82,6 +84,8 @@ layout: default
         {%- endfor %}
       </ul>
     </section>
+    {% include insignia-dialogo.html persona=page.username origen="perfil" %}
+    <script src="{{ '/js/insignias.js' | relative_url }}" defer></script>
     {%- endif %}
   </div>
 
@@ -117,7 +121,10 @@ layout: default
         {%- assign _m = c.fecha | date: "%-m" | minus: 1 %}
         <li>
           <span class="perfil__historial-meta"><time datetime="{{ c.fecha | date: '%Y-%m-%d' }}">{{ c.fecha | date: "%-d" }} de {{ meses[_m] }}</time> · Nivel {{ c.nivel }}{% if c.nivel_nombre %}: {{ c.nivel_nombre | downcase }}{% endif %}</span>
-          <a href="{{ c.url | relative_url }}">{{ c.titulo }}</a>{% if c.resumen %}. {{ c.resumen }}{% endif %}
+          <a class="perfil__historial-pagina" href="{{ c.url | relative_url }}">{{ c.titulo }}</a>
+          {%- if c.resumen %}
+          <span class="perfil__historial-resumen">{{ c.resumen }}</span>
+          {%- endif %}
         </li>
         {%- endfor %}
       </ol>

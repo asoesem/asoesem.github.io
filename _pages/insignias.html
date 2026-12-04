@@ -6,7 +6,7 @@ description: "Ayúdanos a que el contenido de ASOESEM sea correcto: corrige erra
 seo_description: "Revisa el contenido de ASOESEM y obtén insignias digitales verificables (Open Badges) por corregir, revisar la matemática, proponer ejemplos o escribir artículos."
 keywords: [insignias digitales, Open Badges, revisión por pares, colaborar con ASOESEM, contribuciones, revisión matemática]
 permalink: /insignias/
-estilos: [4-layouts/insignias]
+estilos: [4-layouts/insignias, insignias/dialogo]
 ---
 {%- comment -%}
   El catálogo de insignias y las reglas de contribución (_docs/insignias.md,
@@ -41,7 +41,7 @@ estilos: [4-layouts/insignias]
   <section aria-labelledby="catalogo">
     <h2 id="catalogo">Las insignias</h2>
     <p class="insignias__nota">Toca una insignia para ver exactamente cómo se obtiene.</p>
-    <ul class="insignias__catalogo">
+    <ul class="insignias__catalogo" data-insignias-lista>
       {%- for b in datos.insignias %}
       <li>
         <button type="button" class="insignia-tarjeta" data-insignia="{{ b.id }}" aria-haspopup="dialog">
@@ -131,23 +131,5 @@ estilos: [4-layouts/insignias]
   </section>
 </div>
 
-<dialog class="insignia-dialogo">
-  <div class="insignia-dialogo__cabecera">
-    <p class="insignia-dialogo__kicker">Insignia de ASOESEM</p>
-    <button type="button" class="insignia-dialogo__cerrar" data-cerrar aria-label="Cerrar">{% include icon.html name="close-outline" %}</button>
-  </div>
-  {%- for b in datos.insignias %}
-  <section class="insignia-detalle" id="{{ b.id }}" data-detalle="{{ b.id }}" hidden>
-    <img class="insignia-detalle__imagen" src="{{ '/images/insignias/' | append: b.id | append: '.svg' | relative_url }}" alt="Insignia {{ b.nombre }}" width="180" height="180" loading="lazy">
-    <h2 class="insignia-detalle__nombre" id="{{ b.id }}-titulo">{{ b.nombre }}</h2>
-    <p class="insignia-detalle__tipo">{% if b.tipo == "trayectoria" %}Insignia de trayectoria{% else %}Insignia por contribuciones de nivel {{ b.requiere.nivel }}{% endif %}</p>
-    <p>{{ b.descripcion }}</p>
-    <h3>Cómo se obtiene</h3>
-    <p>{{ b.criterio }}</p>
-    <h3>Evidencia</h3>
-    <p>{{ b.evidencia }}</p>
-    <p class="insignia-detalle__enlace">{% if b.requiere.nivel %}<a href="#nivel-{{ b.requiere.nivel }}" data-cerrar>Qué cuenta como contribución de nivel {{ b.requiere.nivel }}</a>{% else %}<a href="#reglas" data-cerrar>Cómo se cuentan las contribuciones</a>{% endif %}</p>
-  </section>
-  {%- endfor %}
-</dialog>
+{% include insignia-dialogo.html origen="catalogo" %}
 <script src="{{ '/js/insignias.js' | relative_url }}" defer></script>
