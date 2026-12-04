@@ -34,7 +34,7 @@
     <header class="planificador__cabecera">
         <p class="planificador__seccion">Recursos · Enseñanza de la Matemática, UNED</p>
         <h1>Planificador académico de matrículas</h1>
-        <p class="planificador__intro">Marca los cursos que aprobaste y descubre tu avance, tus credenciales y qué cursos puedes matricular en el próximo periodo.</p>
+        <p class="planificador__intro">Qué te conviene matricular, tu avance y tus credenciales en la carrera.</p>
     </header>
 
     <main id="main-content" class="planificador__contenido">
@@ -46,13 +46,21 @@
 
         <div id="app-body" class="hidden">
             <div class="planificador__pestanas" role="tablist" aria-label="Vistas del Planificador">
-                <button type="button" role="tab" id="pestana-avance" aria-controls="avance-tab" aria-selected="true" data-tab="avance" class="tab-btn pestana">Mi avance</button>
+                <button type="button" role="tab" id="pestana-matricula" aria-controls="matricula-tab" aria-selected="true" data-tab="matricula" class="tab-btn pestana">Tu matrícula</button>
+                <button type="button" role="tab" id="pestana-avance" aria-controls="avance-tab" aria-selected="false" tabindex="-1" data-tab="avance" class="tab-btn pestana">Mi avance</button>
                 <button type="button" role="tab" id="pestana-malla" aria-controls="malla-tab" aria-selected="false" tabindex="-1" data-tab="malla" class="tab-btn pestana"><span class="pestana__larga">Malla curricular</span><span class="pestana__corta">Malla</span></button>
-                <button type="button" role="tab" id="pestana-disponibles" aria-controls="disponibles-tab" aria-selected="false" tabindex="-1" data-tab="disponibles" class="tab-btn pestana"><span class="pestana__larga">Cursos disponibles</span><span class="pestana__corta">Disponibles</span></button>
             </div>
 
             <div id="tab-content">
-                <div id="avance-tab" class="tab-pane" role="tabpanel" aria-labelledby="pestana-avance" tabindex="0">
+                <div id="matricula-tab" class="tab-pane" role="tabpanel" aria-labelledby="pestana-matricula" tabindex="0">
+                    <div class="matricula__cabecera">
+                        <h2 class="avance__titulo matricula__titulo">Tu próxima matrícula</h2>
+                        <label class="matricula__periodo"><span class="visualmente-oculto">Periodo de matrícula</span><select id="periodo-select"></select></label>
+                    </div>
+                    <div id="matricula-contenido" class="matricula"></div>
+                </div>
+
+                <div id="avance-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-avance" tabindex="0">
                     <h2 class="avance__titulo">Tu avance</h2>
                     <div class="avance__resumen">
                         <section class="avance__creditos" aria-labelledby="avance-creditos-titulo">
@@ -86,22 +94,6 @@
                     <div id="curriculum-map" class="malla"></div>
                 </div>
 
-                <div id="disponibles-tab" class="tab-pane hidden" role="tabpanel" aria-labelledby="pestana-disponibles" tabindex="0">
-                    <h2 class="avance__titulo">Cursos disponibles</h2>
-                    <p class="pestana__intro">Los cursos que puedes matricular según lo que aprobaste. Filtra por periodo para planificar y toca un curso para ver sus detalles.</p>
-                    <div class="filtro-periodo">
-                        <p id="period-filter-titulo" class="filtro-periodo__titulo">Se ofrece en</p>
-                        <div id="period-filter" class="filtro-periodo__opciones" role="group" aria-labelledby="period-filter-titulo">
-                            <button type="button" data-period="all" class="period-btn opcion" aria-pressed="true">Todos</button>
-                            <button type="button" data-period="q1" class="period-btn opcion" aria-pressed="false">I cuatrimestre</button>
-                            <button type="button" data-period="q2" class="period-btn opcion" aria-pressed="false">II cuatrimestre</button>
-                            <button type="button" data-period="q3" class="period-btn opcion" aria-pressed="false">III cuatrimestre</button>
-                            <button type="button" data-period="s1" class="period-btn opcion" aria-pressed="false">I semestre</button>
-                            <button type="button" data-period="s2" class="period-btn opcion" aria-pressed="false">II semestre</button>
-                        </div>
-                    </div>
-                    <ul id="available-courses-list" class="disponibles"></ul>
-                </div>
             </div>
         </div>
     </main>
