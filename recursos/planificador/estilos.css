@@ -455,7 +455,8 @@ html:has(dialog[open]) { overflow: hidden; }
     border-radius: 14px 14px 0 0;
     border-bottom: 0;
 }
-.dialogo--hoja[open] { animation: subir .25s ease-out; }
+/* Solo la ficha se desplaza: el diálogo no (el navegador le da overflow: auto). */
+.dialogo--hoja[open] { display: flex; flex-direction: column; overflow: hidden; animation: subir .25s ease-out; }
 @keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (min-width: 640px) {
     .dialogo--hoja {
@@ -468,7 +469,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .dialogo--hoja[open] { animation: none; } }
 
-.ficha { max-height: inherit; overflow-y: auto; padding: 16px 20px 24px; overscroll-behavior: contain; }
+.ficha { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; overscroll-behavior: contain; }
 .ficha__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ficha__meta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--suave); }
 .ficha__codigo { font-variant-numeric: tabular-nums; color: var(--suave); font-size: .9em; }
