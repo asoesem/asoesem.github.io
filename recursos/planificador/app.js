@@ -36,6 +36,7 @@ function iniciarPlanificador(DB) {
     const ui = {
         planSelect: document.getElementById('plan-select'),
         appBody: document.getElementById('app-body'),
+        tabList: document.querySelector('[role="tablist"]'),
         tabs: document.querySelectorAll('.tab-btn'),
         tabPanes: document.querySelectorAll('.tab-pane'),
         coursesChecklist: document.getElementById('courses-checklist'),
@@ -245,28 +246,9 @@ function iniciarPlanificador(DB) {
     }
 
     function restoreUIState() {
-        // Restore active tab
-        ui.tabs.forEach(t => t.classList.remove('tab-active'));
-        ui.tabPanes.forEach(p => p.classList.add('hidden'));
-        
-        const activeTab = document.querySelector(`[data-tab="${state.activeTab}"]`);
-        if (activeTab) {
-            activeTab.classList.add('tab-active');
-            const tabPane = document.getElementById(`${state.activeTab}-tab`);
-            if (tabPane) {
-                tabPane.classList.remove('hidden');
-            }
-        } else {
-            // Fallback to first tab if active tab not found
-            if (ui.tabs.length > 0) {
-                ui.tabs[0].classList.add('tab-active');
-                const firstTabPane = document.getElementById(`${ui.tabs[0].dataset.tab}-tab`);
-                if (firstTabPane) {
-                    firstTabPane.classList.remove('hidden');
-                }
-                state.activeTab = ui.tabs[0].dataset.tab;
-            }
-        }
+        // Restore active tab (the first one if the saved tab doesn't exist)
+        const activeTab = document.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`) || ui.tabs[0];
+        if (activeTab) mostrarPestana(activeTab);
         
         // Restore period filter
         ui.periodFilterBtns.forEach(b => {
@@ -394,7 +376,7 @@ function iniciarPlanificador(DB) {
                         
                         ctx.save();
                         const fontSize = Math.min(width, height) / 8;
-                        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+                        ctx.font = `bold ${fontSize}px "Libre Franklin", sans-serif`;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
                         ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-text-primary').trim();
@@ -435,7 +417,7 @@ function iniciarPlanificador(DB) {
         const electivesByName = getElectiveCoursesGroupedByName(state.selectedPlanId);
         if (Object.keys(electivesByName).length > 0) {
             html += `<div class="p-4 border border-amber-200 rounded-lg bg-amber-50">
-                        <h4 class="text-lg font-semibold text-amber-800 mb-3">Cursos Electivos</h4>`;
+                        <h4 class="text-lg font-semibold text-amber-800 mb-3">Cursos electivos</h4>`;
             
             Object.entries(electivesByName).forEach(([electiveName, electiveData]) => {
                 if (electiveData.courses.length > 0) {
@@ -519,7 +501,7 @@ function iniciarPlanificador(DB) {
             html = `<div class="text-center py-12">
                         <ion-icon name="filter-outline" class="text-slate-400 text-6xl mb-4"></ion-icon>
                         <p class="text-slate-500 text-lg mb-2">No hay cursos para mostrar</p>
-                        <p class="text-slate-400 text-sm">Seleccione al menos una categoría en los filtros arriba</p>
+                        <p class="text-slate-400 text-sm">Elige al menos un estado en los filtros de arriba</p>
                     </div>`;
         }
         
@@ -534,7 +516,7 @@ function iniciarPlanificador(DB) {
             html = `<div class="col-span-full text-center py-12">
                         <ion-icon name="search-outline" class="text-slate-400 text-6xl mb-4"></ion-icon>
                         <p class="text-slate-500 text-lg mb-2">No hay cursos disponibles</p>
-                        <p class="text-slate-400 text-sm">No hay cursos que coincidan con el filtro seleccionado. Intenta seleccionar "Todos" o verifica tus cursos aprobados.</p>
+                        <p class="text-slate-400 text-sm">No hay cursos que coincidan con el periodo elegido. Prueba con «Todos» o revisa los cursos que marcaste como aprobados.</p>
                     </div>`;
         } else {
             filteredCourses.forEach(course => {
@@ -663,7 +645,7 @@ function iniciarPlanificador(DB) {
         const allStatuses = getAllCredentialStatuses();
         const status = allStatuses[credentialId] || checkCredentialStatus(credentialId, new Map(), allStatuses);
 
-        ui.credentialModal.name.textContent = `${credential.name} - Detalles`;
+        ui.credentialModal.name.textContent = `${credential.name}: detalles`;
         let rulesHtml = '';
         status.details.forEach(detail => {
             const icon = detail.met ? '<span class="text-green-500 mr-2">&#10003;</span>' : '<span class="text-red-500 mr-2">&#10007;</span>';
@@ -744,19 +726,43 @@ function iniciarPlanificador(DB) {
         }
     }
 
-    function handleTabClick(e) {
-        const tab = e.target.closest('.tab-btn');
-        if (!tab) return;
-        
+    // Pestañas accesibles (patrón tablist de WAI-ARIA): solo la elegida
+    // está en el orden de tabulación; las flechas, Inicio y Fin cambian de pestaña.
+    function mostrarPestana(tab) {
         state.activeTab = tab.dataset.tab;
+        ui.tabs.forEach(t => {
+            const activa = t === tab;
+            t.setAttribute('aria-selected', activa ? 'true' : 'false');
+            t.tabIndex = activa ? 0 : -1;
+        });
+        ui.tabPanes.forEach(p => p.classList.toggle('hidden', p.id !== `${state.activeTab}-tab`));
+    }
+
+    function elegirPestana(tab) {
+        if (tab.dataset.tab === state.activeTab) return;
+        mostrarPestana(tab);
         evento('planificador_pestana', { pestana: state.activeTab, plan: state.selectedPlanId });
         saveState(); // Save state when tab changes
+    }
 
-        ui.tabs.forEach(t => t.classList.remove('tab-active'));
-        tab.classList.add('tab-active');
+    function handleTabClick(e) {
+        const tab = e.target.closest('.tab-btn');
+        if (tab) elegirPestana(tab);
+    }
 
-        ui.tabPanes.forEach(p => p.classList.add('hidden'));
-        document.getElementById(`${state.activeTab}-tab`).classList.remove('hidden');
+    function handleTabKeydown(e) {
+        const lista = Array.from(ui.tabs);
+        const i = lista.indexOf(e.target.closest('.tab-btn'));
+        if (i < 0) return;
+        let destino = null;
+        if (e.key === 'ArrowRight') destino = (i + 1) % lista.length;
+        else if (e.key === 'ArrowLeft') destino = (i - 1 + lista.length) % lista.length;
+        else if (e.key === 'Home') destino = 0;
+        else if (e.key === 'End') destino = lista.length - 1;
+        if (destino === null) return;
+        e.preventDefault();
+        lista[destino].focus();
+        elegirPestana(lista[destino]);
     }
     
     function handlePeriodFilterClick(e) {
@@ -860,6 +866,7 @@ function iniciarPlanificador(DB) {
         ui.planSelect.addEventListener('change', handlePlanChange);
         ui.coursesChecklist.addEventListener('change', handleCourseCheck);
         ui.appBody.addEventListener('click', handleTabClick);
+        ui.tabList.addEventListener('keydown', handleTabKeydown);
         ui.periodFilterBtns.forEach(btn => btn.addEventListener('click', handlePeriodFilterClick));
         
         // Handle curriculum filter checkboxes
