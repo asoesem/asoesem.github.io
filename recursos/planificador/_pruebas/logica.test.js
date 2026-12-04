@@ -216,9 +216,9 @@ test('a mitad de carrera: Cálculo Diferencial, que solo se ofrece en el I cuatr
     assert.deepEqual(calculo.proxima, { anio: 2028, cuatrimestre: 1 });
     assert.deepEqual(calculo.razones, [
         'Solo en el I cuatrimestre: si no lo llevas ahora, esperarás un año.',
-        'Abre el camino a 13 cursos.',
-        'Necesitas llenar el formulario de autorización para matricularlo.'
+        'Abre el camino a 13 cursos.'
     ]);
+    assert.equal(calculo.autorizacion, true);
     // En el II cuatrimestre no se ofrece, así que no se recomienda.
     assert.ok(!P.recomendar('B2', hechos, II27).some(x => x.curso.code === '03427'));
 });

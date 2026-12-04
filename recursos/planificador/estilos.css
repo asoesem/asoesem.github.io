@@ -3,9 +3,8 @@
  * factorización). Primero el teléfono: los valores base son para 390 px y
  * los @media agregan espacio en pantallas anchas.
  *
- * Migración por partes (#122): la cabecera, el selector de plan y las
- * pestañas ya usan estas clases; el contenido de cada pestaña todavía usa
- * Tailwind, con sus colores redirigidos a esta paleta más abajo.
+ * Sin Tailwind, Ionicons ni Chart.js (#122): todo está aquí, y los íconos
+ * son SVG en línea (js/iconos.js).
  */
 :root {
     /* Paleta del sitio (_sass/0-settings/_color-scheme.scss) */
@@ -28,26 +27,6 @@
     --estado-aprobado: #1b7a4a;
     --estado-disponible: var(--marino);
     --estado-bloqueado: #646b75;
-
-    /* Nombres anteriores, que usan app.js y las piezas aún con Tailwind. */
-    --color-primary: var(--texto);
-    --color-secondary: var(--suave);
-    --color-accent: var(--rojo);
-    --color-background: var(--fondo-alt);
-    --color-surface: var(--fondo);
-    --color-text-primary: var(--texto);
-    --color-text-secondary: var(--suave);
-    --status-approved: var(--estado-aprobado);
-    --status-available: var(--estado-disponible);
-    --status-locked: var(--estado-bloqueado);
-    --status-elective: #b7791f;
-    --elective-bg: var(--fondo-alt);
-    --elective-border: var(--linea);
-    --elective-text: var(--texto);
-    --button-active-bg: var(--marino);
-    --button-active-text: #ffffff;
-    --button-inactive-bg: var(--fondo-alt);
-    --button-inactive-text: var(--texto);
 }
 
 :root[dark] {
@@ -64,12 +43,19 @@
     --boton-texto: #2a2b2d;
     --estado-aprobado: #1f7a4d;
     --estado-bloqueado: #5b616b;
-    --status-elective: #d69e2e;
-    --button-active-text: #ffffff;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+ul { padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+img, svg { display: block; }
+.icono { display: inline-block; }
+.hidden { display: none !important; }
 
 body {
     margin: 0;
+    line-height: 1.5;
     background-color: var(--fondo);
     color: var(--texto);
     font-family: var(--sans);
@@ -183,8 +169,8 @@ body {
     .pestana__corta { display: none; }
 }
 
-/* Títulos de cada pestaña (aún con clases de Tailwind) */
-.tab-pane h2 { font-family: var(--serif); font-weight: 600 !important; color: var(--titulo) !important; }
+/* Títulos de cada pestaña */
+.tab-pane h2 { font-family: var(--serif); font-weight: 600; color: var(--titulo); }
 .tab-pane:focus-visible { outline-offset: 4px; }
 
 /* Botones como los del sitio */
@@ -492,15 +478,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .ficha__oferta { margin: 0 0 16px; font-size: 16px; color: var(--texto); }
 .ficha__orientaciones { width: 100%; margin-bottom: 16px; }
 @media (min-width: 640px) { .ficha__orientaciones { width: auto; } }
-.ficha__autorizacion {
-    margin-bottom: 16px;
-    padding: 12px 14px;
-    border-left: 4px solid var(--boton);
-    background: var(--fondo-alt);
-    font-size: 15px;
-    line-height: 1.45;
-}
-.ficha__autorizacion p { margin: 0 0 10px; }
 .ficha__seccion { padding: 0 0 12px; border-top: 1px solid var(--linea); }
 .ficha__subtitulo { margin: 12px 0 6px; font: 600 15px/1.3 var(--sans); color: var(--titulo); }
 .ficha__lista, .ficha__sublista { margin: 0; padding: 0; list-style: none; }
@@ -542,68 +519,41 @@ html:has(dialog[open]) { overflow: hidden; }
 .ficha__regla { padding: 4px 0; }
 .credencial-reglas { font-size: 15px; }
 
-/* Dark mode text color overrides */
-.text-slate-800 { color: var(--color-text-primary) !important; }
-.text-slate-700 { color: var(--color-text-primary) !important; }
-.text-slate-600 { color: var(--color-text-secondary) !important; }
-.text-slate-500 { color: var(--color-text-secondary) !important; }
-
-/* Dark mode background overrides */
-.bg-white { background-color: var(--color-surface) !important; }
-.bg-slate-50 { background-color: var(--color-background) !important; }
-.bg-slate-100 { background-color: var(--color-background) !important; }
-.bg-slate-200 { background-color: var(--linea) !important; }
-
-/* Border colors for dark mode */
-.border-slate-200 { border-color: var(--linea) !important; }
-.border-slate-300 { border-color: var(--linea) !important; }
-
-
-/* Ensure form elements work in dark mode */
-select, input[type="checkbox"] {
-    background-color: var(--color-surface);
-    color: var(--color-text-primary);
-    border-color: var(--color-secondary);
+/* Cursos disponibles */
+.filtro-periodo { margin-bottom: 20px; }
+.filtro-periodo__titulo { margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--titulo); }
+.filtro-periodo__opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 15px;
+    cursor: pointer;
 }
-
-/* Fix hover effects for course checkboxes and buttons */
-.hover\:bg-slate-50:hover {
-    background-color: var(--color-background) !important;
+.opcion:hover { border-color: var(--suave); }
+.opcion[aria-pressed="true"] { border-color: var(--marino); background: var(--marino); color: #fff; font-weight: 600; }
+.disponibles { display: grid; gap: 10px; list-style: none; }
+.disponibles li { display: flex; }
+.disponibles .vacio { display: block; }
+.disponible {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--linea);
+    border-left: 4px solid var(--estado-disponible);
+    border-radius: 6px;
+    background: var(--fondo);
+    text-align: left;
+    cursor: pointer;
 }
-.hover\:bg-slate-100:hover {
-    background-color: var(--color-background) !important;
-}
-
-/* Elective courses section styling */
-.bg-amber-50 {
-    background-color: var(--elective-bg) !important;
-}
-.border-amber-200 {
-    border-color: var(--elective-border) !important;
-}
-.text-amber-800 {
-    color: var(--elective-text) !important;
-}
-.hover\:bg-amber-100:hover {
-    background-color: var(--elective-bg) !important;
-    filter: brightness(0.95);
-}
-
-/* Period filter buttons styling */
-.period-btn.bg-amber-500 {
-    background-color: var(--button-active-bg) !important;
-    color: var(--button-active-text) !important;
-}
-.period-btn.bg-slate-200 {
-    background-color: var(--button-inactive-bg) !important;
-    color: var(--button-inactive-text) !important;
-}
-.period-btn.text-white {
-    color: var(--button-active-text) !important;
-}
-.period-btn.text-slate-700 {
-    color: var(--button-inactive-text) !important;
-}
-.progress-bar-fill {
-    transition: width 0.5s ease-in-out;
-}
+.disponible:hover { background: var(--fondo-alt); }
+.disponible__nombre { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--titulo); }
+.disponible__datos { font-size: 13px; color: var(--suave); }
+.disponible__oferta { font-size: 14px; color: var(--texto); }
+@media (min-width: 640px) { .disponibles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .disponibles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
