@@ -679,16 +679,18 @@
     },
     "05426": {
       "code": "05426",
-      "name":"Matemáticas para el Comercio",
+      "name": "Matemáticas para el Comercio",
       "credits": 3,
       "categories": [
         "Matemáticas"
       ],
       "level": "Introductorio",
-      "availability": [
-        2,
-        3
-      ],
+      "availability": {
+        "quarters": [
+          2,
+          3
+        ]
+      },
       "chair": "Ciencias Sociales"
     },
     "03451": {
@@ -1117,9 +1119,9 @@
           2,
           3
         ]
-      }
-    },
-    "chair": "Estudio a Distancia e Investigación"
+      },
+      "chair": "Estudio a Distancia e Investigación"
+    }
   },
   "credentials": {
     "MT1": {
@@ -1871,7 +1873,7 @@
               "categoryRequirements": [
                 {
                   "categories": [
-                    "Educación a Distancia"
+                    "Autorregulación y Aprendizaje"
                   ],
                   "creditsRequired": 3,
                   "availableCourses": [
