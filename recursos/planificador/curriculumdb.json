@@ -1135,8 +1135,7 @@
   "credentials": {
     "MT1": {
       "name": "MT1",
-      "nivel": "Autorización",
-      "descripcion": "Estudios universitarios iniciales aprobados: el permiso básico para dar lecciones.",
+      "descripcion": "Según el Estatuto de Servicio Civil, incluye a quienes tienen el tercer año de la carrera aprobado o una autorización provisional para enseñar en secundaria.",
       "credits": 47,
       "rules": {
         "type": "and",
@@ -1174,8 +1173,7 @@
     },
     "MT2": {
       "name": "MT2",
-      "nivel": "Suficiencia",
-      "descripcion": "Más créditos aprobados en la especialidad, por lo general el equivalente al segundo año de la carrera.",
+      "descripcion": "Según el Estatuto de Servicio Civil, incluye, entre otros, a graduados universitarios que aprobaron los estudios pedagógicos completos para la enseñanza media.",
       "credits": 64,
       "rules": {
         "type": "and",
@@ -1211,7 +1209,7 @@
     "MT3": {
       "name": "MT3",
       "nivel": "Profesorado",
-      "descripcion": "El profesorado o el tercer año de la carrera aprobado.",
+      "descripcion": "El título de profesor de enseñanza media (profesorado).",
       "credits": 110,
       "rules": {
         "type": "and",
@@ -1247,8 +1245,8 @@
     },
     "MT4": {
       "name": "MT4",
-      "nivel": "Bachillerato universitario",
-      "descripcion": "El grado de bachiller en la carrera.",
+      "nivel": "Profesorado y bachillerato",
+      "descripcion": "El título de profesor de enseñanza media y, además, el bachillerato en la especialidad.",
       "credits": 144,
       "rules": {
         "type": "and",
@@ -1287,8 +1285,8 @@
     },
     "MT5": {
       "name": "MT5",
-      "nivel": "Licenciatura",
-      "descripcion": "El grado de licenciatura en la carrera (después viene MT6, para posgrados).",
+      "nivel": "Profesorado y licenciatura",
+      "descripcion": "El título de profesor de enseñanza media y, además, la licenciatura en la especialidad. Después viene MT6, con el doctorado.",
       "credits": 30,
       "rules": {
         "type": "and",
