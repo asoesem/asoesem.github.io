@@ -503,6 +503,8 @@
          * Cursos que conviene matricular en el periodo, en orden de prioridad:
          * [{ curso, electiva, grupo, impacto, cadena, retraso, proxima, oferta,
          *    autorizacion, puntaje, prioritario, razones }].
+         * autorizacion dice si el curso tiene requisitos que piden el formulario
+         * de la carrera: la pantalla lo recuerda una sola vez, no en cada curso.
          * Los obligatorios van antes que los electivos; un electivo cuyo grupo
          * ya está cumplido no aparece (como en «Cursos disponibles»).
          * prioritario: obligatorio con retraso de un año, una cadena de 2 o más
@@ -528,7 +530,6 @@
                     if (impacto > 0) {
                         razones.push(impacto === 1 ? 'Abre el camino a otro curso.' : `Abre el camino a ${impacto} cursos.`);
                     }
-                    if (c.requiresAuth) razones.push('Necesitas llenar el formulario de autorización para matricularlo.');
                     const prioritario = !e.isElective && (retraso === 3 || largo >= 2 || impacto >= 3);
                     return {
                         curso: c,

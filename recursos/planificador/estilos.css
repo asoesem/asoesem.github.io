@@ -478,15 +478,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .ficha__oferta { margin: 0 0 16px; font-size: 16px; color: var(--texto); }
 .ficha__orientaciones { width: 100%; margin-bottom: 16px; }
 @media (min-width: 640px) { .ficha__orientaciones { width: auto; } }
-.ficha__autorizacion {
-    margin-bottom: 16px;
-    padding: 12px 14px;
-    border-left: 4px solid var(--boton);
-    background: var(--fondo-alt);
-    font-size: 15px;
-    line-height: 1.45;
-}
-.ficha__autorizacion p { margin: 0 0 10px; }
 .ficha__seccion { padding: 0 0 12px; border-top: 1px solid var(--linea); }
 .ficha__subtitulo { margin: 12px 0 6px; font: 600 15px/1.3 var(--sans); color: var(--titulo); }
 .ficha__lista, .ficha__sublista { margin: 0; padding: 0; list-style: none; }

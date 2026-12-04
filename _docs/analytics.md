@@ -132,7 +132,7 @@ Se agregaron antes del rediseño (#122), para comparar el uso antes y después. 
 | `planificador_ficha` | Se abre la ficha de un curso. | `curso`; `estado`; `origen`: `malla`, `disponibles` o `ficha` (un prerrequisito o un curso que abre, tocado dentro de otra ficha) | Qué cursos consultan y en qué estado. |
 | `planificador_credencial` | Se abre el detalle de una credencial. | `categoria`: `MT1`–`MT5` | Interés en las credenciales. |
 | `planificador_orientaciones` | Clic en «Orientaciones académicas» (el PDF del curso) en la ficha. | `curso`; `origen`: `ficha` (hasta el PR de la ficha nueva también `prerrequisito` y `desbloquea`, que eran enlaces de las listas) | Si la ficha lleva a preparar el curso. |
-| `planificador_autorizacion` | Clic en «Solicitar autorización» en la ficha de un curso que la necesita. | `curso` | Si los estudiantes encuentran el formulario que la carrera exige para matricular cursos con requisitos. |
+| `planificador_autorizacion` | Clic en el enlace al formulario de autorización. Hasta el PR #152 estaba en la ficha de cada curso que lo pedía; desde «Tu matrícula» (#131) es un solo recordatorio. | `curso` (solo en la versión de la ficha) | Si los estudiantes encuentran el formulario que la carrera exige para matricular cursos con requisitos. |
 | `planificador_reiniciar` | Se confirma «Reiniciar» (borra todo el avance). | `total`: cursos que se borraron | Si se borra por error o para empezar de nuevo. |
 
 Candidatos a eventos clave: `planificador_orientaciones` y `planificador_autorizacion` (el estudiante pasó de planificar a actuar).

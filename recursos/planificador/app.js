@@ -69,7 +69,6 @@ function iniciarPlanificador(DB) {
             unlocksBox: document.getElementById('modal-course-unlocks-box'),
             unlocksTitle: document.getElementById('modal-course-unlocks-title'),
             state: document.getElementById('modal-course-state'),
-            authorization: document.getElementById('modal-course-authorization'),
             closeBtn: document.getElementById('modal-close-btn'),
         },
         
@@ -107,7 +106,6 @@ function iniciarPlanificador(DB) {
     };
     const icono = (nombre, clase) => PlanificadorIconos.svg(nombre, clase);
     const etiquetaEstado = estado => `${icono(VISTA_ESTADO[estado].icono)}${VISTA_ESTADO[estado].texto}`;
-    let cursoEnFicha = null;
 
     // Cálculos puros en js/logica.js (probados en _pruebas/); aquí solo se
     // les pasa el estado actual.
@@ -416,7 +414,6 @@ function iniciarPlanificador(DB) {
         const estado = getCourseStatus(course.code, plan);
         const prerequisites = checkPrerequisites(course.code, plan);
         const camino = logica.cursosQueDependen(course.code, plan, new Set());
-        cursoEnFicha = course.code;
 
         ui.courseModal.name.textContent = course.name;
         ui.courseModal.code.textContent = course.code;
@@ -426,7 +423,6 @@ function iniciarPlanificador(DB) {
         // Algunos cursos (el TFG) no tienen orientaciones académicas: sin enlace.
         ui.courseModal.syllabusLink.classList.toggle('hidden', course.orientaciones === false);
         ui.courseModal.syllabusLink.href = getSyllabusUrl(course.code, course.availability);
-        ui.courseModal.authorization.classList.toggle('hidden', !course.requiresAuth);
         ui.courseModal.credits.textContent = course.credits;
         ui.courseModal.level.textContent = course.level.toLowerCase();
         ui.courseModal.chair.textContent = course.chair ? `Cátedra de ${course.chair}` : 'Cátedra sin confirmar';
@@ -673,8 +669,6 @@ function iniciarPlanificador(DB) {
                 const orientaciones = enlace.href.match(/orientacionesacademicas\.uned\.ac\.cr\/documentos\/\d{5}(\d{5})\.pdf/);
                 if (orientaciones) {
                     evento('planificador_orientaciones', { curso: orientaciones[1], origen: 'ficha', plan: state.selectedPlanId });
-                } else if (enlace.closest('#modal-course-authorization')) {
-                    evento('planificador_autorizacion', { curso: cursoEnFicha, plan: state.selectedPlanId });
                 }
             }
         });
