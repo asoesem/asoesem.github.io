@@ -32,6 +32,19 @@
 #              periodos: n, invitacion: true }
 #   etiquetas  palabras clave (Open Badges: tags)
 
+# emisor: el perfil del emisor en Open Badges 2.0 (/insignias/emisor.json, #83).
+#   nombre, descripcion, url, imagen (PNG cuadrado) y correo de contacto
+#   (Open Badges lo pide; se publica en el JSON). Se puede cambiar cuando se
+#   quiera: las insignias apuntan a la dirección de emisor.json, no a sus datos,
+#   así que lo que cambie aquí vale también para las ya otorgadas. Lo que no
+#   debe cambiar es esa dirección (/insignias/emisor.json).
+emisor:
+  nombre: ASOESEM
+  descripcion: 'Asociación de Estudiantes de la carrera de Enseñanza de la Matemática de la Universidad Estatal a Distancia (UNED) de Costa Rica. Otorga insignias a quienes contribuyen a la calidad del contenido de asoesem.org.'
+  url: https://asoesem.org
+  imagen: /images/asoesem-logo.png
+  correo: asoesem@uned.ac.cr
+
 niveles:
   - nivel: 1
     nombre: Editorial y formato
