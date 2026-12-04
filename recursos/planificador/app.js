@@ -572,7 +572,7 @@ function iniciarPlanificador(DB) {
             return `<li>
                 <button type="button" data-credential-id="${credId}" class="credencial credential-item">
                     <span class="credencial__fila">
-                        <span class="credencial__nombre">${credential.name}</span>
+                        <span class="credencial__nombre">${credential.name}${credential.nivel ? ` <span class="credencial__nivel">· ${credential.nivel}</span>` : ''}</span>
                         <span class="credencial__estado">${status.met ? 'Completada' : `${avance} %`}</span>
                     </span>
                     ${status.met ? '' : `<span class="credencial__falta">Te falta: ${status.details.filter(d => d.falta).map(d => d.falta).join(', ')}</span>`}
@@ -666,8 +666,10 @@ function iniciarPlanificador(DB) {
         const status = allStatuses[credentialId] || checkCredentialStatus(credentialId, new Map(), allStatuses);
         const marca = met => `${icono(met ? 'si' : 'no')}<span class="visualmente-oculto">${met ? 'Cumplido: ' : 'Pendiente: '}</span>`;
 
-        ui.credentialModal.name.textContent = `${credential.name}${status.met ? ': completada' : `: ${Math.round(status.progress)} %`}`;
-        ui.credentialModal.rules.innerHTML = `<ul class="ficha__lista">${status.details.map(detail => `
+        ui.credentialModal.name.textContent = `${credential.name}${credential.nivel ? ` · ${credential.nivel}` : ''}`;
+        const descripcion = credential.descripcion ? `<p class="credencial-reglas__descripcion">${credential.descripcion}</p>` : '';
+        const avance = `<p class="credencial-reglas__avance">${status.met ? 'Completada.' : `Llevas el ${Math.round(status.progress)} %.`}</p>`;
+        ui.credentialModal.rules.innerHTML = `${descripcion}${avance}<h4 class="ficha__subtitulo">Requisitos</h4><ul class="ficha__lista">${status.details.map(detail => `
             <li class="ficha__regla">
                 <p class="ficha__requisito${detail.met ? ' ficha__requisito--ok' : ''}">${marca(detail.met)}<span>${detail.text}</span></p>
                 ${detail.subDetails && detail.subDetails.length ? `<ul class="ficha__sublista">${detail.subDetails.map(sub =>

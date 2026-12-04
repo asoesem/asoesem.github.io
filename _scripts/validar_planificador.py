@@ -181,6 +181,9 @@ def validar_credenciales(credenciales, catalogo):
             errores.append(f"{donde}: condición desconocida type={tipo!r} operator={op!r}")
 
     for clave, cred in credenciales.items():
+        for campo in ("nivel", "descripcion"):
+            if campo in cred and (not isinstance(cred[campo], str) or not cred[campo].strip()):
+                errores.append(f"credencial {clave}: `{campo}` debe ser un texto")
         if cred.get("name") != clave:
             errores.append(f"credencial {clave}: `name` es {cred.get('name')!r}")
         condicion(cred.get("rules", {}), f"credencial {clave}")

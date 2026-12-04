@@ -1135,6 +1135,8 @@
   "credentials": {
     "MT1": {
       "name": "MT1",
+      "nivel": "Certificado de autorización",
+      "descripcion": "El certificado de autorización en la enseñanza de la matemática: la primera salida lateral.",
       "credits": 47,
       "rules": {
         "type": "and",
@@ -1172,6 +1174,8 @@
     },
     "MT2": {
       "name": "MT2",
+      "nivel": "Certificado de suficiencia",
+      "descripcion": "El certificado de suficiencia en la enseñanza de la matemática.",
       "credits": 64,
       "rules": {
         "type": "and",
@@ -1206,6 +1210,8 @@
     },
     "MT3": {
       "name": "MT3",
+      "nivel": "Profesorado",
+      "descripcion": "El profesorado (o certificado de aptitud superior, o diplomado) en la enseñanza de la matemática.",
       "credits": 110,
       "rules": {
         "type": "and",
@@ -1241,6 +1247,8 @@
     },
     "MT4": {
       "name": "MT4",
+      "nivel": "Bachillerato",
+      "descripcion": "El bachillerato en la enseñanza de la matemática.",
       "credits": 144,
       "rules": {
         "type": "and",
@@ -1279,6 +1287,8 @@
     },
     "MT5": {
       "name": "MT5",
+      "nivel": "Licenciatura",
+      "descripcion": "La licenciatura y el bachillerato en la enseñanza de la matemática. MT6 pide, además, el profesorado en enseñanza primaria.",
       "credits": 30,
       "rules": {
         "type": "and",
