@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% include head.html %}
+
+<body class="{% if page.url == '/' %}home-page{% endif %}">
+
+  {% if site.data.settings.google_analytics %}
+    {% include google-analytics.html %}
+  {% endif %}
+
+  <!-- begin global wrap -->
+  <div class="global-wrap">
+  
+    {% include header.html %}
+  
+    <!-- begin content -->
+    <main class="content" aria-label="Content">
+      {{ content }}
+    </main>
+    <!-- end content -->
+
+    {% include footer.html %}
+  </div>
+  <!-- end global wrap -->
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script id="jQuery" src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="{{ site.baseurl }}/js/scripts.js"></script>
+  <script src="{{ site.baseurl }}/js/common.js"></script>
+
+  <!-- Soporte LaTeX con MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        tags: 'ams'
+      },
+      svg: {
+        fontCache: 'global'
+      },
+    };
+  </script>
+  <script id="Polyfill" async src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+
+  {% if site.data.settings.donate.enable == true %}    
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+    PayPal.Donation.Button({
+        env:'production',
+        hosted_button_id:"{{site.data.settings.donate.button_id}}",
+        image: {
+        src:"{{site.data.settings.donate.button_img}}",
+        alt:'Botón Donar con PayPal',
+        title:'PayPal - La manera mas segura y sencilla de pagar en línea',
+      }
+    }).render('#donate-button');
+  </script>
+  {% endif %}
+</body>
+
+</html>
